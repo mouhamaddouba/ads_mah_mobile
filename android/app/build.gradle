@@ -1,0 +1,100 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
+    id 'com.google.firebase.crashlytics'
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader("UTF-8") { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty("flutter.versionCode")
+if (flutterVersionCode == null) {
+    flutterVersionCode = "1"
+}
+
+def flutterVersionName = localProperties.getProperty("flutter.versionName")
+if (flutterVersionName == null) {
+    flutterVersionName = "1.0"
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+def flutterNdkVersion = localProperties.getProperty('flutter.ndkVersion', '27.0.12077973')
+
+android {
+    namespace = "com.novers.akar"
+    compileSdk = 35
+    ndkVersion flutterNdkVersion
+
+    defaultConfig {
+        applicationId = "com.novers.akar_mobile"
+        minSdkVersion 23
+        targetSdkVersion 35
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+    signingConfigs {
+        akar {
+            keyAlias keystoreProperties['akarKeyAlias']
+            keyPassword keystoreProperties['akarKeyPassword']
+            storeFile file(keystoreProperties['akarStoreFile'])
+            storePassword keystoreProperties['akarStorePassword']
+        }
+    }
+
+    buildTypes {
+        debug {
+            firebaseCrashlytics {
+                mappingFileUploadEnabled false
+            }
+        }
+
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            firebaseCrashlytics {
+                mappingFileUploadEnabled true
+            }
+        }
+    }
+
+    flavorDimensions "app"
+    productFlavors {
+        akar {
+            dimension "app"
+            applicationId "com.novers.akar"
+            versionCode 2
+            versionName "1.0.1"
+            resValue "string", "app_name", "Akar"
+            signingConfig signingConfigs.akar
+        }
+    }
+
+}
+
+flutter {
+    source = "../.."
+}

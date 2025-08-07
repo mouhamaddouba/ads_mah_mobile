@@ -1,0 +1,4 @@
+enum OrderDirection {
+  asc,
+  desc,
+}

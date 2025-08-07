@@ -1,0 +1,53 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/features/addresses/core/constants/addresses_constants.dart';
+import 'package:ads_mah_mobile/app/features/addresses/presentation/addresses_sheet/addresses_sheet_view.dart';
+import 'package:ads_mah_mobile/app/features/addresses/providers/addresses_translation_provider.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../../providers/saved_address_provider.dart';
+
+class ChooseAddressWidget extends ConsumerWidget {
+  const ChooseAddressWidget({
+    super.key,
+  });
+
+  @override
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final address = ref.watch(
+      savedAddressProvider,
+    );
+
+    var title = address.addressInfo.title ?? '';
+    final isCurrentLocation = address.isCurrentLocation;
+    if (isCurrentLocation) {
+      title = ref.watch(
+        addressesTranslationProvider(
+          AddressesConstants.currentLocation,
+        ),
+      );
+    }
+
+    return AppTextWidget(
+      title, // context.localization.chooseAddress,
+      // fontSize: context.theme.textTheme.titleMedium!.fontSize,
+      isAutoSized: true,
+      withBackground: true,
+      suffix: SizedBox.shrink(),
+      onWidgetTap: () async {
+        final result = await context.showAppModalBottomSheet(
+          constraints: BoxConstraints(
+            maxHeight: context.height * 0.3,
+          ),
+          widget: AddressesSheetView(
+            id: address.id,
+          ),
+        );
+      },
+    );
+  }
+}

@@ -1,0 +1,97 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_drawer_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_sliver_app_bar_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../providers/home_controller_provider.dart';
+import 'home_actions_view.dart';
+import 'home_app_bar_address_view.dart';
+import 'home_search_field_view.dart';
+
+class HomeAppBarView extends ConsumerWidget {
+  final void Function() openDrawer;
+  final ScrollController? scrollController;
+
+  const HomeAppBarView({
+    super.key,
+    required this.openDrawer,
+    required this.scrollController,
+  });
+
+  @override
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final isGuest = ref.watch(
+      homeControllerProvider.select(
+        (value) => value.isGuest,
+      ),
+    );
+
+    return AppSliverAppBarWidget(
+      scrollController: scrollController,
+      expandedBarHeight: AppDimensions.height140,
+      flexibleSpaceBarWidget: AppContainerWidget(
+        color: context.theme.colorScheme.primary,
+        padding: EdgeInsetsDirectional.only(
+          start: AppDimensions.marginOrPadding16,
+          top: AppDimensions.marginOrPadding16,
+          end: AppDimensions.marginOrPadding16,
+          bottom: AppDimensions.marginOrPadding16,
+        ),
+        radiusTopStart: false,
+        radiusTopEnd: false,
+        child: Align(
+          alignment: AlignmentDirectional.bottomCenter,
+          child: HomeSearchFieldView(),
+        ),
+      ),
+      prefixBuilder: (
+        Color? actionBackgroundColor,
+        Color? actionColor,
+      ) {
+        return AppDrawerWidget(
+          openDrawer: openDrawer,
+          backgroundColor: AppColors.transparent,
+          color: context.theme.colorScheme.onPrimary,
+        );
+      },
+      titleBuilder: (
+        Color? actionBackgroundColor,
+        Color? actionColor,
+      ) {
+        if (isGuest) {
+          return AppTextWidget(
+            context.localization.home,
+            textAlign: TextAlign.start,
+            textColor: context.theme.colorScheme.onPrimary,
+            fontSize: context.theme.textTheme.titleLarge!.fontSize!,
+            maxLines: 1,
+            isExpanded: false,
+            isFlexible: false,
+            height: AppDimensions.height40,
+            withBackground: true,
+            backgroundColor: AppColors.transparent,
+            backgroundHorizontalPadding: AppDimensions.marginOrPadding02,
+          );
+        }
+
+        // Address
+        return HomeAppBarAddressView();
+      },
+      suffixBuilder: (
+        Color? actionBackgroundColor,
+        Color? actionColor,
+      ) {
+        return HomeActionsView();
+      },
+      title: null,
+    );
+  }
+}

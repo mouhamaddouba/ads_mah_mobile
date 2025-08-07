@@ -1,0 +1,244 @@
+part of 'app_router_routes.dart';
+
+enum AppRouterEnum {
+  // Root
+  root(
+    path: '/',
+    name: 'root',
+  ),
+
+  // Root
+  securityError(
+    path: '/securityError',
+    name: 'securityError',
+  ),
+
+  // Splash
+  splash(
+    path: '/splash',
+    name: 'splash',
+  ),
+
+  // Auth
+  login(
+    path: '/login',
+    name: 'login',
+  ),
+  register(
+    path: '/register',
+    name: 'register',
+  ),
+  forgotPassword(
+    path: '/forgotPassword',
+    name: 'forgotPassword',
+  ),
+  confirmAccount(
+    path: '/confirmAccount',
+    name: 'confirmAccount',
+  ),
+  resetPassword(
+    path: '/resetPassword',
+    name: 'resetPassword',
+  ),
+
+  // Dashboard
+  dashboard(
+    path: '/dashboard',
+    name: 'dashboard',
+  ),
+
+  // ContactUs
+  contactUs(
+    path: '/contactUs',
+    name: 'contactUs',
+  ),
+
+  // Settings
+  settings(
+    path: '/settings',
+    name: 'settings',
+  ),
+
+  // Category details
+  categoryDetails(
+    path: '/category',
+    name: 'category',
+  ),
+
+  // Stores
+  stores(
+    path: '/stores',
+    name: 'stores',
+  ),
+
+  // Store dashboard
+  storeDashboard(
+    path: '/storeDashboard',
+    name: 'storeDashboard',
+  ),
+
+  // Store paged products
+  storePagedProducts(
+    path: '/storePagedProducts',
+    name: 'storePagedProducts',
+  ),
+
+  // Store products
+  storeProducts(
+    path: '/storeProducts',
+    name: 'storeProducts',
+  ),
+
+  // Store products search
+  storeProductsSearch(
+    path: '/storeProductsSearch',
+    name: 'storeProductsSearch',
+  ),
+
+  // Store details
+  storeDetails(
+    path: '/storesDetails',
+    name: 'storesDetails',
+  ),
+
+  // StoreBranches
+  storeBranches(
+    path: '/storeBranches',
+    name: 'storeBranches',
+  ),
+
+  // Products
+  products(
+    path: '/products',
+    name: 'products',
+  ),
+
+  // Product details
+  productDetails(
+    path: '/productDetails',
+    name: 'productDetails',
+  ),
+
+  // orders
+  orders(
+    path: '/orders',
+    name: 'orders',
+  ),
+
+  // Orders details
+  orderDetails(
+    path: '/orderDetails',
+    name: 'orderDetails',
+  ),
+
+  // Checkout
+  checkout(
+    path: '/checkout',
+    name: 'checkout',
+  ),
+
+  // Cart
+  cart(
+    path: '/cart',
+    name: 'cart',
+  ),
+
+  // Favorite
+  favorites(
+    path: '/favorites',
+    name: 'favorites',
+  ),
+
+  // Reviews
+  reviews(
+    path: '/reviews',
+    name: 'reviews',
+  ),
+
+  // Profile
+  profile(
+    path: '/profile',
+    name: 'profile',
+  ),
+
+  // Home
+  home(
+    path: '/home',
+    name: 'home',
+  ),
+
+  // Notifications
+  notificationUpsert(
+    path: '/notificationUpsert',
+    name: 'notificationUpsert',
+  ),
+
+  // Notifications
+  notifications(
+    path: '/notifications',
+    name: 'notifications',
+  ),
+
+  // Notification details
+  notificationDetails(
+    path: '/notificationDetails',
+    name: 'notificationDetails',
+  ),
+
+  // About akar_mobile
+  about(
+    path: '/about',
+    name: 'about',
+  ),
+
+  // Related to AppImagePreviewPage
+  imagePreview(
+    path: '/imagePreview',
+    name: 'imagePreview',
+  ),
+
+  // Code scanner
+  codeScanner(
+    path: '/codeScanner',
+    name: 'codeScanner',
+  ),
+
+  // Knowledge bases
+  knowledgeBases(
+    path: '/knowledgeBases',
+    name: 'knowledgeBases',
+  ),
+
+  // Image editor
+  imageEditor(
+    path: '/imageEditor',
+    name: 'imageEditor',
+  ),
+
+  // Video player
+  videoPlayer(
+    path: '/videoPlayer',
+    name: 'videoPlayer',
+  ),
+
+  // Pdf viewer
+  pdfViewer(
+    path: '/pdfViewer',
+    name: 'pdfViewer',
+  ),
+
+  //  Map
+  map(
+    path: '/map',
+    name: 'map',
+  ),
+  ;
+
+  final String path;
+  final String name;
+
+  const AppRouterEnum({
+    required this.path,
+    required this.name,
+  });
+}

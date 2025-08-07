@@ -1,0 +1,175 @@
+import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_fonts.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
+import 'package:flutter/material.dart';
+
+import 'theme_01_flavors_colors_light.dart';
+import 'theme_01_scheme_light.dart';
+
+final themeData01Light = ThemeData(
+  useMaterial3: true,
+  colorScheme: theme01SchemeLight,
+  scaffoldBackgroundColor: Theme01FlavorsColorsLight.scaffoldBackgroundColor,
+  // 0xfffafafa
+  applyElevationOverlayColor: true,
+  brightness: Brightness.light,
+  canvasColor: AppColors.white01,
+  cardColor: theme01SchemeLight.surface,
+  indicatorColor: AppColors.indicator,
+  dividerColor: AppColors.gray01,
+  focusColor: theme01SchemeLight.primary,
+  hoverColor: theme01SchemeLight.primary.applyOpacity(
+    value: AppConstants.opacity_03,
+  ),
+  highlightColor: theme01SchemeLight.primary.applyOpacity(
+    value: AppConstants.opacity_03,
+  ),
+  splashColor: AppColors.transparent,
+  unselectedWidgetColor: theme01SchemeLight.surface,
+  disabledColor: AppColors.gray01,
+  appBarTheme: AppBarTheme(
+    elevation: 0,
+    toolbarTextStyle: null,
+    color: null,
+    backgroundColor: Theme01FlavorsColorsLight.scaffoldBackgroundColor,
+    titleTextStyle: null,
+    centerTitle: false,
+  ),
+  bottomNavigationBarTheme: BottomNavigationBarThemeData(
+    backgroundColor: theme01SchemeLight.surface,
+    unselectedItemColor: AppColors.transparent,
+    selectedItemColor: theme01SchemeLight.primary.applyOpacity(
+      value: AppConstants.opacity_05,
+    ),
+    selectedIconTheme: IconThemeData(
+      size: AppDimensions.iconSize24,
+      color: theme01SchemeLight.secondary,
+    ),
+    unselectedIconTheme: IconThemeData(
+      size: AppDimensions.iconSize24,
+      color: theme01SchemeLight.secondary,
+    ),
+    elevation: AppDimensions.zero,
+  ),
+  floatingActionButtonTheme: FloatingActionButtonThemeData(
+    foregroundColor: theme01SchemeLight.onPrimary,
+    backgroundColor: theme01SchemeLight.primary,
+    focusColor: theme01SchemeLight.primary.applyOpacity(
+      value: AppConstants.opacity_03,
+    ),
+    hoverColor: theme01SchemeLight.primary.applyOpacity(
+      value: AppConstants.opacity_03,
+    ),
+    splashColor: AppColors.gray01.applyOpacity(
+      value: AppConstants.opacity_03,
+    ),
+    elevation: AppDimensions.elevation08,
+    focusElevation: AppDimensions.elevation08,
+    hoverElevation: AppDimensions.elevation08,
+    disabledElevation: AppDimensions.zero,
+    highlightElevation: AppDimensions.elevation16,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(
+        Radius.circular(
+          AppDimensions.radius08,
+        ),
+      ),
+    ),
+    enableFeedback: true,
+    iconSize: AppDimensions.iconSize24,
+    sizeConstraints: BoxConstraints.tight(
+      const Size(
+        AppDimensions.width56,
+        AppDimensions.height56,
+      ),
+    ),
+    smallSizeConstraints: BoxConstraints.tight(
+      const Size(
+        AppDimensions.width40,
+        AppDimensions.height40,
+      ),
+    ),
+    largeSizeConstraints: BoxConstraints.tight(
+      const Size(
+        AppDimensions.width64,
+        AppDimensions.height64,
+      ),
+    ),
+    extendedSizeConstraints: BoxConstraints.tight(
+      const Size(
+        AppDimensions.width156,
+        AppDimensions.height36,
+      ),
+    ),
+    extendedIconLabelSpacing: 8.0,
+    extendedPadding: const EdgeInsets.symmetric(
+      horizontal: AppDimensions.marginOrPadding16,
+    ),
+    extendedTextStyle: const TextStyle(
+      fontSize: AppDimensions.fontSize14,
+      fontWeight: FontWeight.w500,
+      color: AppColors.black00,
+    ),
+    mouseCursor: WidgetStateProperty.all<MouseCursor?>(
+      SystemMouseCursors.click,
+    ),
+  ),
+  textTheme: TextTheme(
+    displayLarge: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    displayMedium: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    displaySmall: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    headlineMedium: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    headlineSmall: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    headlineLarge: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    titleLarge: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    titleMedium: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    titleSmall: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    bodyLarge: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    bodyMedium: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    bodySmall: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    labelLarge: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    labelMedium: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+    labelSmall: TextStyle(
+      color: theme01SchemeLight.secondary,
+    ),
+  ),
+  textSelectionTheme: const TextSelectionThemeData(),
+  tooltipTheme: const TooltipThemeData(
+    textStyle: TextStyle(
+      fontSize: AppDimensions.fontSize16,
+      fontWeight: FontWeight.w500,
+      // color: AppColors.surfaceLight,
+      fontFamily: AppFonts.defaultFont,
+    ),
+  ),
+);
