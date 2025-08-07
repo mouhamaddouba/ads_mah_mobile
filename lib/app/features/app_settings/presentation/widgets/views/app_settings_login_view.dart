@@ -1,12 +1,12 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/addresses/presentation/addresses_sheet/addresses_sheet_view.dart';
-import 'package:ads_mah_mobile/app/features/addresses/providers/saved_address_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
 import '../../../../../global_widgets/app_list_tile_widget.dart';
 import '../../providers/app_settings_controller_provider.dart';
 
@@ -44,6 +44,8 @@ class AppSettingsLoginView extends ConsumerWidget {
           AppRouterEnum.login.name,
         );
       },
+    ).addMargin(
+      bottom: AppDimensions.marginOrPadding10,
     );
   }
 }

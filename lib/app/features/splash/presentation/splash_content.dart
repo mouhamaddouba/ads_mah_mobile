@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_logo_version_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
@@ -28,7 +29,7 @@ class SplashContent extends ConsumerWidget {
           Align(
             alignment: AlignmentDirectional.center,
             child: AppLogoVersionWidget(
-              color: context.theme.colorScheme.secondary,
+              color: AppColors.white01,
             ),
           ),
 
@@ -53,7 +54,7 @@ class SplashContent extends ConsumerWidget {
               }
 
               return AppProgressWidget(
-                color: context.theme.colorScheme.secondary,
+                color: AppColors.white01,
               );
             },
           ),

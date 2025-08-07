@@ -160,12 +160,12 @@ class CategoriesSelectController extends AutoDisposeNotifier<CategoriesSelectUiS
           }
 
           final newViewModels = <CategorySelectViewModel>[
-            CategorySelectViewModel(
-              data: Category.defaultObj().copyWith(
-                name: localization.all,
-              ),
-              isSelected: true,
-            ),
+            // CategorySelectViewModel(
+            //   data: Category.defaultObj().copyWith(
+            //     name: localization.all,
+            //   ),
+            //   isSelected: true,
+            // ),
           ];
 
 

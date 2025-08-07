@@ -185,7 +185,7 @@ enum AppRouterEnum {
     name: 'notificationDetails',
   ),
 
-  // About ads_mahmobile
+  // About adsMah_mobile
   about(
     path: '/about',
     name: 'about',

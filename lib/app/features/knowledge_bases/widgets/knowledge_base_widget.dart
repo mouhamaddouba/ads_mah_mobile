@@ -17,6 +17,8 @@ class KnowledgeBaseWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    return const SizedBox.shrink();
+
     return Tooltip(
       message: context.localization.knowledgeBases,
       child: AppIconButtonWidget(

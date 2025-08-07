@@ -114,7 +114,7 @@ class ProductsListView extends HookConsumerWidget {
         scrollDirection: Axis.vertical,
         padding: EdgeInsetsDirectional.only(
           start: AppDimensions.marginOrPadding16,
-          top: isFavorite == true ? AppDimensions.zero : AppDimensions.marginOrPadding16,
+          top: isFavorite == true ? AppDimensions.zero : AppDimensions.zero,
           end: AppDimensions.marginOrPadding16,
           bottom: AppDimensions.marginOrPadding16,
         ),
