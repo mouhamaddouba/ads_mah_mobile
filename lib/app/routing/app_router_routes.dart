@@ -196,7 +196,7 @@ abstract class AppRouterRoutes {
       },
     ),
 
-    // About akar_mobile
+    // About ads_mahmobile
     GoRoute(
       path: AppRouterEnum.about.path,
       name: AppRouterEnum.about.name,

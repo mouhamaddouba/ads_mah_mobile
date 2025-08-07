@@ -1,12 +1,12 @@
 flutter_native_splash:
   color: "#0xFFFFFFFF"
   #background_image: "assets/background.png"
-  image: splash/akar/img_logo_light.png
+  image: splash/adsMah/img_logo_light.png
   #branding: assets/dart.png
 
   color_dark: "#474342"
   #background_image_dark: "assets/dark-background.png"
-  image_dark: splash/akar/img_logo_dark.png
+  image_dark: splash/adsMah/img_logo_dark.png
   #branding_dark: assets/dart_dark.png
 
   #branding_mode: bottom
@@ -14,12 +14,12 @@ flutter_native_splash:
 
   android_12:
     color: "#FDCC17"
-    image: splash/akar/img_logo_light.png
+    image: splash/adsMah/img_logo_light.png
     #icon_background_color: "#111111"
     #branding: assets/dart.png
 
     color_dark: "#474342"
-    image_dark: splash/akar/img_logo_dark.png
+    image_dark: splash/adsMah/img_logo_dark.png
     #icon_background_color_dark: "#eeeeee"
     #branding_dark: assets/dart_dark.png
 
@@ -66,4 +66,4 @@ flutter_native_splash:
   #  - 'ios/Runner/Info-Debug.plist'
   #  - 'ios/Runner/Info-Release.plist'
 
-  # dart run flutter_native_splash:create --flavor akar --path=splash/flutter_native_splash-akar.yaml
+  # dart run flutter_native_splash:create --flavor adsMah --path=splash/flutter_native_splash-adsMah.yaml

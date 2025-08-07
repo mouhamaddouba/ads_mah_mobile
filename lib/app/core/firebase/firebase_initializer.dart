@@ -2,7 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:ads_mah_mobile/app/core/env/enums/flavor_enum.dart';
 import 'package:ads_mah_mobile/app/core/env/env_configs.dart';
 
-import '../../../firebase/firebase_options_akar.dart' as firebase_options_akar;
+import '../../../firebase/firebase_options_ads_mah.dart' as firebase_options_ads_mah;
 import '../log/app_log_utils.dart';
 
 abstract class FirebaseInitializer {
@@ -18,8 +18,8 @@ abstract class FirebaseInitializer {
 
       final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-      if (flavor == FlavorEnum.akar) {
-        options = firebase_options_akar.DefaultFirebaseOptions.currentPlatform;
+      if (flavor == FlavorEnum.adsMah) {
+        options = firebase_options_ads_mah.DefaultFirebaseOptions.currentPlatform;
       }
 
       await Firebase.initializeApp(

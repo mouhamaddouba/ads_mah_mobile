@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 abstract class AppColors {
-  static const black00 = Color(0xFF000000);
-  static const black01 = Color(0xFF1E1E1E);
+  static const black00 = Color(0xFF3B7C4E);
+  static const black01 = Color(0xFF94B67A);
   static const black02 = Color(0xFF3A4750);
   static const black03 = Color(0xFF35434D);
   static const black04 = Color(0xFF4A5660);

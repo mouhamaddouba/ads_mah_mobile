@@ -228,13 +228,13 @@ flutter:
     - assets/common/jsons/map/
     # - assets/common/svgs/
 
-    # akar
-    - assets/flavors/akar/images/
-    - assets/flavors/akar/images/logo/
-    # - assets/flavors/akar/icons/
-    # - assets/flavors/akar/jsons/
-    # - assets/flavors/akar/svgs/
+    # adsMah
+    - assets/flavors/adsMah/images/
+    - assets/flavors/adsMah/images/logo/
+    # - assets/flavors/adsMah/icons/
+    # - assets/flavors/adsMah/jsons/
+    # - assets/flavors/adsMah/svgs/
 
 
     # Splash
-    - splash/akar/
+    - splash/adsMah/

@@ -1457,11 +1457,11 @@ abstract class AppLocalizations {
   /// **'Which is sna?'**
   String get whichIsSnaQuestion;
 
-  /// No description provided for @causeOfAkarBirthQuestion.
+  /// No description provided for @causeOfadsMahBirthQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Cause of Akar birth?'**
-  String get causeOfAkarBirthQuestion;
+  /// **'Cause of adsMah birth?'**
+  String get causeOfadsMahBirthQuestion;
 
   /// No description provided for @rightsProperty.
   ///

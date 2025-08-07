@@ -8,7 +8,7 @@ abstract class AppFonts {
   static String get family {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.akar) {
+    if (flavor == FlavorEnum.adsMah) {
       return defaultFont;
     }
 

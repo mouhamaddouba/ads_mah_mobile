@@ -690,7 +690,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whichIsSnaQuestion => 'Which is sna?';
 
   @override
-  String get causeOfAkarBirthQuestion => 'Cause of Akar birth?';
+  String get causeOfadsMahBirthQuestion => 'Cause of adsMah birth?';
 
   @override
   String get rightsProperty => 'Rights property © ';

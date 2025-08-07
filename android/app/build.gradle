@@ -33,12 +33,12 @@ if (keystorePropertiesFile.exists()) {
 def flutterNdkVersion = localProperties.getProperty('flutter.ndkVersion', '27.0.12077973')
 
 android {
-    namespace = "com.novers.akar"
+    namespace = "com.novers.ads.mah"
     compileSdk = 35
     ndkVersion flutterNdkVersion
 
     defaultConfig {
-        applicationId = "com.novers.akar_mobile"
+        applicationId = "com.novers.ads.mah"
         minSdkVersion 23
         targetSdkVersion 35
         versionCode flutterVersionCode.toInteger()
@@ -55,11 +55,11 @@ android {
     }
 
     signingConfigs {
-        akar {
-            keyAlias keystoreProperties['akarKeyAlias']
-            keyPassword keystoreProperties['akarKeyPassword']
-            storeFile file(keystoreProperties['akarStoreFile'])
-            storePassword keystoreProperties['akarStorePassword']
+        adsMah {
+            keyAlias keystoreProperties['adsMahKeyAlias']
+            keyPassword keystoreProperties['adsMahKeyPassword']
+            storeFile file(keystoreProperties['adsMahStoreFile'])
+            storePassword keystoreProperties['adsMahStorePassword']
         }
     }
 
@@ -83,13 +83,13 @@ android {
 
     flavorDimensions "app"
     productFlavors {
-        akar {
+        adsMah {
             dimension "app"
-            applicationId "com.novers.akar"
+            applicationId "com.novers.ads.mah"
             versionCode 2
             versionName "1.0.1"
-            resValue "string", "app_name", "Akar"
-            signingConfig signingConfigs.akar
+            resValue "string", "app_name", "Ads"
+            signingConfig signingConfigs.adsMah
         }
     }
 

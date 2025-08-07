@@ -1,4 +1,4 @@
-package com.novers.akar
+package com.novers.ads.mah
 
 import io.flutter.embedding.android.FlutterActivity
 

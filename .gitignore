@@ -65,6 +65,7 @@ Thumbs.db
 
 google-services.json
 GoogleService-Info.plist
+key.properties
 
 lib/firebase
 lib/app/core/env

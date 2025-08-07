@@ -687,10 +687,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whyAreWeHereQuestion => 'لماذا نحن هنا؟';
 
   @override
-  String get whichIsSnaQuestion => 'من هو Akar؟';
+  String get whichIsSnaQuestion => 'من هو adsMah؟';
 
   @override
-  String get causeOfAkarBirthQuestion => 'سبب ولادة Akar؟';
+  String get causeOfadsMahBirthQuestion => 'سبب ولادة adsMah؟';
 
   @override
   String get rightsProperty => 'حقوق الملكية © ';
