@@ -39,7 +39,7 @@ class AppAddReviewWidget extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    if (!EnvUiConfigs.areFavoritesShow) {
+    if (!EnvUiConfigs.areFavoritesShown) {
       return SizedBox.shrink();
     }
 

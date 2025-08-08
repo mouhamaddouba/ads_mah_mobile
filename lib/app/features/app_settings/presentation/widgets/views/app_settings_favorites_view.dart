@@ -21,7 +21,7 @@ class AppSettingsFavoritesView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    if (!EnvUiConfigs.areFavoritesShow) {
+    if (!EnvUiConfigs.areFavoritesShown) {
       return SizedBox.shrink();
     }
 

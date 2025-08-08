@@ -50,7 +50,7 @@ class AppToReviewsWidget extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    if (!EnvUiConfigs.areReviewsShow) {
+    if (!EnvUiConfigs.areReviewsShown) {
       return SizedBox.shrink();
     }
 

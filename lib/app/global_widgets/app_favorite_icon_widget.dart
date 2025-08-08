@@ -40,7 +40,7 @@ class AppFavoriteIconWidget extends HookConsumerWidget {
     WidgetRef ref,
   ) {
 
-    if (!EnvUiConfigs.areFavoritesShow) {
+    if (!EnvUiConfigs.areFavoritesShown) {
       return SizedBox.shrink();
     }
 

@@ -23,8 +23,6 @@ Future<void> main() async {
 
   await _initializeEnvironment();
 
-  await _checkPackage();
-
   await FirebaseInitializer.init();
   await FirebaseCrashlyticsUtils.init();
   await NotificationsInitializer.init();
@@ -68,17 +66,4 @@ Future<void> _initializeEnvironment() async {
     currentFlavor: flavor,
     currentEnv: env,
   );
-}
-
-Future<void> _checkPackage() async {
-  final package = EnvConfigs.package;
-  final isValidPackageName = await AppPackageUtils.isValidPackage(
-    packageName: package,
-  );
-
-  if (!isValidPackageName) {
-    throw Exception(
-      'IPN',
-    );
-  }
 }
