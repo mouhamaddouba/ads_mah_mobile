@@ -16,7 +16,7 @@ abstract class Theme01FlavorsColorsLight {
   static final onPrimaryFixedAdsMah = AppColorsUtils.shade(primaryAdsMah, 0.7);
   static final onPrimaryFixedVariantAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.3);
 
-  static const secondaryAdsMah = Color(0xFF474342);
+  static const secondaryAdsMah = Color(0xFF3B7C4E);
   static final onSecondaryAdsMah = AppColorsUtils.shade(secondaryAdsMah, 0.9);
   static final secondaryContainerAdsMah = AppColorsUtils.tint(secondaryAdsMah, 0.6);
   static final onSecondaryContainerAdsMah = AppColorsUtils.shade(secondaryAdsMah, 0.8);

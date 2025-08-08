@@ -48,8 +48,8 @@ class _SplashPageState extends ConsumerState<SplashPage> {
   ) {
     return AppBasePage(
       content: const SplashContent(),
-      backgroundColor: context.theme.colorScheme.primary,
-      statusBarColor: context.theme.colorScheme.primary,
+      backgroundColor: context.theme.colorScheme.onPrimary,
+      statusBarColor: context.theme.colorScheme.onPrimary,
       overlapSystemBars: true,
       // backgroundColor: context.backgroundForSplashAndAuthPages,
       // statusBarColor: context.backgroundForSplashAndAuthPages,

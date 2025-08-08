@@ -28,7 +28,7 @@ class SplashContent extends ConsumerWidget {
           Align(
             alignment: AlignmentDirectional.center,
             child: AppLogoVersionWidget(
-              color: context.theme.colorScheme.secondary,
+              // color: context.theme.colorScheme.secondary,
             ),
           ),
 
@@ -53,7 +53,7 @@ class SplashContent extends ConsumerWidget {
               }
 
               return AppProgressWidget(
-                color: context.theme.colorScheme.secondary,
+                color: context.theme.colorScheme.primary,
               );
             },
           ),

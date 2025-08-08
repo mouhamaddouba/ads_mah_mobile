@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="ads.mahproduction" type="FlutterRunConfigurationType" factoryName="Flutter">
+  <configuration default="false" name="ads_mah.production" type="FlutterRunConfigurationType" factoryName="Flutter">
     <option name="additionalArgs" value="--dart-define=FLAVOR=adsMah --dart-define=ENV=production --flavor adsMah" />
     <option name="filePath" value="$PROJECT_DIR$/lib/main.dart" />
     <method v="2" />

@@ -1,10 +1,10 @@
 flutter_native_splash:
-  color: "#0xFFFFFFFF"
+  color: "#FFFFFF"
   #background_image: "assets/background.png"
   image: splash/adsMah/img_logo_light.png
   #branding: assets/dart.png
 
-  color_dark: "#474342"
+  color_dark: "#FFFFFF"
   #background_image_dark: "assets/dark-background.png"
   image_dark: splash/adsMah/img_logo_dark.png
   #branding_dark: assets/dart_dark.png
@@ -13,12 +13,12 @@ flutter_native_splash:
   #branding_bottom_padding: 24
 
   android_12:
-    color: "#FDCC17"
+    color: "#FFFFFF"
     image: splash/adsMah/img_logo_light.png
     #icon_background_color: "#111111"
     #branding: assets/dart.png
 
-    color_dark: "#474342"
+    color_dark: "#FFFFFF"
     image_dark: splash/adsMah/img_logo_dark.png
     #icon_background_color_dark: "#eeeeee"
     #branding_dark: assets/dart_dark.png

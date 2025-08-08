@@ -114,8 +114,8 @@ class AppBasePage extends ConsumerWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: systemUiOverlayStyle.copyWith(
         statusBarColor: statusBarColor ?? (overlapSystemBars ? Colors.transparent : context.theme.scaffoldBackgroundColor),
-        systemNavigationBarColor: overlapSystemBars ? systemNavigationBarColor : null,
-        systemNavigationBarDividerColor: systemNavigationBarColor,
+        systemNavigationBarColor: overlapSystemBars ? systemNavigationBarColor ?? context.theme.colorScheme.primary : null,
+        systemNavigationBarDividerColor: systemNavigationBarColor ?? context.theme.colorScheme.primary,
       ),
       child: SafeArea(
         top: !overlapSystemBars,
