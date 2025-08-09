@@ -30,9 +30,7 @@ class AppSettingsContent extends StatelessWidget {
         // spacing: AppDimensions.height10,
         children: [
           // Login
-          AppSettingsLoginView().addMargin(
-            bottom: AppDimensions.marginOrPadding10,
-          ),
+          AppSettingsLoginView(),
 
           // Profile
           const AppSettingsProfileView().addMargin(
@@ -40,9 +38,9 @@ class AppSettingsContent extends StatelessWidget {
           ),
 
           // My addresses
-          const AppSettingsMyAddressesView().addMargin(
-            bottom: AppDimensions.marginOrPadding10,
-          ),
+          // const AppSettingsMyAddressesView().addMargin(
+          //   bottom: AppDimensions.marginOrPadding10,
+          // ),
 
           // Favorites
           const AppSettingsFavoritesView(),
@@ -52,15 +50,15 @@ class AppSettingsContent extends StatelessWidget {
             bottom: AppDimensions.marginOrPadding10,
           ),
 
-          //Languages
+          // Languages
           const AppSettingsLanguagesView().addMargin(
             bottom: AppDimensions.marginOrPadding10,
           ),
 
           // Knowledge bases
-          const AppSettingsKnowledgeBasesView().addMargin(
-            bottom: AppDimensions.marginOrPadding10,
-          ),
+          // const AppSettingsKnowledgeBasesView().addMargin(
+          //   bottom: AppDimensions.marginOrPadding10,
+          // ),
 
           // Contact us
           const AppSettingsContactUsView().addMargin(

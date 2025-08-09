@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -36,7 +36,9 @@ class AppImageWidget extends ConsumerWidget {
   final bool isCircle;
   final bool isRounded;
   final double radius;
+
   final bool isPadding;
+  final double paddingValue;
   final bool isCenter;
   final Border? border;
   final EdgeInsetsDirectional? borderPadding;
@@ -73,6 +75,7 @@ class AppImageWidget extends ConsumerWidget {
     this.radius = AppDimensions.radius08,
     this.disablePreview = true,
     this.isPadding = true,
+    this.paddingValue = AppDimensions.zero,
     this.isCenter = true,
     this.errorBuilder,
     this.deleteCashAfter1Day = false,
@@ -174,20 +177,10 @@ class AppImageWidget extends ConsumerWidget {
               BuildContext context,
               constraints,
             ) {
-              return Padding(
-                padding: isPadding
-                    ? EdgeInsets.only(
-                        bottom: isCenter ? 0 : 70,
-                      )
-                    : EdgeInsets.zero,
-                child: Center(
-                  child: Image.asset(
-                    appAssets.logoWhite,
-                    width: 200,
-                    scale: scale,
-                    color: AppColors.gray01,
-                  ),
-                ),
+              return Image.asset(
+                appAssets.logoColored,
+                width: 200,
+                scale: scale,
               );
             },
           );
@@ -312,6 +305,9 @@ class AppImageWidget extends ConsumerWidget {
                         radius,
                       ),
                       child: Container(
+                        padding: EdgeInsets.all(
+                          paddingValue,
+                        ),
                         child: child,
                       ),
                     ),

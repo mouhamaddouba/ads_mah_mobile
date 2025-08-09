@@ -22,7 +22,7 @@ class AppSettingsUiState {
           tagColorSettingViewModels: const [],
           isCorrectAnswersShown: false,
           isQuestionAndAnswersToolsShown: false,
-    isGuest: false,
+          isGuest: false,
         );
 
   AppSettingsUiState copyWith({

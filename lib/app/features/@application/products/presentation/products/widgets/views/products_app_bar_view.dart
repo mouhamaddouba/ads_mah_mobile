@@ -13,6 +13,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
 import '../../providers/products_controller_provider.dart';
 
 class ProductsAppBarView extends ConsumerWidget {
@@ -25,11 +26,11 @@ class ProductsAppBarView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final category = ref.watch(
-      productsControllerProvider.select(
-        (value) => value.category,
-      ),
-    );
+    // final category = ref.watch(
+    //   productsControllerProvider.select(
+    //     (value) => value.category,
+    //   ),
+    // );
 
     final isShowMap = ref.watch(
       productsControllerProvider.select(
@@ -56,80 +57,73 @@ class ProductsAppBarView extends ConsumerWidget {
           value: DashboardPageEnum.home.key,
         );
       },
-      titleWidget: AppTextWidget(
-        category.name ?? '',
-        textAlign: TextAlign.start,
-        fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-        textColor: context.theme.textTheme.headlineSmall!.color,
-        fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-        maxLines: 1,
-        isExpanded: true,
-        withBackground: true,
-        height: AppDimensions.height40,
-        backgroundColor: context.theme.scaffoldBackgroundColor,
-        suffix: AppIconWidget(
-          iconData: Icons.arrow_drop_down_outlined,
-          color: isDarkMode ? context.theme.colorScheme.onPrimary : context.theme.colorScheme.primary,
-        ),
-        onWidgetTap: () async {
-          final categories = ref
-              .read(
-                productsControllerProvider,
-              )
-              .categories;
-
-          final result = await context.showAppModalBottomSheet(
-            widget: CategoriesSheetView(
-              forceRefresh: false,
-              viewModels: categories
-                  .map(
-                    (element) => CategoryViewModel(
-                      data: element,
-                      isSelected: false,
-                    ),
-                  )
-                  .toList(),
-              categoryTypeId: category.categoryType.id,
-              storeId: null,
-            ),
-          );
-
-          final resultIsNotNull = result != null;
-
-          if (resultIsNotNull) {
-            final newCategory = result[AppRouterKeys.category] as Category?;
-
-            if (category.id == newCategory?.id) {
-              return;
-            }
-
-            final controller = ref.read(
-              productsControllerProvider.notifier,
-            );
-            controller.updateCategory(
-              category: newCategory,
-            );
-            controller.refresh(
-              onFailure: (
-                String message,
-                DialogTypeEnum dialogTypeEnum,
-              ) async {
-                await context.showAlertDialog(
-                  message: message,
-                  dialogTypeEnum: dialogTypeEnum,
-                );
-              },
-            );
-          }
-        },
-      ),
-      suffixAppBar: AppIconWidget(
-        iconData: isShowMap ? Icons.menu : Icons.map_outlined,
-        color: isDarkMode ? context.theme.colorScheme.onPrimary : context.theme.colorScheme.primary,
-        onTap: () {
-          controller.toggleIsShowMap();
-        },
-      ),
+      // titleWidget: AppTextWidget(
+      //   category.name ?? '',
+      //   textAlign: TextAlign.start,
+      //   fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
+      //   textColor: context.theme.textTheme.headlineSmall!.color,
+      //   fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
+      //   maxLines: 1,
+      //   isExpanded: true,
+      //   withBackground: true,
+      //   height: AppDimensions.height40,
+      //   backgroundColor: context.theme.scaffoldBackgroundColor,
+      //   suffix: AppIconWidget(
+      //     iconData: Icons.arrow_drop_down_outlined,
+      //     color: isDarkMode ? context.theme.colorScheme.onPrimary : context.theme.colorScheme.primary,
+      //   ),
+      //   onWidgetTap: () async {
+      //     final categories = ref
+      //         .read(
+      //           productsControllerProvider,
+      //         )
+      //         .categories;
+      //
+      //     final result = await context.showAppModalBottomSheet(
+      //       widget: CategoriesSheetView(
+      //         forceRefresh: false,
+      //         viewModels: categories
+      //             .map(
+      //               (element) => CategoryViewModel(
+      //                 data: element,
+      //                 isSelected: false,
+      //               ),
+      //             )
+      //             .toList(),
+      //         categoryTypeId: category.categoryType.id,
+      //         storeId: null,
+      //       ),
+      //     );
+      //
+      //     final resultIsNotNull = result != null;
+      //
+      //     if (resultIsNotNull) {
+      //       final newCategory = result[AppRouterKeys.category] as Category?;
+      //
+      //       if (category.id == newCategory?.id) {
+      //         return;
+      //       }
+      //
+      //       final controller = ref.read(
+      //         productsControllerProvider.notifier,
+      //       );
+      //       controller.updateCategory(
+      //         category: newCategory,
+      //       );
+      //       controller.refresh(
+      //         onFailure: (
+      //           String message,
+      //           DialogTypeEnum dialogTypeEnum,
+      //         ) async {
+      //           await context.showAlertDialog(
+      //             message: message,
+      //             dialogTypeEnum: dialogTypeEnum,
+      //           );
+      //         },
+      //       );
+      //     }
+      //   },
+      // ),
       suffixTextFiled: AppIconWidget(
         iconData: isShowMap ? Icons.menu : Icons.map_outlined,
         color: isDarkMode ? context.theme.colorScheme.onPrimary : context.theme.colorScheme.primary,

@@ -10,7 +10,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/home_controller_provider.dart';
 import 'home_actions_view.dart';
-import 'home_app_bar_address_view.dart';
 import 'home_search_field_view.dart';
 
 class HomeAppBarView extends ConsumerWidget {
@@ -66,24 +65,25 @@ class HomeAppBarView extends ConsumerWidget {
         Color? actionBackgroundColor,
         Color? actionColor,
       ) {
-        if (isGuest) {
-          return AppTextWidget(
-            context.localization.home,
-            textAlign: TextAlign.start,
-            textColor: context.theme.colorScheme.onPrimary,
-            fontSize: context.theme.textTheme.titleLarge!.fontSize!,
-            maxLines: 1,
-            isExpanded: false,
-            isFlexible: false,
-            height: AppDimensions.height40,
-            withBackground: true,
-            backgroundColor: AppColors.transparent,
-            backgroundHorizontalPadding: AppDimensions.marginOrPadding02,
-          );
-        }
+        // if (isGuest) {
+        return AppTextWidget(
+          context.localization.home,
+          textAlign: TextAlign.start,
+          textColor: context.theme.colorScheme.onPrimary,
+          fontSize: context.theme.textTheme.titleLarge!.fontSize!,
+          maxLines: 1,
+          isExpanded: false,
+          isFlexible: false,
+          height: AppDimensions.height40,
+          withBackground: true,
+          backgroundColor: AppColors.transparent,
+          backgroundHorizontalPadding: AppDimensions.marginOrPadding02,
+          isCenterVertical: true,
+        );
+        // }
 
         // Address
-        return HomeAppBarAddressView();
+        // return HomeAppBarAddressView();
       },
       suffixBuilder: (
         Color? actionBackgroundColor,

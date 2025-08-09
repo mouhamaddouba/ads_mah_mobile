@@ -65,17 +65,17 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
       ),
     );
 
+    final appBarPadding = isShowMap ? AppDimensions.marginOrPadding40 : AppDimensions.zero;
+
+    final appBar = Padding(
+      padding: EdgeInsets.only(
+        top: appBarPadding,
+      ),
+      child: ProductsAppBarView(),
+    );
+
     return AppBasePage(
-      appBar: widget.withAppBar == true
-          ? Padding(
-              padding: !isShowMap
-                  ? EdgeInsets.zero
-                  : const EdgeInsets.only(
-                      top: AppDimensions.marginOrPadding30,
-                    ),
-              child: ProductsAppBarView(),
-            )
-          : null,
+      appBar: widget.withAppBar == true ? appBar : null,
       content: ProductsContent(),
       withHorizontalPadding: false,
       overlapSystemBars: !isShowMap ? false : true,

@@ -75,12 +75,13 @@ class CategorySelectWidget extends ConsumerWidget {
             // Image
             AppImageWidget(
               path: imagePath ?? appAssets.logoColored,
-              width: AppDimensions.width70,
-              height: AppDimensions.height70,
+              width: AppDimensions.width60,
+              height: AppDimensions.width60,
               fit: imageIsNullOrEmpty ? BoxFit.contain : BoxFit.contain,
               backgroundColor: context.theme.colorScheme.primary.applyOpacity(),
               isCircle: true,
-              radius: AppDimensions.radius70,
+              paddingValue: AppDimensions.marginOrPadding16,
+              radius: AppDimensions.width60,
               // border: isSelected
               //     ? Border.all(
               //         width: AppDimensions.thickness03,
@@ -115,6 +116,7 @@ class CategorySelectWidget extends ConsumerWidget {
             // Name
             AppTextWidget(
               name,
+              fontWeight: FontWeight.w600,
               textAlign: TextAlign.center,
               maxLines: 2,
             ),

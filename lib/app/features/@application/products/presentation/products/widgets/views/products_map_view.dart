@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/global_widgets/map/app_map_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
 import '../../providers/products_controller_provider.dart';
 import 'products_list_view_horizontal_view.dart';
 

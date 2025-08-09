@@ -30,15 +30,21 @@ final dashboardDrawerItemsListProvider = FutureProvider.autoDispose.family<List<
       localeNameProvider,
     );
 
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = await authService.isGuest;
+
     return [
       // Profile
-      DrawerItem(
-        iconData: MdiIcons.accountOutline,
-        title: localizations.profile,
-        onTap: () => ref.router.pushNamed(
-          AppRouterEnum.profile.name,
+      if (!isGuest)
+        DrawerItem(
+          iconData: MdiIcons.accountOutline,
+          title: localizations.profile,
+          onTap: () => ref.router.pushNamed(
+            AppRouterEnum.profile.name,
+          ),
         ),
-      ),
 
       // Home
       // DrawerItem(
@@ -128,15 +134,15 @@ final dashboardDrawerItemsListProvider = FutureProvider.autoDispose.family<List<
       // ),
 
       // Knowledge bases
-      DrawerItem(
-        iconData: Icons.question_mark_rounded,
-        title: localizations.knowledgeBases,
-        onTap: () {
-          ref.router.pushNamed(
-            AppRouterEnum.knowledgeBases.name,
-          );
-        },
-      ),
+      // DrawerItem(
+      //   iconData: Icons.question_mark_rounded,
+      //   title: localizations.knowledgeBases,
+      //   onTap: () {
+      //     ref.router.pushNamed(
+      //       AppRouterEnum.knowledgeBases.name,
+      //     );
+      //   },
+      // ),
 
       // Contact us
       DrawerItem(
@@ -194,46 +200,47 @@ final dashboardDrawerItemsListProvider = FutureProvider.autoDispose.family<List<
       ),
 
       // Logout
-      DrawerItem(
-        iconData: MdiIcons.logout,
-        title: localizations.logout,
-        onTap: () async {
-          await context.showAlertDialog(
-            message: context.localization.areYouSureToLogoutAllYourDataWillBeDeleted,
-            dialogTypeEnum: DialogTypeEnum.warning,
-            onOk: () async {
-              ref.router.pop();
+      if (!isGuest)
+        DrawerItem(
+          iconData: MdiIcons.logout,
+          title: localizations.logout,
+          onTap: () async {
+            await context.showAlertDialog(
+              message: context.localization.areYouSureToLogoutAllYourDataWillBeDeleted,
+              dialogTypeEnum: DialogTypeEnum.warning,
+              onOk: () async {
+                ref.router.pop();
 
-              ref.showLoading();
+                ref.showLoading();
 
-              final authService = ref.read(
-                authServiceProvider,
-              );
+                final authService = ref.read(
+                  authServiceProvider,
+                );
 
-              await authService.logout(
-                onSuccess: () {
-                  ref.router.goNamed(
-                    AppRouterEnum.login.name,
-                  );
-                },
-                onFailure: (
-                  String message,
-                ) async {
-                  await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: DialogTypeEnum.error,
-                  );
-                },
-              );
+                await authService.logout(
+                  onSuccess: () {
+                    ref.router.goNamed(
+                      AppRouterEnum.login.name,
+                    );
+                  },
+                  onFailure: (
+                    String message,
+                  ) async {
+                    await context.showAlertDialog(
+                      message: message,
+                      dialogTypeEnum: DialogTypeEnum.error,
+                    );
+                  },
+                );
 
-              ref.hideLoading();
-            },
-            onCancel: () {
-              ref.router.pop();
-            },
-          );
-        },
-      ),
+                ref.hideLoading();
+              },
+              onCancel: () {
+                ref.router.pop();
+              },
+            );
+          },
+        ),
     ];
   },
 );

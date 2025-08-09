@@ -27,9 +27,7 @@ class SplashContent extends ConsumerWidget {
           // Logo
           Align(
             alignment: AlignmentDirectional.center,
-            child: AppLogoVersionWidget(
-              // color: context.theme.colorScheme.secondary,
-            ),
+            child: AppLogoVersionWidget(),
           ),
 
           // Spacer
