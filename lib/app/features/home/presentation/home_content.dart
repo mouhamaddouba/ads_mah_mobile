@@ -2,6 +2,7 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+
 import 'widgets/views/home_app_bar_view.dart';
 import 'widgets/views/home_categories_select_view.dart';
 

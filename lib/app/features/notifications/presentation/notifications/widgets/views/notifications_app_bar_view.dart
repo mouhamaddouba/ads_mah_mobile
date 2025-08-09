@@ -45,27 +45,27 @@ class NotificationsAppBarView extends ConsumerWidget {
           },
         );
       },
-      suffixAppBar: AppRippleWidget(
-        onTap: () {
-          context.notificationsToNotificationUpsert(
-            id: '',
-          );
-        },
-        child: Ink(
-          decoration: BoxDecoration(
-            color: context.theme.scaffoldBackgroundColor,
-            borderRadius: BorderRadius.circular(
-              AppDimensions.radius08,
-            ),
-          ),
-          height: AppDimensions.height40,
-          width: AppDimensions.width40,
-          child: AppIconWidget(
-            iconData: Icons.add,
-            color: context.theme.colorScheme.primary,
-          ),
-        ),
-      ),
+      // suffixAppBar: AppRippleWidget(
+      //   onTap: () {
+      //     context.notificationsToNotificationUpsert(
+      //       id: '',
+      //     );
+      //   },
+      //   child: Ink(
+      //     decoration: BoxDecoration(
+      //       color: context.theme.scaffoldBackgroundColor,
+      //       borderRadius: BorderRadius.circular(
+      //         AppDimensions.radius08,
+      //       ),
+      //     ),
+      //     height: AppDimensions.height40,
+      //     width: AppDimensions.width40,
+      //     child: AppIconWidget(
+      //       iconData: Icons.add,
+      //       color: context.theme.colorScheme.primary,
+      //     ),
+      //   ),
+      // ),
     );
   }
 }

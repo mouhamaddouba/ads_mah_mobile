@@ -26,7 +26,8 @@ class NetworkResponse<T> {
     required this.dataList,
   });
 
-  static NetworkResponse<T> fromJson<T>(Map<String, dynamic> json, [
+  static NetworkResponse<T> fromJson<T>(
+    Map<String, dynamic> json, [
     T Function(Map<String, dynamic> json)? fromJsonT,
   ]) =>
       NetworkResponse(
@@ -36,8 +37,8 @@ class NetworkResponse<T> {
         paging: json['paging'] == null
             ? null
             : Paging.fromJson(
-          json['paging'],
-        ),
+                json['paging'],
+              ),
         data: _getData<T>(
           json,
           fromJsonT,
@@ -48,8 +49,10 @@ class NetworkResponse<T> {
         ),
       );
 
-  static T? _getData<T>(Map<String, dynamic> json,
-      T Function(Map<String, dynamic> json)? fromJsonT,) {
+  static T? _getData<T>(
+    Map<String, dynamic> json,
+    T Function(Map<String, dynamic> json)? fromJsonT,
+  ) {
     if (json['data'] == null) {
       return null;
     }
@@ -71,8 +74,10 @@ class NetworkResponse<T> {
     return null;
   }
 
-  static List<T>? _getDataList<T>(Map<String, dynamic> json,
-      T Function(Map<String, dynamic> json)? fromJsonT,) {
+  static List<T>? _getDataList<T>(
+    Map<String, dynamic> json,
+    T Function(Map<String, dynamic> json)? fromJsonT,
+  ) {
     if (fromJsonT == null) {
       return null;
     }
@@ -84,11 +89,10 @@ class NetworkResponse<T> {
     if (json['data'] is List) {
       return (json['data'] as List)
           .map(
-            (element) =>
-            fromJsonT(
+            (element) => fromJsonT(
               element,
             ),
-      )
+          )
           .toList();
     }
 
@@ -123,8 +127,7 @@ class Paging {
     required this.withPaging,
   });
 
-  factory Paging.defaultObj() =>
-      Paging(
+  factory Paging.defaultObj() => Paging(
         totalRecords: 0,
         pageSize: kIsWeb || Platform.isWindows || Platform.isMacOS || Platform.isLinux || Platform.isFuchsia ? 16 : 8,
         pageNumber: 1,
@@ -159,7 +162,9 @@ class Paging {
         withPaging: withPaging ?? this.withPaging,
       );
 
-  factory Paging.fromJson(Map<String, dynamic> json,) =>
+  factory Paging.fromJson(
+    Map<String, dynamic> json,
+  ) =>
       Paging(
         totalRecords: json['totalRecords'],
         pageSize: json['pageSize'],
@@ -174,8 +179,7 @@ class Paging {
         withPaging: json['withPaging'],
       );
 
-  Map<String, dynamic> toJson() =>
-      {
+  Map<String, dynamic> toJson() => {
         'totalRecords': totalRecords,
         'pageSize': pageSize,
         'pageNumber': pageNumber,
@@ -190,8 +194,7 @@ class Paging {
       };
 
   @override
-  String toString() =>
-      jsonEncode(
+  String toString() => jsonEncode(
         toJson(),
       );
 
