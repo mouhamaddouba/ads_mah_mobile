@@ -36,7 +36,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backToLogin => 'العودة لتسجيل الدخول';
 
   @override
-  String get phoneNumberAfterCountryCodeOrEmail => 'رقم الجوال (بعد رمز البلد) أو الإيميل';
+  String get phoneNumberAfterCountryCodeOrEmail =>
+      'رقم الجوال (بعد رمز البلد) أو الإيميل';
 
   @override
   String get password => 'كلمة المرور';
@@ -219,7 +220,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tharifLibrary => 'مكتبة ظريف';
 
   @override
-  String get pleasePayTheAmountDueWithinAPeriodNotExceedingOneWeek => 'يرجى تسديد المبلغ المترتب عليك خلال مدة لا تتجاوز الأسبوع';
+  String get pleasePayTheAmountDueWithinAPeriodNotExceedingOneWeek =>
+      'يرجى تسديد المبلغ المترتب عليك خلال مدة لا تتجاوز الأسبوع';
 
   @override
   String get universities => 'الجامعات';
@@ -321,10 +323,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get descriptionOfSubject => 'وصف المادة';
 
   @override
-  String get advancedSearchText => 'يقدم لك البحث المتقدم عدة ميزات منها تجميع الأسئلة المتكررة و عرض عدد التكرارات لكل سؤال عدة خيارات للفلترة إما حسب الدكاترة و المواضيع و التاغات الهامة و كذلك حسب الدورات و البنوك';
+  String get advancedSearchText =>
+      'يقدم لك البحث المتقدم عدة ميزات منها تجميع الأسئلة المتكررة و عرض عدد التكرارات لكل سؤال عدة خيارات للفلترة إما حسب الدكاترة و المواضيع و التاغات الهامة و كذلك حسب الدورات و البنوك';
 
   @override
-  String get tagsOfSubjectText => 'تقسيمات مهمة للمادة يتم التقسيم لعدة أقسام منها: الدكتور - أسماء المحاضرات - أسماء المواضيع هدفها تسهيل عملية اختبار الذات بعد كل إنجاز دراسي';
+  String get tagsOfSubjectText =>
+      'تقسيمات مهمة للمادة يتم التقسيم لعدة أقسام منها: الدكتور - أسماء المحاضرات - أسماء المواضيع هدفها تسهيل عملية اختبار الذات بعد كل إنجاز دراسي';
 
   @override
   String get thereIsNoDescription => 'لا يوجد وصف';
@@ -348,7 +352,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get showImageExplainTranslate => 'إظهار الصورة و الشرح و الترجمة';
 
   @override
-  String get doYouWantToBackAllDataWillBeRemoved => 'هل أنت متأكد من إغلاق الصفحة؟';
+  String get doYouWantToBackAllDataWillBeRemoved =>
+      'هل أنت متأكد من إغلاق الصفحة؟';
 
   @override
   String get cancel => 'إلغاء';
@@ -360,7 +365,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resetAnswers => 'تصفير الحل';
 
   @override
-  String get searchByNumOrTextOfQuestion => 'ابحث عن طريق رقم السؤال أو نص السؤال';
+  String get searchByNumOrTextOfQuestion =>
+      'ابحث عن طريق رقم السؤال أو نص السؤال';
 
   @override
   String get result => 'النتيجة';
@@ -681,7 +687,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get version => 'الإصدار';
 
   @override
-  String get doNotHesitateToContactUsOnSocialMediaPlatforms => 'لا تتردد بالتواصل معنا على منصات التواصل الاجتماعي';
+  String get doNotHesitateToContactUsOnSocialMediaPlatforms =>
+      'لا تتردد بالتواصل معنا على منصات التواصل الاجتماعي';
 
   @override
   String get whyAreWeHereQuestion => 'لماذا نحن هنا؟';
@@ -747,7 +754,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscribing => 'جاري الاشتراك';
 
   @override
-  String get pleaseChooseOneSubjectAtLeast => 'لطفًا اختر مادة واحدة على الأقل.';
+  String get pleaseChooseOneSubjectAtLeast =>
+      'لطفًا اختر مادة واحدة على الأقل.';
 
   @override
   String get noMoreData => 'لا يوجد مزيد من بيانات';
@@ -783,7 +791,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paste => 'لصق';
 
   @override
-  String get areYouSureToDelete => 'هل أنت متأكد من حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء.';
+  String get areYouSureToDelete =>
+      'هل أنت متأكد من حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء.';
 
   @override
   String get didNotGetTheCodeResend => 'لم يصلك الكود؟';
@@ -912,10 +921,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appCanNotWorkOnRootedDevice => 'التطبيق لا يعمل على جهاز مروّت';
 
   @override
-  String get appCanNotWorkWhenDeveloperModeIsEnabled => 'التطبيق لا يعمل عندما يكون وضع المطور مفعّلًا';
+  String get appCanNotWorkWhenDeveloperModeIsEnabled =>
+      'التطبيق لا يعمل عندما يكون وضع المطور مفعّلًا';
 
   @override
-  String get areYouSureToLogoutAllYourDataWillBeDeleted => 'هل أنت متأكد من تسجيل الخروج؟ سيتم محو جميع البيانات.';
+  String get areYouSureToLogoutAllYourDataWillBeDeleted =>
+      'هل أنت متأكد من تسجيل الخروج؟ سيتم محو جميع البيانات.';
 
   @override
   String get defaultUnavailableMessage => 'المحتوى غير متاح';
@@ -939,13 +950,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get teacherInfo => 'الأستاذ المشرف';
 
   @override
-  String get isNotSafeDeviceMessage => '- جهازك غير آمن. يرجى استخدام جهاز أكثر أمانًا للوصول إلى هذا التطبيق.';
+  String get isNotSafeDeviceMessage =>
+      '- جهازك غير آمن. يرجى استخدام جهاز أكثر أمانًا للوصول إلى هذا التطبيق.';
 
   @override
-  String get isDeveloperModeEnabledMessage => '- تم تفعيل وضع المطور. يرجى تعطيل وضع المطور للمتابعة في استخدام هذا التطبيق.';
+  String get isDeveloperModeEnabledMessage =>
+      '- تم تفعيل وضع المطور. يرجى تعطيل وضع المطور للمتابعة في استخدام هذا التطبيق.';
 
   @override
-  String get answerWhichIsHackrate => 'Hackrate هو تطبيق رائد في مجال الهندسة، مصمم خصيصاً لتمكينك من فهم معمق وشامل لجميع مقرراتك الدراسية. كما ستتم إضافة مقررات جديدة قريباً لتغطية معظم المواد الهندسية.';
+  String get answerWhichIsHackrate =>
+      'Hackrate هو تطبيق رائد في مجال الهندسة، مصمم خصيصاً لتمكينك من فهم معمق وشامل لجميع مقرراتك الدراسية. كما ستتم إضافة مقررات جديدة قريباً لتغطية معظم المواد الهندسية.';
 
   @override
   String get whichIsHackrate => 'ما هو Hackrate؟';
@@ -954,10 +968,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whatIsPurposeOfHackrate => 'ما هي غاية Hackrate؟';
 
   @override
-  String get answerWhatIsPurposeOfHackrate => 'Hackrate يسعى لتقديم شروحات مبسطة وموثوقة تهم المهندسين وطلاب الهندسة الكهربائية والإلكترونية. يعتمد التطبيق على أسلوب مبتكر وسهل الفهم، ويحتوي على مواد علمية حديثة تتوافق مع المناهج المتطورة وأساليب التعليم الحديثة. هدفنا هو بناء جيل من المهندسين المتميزين علمياً، بالتركيز على الفهم والتطبيق العملي، بدلاً من الحفظ المجرد. فالبيئة العملية هي الاختبار الحقيقي لكفاءة المهندس.';
+  String get answerWhatIsPurposeOfHackrate =>
+      'Hackrate يسعى لتقديم شروحات مبسطة وموثوقة تهم المهندسين وطلاب الهندسة الكهربائية والإلكترونية. يعتمد التطبيق على أسلوب مبتكر وسهل الفهم، ويحتوي على مواد علمية حديثة تتوافق مع المناهج المتطورة وأساليب التعليم الحديثة. هدفنا هو بناء جيل من المهندسين المتميزين علمياً، بالتركيز على الفهم والتطبيق العملي، بدلاً من الحفظ المجرد. فالبيئة العملية هي الاختبار الحقيقي لكفاءة المهندس.';
 
   @override
-  String get answerWhichIsASAS => 'هو تطبيق الكتروني جاء لأجل طلاب البكالوريا العلمي والأدبي لكي يكون رفيقًا لهم في دراسة مادة اللغة العربية وتمكين أساسهم في كل ما هو مطلوب منهم في المنهاج الوزاري من قواعد وقصائد ومواضيع أدبية حتى يصل بهم إلى العلامة الكاملة.';
+  String get answerWhichIsASAS =>
+      'هو تطبيق الكتروني جاء لأجل طلاب البكالوريا العلمي والأدبي لكي يكون رفيقًا لهم في دراسة مادة اللغة العربية وتمكين أساسهم في كل ما هو مطلوب منهم في المنهاج الوزاري من قواعد وقصائد ومواضيع أدبية حتى يصل بهم إلى العلامة الكاملة.';
 
   @override
   String get whichIsASAS => 'من هو أساس؟';
@@ -966,13 +982,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whatIsPurposeOfASAS => 'ما هي غاية أساس؟';
 
   @override
-  String get answerWhatIsPurposeOfASAS => 'غايته أن يجعل الدراسة سهلة وممتعة بجهد أقل وتكلفة بسيطة.';
+  String get answerWhatIsPurposeOfASAS =>
+      'غايته أن يجعل الدراسة سهلة وممتعة بجهد أقل وتكلفة بسيطة.';
 
   @override
-  String get whyStudentShouldKnowASAS => 'لماذا يجب على الطالب أن يتعرّف على أساس ويجعله صديقا له في دراسته؟';
+  String get whyStudentShouldKnowASAS =>
+      'لماذا يجب على الطالب أن يتعرّف على أساس ويجعله صديقا له في دراسته؟';
 
   @override
-  String get answerWhyStudentShouldKnowASAS => 'لا يخفى على طلاب البكالوريا أنّ مادة اللغة العربية أصبحت المادة الوحيدة المرسبة بين كل المواد، وكثرة أفكارها وتفاصيلها تجعل الطلاب يجدون صعوبة في دراستها، ناهيك عن أهميتها الكبيرة في حياتنا في كل المجالات والاختصاصات، لذلك جاء تطبيق أساس ليجعل هذه المادة سهلة وبسيطة ومعك دائما أينما كنت، يذكرك بالأفكار متى ما أردت، بأسلوب جديد ومبتكر وسهل وبسيط.';
+  String get answerWhyStudentShouldKnowASAS =>
+      'لا يخفى على طلاب البكالوريا أنّ مادة اللغة العربية أصبحت المادة الوحيدة المرسبة بين كل المواد، وكثرة أفكارها وتفاصيلها تجعل الطلاب يجدون صعوبة في دراستها، ناهيك عن أهميتها الكبيرة في حياتنا في كل المجالات والاختصاصات، لذلك جاء تطبيق أساس ليجعل هذه المادة سهلة وبسيطة ومعك دائما أينما كنت، يذكرك بالأفكار متى ما أردت، بأسلوب جديد ومبتكر وسهل وبسيط.';
 
   @override
   String get shareAppVia => 'مشاركة التطبيق عبر:';
@@ -1677,10 +1696,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get textCopiedToClipboard => 'تم النسخ إلى الحافظة';
 
   @override
-  String get problemSolvedWithoutMaterialReplacement => 'تم حل المشكلة دون استبدال المادة';
+  String get problemSolvedWithoutMaterialReplacement =>
+      'تم حل المشكلة دون استبدال المادة';
 
   @override
-  String get problemSolvedWithMaterialReplacement => 'تم حل المشكلة باستبدال المادة';
+  String get problemSolvedWithMaterialReplacement =>
+      'تم حل المشكلة باستبدال المادة';
 
   @override
   String get youCanNotAccess => 'لا يمكنك الوصول';
@@ -1782,7 +1803,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get freeDeliveryForTheFirstOrder => 'توصيل مجاني لأول طلب';
 
   @override
-  String get areYouSureYouNoLongerWantThisOrderItWillBeDeleted => 'هل أنت متأكد أنك لم تعد ترغب في هذا الطلب؟ سيتم حذفه';
+  String get areYouSureYouNoLongerWantThisOrderItWillBeDeleted =>
+      'هل أنت متأكد أنك لم تعد ترغب في هذا الطلب؟ سيتم حذفه';
 
   @override
   String get sure => 'متأكد';
@@ -1830,13 +1852,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pendingDescription => 'الطلب في انتظار تأكيد المتجر.';
 
   @override
-  String get confirmedDescription => 'تم تأكيد الطلب، والآن يتم الاستعداد للشحن أو التجهيز.';
+  String get confirmedDescription =>
+      'تم تأكيد الطلب، والآن يتم الاستعداد للشحن أو التجهيز.';
 
   @override
   String get processingDescription => 'الطلب قيد المعالجة.';
 
   @override
-  String get boyAssignedDescription => 'تم تعيين فتى التوصيل للطلب. سيتم استلام الطلب قريبًا.';
+  String get boyAssignedDescription =>
+      'تم تعيين فتى التوصيل للطلب. سيتم استلام الطلب قريبًا.';
 
   @override
   String get acceptedDescription => 'المتجر قبل الطلب وبدأ بالتجهيز.';
@@ -1851,10 +1875,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onDeliveryLocationDescription => 'فتى التوصيل في موقع التوصيل.';
 
   @override
-  String get deliveredDescription => 'الطلب تم تسليمه بنجاح. يمكنك تقييم الخدمة الآن.';
+  String get deliveredDescription =>
+      'الطلب تم تسليمه بنجاح. يمكنك تقييم الخدمة الآن.';
 
   @override
-  String get deliveredInOfficeDescription => 'الطلب تم تسليمه إلى مكتب الاستلام. يمكنك استلامه من هناك.';
+  String get deliveredInOfficeDescription =>
+      'الطلب تم تسليمه إلى مكتب الاستلام. يمكنك استلامه من هناك.';
 
   @override
   String get cancelledDescription => 'الطلب تم إلغاؤه ولا يمكن استكماله.';
@@ -1863,13 +1889,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get refundedDescription => 'تم رد المبلغ بعد الإلغاء أو شكوى.';
 
   @override
-  String get returnedDescription => 'الزبون أعاد المنتج، وسيتم فحصه واسترداد المبلغ.';
+  String get returnedDescription =>
+      'الزبون أعاد المنتج، وسيتم فحصه واسترداد المبلغ.';
 
   @override
   String get failedDescription => 'الطلب معلق بسبب مشكلة مؤقتة.';
 
   @override
-  String get onHoldDescription => 'The order is on hold due to a temporary issue.';
+  String get onHoldDescription =>
+      'The order is on hold due to a temporary issue.';
 
   @override
   String get scheduledDescription => 'الطلب تم جدولته لوقت لاحق.';
@@ -1887,7 +1915,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get relatedProducts => 'منتجات ذات صلة';
 
   @override
-  String get newToAppAndJoinUs => 'هل أنت جديد ضمن تطبيقنا؟ انضم الآن بشكل مجاني';
+  String get newToAppAndJoinUs =>
+      'هل أنت جديد ضمن تطبيقنا؟ انضم الآن بشكل مجاني';
 
   @override
   String get havingTrouble => 'هل تواجه مشكلة؟';
@@ -1923,7 +1952,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rateNow => 'قيّم الأن';
 
   @override
-  String get thisReviewWillBePermanentlyDeletedAreYouSure => 'سيتم حذف هذا التقييم نهائياً. هل أنت متأكد؟';
+  String get thisReviewWillBePermanentlyDeletedAreYouSure =>
+      'سيتم حذف هذا التقييم نهائياً. هل أنت متأكد؟';
 
   @override
   String get theRatings => 'التقييمات';
@@ -1932,7 +1962,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get theRating => 'التقييم';
 
   @override
-  String get areYouSureToDeleteThisCart => 'هل أنت متأكد من حذف هذه السلة نهائياً؟';
+  String get areYouSureToDeleteThisCart =>
+      'هل أنت متأكد من حذف هذه السلة نهائياً؟';
 
   @override
   String get mWith => 'مع';
@@ -1944,16 +1975,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proceedToCompleteTheOrderAt => 'الإنتقال لإتمام الطلب في';
 
   @override
-  String get sorryThisPageIsNotAvailableForGuests => 'عذراً، هذه الصفحة غير متاحة للضيوف.';
+  String get sorryThisPageIsNotAvailableForGuests =>
+      'عذراً، هذه الصفحة غير متاحة للضيوف.';
 
   @override
-  String get pleaseLogInOrCreateAnAccountToAccess => 'يرجى تسجيل الدخول أو إنشاء حساب للوصول.';
+  String get pleaseLogInOrCreateAnAccountToAccess =>
+      'يرجى تسجيل الدخول أو إنشاء حساب للوصول.';
 
   @override
-  String get youDoNotHaveSufficientPermissionsToAccessTheApplication => 'ليس لديك الصلاحيات الكافية للوصول إلى التطبيق.';
+  String get youDoNotHaveSufficientPermissionsToAccessTheApplication =>
+      'ليس لديك الصلاحيات الكافية للوصول إلى التطبيق.';
 
   @override
-  String get noInternet => 'يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
+  String get noInternet =>
+      'يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
 
   @override
   String get youMustLogin => 'يجب تسجبل الدخول.';
