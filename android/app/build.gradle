@@ -34,13 +34,13 @@ def flutterNdkVersion = localProperties.getProperty('flutter.ndkVersion', '27.0.
 
 android {
     namespace = "com.novers.ads.mah"
-    compileSdk = 35
+    compileSdk = 36
     ndkVersion flutterNdkVersion
 
     defaultConfig {
         applicationId = "com.novers.ads.mah"
         minSdkVersion 23
-        targetSdkVersion 35
+        targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }

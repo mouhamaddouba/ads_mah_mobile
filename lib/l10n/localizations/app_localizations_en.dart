@@ -36,8 +36,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backToLogin => 'Back to login';
 
   @override
-  String get phoneNumberAfterCountryCodeOrEmail =>
-      'Phone number (after country code) or email';
+  String get phoneNumberAfterCountryCodeOrEmail => 'Phone number (after country code) or email';
 
   @override
   String get password => 'Password';
@@ -187,8 +186,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aleppo => 'Aleppo';
 
   @override
-  String get facultyOfMedicinePaymentCenter =>
-      'Faculty of medicine payment center';
+  String get facultyOfMedicinePaymentCenter => 'Faculty of medicine payment center';
 
   @override
   String get damascus => 'Damascus';
@@ -221,8 +219,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tharifLibrary => 'Tharif library';
 
   @override
-  String get pleasePayTheAmountDueWithinAPeriodNotExceedingOneWeek =>
-      'Please pay the amount due within a period not exceeding one week';
+  String get pleasePayTheAmountDueWithinAPeriodNotExceedingOneWeek => 'Please pay the amount due within a period not exceeding one week';
 
   @override
   String get universities => 'Universities';
@@ -324,12 +321,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get descriptionOfSubject => 'Description of subject';
 
   @override
-  String get advancedSearchText =>
-      'Advanced search offers you several features, including collecting frequently asked questions and displaying the number of repetitions for each question. Several options for filtering, either by doctors, topics, and important tags, as well as by exams and banks.';
+  String get advancedSearchText => 'Advanced search offers you several features, including collecting frequently asked questions and displaying the number of repetitions for each question. Several options for filtering, either by doctors, topics, and important tags, as well as by exams and banks.';
 
   @override
-  String get tagsOfSubjectText =>
-      'Important divisions of the subject: It is divided into several sections, including: Doctor - Names of lectures - Names of topics. Its goal is to facilitate the process of self-testing after each academic achievement.';
+  String get tagsOfSubjectText => 'Important divisions of the subject: It is divided into several sections, including: Doctor - Names of lectures - Names of topics. Its goal is to facilitate the process of self-testing after each academic achievement.';
 
   @override
   String get thereIsNoDescription => 'There is no description';
@@ -353,8 +348,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showImageExplainTranslate => 'Show image explain translate';
 
   @override
-  String get doYouWantToBackAllDataWillBeRemoved =>
-      'Do you want to back? all your data will be removed';
+  String get doYouWantToBackAllDataWillBeRemoved => 'Do you want to back? all your data will be removed';
 
   @override
   String get cancel => 'Cancel';
@@ -366,8 +360,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetAnswers => 'Reset answers';
 
   @override
-  String get searchByNumOrTextOfQuestion =>
-      'Search by number or text of a question';
+  String get searchByNumOrTextOfQuestion => 'Search by number or text of a question';
 
   @override
   String get result => 'Result';
@@ -688,8 +681,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get version => 'Version';
 
   @override
-  String get doNotHesitateToContactUsOnSocialMediaPlatforms =>
-      'Do not hesitate to contact us on social media platforms';
+  String get doNotHesitateToContactUsOnSocialMediaPlatforms => 'Do not hesitate to contact us on social media platforms';
 
   @override
   String get whyAreWeHereQuestion => 'Why are we here?';
@@ -755,8 +747,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscribing => 'Subscribing';
 
   @override
-  String get pleaseChooseOneSubjectAtLeast =>
-      'Please choose one subject at least';
+  String get pleaseChooseOneSubjectAtLeast => 'Please choose one subject at least';
 
   @override
   String get noMoreData => 'No more data';
@@ -792,8 +783,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paste => 'Paste';
 
   @override
-  String get areYouSureToDelete =>
-      'Are you sure to delete this item? This action cannot be undone.';
+  String get areYouSureToDelete => 'Are you sure to delete this item? This action cannot be undone.';
 
   @override
   String get didNotGetTheCodeResend => 'Did not get the code?';
@@ -919,16 +909,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appCanNotWorkOnEmulator => 'App can not work on emulator.';
 
   @override
-  String get appCanNotWorkOnRootedDevice =>
-      'App can not work on rooted device.';
+  String get appCanNotWorkOnRootedDevice => 'App can not work on rooted device.';
 
   @override
-  String get appCanNotWorkWhenDeveloperModeIsEnabled =>
-      'App can not work when developer mode is enabled.';
+  String get appCanNotWorkWhenDeveloperModeIsEnabled => 'App can not work when developer mode is enabled.';
 
   @override
-  String get areYouSureToLogoutAllYourDataWillBeDeleted =>
-      'Are you sure to logout? all your data will be deleted.';
+  String get areYouSureToLogoutAllYourDataWillBeDeleted => 'Are you sure to logout? all your data will be deleted.';
 
   @override
   String get defaultUnavailableMessage => 'Content is not available';
@@ -952,16 +939,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teacherInfo => 'Teacher info';
 
   @override
-  String get isNotSafeDeviceMessage =>
-      '- Your device is not secure. Please use a safer device to access this app.';
+  String get isNotSafeDeviceMessage => '- Your device is not secure. Please use a safer device to access this app.';
 
   @override
-  String get isDeveloperModeEnabledMessage =>
-      '- Developer mode is enabled. Please disable developer mode to continue using this app.';
+  String get isDeveloperModeEnabledMessage => '- Developer mode is enabled. Please disable developer mode to continue using this app.';
 
   @override
-  String get answerWhichIsHackrate =>
-      'Hackrate is a leading application in the field of engineering, specifically designed to provide you with a deep and comprehensive understanding of all your study courses. New courses will soon be added to cover most engineering subjects.';
+  String get answerWhichIsHackrate => 'Hackrate is a leading application in the field of engineering, specifically designed to provide you with a deep and comprehensive understanding of all your study courses. New courses will soon be added to cover most engineering subjects.';
 
   @override
   String get whichIsHackrate => 'Which is hackrate?';
@@ -970,12 +954,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatIsPurposeOfHackrate => 'What is the purpose of Hackrate?';
 
   @override
-  String get answerWhatIsPurposeOfHackrate =>
-      'Hackrate aims to offer simplified and reliable explanations that are relevant to engineers and students of electrical and electronic engineering. The application relies on an innovative and easy-to-understand approach, featuring up-to-date scientific materials that align with modern curricula and teaching methods.\nOur goal is to build a generation of scientifically distinguished engineers, focusing on understanding and practical application rather than mere memorization. The practical environment is the true test of an engineer\'s competence.';
+  String get answerWhatIsPurposeOfHackrate => 'Hackrate aims to offer simplified and reliable explanations that are relevant to engineers and students of electrical and electronic engineering. The application relies on an innovative and easy-to-understand approach, featuring up-to-date scientific materials that align with modern curricula and teaching methods.\nOur goal is to build a generation of scientifically distinguished engineers, focusing on understanding and practical application rather than mere memorization. The practical environment is the true test of an engineer\'s competence.';
 
   @override
-  String get answerWhichIsASAS =>
-      'It is an electronic application designed for scientific and literary baccalaureate students to be their companion in studying the Arabic language, strengthening their foundation in all that is required from them in the ministerial curriculum, including grammar, poems, and literary topics, aiming to help them achieve a perfect score.';
+  String get answerWhichIsASAS => 'It is an electronic application designed for scientific and literary baccalaureate students to be their companion in studying the Arabic language, strengthening their foundation in all that is required from them in the ministerial curriculum, including grammar, poems, and literary topics, aiming to help them achieve a perfect score.';
 
   @override
   String get whichIsASAS => 'What is ASAS?';
@@ -984,16 +966,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatIsPurposeOfASAS => 'What is the purpose of ASAS?';
 
   @override
-  String get answerWhatIsPurposeOfASAS =>
-      'Its purpose is to make studying easy and enjoyable with less effort and at a low cost.';
+  String get answerWhatIsPurposeOfASAS => 'Its purpose is to make studying easy and enjoyable with less effort and at a low cost.';
 
   @override
-  String get whyStudentShouldKnowASAS =>
-      'Why should the student get to know ASAS and make it their study companion?';
+  String get whyStudentShouldKnowASAS => 'Why should the student get to know ASAS and make it their study companion?';
 
   @override
-  String get answerWhyStudentShouldKnowASAS =>
-      'Baccalaureate students are well aware that the Arabic language has become the only subject that can cause failure among all subjects. Its abundance of ideas and details makes it difficult for students to study, not to mention its great importance in our lives in all fields and specialties. Therefore, ASAS came to make this subject easy and simple, and always with you wherever you are, reminding you of the ideas whenever you want, with a new, innovative, easy, and simple approach.';
+  String get answerWhyStudentShouldKnowASAS => 'Baccalaureate students are well aware that the Arabic language has become the only subject that can cause failure among all subjects. Its abundance of ideas and details makes it difficult for students to study, not to mention its great importance in our lives in all fields and specialties. Therefore, ASAS came to make this subject easy and simple, and always with you wherever you are, reminding you of the ideas whenever you want, with a new, innovative, easy, and simple approach.';
 
   @override
   String get shareAppVia => 'Share app via:';
@@ -1611,12 +1590,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productsCount => 'Products count';
 
   @override
-  String get productRegistrationCertificate =>
-      'Product registration certificate';
+  String get productRegistrationCertificate => 'Product registration certificate';
 
   @override
-  String get companyRegistrationCertificate =>
-      'Company registration certificate';
+  String get companyRegistrationCertificate => 'Company registration certificate';
 
   @override
   String get certificates => 'ISO certificates';
@@ -1700,12 +1677,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get textCopiedToClipboard => 'Text copied to clipboard';
 
   @override
-  String get problemSolvedWithoutMaterialReplacement =>
-      'Problem solved without material replacement';
+  String get problemSolvedWithoutMaterialReplacement => 'Problem solved without material replacement';
 
   @override
-  String get problemSolvedWithMaterialReplacement =>
-      'Problem solved with material replacement';
+  String get problemSolvedWithMaterialReplacement => 'Problem solved with material replacement';
 
   @override
   String get youCanNotAccess => 'You can not access';
@@ -1804,12 +1779,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sp => 'S.P';
 
   @override
-  String get freeDeliveryForTheFirstOrder =>
-      'Free delivery for the first order';
+  String get freeDeliveryForTheFirstOrder => 'Free delivery for the first order';
 
   @override
-  String get areYouSureYouNoLongerWantThisOrderItWillBeDeleted =>
-      'Are you sure you no longer want this order? It will be deleted';
+  String get areYouSureYouNoLongerWantThisOrderItWillBeDeleted => 'Are you sure you no longer want this order? It will be deleted';
 
   @override
   String get sure => 'Sure';
@@ -1857,63 +1830,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pendingDescription => 'The order is awaiting store confirmation.';
 
   @override
-  String get confirmedDescription =>
-      'The order has been accepted by the store and is being prepared.';
+  String get confirmedDescription => 'The order has been accepted by the store and is being prepared.';
 
   @override
   String get processingDescription => 'The order is being processed.';
 
   @override
-  String get boyAssignedDescription =>
-      'A delivery boy has been assigned to the order. The order will be received soon.';
+  String get boyAssignedDescription => 'A delivery boy has been assigned to the order. The order will be received soon.';
 
   @override
-  String get acceptedDescription =>
-      'The store has accepted the order and started processing it.';
+  String get acceptedDescription => 'The store has accepted the order and started processing it.';
 
   @override
-  String get onTheWayDescription =>
-      'The order is on its way to you with the delivery boy.';
+  String get onTheWayDescription => 'The order is on its way to you with the delivery boy.';
 
   @override
-  String get shippedDescription =>
-      'The product has been shipped and will arrive soon.';
+  String get shippedDescription => 'The product has been shipped and will arrive soon.';
 
   @override
-  String get onDeliveryLocationDescription =>
-      'The delivery boy has arrived at the delivery location.';
+  String get onDeliveryLocationDescription => 'The delivery boy has arrived at the delivery location.';
 
   @override
-  String get deliveredDescription =>
-      'The order has been successfully delivered. You can rate the service now.';
+  String get deliveredDescription => 'The order has been successfully delivered. You can rate the service now.';
 
   @override
-  String get deliveredInOfficeDescription =>
-      'The order has been delivered to the pickup office. You can collect it from there.';
+  String get deliveredInOfficeDescription => 'The order has been delivered to the pickup office. You can collect it from there.';
 
   @override
-  String get cancelledDescription =>
-      'The order has been cancelled and cannot be completed.';
+  String get cancelledDescription => 'The order has been cancelled and cannot be completed.';
 
   @override
-  String get refundedDescription =>
-      'The amount has been refunded after cancellation or a complaint.';
+  String get refundedDescription => 'The amount has been refunded after cancellation or a complaint.';
 
   @override
-  String get returnedDescription =>
-      'The customer has returned the product, and it will be inspected for a refund.';
+  String get returnedDescription => 'The customer has returned the product, and it will be inspected for a refund.';
 
   @override
-  String get failedDescription =>
-      'An error occurred during the order or payment.';
+  String get failedDescription => 'An error occurred during the order or payment.';
 
   @override
-  String get onHoldDescription =>
-      'The order is on hold due to a temporary issue.';
+  String get onHoldDescription => 'The order is on hold due to a temporary issue.';
 
   @override
-  String get scheduledDescription =>
-      'The order has been scheduled for a later time.';
+  String get scheduledDescription => 'The order has been scheduled for a later time.';
 
   @override
   String get discount => 'Discount';
@@ -1955,8 +1914,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productQuestion => 'How was your experience with this product?';
 
   @override
-  String get productVariationQuestion =>
-      'How was your experience with this product?';
+  String get productVariationQuestion => 'How was your experience with this product?';
 
   @override
   String get deliveryUserQuestion => 'How was the delivery service?';
@@ -1965,8 +1923,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rateNow => 'Rate now';
 
   @override
-  String get thisReviewWillBePermanentlyDeletedAreYouSure =>
-      'This review will be permanently deleted. Are you sure?';
+  String get thisReviewWillBePermanentlyDeletedAreYouSure => 'This review will be permanently deleted. Are you sure?';
 
   @override
   String get theRatings => 'The ratings';
@@ -1987,20 +1944,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proceedToCompleteTheOrderAt => 'Proceed to complete the order at';
 
   @override
-  String get sorryThisPageIsNotAvailableForGuests =>
-      'Sorry, this page is not available for guests.';
+  String get sorryThisPageIsNotAvailableForGuests => 'Sorry, this page is not available for guests.';
 
   @override
-  String get pleaseLogInOrCreateAnAccountToAccess =>
-      'Please log in or create an account to access.';
+  String get pleaseLogInOrCreateAnAccountToAccess => 'Please log in or create an account to access.';
 
   @override
-  String get youDoNotHaveSufficientPermissionsToAccessTheApplication =>
-      'You do not have sufficient permissions to access the application.';
+  String get youDoNotHaveSufficientPermissionsToAccessTheApplication => 'You do not have sufficient permissions to access the application.';
 
   @override
-  String get noInternet =>
-      'Please check your internet connection and try again.';
+  String get noInternet => 'Please check your internet connection and try again.';
 
   @override
   String get youMustLogin => 'You must login.';

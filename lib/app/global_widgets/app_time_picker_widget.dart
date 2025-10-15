@@ -75,7 +75,8 @@ class _TimePickerFragmentContext {
     required this.onHourDoubleTapped,
     required this.onMinuteDoubleTapped,
     required this.use24HourDials,
-  })  : assert(selectedTime != null),
+  })
+      : assert(selectedTime != null),
         assert(mode != null),
         assert(onTimeChange != null),
         assert(onModeChange != null),
@@ -101,7 +102,8 @@ class _TimePickerHeader extends StatelessWidget {
     required this.onMinuteDoubleTapped,
     required this.use24HourDials,
     required this.helpText,
-  })  : assert(selectedTime != null),
+  })
+      : assert(selectedTime != null),
         assert(mode != null),
         assert(orientation != null),
         assert(use24HourDials != null);
@@ -127,7 +129,9 @@ class _TimePickerHeader extends StatelessWidget {
     assert(debugCheckHasMediaQuery(context));
     final ThemeData themeData = Theme.of(context);
     final TimeOfDayFormat timeOfDayFormat = MaterialLocalizations.of(context).timeOfDayFormat(
-      alwaysUse24HourFormat: MediaQuery.of(context).alwaysUse24HourFormat,
+      alwaysUse24HourFormat: MediaQuery
+          .of(context)
+          .alwaysUse24HourFormat,
     );
 
     final _TimePickerFragmentContext fragmentContext = _TimePickerFragmentContext(
@@ -146,7 +150,7 @@ class _TimePickerHeader extends StatelessWidget {
 
     switch (orientation) {
       case Orientation.portrait:
-        // Keep width null because in portrait we don't cap the width.
+      // Keep width null because in portrait we don't cap the width.
         padding = const EdgeInsets.symmetric(horizontal: 24.0);
         controls = Column(
           children: <Widget>[
@@ -245,7 +249,8 @@ class _HourMinuteControl extends StatelessWidget {
     required this.onTap,
     required this.onDoubleTap,
     required this.isSelected,
-  })  : assert(text != null),
+  })
+      : assert(text != null),
         assert(onTap != null),
         assert(isSelected != null);
 
@@ -276,7 +281,7 @@ class _HourMinuteControl extends StatelessWidget {
     final ShapeBorder shape = timePickerTheme.hourMinuteShape ?? _kDefaultShape;
 
     final Set<MaterialState> states =
-        isSelected ? <MaterialState>{MaterialState.selected} : <MaterialState>{};
+    isSelected ? <MaterialState>{MaterialState.selected} : <MaterialState>{};
     return SizedBox(
       height: _kTimePickerHeaderControlHeight,
       child: Material(
@@ -315,7 +320,9 @@ class _HourControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasMediaQuery(context));
-    final bool alwaysUse24HourFormat = MediaQuery.of(context).alwaysUse24HourFormat;
+    final bool alwaysUse24HourFormat = MediaQuery
+        .of(context)
+        .alwaysUse24HourFormat;
     final MaterialLocalizations localizations = MaterialLocalizations.of(context);
     final String formattedHour = localizations.formatHour(
       fragmentContext.selectedTime,
@@ -364,7 +371,7 @@ class _HourControl extends StatelessWidget {
         isSelected: fragmentContext.mode == _TimePickerMode.hour,
         text: formattedHour,
         onTap:
-            Feedback.wrapForTap(() => fragmentContext.onModeChange(_TimePickerMode.hour), context)!,
+        Feedback.wrapForTap(() => fragmentContext.onModeChange(_TimePickerMode.hour), context)!,
         onDoubleTap: fragmentContext.onHourDoubleTapped,
       ),
     );
@@ -455,7 +462,7 @@ class _MinuteControl extends StatelessWidget {
         isSelected: fragmentContext.mode == _TimePickerMode.minute,
         text: formattedMinute,
         onTap: Feedback.wrapForTap(
-            () => fragmentContext.onModeChange(_TimePickerMode.minute), context)!,
+                () => fragmentContext.onModeChange(_TimePickerMode.minute), context)!,
         onDoubleTap: fragmentContext.onMinuteDoubleTapped,
       ),
     );
@@ -485,13 +492,17 @@ class _DayPeriodControl extends StatelessWidget {
     if (selectedTime.period == DayPeriod.am) {
       return;
     }
-    switch (Theme.of(context).platform) {
+    switch (Theme
+        .of(context)
+        .platform) {
       case TargetPlatform.android:
       case TargetPlatform.fuchsia:
       case TargetPlatform.linux:
       case TargetPlatform.windows:
         _announceToAccessibility(
-            context, MaterialLocalizations.of(context).anteMeridiemAbbreviation);
+            context, MaterialLocalizations
+            .of(context)
+            .anteMeridiemAbbreviation);
         break;
       case TargetPlatform.iOS:
       case TargetPlatform.macOS:
@@ -504,13 +515,17 @@ class _DayPeriodControl extends StatelessWidget {
     if (selectedTime.period == DayPeriod.pm) {
       return;
     }
-    switch (Theme.of(context).platform) {
+    switch (Theme
+        .of(context)
+        .platform) {
       case TargetPlatform.android:
       case TargetPlatform.fuchsia:
       case TargetPlatform.linux:
       case TargetPlatform.windows:
         _announceToAccessibility(
-            context, MaterialLocalizations.of(context).postMeridiemAbbreviation);
+            context, MaterialLocalizations
+            .of(context)
+            .postMeridiemAbbreviation);
         break;
       case TargetPlatform.iOS:
       case TargetPlatform.macOS:
@@ -522,7 +537,9 @@ class _DayPeriodControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final MaterialLocalizations materialLocalizations = MaterialLocalizations.of(context);
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+    final ColorScheme colorScheme = Theme
+        .of(context)
+        .colorScheme;
     final TimePickerThemeData timePickerTheme = TimePickerTheme.of(context);
     final bool isDark = colorScheme.brightness == Brightness.dark;
     final Color textColor = timePickerTheme.dayPeriodTextColor ??
@@ -543,12 +560,15 @@ class _DayPeriodControl extends StatelessWidget {
         });
     final bool amSelected = selectedTime.period == DayPeriod.am;
     final Set<MaterialState> amStates =
-        amSelected ? <MaterialState>{MaterialState.selected} : <MaterialState>{};
+    amSelected ? <MaterialState>{MaterialState.selected} : <MaterialState>{};
     final bool pmSelected = !amSelected;
     final Set<MaterialState> pmStates =
-        pmSelected ? <MaterialState>{MaterialState.selected} : <MaterialState>{};
+    pmSelected ? <MaterialState>{MaterialState.selected} : <MaterialState>{};
     final TextStyle textStyle =
-        timePickerTheme.dayPeriodTextStyle ?? Theme.of(context).textTheme.titleMedium!;
+        timePickerTheme.dayPeriodTextStyle ?? Theme
+            .of(context)
+            .textTheme
+            .titleMedium!;
     final TextStyle amStyle = textStyle.copyWith(
       fontFamily: AppFonts.defaultFont,
       color: MaterialStateProperty.resolveAs(textColor, amStates),
@@ -568,7 +588,9 @@ class _DayPeriodControl extends StatelessWidget {
       side: borderSide,
     );
 
-    final double buttonTextScaleFactor = math.min(MediaQuery.of(context).textScaleFactor, 2.0);
+    final double buttonTextScaleFactor = math.min(MediaQuery
+        .of(context)
+        .textScaleFactor, 2.0);
 
     final Widget amButton = Material(
       color: MaterialStateProperty.resolveAs(backgroundColor, amStates),
@@ -856,7 +878,8 @@ class _DialPainter extends CustomPainter {
     final double radius = size.shortestSide / 2.0;
     final Offset center = Offset(size.width / 2.0, size.height / 2.0);
     final Offset centerPoint = center;
-    canvas.drawCircle(centerPoint, radius, Paint()..color = backgroundColor);
+    canvas.drawCircle(centerPoint, radius, Paint()
+      ..color = backgroundColor);
 
     final double labelRadius = radius - _labelPadding;
     Offset getOffsetForTheta(double theta) {
@@ -880,7 +903,8 @@ class _DialPainter extends CustomPainter {
 
     paintLabels(primaryLabels);
 
-    final Paint selectorPaint = Paint()..color = accentColor;
+    final Paint selectorPaint = Paint()
+      ..color = accentColor;
     final Offset focusedPoint = getOffsetForTheta(theta);
     const double focusedRadius = _labelPadding - 4.0;
     canvas.drawCircle(centerPoint, 4.0, selectorPaint);
@@ -903,7 +927,8 @@ class _DialPainter extends CustomPainter {
     );
     canvas
       ..save()
-      ..clipPath(Path()..addOval(focusedRect));
+      ..clipPath(Path()
+        ..addOval(focusedRect));
     paintLabels(secondaryLabels);
     canvas.restore();
   }
@@ -925,7 +950,8 @@ class _Dial extends StatefulWidget {
     required this.use24HourDials,
     required this.onChanged,
     required this.onHourSelected,
-  })  : assert(selectedTime != null),
+  })
+      : assert(selectedTime != null),
         assert(mode != null),
         assert(use24HourDials != null);
 
@@ -949,7 +975,8 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
     );
     _thetaTween = Tween<double>(begin: _getThetaForTime(widget.selectedTime));
     _theta = _thetaController.drive(CurveTween(curve: standardEasing)).drive(_thetaTween)
-      ..addListener(() => setState(() {
+      ..addListener(() =>
+          setState(() {
             /* _theta.value has changed */
           }));
   }
@@ -1006,7 +1033,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
 
   double _getThetaForTime(TimeOfDay time) {
     final int hoursFactor =
-        widget.use24HourDials ? TimeOfDay.hoursPerDay : TimeOfDay.hoursPerPeriod;
+    widget.use24HourDials ? TimeOfDay.hoursPerDay : TimeOfDay.hoursPerPeriod;
     final double fraction = widget.mode == _TimePickerMode.hour
         ? (time.hour / hoursFactor) % hoursFactor
         : (time.minute / TimeOfDay.minutesPerHour) % TimeOfDay.minutesPerHour;
@@ -1172,45 +1199,49 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
     TimeOfDay(hour: 22, minute: 0),
   ];
 
-  _TappableLabel _buildTappableLabel(
-      TextTheme textTheme, Color color, int value, String label, VoidCallback onTap) {
+  _TappableLabel _buildTappableLabel(TextTheme textTheme, Color color, int value, String label, VoidCallback onTap) {
     final TextStyle style = textTheme.bodyLarge!.copyWith(
       color: color,
       fontFamily: AppFonts.defaultFont,
     );
-    final double labelScaleFactor = math.min(MediaQuery.of(context).textScaleFactor, 2.0);
+    final double labelScaleFactor = math.min(MediaQuery
+        .of(context)
+        .textScaleFactor, 2.0);
     return _TappableLabel(
       value: value,
       painter: TextPainter(
         text: TextSpan(style: style, text: label),
         textDirection: TextDirection.ltr,
         textScaleFactor: labelScaleFactor,
-      )..layout(),
+      )
+        ..layout(),
       onTap: onTap,
     );
   }
 
-  List<_TappableLabel> _build24HourRing(TextTheme textTheme, Color color) => <_TappableLabel>[
+  List<_TappableLabel> _build24HourRing(TextTheme textTheme, Color color) =>
+      <_TappableLabel>[
         for (final TimeOfDay timeOfDay in _twentyFourHours)
           _buildTappableLabel(
             textTheme,
             color,
             timeOfDay.hour,
             localizations.formatHour(timeOfDay, alwaysUse24HourFormat: media.alwaysUse24HourFormat),
-            () {
+                () {
               _selectHour(timeOfDay.hour);
             },
           ),
       ];
 
-  List<_TappableLabel> _build12HourRing(TextTheme textTheme, Color color) => <_TappableLabel>[
+  List<_TappableLabel> _build12HourRing(TextTheme textTheme, Color color) =>
+      <_TappableLabel>[
         for (final TimeOfDay timeOfDay in _amHours)
           _buildTappableLabel(
             textTheme,
             color,
             timeOfDay.hour,
             localizations.formatHour(timeOfDay, alwaysUse24HourFormat: media.alwaysUse24HourFormat),
-            () {
+                () {
               _selectHour(timeOfDay.hour);
             },
           ),
@@ -1239,7 +1270,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
           color,
           timeOfDay.minute,
           localizations.formatMinute(timeOfDay),
-          () {
+              () {
             _selectMinute(timeOfDay.minute);
           },
         ),
@@ -1257,7 +1288,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
         MaterialStateProperty.resolveAs(pickerTheme.dialTextColor, <MaterialState>{}) ??
             themeData.colorScheme.onSurface;
     final Color secondaryLabelColor = MaterialStateProperty.resolveAs(
-            pickerTheme.dialTextColor, <MaterialState>{MaterialState.selected}) ??
+        pickerTheme.dialTextColor, <MaterialState>{MaterialState.selected}) ??
         themeData.colorScheme.onPrimary;
     List<_TappableLabel> primaryLabels;
     List<_TappableLabel> secondaryLabels;
@@ -1315,7 +1346,8 @@ class _TimePickerInput extends StatefulWidget {
     required this.autofocusMinute,
     required this.onChanged,
     this.restorationId,
-  })  : assert(initialSelectedTime != null),
+  })
+      : assert(initialSelectedTime != null),
         assert(onChanged != null);
 
   /// The time initially selected when the dialog is shown.
@@ -1377,7 +1409,9 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
       return null;
     }
 
-    if (MediaQuery.of(context).alwaysUse24HourFormat) {
+    if (MediaQuery
+        .of(context)
+        .alwaysUse24HourFormat) {
       if (newHour >= 0 && newHour < 24) {
         return newHour;
       }
@@ -1469,7 +1503,9 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
     final bool use24HourDials = hourFormat(of: timeOfDayFormat) != HourFormat.h;
     final ThemeData theme = Theme.of(context);
     final TextStyle hourMinuteStyle =
-        TimePickerTheme.of(context).hourMinuteTextStyle ?? theme.textTheme.displayMedium!;
+        TimePickerTheme
+            .of(context)
+            .hourMinuteTextStyle ?? theme.textTheme.displayMedium!;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
@@ -1519,7 +1555,9 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
                             ExcludeSemantics(
                               child: Text(
                                 widget.hourLabelText ??
-                                    MaterialLocalizations.of(context).timePickerHourLabel,
+                                    MaterialLocalizations
+                                        .of(context)
+                                        .timePickerHourLabel,
                                 style: TextStyle(
                                   fontFamily: AppFonts.defaultFont,
                                 ),
@@ -1554,7 +1592,9 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
                             ExcludeSemantics(
                               child: Text(
                                 widget.minuteLabelText ??
-                                    MaterialLocalizations.of(context).timePickerMinuteLabel,
+                                    MaterialLocalizations
+                                        .of(context)
+                                        .timePickerMinuteLabel,
                                 style: TextStyle(
                                   fontFamily: AppFonts.defaultFont,
                                 ),
@@ -1581,7 +1621,9 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
           ),
           if (hourHasError.value || minuteHasError.value)
             Text(
-              widget.errorInvalidText ?? MaterialLocalizations.of(context).invalidTimeLabel,
+              widget.errorInvalidText ?? MaterialLocalizations
+                  .of(context)
+                  .invalidTimeLabel,
               style: theme.textTheme.bodyMedium!.copyWith(color: theme.colorScheme.error),
             )
           else
@@ -1621,7 +1663,9 @@ class _HourTextField extends StatelessWidget {
       isHour: true,
       autofocus: autofocus,
       style: style,
-      semanticHintText: hourLabelText ?? MaterialLocalizations.of(context).timePickerHourLabel,
+      semanticHintText: hourLabelText ?? MaterialLocalizations
+          .of(context)
+          .timePickerHourLabel,
       validator: validator,
       onSavedSubmitted: onSavedSubmitted,
       onChanged: onChanged,
@@ -1656,7 +1700,9 @@ class _MinuteTextField extends StatelessWidget {
       isHour: false,
       autofocus: autofocus,
       style: style,
-      semanticHintText: minuteLabelText ?? MaterialLocalizations.of(context).timePickerMinuteLabel,
+      semanticHintText: minuteLabelText ?? MaterialLocalizations
+          .of(context)
+          .timePickerMinuteLabel,
       validator: validator,
       onSavedSubmitted: onSavedSubmitted,
     );
@@ -1725,14 +1771,16 @@ class _HourMinuteTextFieldState extends State<_HourMinuteTextField> with Restora
   }
 
   String get _formattedValue {
-    final bool alwaysUse24HourFormat = MediaQuery.of(context).alwaysUse24HourFormat;
+    final bool alwaysUse24HourFormat = MediaQuery
+        .of(context)
+        .alwaysUse24HourFormat;
     final MaterialLocalizations localizations = MaterialLocalizations.of(context);
     return !widget.isHour
         ? localizations.formatMinute(widget.selectedTime)
         : localizations.formatHour(
-            widget.selectedTime,
-            alwaysUse24HourFormat: alwaysUse24HourFormat,
-          );
+      widget.selectedTime,
+      alwaysUse24HourFormat: alwaysUse24HourFormat,
+    );
   }
 
   @override
@@ -1741,7 +1789,7 @@ class _HourMinuteTextFieldState extends State<_HourMinuteTextField> with Restora
     final TimePickerThemeData timePickerTheme = TimePickerTheme.of(context);
     final ColorScheme colorScheme = theme.colorScheme;
 
-    final InputDecorationThemeData? inputDecorationTheme = timePickerTheme.inputDecorationTheme;
+    final InputDecorationTheme? inputDecorationTheme = timePickerTheme.inputDecorationTheme;
     InputDecoration inputDecoration;
     if (inputDecorationTheme != null) {
       inputDecoration = const InputDecoration().applyDefaults(inputDecorationTheme);
@@ -1781,8 +1829,10 @@ class _HourMinuteTextFieldState extends State<_HourMinuteTextField> with Restora
     //
     // TODO(rami-a): Once https://github.com/flutter/flutter/issues/67571 is
     // resolved, remove the window check for semantics being enabled on web.
-    final String? hintText = MediaQuery.of(context).accessibleNavigation ||
-            WidgetsBinding.instance.window.semanticsEnabled
+    final String? hintText = MediaQuery
+        .of(context)
+        .accessibleNavigation ||
+        WidgetsBinding.instance.window.semanticsEnabled
         ? widget.semanticHintText
         : (focusNode.hasFocus ? null : _formattedValue);
     inputDecoration = inputDecoration.copyWith(
@@ -1816,9 +1866,10 @@ class _HourMinuteTextFieldState extends State<_HourMinuteTextField> with Restora
             controller: controller.value,
             decoration: inputDecoration,
             validator: widget.validator,
-            onEditingComplete: () => widget.onSavedSubmitted(
-              controller.value.text,
-            ),
+            onEditingComplete: () =>
+                widget.onSavedSubmitted(
+                  controller.value.text,
+                ),
             onSaved: widget.onSavedSubmitted,
             onFieldSubmitted: widget.onSavedSubmitted,
             onChanged: widget.onChanged,
@@ -1912,9 +1963,7 @@ class AppTimePickerWidget extends StatefulWidget {
 //
 // This serializes each entry as a unique `int` value.
 class _RestorableTimePickerEntryMode extends RestorableValue<TimePickerEntryMode> {
-  _RestorableTimePickerEntryMode(
-    TimePickerEntryMode defaultValue,
-  ) : _defaultValue = defaultValue;
+  _RestorableTimePickerEntryMode(TimePickerEntryMode defaultValue,) : _defaultValue = defaultValue;
 
   final TimePickerEntryMode _defaultValue;
 
@@ -1938,9 +1987,7 @@ class _RestorableTimePickerEntryMode extends RestorableValue<TimePickerEntryMode
 //
 // This serializes each entry as a unique `int` value.
 class _RestorableTimePickerMode extends RestorableValue<_TimePickerMode> {
-  _RestorableTimePickerMode(
-    _TimePickerMode defaultValue,
-  ) : _defaultValue = defaultValue;
+  _RestorableTimePickerMode(_TimePickerMode defaultValue,) : _defaultValue = defaultValue;
 
   final _TimePickerMode _defaultValue;
 
@@ -1964,9 +2011,7 @@ class _RestorableTimePickerMode extends RestorableValue<_TimePickerMode> {
 //
 // This serializes each entry as a unique `int` value.
 class _RestorableAutovalidateMode extends RestorableValue<AutovalidateMode> {
-  _RestorableAutovalidateMode(
-    AutovalidateMode defaultValue,
-  ) : _defaultValue = defaultValue;
+  _RestorableAutovalidateMode(AutovalidateMode defaultValue,) : _defaultValue = defaultValue;
 
   final AutovalidateMode _defaultValue;
 
@@ -1992,9 +2037,7 @@ class _RestorableAutovalidateMode extends RestorableValue<AutovalidateMode> {
 //
 // This value can be null.
 class _RestorableTimePickerModeN extends RestorableValue<_TimePickerMode?> {
-  _RestorableTimePickerModeN(
-    _TimePickerMode? defaultValue,
-  ) : _defaultValue = defaultValue;
+  _RestorableTimePickerModeN(_TimePickerMode? defaultValue,) : _defaultValue = defaultValue;
 
   final _TimePickerMode? _defaultValue;
 
@@ -2018,11 +2061,11 @@ class _AppTimePickerWidgetState extends State<AppTimePickerWidget> with Restorat
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   late final _RestorableTimePickerEntryMode _entryMode =
-      _RestorableTimePickerEntryMode(widget.initialEntryMode);
+  _RestorableTimePickerEntryMode(widget.initialEntryMode);
   final _RestorableTimePickerMode _mode = _RestorableTimePickerMode(_TimePickerMode.hour);
   final _RestorableTimePickerModeN _lastModeAnnounced = _RestorableTimePickerModeN(null);
   final _RestorableAutovalidateMode _autovalidateMode =
-      _RestorableAutovalidateMode(AutovalidateMode.disabled);
+  _RestorableAutovalidateMode(AutovalidateMode.disabled);
   final RestorableBoolN _autofocusHour = RestorableBoolN(null);
   final RestorableBoolN _autofocusMinute = RestorableBoolN(null);
   final RestorableBool _announcedInitialTime = RestorableBool(false);
@@ -2066,7 +2109,9 @@ class _AppTimePickerWidgetState extends State<AppTimePickerWidget> with Restorat
   late MaterialLocalizations localizations;
 
   void _vibrate() {
-    switch (Theme.of(context).platform) {
+    switch (Theme
+        .of(context)
+        .platform) {
       case TargetPlatform.android:
       case TargetPlatform.fuchsia:
       case TargetPlatform.linux:
@@ -2190,12 +2235,16 @@ class _AppTimePickerWidgetState extends State<AppTimePickerWidget> with Restorat
   }
 
   Size _dialogSize(BuildContext context) {
-    final Orientation orientation = MediaQuery.of(context).orientation;
+    final Orientation orientation = MediaQuery
+        .of(context)
+        .orientation;
     final ThemeData theme = Theme.of(context);
     // Constrain the textScaleFactor to prevent layout issues. Since only some
     // parts of the time picker scale up with textScaleFactor, we cap the factor
     // to 1.1 as that provides enough space to reasonably fit all the content.
-    final double textScaleFactor = math.min(MediaQuery.of(context).textScaleFactor, 1.1);
+    final double textScaleFactor = math.min(MediaQuery
+        .of(context)
+        .textScaleFactor, 1.1);
 
     final double timePickerWidth;
     final double timePickerHeight;
@@ -2231,10 +2280,12 @@ class _AppTimePickerWidgetState extends State<AppTimePickerWidget> with Restorat
     assert(debugCheckHasMediaQuery(context));
     final MediaQueryData media = MediaQuery.of(context);
     final TimeOfDayFormat timeOfDayFormat =
-        localizations.timeOfDayFormat(alwaysUse24HourFormat: media.alwaysUse24HourFormat);
+    localizations.timeOfDayFormat(alwaysUse24HourFormat: media.alwaysUse24HourFormat);
     final bool use24HourDials = hourFormat(of: timeOfDayFormat) != HourFormat.h;
     final ThemeData theme = Theme.of(context);
-    final ShapeBorder shape = TimePickerTheme.of(context).shape ?? _kDefaultShape;
+    final ShapeBorder shape = TimePickerTheme
+        .of(context)
+        .shape ?? _kDefaultShape;
     final Orientation orientation = media.orientation;
 
     final Widget actions = Row(
@@ -2243,7 +2294,9 @@ class _AppTimePickerWidgetState extends State<AppTimePickerWidget> with Restorat
         if (_entryMode.value == TimePickerEntryMode.dial ||
             _entryMode.value == TimePickerEntryMode.input)
           IconButton(
-            color: TimePickerTheme.of(context).entryModeIconColor ??
+            color: TimePickerTheme
+                .of(context)
+                .entryModeIconColor ??
                 theme.colorScheme.onSurface.withOpacity(
                   theme.colorScheme.brightness == Brightness.dark ? 1.0 : 0.6,
                 ),
@@ -2251,8 +2304,12 @@ class _AppTimePickerWidgetState extends State<AppTimePickerWidget> with Restorat
             icon: Icon(
                 _entryMode.value == TimePickerEntryMode.dial ? Icons.keyboard : Icons.access_time),
             tooltip: _entryMode.value == TimePickerEntryMode.dial
-                ? MaterialLocalizations.of(context).inputTimeModeButtonLabel
-                : MaterialLocalizations.of(context).dialModeButtonLabel,
+                ? MaterialLocalizations
+                .of(context)
+                .inputTimeModeButtonLabel
+                : MaterialLocalizations
+                .of(context)
+                .dialModeButtonLabel,
           ),
         // Buttons
         // Expanded(
