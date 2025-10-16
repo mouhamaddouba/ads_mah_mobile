@@ -33,12 +33,12 @@ if (keystorePropertiesFile.exists()) {
 def flutterNdkVersion = localProperties.getProperty('flutter.ndkVersion', '27.0.12077973')
 
 android {
-    namespace = "com.novers.ads.mah"
+    namespace = "com.novers.tarboosh"
     compileSdk = 36
     ndkVersion flutterNdkVersion
 
     defaultConfig {
-        applicationId = "com.novers.ads.mah"
+        applicationId = "com.novers.tarboosh"
         minSdkVersion 23
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
@@ -55,11 +55,18 @@ android {
     }
 
     signingConfigs {
-        adsMah {
-            keyAlias keystoreProperties['adsMahKeyAlias']
-            keyPassword keystoreProperties['adsMahKeyPassword']
-            storeFile file(keystoreProperties['adsMahStoreFile'])
-            storePassword keystoreProperties['adsMahStorePassword']
+//        flavorNameExample {
+//            keyAlias keystoreProperties['flavorNameExampleKeyAlias']
+//            keyPassword keystoreProperties['flavorNameExampleKeyPassword']
+//            storeFile file(keystoreProperties['flavorNameExampleStoreFile'])
+//            storePassword keystoreProperties['flavorNameExampleStorePassword']
+//        }
+
+        tarboosh {
+            keyAlias keystoreProperties['tarbooshKeyAlias']
+            keyPassword keystoreProperties['tarbooshKeyPassword']
+            storeFile file(keystoreProperties['tarbooshStoreFile'])
+            storePassword keystoreProperties['tarbooshStorePassword']
         }
     }
 
@@ -83,13 +90,22 @@ android {
 
     flavorDimensions "app"
     productFlavors {
-        adsMah {
+//        flavorNameExample {
+//            dimension "app"
+//            applicationId "com.novers.example.name.flavor"
+//            versionCode 1
+//            versionName "1.0.0"
+//            resValue "string", "app_name", "Flavor Name Example"
+//            signingConfig signingConfigs.flavorNameExample
+//        }
+
+        tarboosh {
             dimension "app"
-            applicationId "com.novers.ads.mah"
-            versionCode 2
-            versionName "1.0.1"
-            resValue "string", "app_name", "Ads"
-            signingConfig signingConfigs.adsMah
+            applicationId "com.novers.tarboosh"
+            versionCode 1
+            versionName "1.0.0"
+            resValue "string", "app_name", "Tarboosh"
+            signingConfig signingConfigs.tarboosh
         }
     }
 

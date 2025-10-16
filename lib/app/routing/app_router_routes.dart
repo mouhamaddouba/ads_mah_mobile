@@ -196,7 +196,7 @@ abstract class AppRouterRoutes {
       },
     ),
 
-    // About adsMah_mobile
+    // About tarboosh_mobile
     GoRoute(
       path: AppRouterEnum.about.path,
       name: AppRouterEnum.about.name,

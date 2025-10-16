@@ -1451,18 +1451,6 @@ abstract class AppLocalizations {
   /// **'Why are we here?'**
   String get whyAreWeHereQuestion;
 
-  /// No description provided for @whichIsSnaQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Which is sna?'**
-  String get whichIsSnaQuestion;
-
-  /// No description provided for @causeOfadsMahBirthQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Cause of adsMah birth?'**
-  String get causeOfadsMahBirthQuestion;
-
   /// No description provided for @rightsProperty.
   ///
   /// In en, this message translates to:
