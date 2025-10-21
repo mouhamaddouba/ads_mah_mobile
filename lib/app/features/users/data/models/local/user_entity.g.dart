@@ -26,7 +26,7 @@ class UserEntityAdapter extends TypeAdapter<UserEntity> {
       deletedById: fields[6] as String?,
       isVisible: fields[7] as bool,
       displayOrder: fields[8] as int,
-      nickName: fields[9] as String,
+      username: fields[9] as String,
       email: fields[10] as String,
       phoneNumber: fields[11] as String,
       image: fields[12] as MediaEntity?,
@@ -39,7 +39,7 @@ class UserEntityAdapter extends TypeAdapter<UserEntity> {
     writer
       ..writeByte(14)
       ..writeByte(9)
-      ..write(obj.nickName)
+      ..write(obj.username)
       ..writeByte(10)
       ..write(obj.email)
       ..writeByte(11)
@@ -73,8 +73,5 @@ class UserEntityAdapter extends TypeAdapter<UserEntity> {
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UserEntityAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
+      identical(this, other) || other is UserEntityAdapter && runtimeType == other.runtimeType && typeId == other.typeId;
 }

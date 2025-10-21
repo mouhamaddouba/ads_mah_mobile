@@ -44,23 +44,18 @@ class AuthNextStepService {
     }
 
     if (isConnected) {
-      // No need to await
-      FcmTopicsUtils.subscribeTopics(
-        topics: await authService.topics,
-      );
-
       ///region Settings
 
       // Cause after logout all storage will be deleted also with settings
-      final settingsService = ref.read(
-        settingsServiceProvider,
-      );
-      await settingsService.prepareGeneral(
-        onFailure: (Failure failure) async {},
-        onSuccess: () async {},
-      );
+      // final settingsService = ref.read(
+      //   settingsServiceProvider,
+      // );
+      // await settingsService.prepareGeneral(
+      //   onFailure: (Failure failure) async {},
+      //   onSuccess: () async {},
+      // );
 
-      //end region Settings
+      ///endregion Settings
 
       onSuccess();
 

@@ -22,7 +22,7 @@ class RegisterLoginView extends StatelessWidget {
         AppTextWidget(
           context.localization.haveAnAccount,
           textAlign: TextAlign.center,
-          textColor: context.textColorForSplashAndAuthPages,
+          textColor: context.theme.textTheme.labelSmall!.color,
           fontWeight: FontWeight.w500,
         ),
 
@@ -40,7 +40,7 @@ class RegisterLoginView extends StatelessWidget {
           isGradient: false,
           isBordered: true,
           onPressed: () {
-            context.toLogin();
+            context.registerToLogin();
           },
         ).addMargin(
           start: AppDimensions.marginOrPadding16,

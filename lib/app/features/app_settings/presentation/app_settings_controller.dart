@@ -63,7 +63,7 @@ class AppSettingsController extends Notifier<AppSettingsUiState> {
     final authService = ref.read(
       authServiceProvider,
     );
-    final isGuest = await authService.isGuest;
+    final isGuest = false;
 
     state = state.copyWith(
       tagColorSettingViewModels: [],

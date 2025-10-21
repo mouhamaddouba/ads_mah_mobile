@@ -59,10 +59,10 @@ class ApiCaller {
     _dio.interceptors.addAll(
       [
         AppDioLoggerInterceptor(),
-        AppDioAuthInterceptor(
-          dio: _dio,
-          ref: ref,
-        ),
+        // AppDioAuthInterceptor(
+        //   dio: _dio,
+        //   ref: ref,
+        // ),
         AppDioErrorInterceptor(),
       ],
     );

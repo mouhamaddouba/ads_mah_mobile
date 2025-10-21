@@ -9,6 +9,27 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get appName => 'Tarboosh';
+
+  @override
+  String get pleaseEnterYourEmail => 'Please enter your e-mail';
+
+  @override
+  String get weSentASixDigitCodeToYourEmail => 'We sent you a 6-digit code to your e-mail, if you don\'t find the message in your inbox, please make sure to check your spam/unwanted folder as messages sometimes get miscategorized by e-mail service providers like Gmail.';
+
+  @override
+  String get pincode => 'Pincode';
+
+  @override
+  String get pincodeDoesNotMatch => 'Pincode doesn\'t match';
+
+  @override
+  String get step => 'Step';
+
+  @override
+  String get pincodeIsValidFor => 'PIN code is valid for';
+
+  @override
   String get gallery => 'Gallery';
 
   @override
@@ -63,7 +84,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createANewAccount => 'Create a new account';
 
   @override
-  String get userName => 'User name';
+  String get username => 'User name';
 
   @override
   String get phoneNumber => 'Phone number';
@@ -100,6 +121,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get name => 'Name';
+
+  @override
+  String get bio => 'Bio';
+
+  @override
+  String get mister => 'Mister';
+
+  @override
+  String get misses => 'Misses';
+
+  @override
+  String get locationOfResidenceHelpsShowingRelativeAds => 'Location of residence helps showing you relative ads';
+
+  @override
+  String get locationOfResidence => 'Location of residence';
+
+  @override
+  String get improvingContentRelativityOptional => 'Improving content relativity (Optional)';
+
+  @override
+  String get firstName => 'First name';
+
+  @override
+  String get lastName => 'Last name';
 
   @override
   String get subscriptions => 'Subscriptions';
@@ -160,6 +205,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get year => 'Year';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get sendingPincodeToEmail => 'Sending PIN code to e-mail ...';
+
+  @override
+  String get male => 'Male';
+
+  @override
+  String get female => 'Female';
 
   @override
   String get term => 'Term';
@@ -582,10 +639,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailRequired => '_ Email required.';
 
   @override
+  String get emailAlreadyExists => 'This e-mail is already used before';
+
+  @override
   String get phoneNumberOrEmailRequired => '_ Phone number or email required.';
 
   @override
   String get passwordRequired => '_ Password required.';
+
+  @override
+  String get passwordStrength => 'Password strength:';
+
+  @override
+  String get weak => 'weak';
+
+  @override
+  String get medium => 'medium';
+
+  @override
+  String get strong => 'strong';
 
   @override
   String get alertWarning => 'Warning';
@@ -609,10 +681,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailConfirmation => 'Email confirmation';
 
   @override
+  String get emailVerification => 'Email verification';
+
+  @override
   String get phoneNumberConfirmation => 'Phone number confirmation';
 
   @override
   String get next => 'Next';
+
+  @override
+  String get back => 'Back';
 
   @override
   String get resendCode => 'Resend code';
@@ -1239,6 +1317,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmed => 'Confirmed';
 
   @override
+  String get notConfirmed => 'Not confirmed';
+
+  @override
+  String get personalInformation => 'Personal information';
+
+  @override
   String get processing => 'Processing';
 
   @override
@@ -1333,6 +1417,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get value => 'Value';
+
+  @override
+  String get invalidData => 'Invalid data';
+
+  @override
+  String get invalidEmail => 'Invalid e-mail';
+
+  @override
+  String get invalidFirstName => 'Invalid first name';
+
+  @override
+  String get invalidLastName => 'Invalid last name';
+
+  @override
+  String get invalidUsername => 'Invalid username';
+
+  @override
+  String get invalidBio => 'Invalid bio';
+
+  @override
+  String get invalidResidenceLocation => 'Invalid residence location';
+
+  @override
+  String get invalidPassword => 'Invalid password';
+
+  @override
+  String get passwordDoesntMatch => 'Password doesn\'t match';
 
   @override
   String get commercialRegistrationNumber => 'Commercial registration number';
@@ -1570,6 +1681,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dateOfBirth => 'Date of birth';
+
+  @override
+  String get mustBe18YearsOld => 'You must be at least 18 years old';
 
   @override
   String get shippingInfo => 'Shipping info';

@@ -345,4 +345,14 @@ abstract class Theme01ColorsDark {
 
     return Theme01FlavorsColorsDark.surfaceTintTarboosh;
   }
+
+  static Color get textPrimary {
+    final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
+
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsDark.textPrimary;
+    }
+
+    return Theme01FlavorsColorsDark.textPrimary;
+  }
 }

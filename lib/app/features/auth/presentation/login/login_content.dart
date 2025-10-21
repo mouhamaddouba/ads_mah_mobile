@@ -53,15 +53,15 @@ class LoginContent extends StatelessWidget {
           ),
 
           // Contact us
-          LoginContactUsView(),
+          // LoginContactUsView(),
 
           // Space
-          Gap(
-            AppDimensions.marginOrPadding16,
-          ),
+          // Gap(
+          //   AppDimensions.marginOrPadding16,
+          // ),
 
           // LoginAsGuest
-          LoginAsGuestView(),
+          // LoginAsGuestView(),
 
           // Space
           Gap(

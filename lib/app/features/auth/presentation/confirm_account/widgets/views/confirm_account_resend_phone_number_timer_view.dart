@@ -73,7 +73,7 @@ class ConfirmAccountResendPhoneNumberTimerView extends ConsumerWidget {
                 ),
                 onTap: () {
                   if (remainingPhoneNumberTimerSeconds == 0) {
-                    controller.resendCode(
+                    controller.sendCode(
                       byEmail: false,
                       seconds: AppConstants.resendCodeExpirationSeconds,
                       onFailure: (

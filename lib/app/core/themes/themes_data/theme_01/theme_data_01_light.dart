@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
+import 'package:ads_mah_mobile/app/core/themes/themes_data/theme_01/theme_01_colors_light.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_fonts.dart';
@@ -118,49 +119,49 @@ final themeData01Light = ThemeData(
   ),
   textTheme: TextTheme(
     displayLarge: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     displayMedium: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     displaySmall: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     headlineMedium: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     headlineSmall: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     headlineLarge: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     titleLarge: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     titleMedium: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     titleSmall: TextStyle(
-      color: theme01SchemeLight.secondary,
-    ),
-    bodyLarge: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     bodyMedium: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     bodySmall: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
+    ),
+    bodyLarge: TextStyle(
+      color: Theme01ColorsLight.textPrimary,
     ),
     labelLarge: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     labelMedium: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
     labelSmall: TextStyle(
-      color: theme01SchemeLight.secondary,
+      color: Theme01ColorsLight.textPrimary,
     ),
   ),
   textSelectionTheme: const TextSelectionThemeData(),

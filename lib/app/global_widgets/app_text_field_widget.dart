@@ -35,6 +35,7 @@ class AppTextFieldWidget extends HookWidget {
   final ValueChanged<String>? onChanged;
   List<TextInputFormatter>? inputFormatters;
   final bool focused;
+
   final Color? textColor;
   final Color? backgroundColor;
   final double radius;
@@ -158,7 +159,7 @@ class AppTextFieldWidget extends HookWidget {
         inputFormatters: inputFormatters,
         style: TextStyle(
           fontSize: fontSize ?? context.theme.textTheme.bodyLarge!.fontSize!,
-          color: isEnabled ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
+          color: isEnabled ? (textColor ?? context.theme.textTheme.bodyLarge!.color) : context.disabledColor,
           fontFamily: AppFonts.family,
         ),
         decoration: InputDecoration(

@@ -92,7 +92,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
     var validationMessage = '';
 
-    if (state.user?.nickName.isEmpty == true) {
+    if (state.user?.username.isEmpty == true) {
       validationMessage += '${localizations.nameRequired} \n';
     }
 
@@ -111,8 +111,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
     final result = await updateUseCase.call(
       update_name.Params(
-        nickName: state.user?.nickName ?? '',
-        image: state.user?.image,
+        username: state.user?.username ?? '',
         twoFactorEnabled: false,
       ),
     );
@@ -134,11 +133,10 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
         final updatedUserData = state.user?.copyWith(
           id: authInfoUserData.id,
-          nickName: authInfoUserData.nickName,
+          username: authInfoUserData.username,
           email: authInfoUserData.email,
           phoneNumber: authInfoUserData.phoneNumber,
           // countryCode: authInfoUserData.countryCode,
-          image: authInfoUserData.image,
         );
 
         if (updatedUserData != null) {
@@ -221,11 +219,10 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
         final updatedLocalUserData = localUserData?.copyWith(
           id: authInfoUserData.user.id,
-          nickName: authInfoUserData.user.nickName,
+          username: authInfoUserData.user.username,
           email: authInfoUserData.user.email,
           phoneNumber: authInfoUserData.user.phoneNumber,
           // countryCode: authInfoUserData.countryCode,
-          image: authInfoUserData.user.image,
         );
 
         if (updatedLocalUserData != null) {
@@ -246,10 +243,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
   void deleteImage() {
     state = state.copyWith(
-      user: state.user?.copyWith(
-        image: null,
-        clearImage: true,
-      ),
+      user: state.user?.copyWith(),
       isSubmitButtonEnabled: true,
     );
   }
@@ -305,9 +299,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         Media media,
       ) async {
         state = state.copyWith(
-          user: state.user?.copyWith(
-            image: media,
-          ),
+          user: state.user?.copyWith(),
           isUploading: false,
           isSubmitButtonEnabled: true,
         );

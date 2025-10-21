@@ -5,63 +5,63 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/profile_controller_provider.dart';
 
-TextEditingController useProfileNickName({
+TextEditingController useProfileUsername({
   required WidgetRef ref,
   String initialText = '',
 }) {
   return use(
-    _ProfileNickNameHook(
+    _ProfileUsernameHook(
       ref: ref,
       initialText: initialText,
     ),
   );
 }
 
-class _ProfileNickNameHook extends Hook<TextEditingController> {
+class _ProfileUsernameHook extends Hook<TextEditingController> {
   final WidgetRef ref;
   final String initialText;
 
-  const _ProfileNickNameHook({
+  const _ProfileUsernameHook({
     required this.ref,
     required this.initialText,
   });
 
   @override
-  HookState<TextEditingController, Hook<TextEditingController>> createState() => _ProfileNickNameHookState();
+  HookState<TextEditingController, Hook<TextEditingController>> createState() => _ProfileUsernameHookState();
 }
 
-class _ProfileNickNameHookState extends HookState<TextEditingController, _ProfileNickNameHook> {
-  late final TextEditingController _profileNickNameTextEditingController;
+class _ProfileUsernameHookState extends HookState<TextEditingController, _ProfileUsernameHook> {
+  late final TextEditingController _profileusernameTextEditingController;
 
   @override
   void initHook() {
     super.initHook();
-    _profileNickNameTextEditingController = TextEditingController(
+    _profileusernameTextEditingController = TextEditingController(
       text: hook.initialText,
     );
-    _profileNickNameTextEditingController.addListener(
+    _profileusernameTextEditingController.addListener(
       listener,
     );
   }
 
   @override
   TextEditingController build(BuildContext context) {
-    return _profileNickNameTextEditingController;
+    return _profileusernameTextEditingController;
   }
 
   @override
-  void didUpdateHook(_ProfileNickNameHook oldHook) {
+  void didUpdateHook(_ProfileUsernameHook oldHook) {
     super.didUpdateHook(oldHook);
   }
 
   @override
   void dispose() {
-    _profileNickNameTextEditingController.removeListener(
+    _profileusernameTextEditingController.removeListener(
       listener,
     );
-    _profileNickNameTextEditingController.dispose();
+    _profileusernameTextEditingController.dispose();
 
-    'profileNickNameTextEditingController dispose'.log();
+    'profileusernameTextEditingController dispose'.log();
 
     super.dispose();
   }
@@ -79,7 +79,7 @@ class _ProfileNickNameHookState extends HookState<TextEditingController, _Profil
         )
         .updateUser(
           user: user?.copyWith(
-            nickName: _profileNickNameTextEditingController.text,
+            username: _profileusernameTextEditingController.text,
           ),
         );
   }

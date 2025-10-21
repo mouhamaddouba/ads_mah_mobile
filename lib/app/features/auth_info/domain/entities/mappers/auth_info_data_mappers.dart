@@ -9,11 +9,10 @@ extension AuthInfoDtoExtensions on AuthInfoDto {
   AuthInfoData get toDomain => AuthInfoData(
         user: AuthInfoUserData(
           id: user.id,
-          nickName: user.nickName,
+          username: user.username,
           email: user.email,
           phoneNumber: user.phoneNumber,
           countryCode: user.countryCode,
-          image: user.image?.toDomain,
         ),
         tokens: AuthInfoTokensData(
           token: tokens.token,

@@ -131,14 +131,16 @@ abstract class AppRouterRoutes {
         if (state.extra != null && state.extra is Map<String, dynamic>) {
           final extra = state.extra as Map<String, dynamic>;
 
-          final phoneNumber = extra[AppRouterKeys.phoneNumber] as String;
+          // final phoneNumber = extra[AppRouterKeys.phoneNumber] as String;
+          final purpose = extra[AppRouterKeys.purpose] as String;
           final email = extra[AppRouterKeys.email] as String;
-          final password = extra[AppRouterKeys.password] as String;
+          // final password = extra[AppRouterKeys.password] as String;
 
           return ConfirmAccountPage(
-            phoneNumber: phoneNumber,
+            // phoneNumber: phoneNumber,
+            purpose: purpose,
             email: email,
-            password: password,
+            // password: password,
           );
         }
 

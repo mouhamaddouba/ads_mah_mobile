@@ -7,11 +7,10 @@ extension AuthInfoProfileDtoExtensions on AuthInfoProfileResponseDto {
   AuthInfoProfileData get toDomain => AuthInfoProfileData(
         user: AuthInfoUserData(
           id: user.id,
-          nickName: user.nickName,
+          username: user.username,
           email: user.email,
           phoneNumber: user.phoneNumber,
           countryCode: user.countryCode,
-          image: user.image?.toDomain,
         ),
         device: null,
       );

@@ -25,7 +25,7 @@ class AppUserWidget extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    final nickName = user?.nickName ?? AppConstants.dashToken;
+    final username = user?.username ?? AppConstants.dashToken;
     final phoneNumber = user?.phoneNumber ?? AppConstants.dashToken;
     final email = user?.email ?? AppConstants.dashToken;
 
@@ -37,11 +37,11 @@ class AppUserWidget extends StatelessWidget {
         labelFontWeight: context.theme.textTheme.titleMedium?.fontWeight,
         valueWidget: Column(
           children: [
-            // Nick Name
+            // Username
             AppLabelValueWidget(
               isVertical: false,
               label: context.localization.name,
-              value: nickName,
+              value: username,
             ).addMargin(
               bottom: AppDimensions.marginOrPadding04,
             ),

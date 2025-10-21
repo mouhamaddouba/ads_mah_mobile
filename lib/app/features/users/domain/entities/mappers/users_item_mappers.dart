@@ -10,7 +10,7 @@ import '../users_item.dart';
 extension UsersItemEntityExtensions on UsersItemEntity {
   UsersItem get toDomain => UsersItem(
         id: id,
-        nickName: nickName,
+        username: username,
         email: email,
         countryCode: null,
         phoneNumber: phoneNumber,
@@ -22,7 +22,7 @@ extension UsersItemEntityExtensions on UsersItemEntity {
 extension UsersItemResponseDtoExtensions on UsersItemDto {
   UsersItem get toDomain => UsersItem(
         id: id,
-        nickName: nickName,
+        username: username,
         email: email,
         countryCode: countryCode,
         phoneNumber: phoneNumber,
@@ -34,7 +34,7 @@ extension UsersItemResponseDtoExtensions on UsersItemDto {
 extension UsersItemExtensions on UsersItem {
   UsersItemEntity get toEntity => UsersItemEntity(
         id: id,
-        nickName: nickName,
+        username: username,
         email: email,
         phoneNumber: phoneNumber,
         createdAt: DateTime.now().toUtc(),
@@ -49,7 +49,7 @@ extension UsersItemExtensions on UsersItem {
 
   UsersItemDto get toDto => UsersItemDto(
         id: id,
-        nickName: nickName,
+        username: username,
         email: email,
         countryCode: countryCode,
         phoneNumber: phoneNumber,
@@ -67,7 +67,7 @@ extension UsersItemExtensions on UsersItem {
         deletedById: '',
         isVisible: false,
         displayOrder: 0,
-        nickName: nickName,
+        username: username,
         email: email,
         phoneNumber: phoneNumber,
         image: image,

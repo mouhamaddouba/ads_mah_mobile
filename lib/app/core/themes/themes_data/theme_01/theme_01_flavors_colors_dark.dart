@@ -5,7 +5,7 @@ import '../../../utils/app_colors_utils.dart';
 abstract class Theme01FlavorsColorsDark {
   ///region Tarboosh
 
-  static const scaffoldBackgroundColor = Color(0xFF000000);
+  static const scaffoldBackgroundColor = Color(0x191919);
 
   static const primaryTarboosh = Color(0xFFDC3545);
   static const onPrimaryTarboosh = Color(0xFFFFFFFF);
@@ -34,7 +34,7 @@ abstract class Theme01FlavorsColorsDark {
   static final onTertiaryFixedTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.8);
   static final onTertiaryFixedVariantTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.5);
 
-  static const errorTarboosh = Color(0xFFF2B8B5);
+  static const errorTarboosh = Color(0xFFC9322A);
   static const onErrorTarboosh = Color(0xFF601410);
   static const errorContainerTarboosh = Color(0xFF8C1D18);
   static const onErrorContainerTarboosh = Color(0xFFF9DEDC);
@@ -59,6 +59,9 @@ abstract class Theme01FlavorsColorsDark {
   static final onInverseSurfaceTarboosh = AppColorsUtils.shade(surfaceTarboosh, 0.9);
   static final inversePrimaryTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.7);
   static final surfaceTintTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.3);
+
+  static final textPrimary = Color(0xFFFFFFFF);
+
 
   ///endregion Tarboosh
 }

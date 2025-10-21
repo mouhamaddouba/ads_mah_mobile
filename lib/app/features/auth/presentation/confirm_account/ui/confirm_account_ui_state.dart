@@ -1,7 +1,11 @@
 import 'package:flutter/cupertino.dart';
 
+import '../../../core/values/enums/auth_purpose_enum.dart';
+
 @immutable
 class ConfirmAccountUiState {
+  final AuthPurposeEnum purpose;
+
   final bool isConfirmingEmail;
   final bool isConfirmingPhoneNumber;
   final bool isResendingEmailCode;
@@ -24,6 +28,7 @@ class ConfirmAccountUiState {
   final int remainingPhoneNumberTimerSeconds;
 
   const ConfirmAccountUiState({
+    required this.purpose,
     required this.isConfirmingEmail,
     required this.isConfirmingPhoneNumber,
     required this.isResendingEmailCode,
@@ -43,6 +48,7 @@ class ConfirmAccountUiState {
 
   ConfirmAccountUiState.defaultObj()
       : this(
+          purpose: AuthPurposeEnum.signup,
           isConfirmingEmail: false,
           isConfirmingPhoneNumber: false,
           isResendingEmailCode: false,
@@ -61,6 +67,7 @@ class ConfirmAccountUiState {
         );
 
   ConfirmAccountUiState copyWith({
+    AuthPurposeEnum? purpose,
     bool? isConfirmingEmail,
     bool? isConfirmingPhoneNumber,
     bool? isResendingEmailCode,
@@ -78,6 +85,7 @@ class ConfirmAccountUiState {
     int? remainingPhoneNumberTimerSeconds,
   }) =>
       ConfirmAccountUiState(
+        purpose: purpose ?? this.purpose,
         isConfirmingEmail: isConfirmingEmail ?? this.isConfirmingEmail,
         isConfirmingPhoneNumber: isConfirmingPhoneNumber ?? this.isConfirmingPhoneNumber,
         isResendingEmailCode: isResendingEmailCode ?? this.isResendingEmailCode,

@@ -71,7 +71,7 @@ class AppFavoriteIconWidget extends HookConsumerWidget {
         final authService = ref.read(
           authServiceProvider,
         );
-        final isGuest = await authService.isGuest;
+        final isGuest = false;
         if (isGuest) {
           return context.showAlertDialog(
             message: context.localization.youMustLogin,

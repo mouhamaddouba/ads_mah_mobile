@@ -3,7 +3,7 @@ import 'package:ads_mah_mobile/app/features/shared/data/models/remote/info/revie
 
 class UsersItemDto {
   final String id;
-  final String nickName;
+  final String username;
   final String email;
   final String? countryCode;
   final String phoneNumber;
@@ -12,7 +12,7 @@ class UsersItemDto {
 
   UsersItemDto({
     required this.id,
-    required this.nickName,
+    required this.username,
     required this.email,
     required this.countryCode,
     required this.phoneNumber,
@@ -25,7 +25,7 @@ class UsersItemDto {
   ) =>
       UsersItemDto(
         id: json['id'],
-        nickName: json['nickName'] ?? '',
+        username: json['username'] ?? '',
         email: json['email'] ?? '',
         countryCode: json['countryCode'],
         phoneNumber: json['phoneNumber'] ?? '',
@@ -43,7 +43,7 @@ class UsersItemDto {
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'id': id,
-        'nickName': nickName,
+        'username': username,
         'email': email,
         'countryCode': countryCode,
         'phoneNumber': phoneNumber,

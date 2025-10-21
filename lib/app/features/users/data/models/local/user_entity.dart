@@ -11,7 +11,7 @@ part 'user_entity.g.dart';
 )
 class UserEntity extends BaseEntity implements HasMediaEntity<MediaEntity?>, HasImageMediaEntity<MediaEntity?> {
   @HiveField(9)
-  final String nickName;
+  final String username;
 
   @HiveField(10)
   final String email;
@@ -35,7 +35,7 @@ class UserEntity extends BaseEntity implements HasMediaEntity<MediaEntity?>, Has
     required super.deletedById,
     required super.isVisible,
     required super.displayOrder,
-    required this.nickName,
+    required this.username,
     required this.email,
     required this.phoneNumber,
     required this.image,

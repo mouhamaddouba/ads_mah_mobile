@@ -75,7 +75,7 @@ class ConfirmAccountResendEmailTimerView extends ConsumerWidget {
           ),
           onTap: () {
             if (remainingEmailTimerSeconds == 0) {
-              controller.resendCode(
+              controller.sendCode(
                 byEmail: true,
                 seconds: AppConstants.resendCodeExpirationSeconds,
                 onFailure: (

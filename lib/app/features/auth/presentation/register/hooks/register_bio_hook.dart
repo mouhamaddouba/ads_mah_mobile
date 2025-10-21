@@ -5,63 +5,63 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../providers/register_controller_provider.dart';
 
-TextEditingController useRegisterNickName({
+TextEditingController useRegisterBio({
   required WidgetRef ref,
   String initialText = '',
 }) {
   return use(
-    _RegisterNickNameHook(
+    _RegisterBioHook(
       ref: ref,
       initialText: initialText,
     ),
   );
 }
 
-class _RegisterNickNameHook extends Hook<TextEditingController> {
+class _RegisterBioHook extends Hook<TextEditingController> {
   final WidgetRef ref;
   final String initialText;
 
-  const _RegisterNickNameHook({
+  const _RegisterBioHook({
     required this.ref,
     required this.initialText,
   });
 
   @override
-  HookState<TextEditingController, Hook<TextEditingController>> createState() => _RegisterNickNameHookState();
+  HookState<TextEditingController, Hook<TextEditingController>> createState() => _RegisterBioHookState();
 }
 
-class _RegisterNickNameHookState extends HookState<TextEditingController, _RegisterNickNameHook> {
-  late final TextEditingController _registerNickNameTextEditingController;
+class _RegisterBioHookState extends HookState<TextEditingController, _RegisterBioHook> {
+  late final TextEditingController _registerBioTextEditingController;
 
   @override
   void initHook() {
     super.initHook();
-    _registerNickNameTextEditingController = TextEditingController(
+    _registerBioTextEditingController = TextEditingController(
       text: hook.initialText,
     );
-    _registerNickNameTextEditingController.addListener(
+    _registerBioTextEditingController.addListener(
       listener,
     );
   }
 
   @override
   TextEditingController build(BuildContext context) {
-    return _registerNickNameTextEditingController;
+    return _registerBioTextEditingController;
   }
 
   @override
-  void didUpdateHook(_RegisterNickNameHook oldHook) {
+  void didUpdateHook(_RegisterBioHook oldHook) {
     super.didUpdateHook(oldHook);
   }
 
   @override
   void dispose() {
-    _registerNickNameTextEditingController.removeListener(
+    _registerBioTextEditingController.removeListener(
       listener,
     );
-    _registerNickNameTextEditingController.dispose();
+    _registerBioTextEditingController.dispose();
 
-    'registerNickNameTextEditingController dispose'.log();
+    'registerBioTextEditingController dispose'.log();
 
     super.dispose();
   }
@@ -71,8 +71,8 @@ class _RegisterNickNameHookState extends HookState<TextEditingController, _Regis
         .read(
           registerControllerProvider.notifier,
         )
-        .updateNickName(
-          nickName: _registerNickNameTextEditingController.text,
+        .updateBio(
+          bio: _registerBioTextEditingController.text,
         );
   }
 }

@@ -4,7 +4,7 @@ import '../../../medias/domain/entities/media.dart';
 import '../../../shared/domain/entities/base_domain.dart';
 
 class User extends BaseDomain implements HasMedia<Media?> {
-  final String nickName;
+  final String username;
   final String email;
   final String phoneNumber;
   final Media? image;
@@ -20,7 +20,7 @@ class User extends BaseDomain implements HasMedia<Media?> {
     required super.deletedById,
     required super.isVisible,
     required super.displayOrder,
-    required this.nickName,
+    required this.username,
     required this.email,
     required this.phoneNumber,
     required this.image,
@@ -38,7 +38,7 @@ class User extends BaseDomain implements HasMedia<Media?> {
       deletedById: '',
       isVisible: true,
       displayOrder: 0,
-      nickName: '',
+      username: '',
       email: '',
       phoneNumber: '',
       image: Media.defaultObj(),
@@ -56,7 +56,7 @@ class User extends BaseDomain implements HasMedia<Media?> {
     String? deletedById,
     bool? isVisible,
     int? displayOrder,
-    String? nickName,
+    String? username,
     String? email,
     String? phoneNumber,
     Media? image,
@@ -72,7 +72,7 @@ class User extends BaseDomain implements HasMedia<Media?> {
         deletedById: deletedById ?? this.deletedById,
         isVisible: isVisible ?? this.isVisible,
         displayOrder: displayOrder ?? this.displayOrder,
-        nickName: nickName ?? this.nickName,
+        username: username ?? this.username,
         email: email ?? this.email,
         phoneNumber: phoneNumber ?? this.phoneNumber,
         image: image ?? this.image,

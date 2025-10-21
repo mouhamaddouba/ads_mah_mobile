@@ -53,11 +53,10 @@ class AuthInfoRepositoryImpl implements AuthInfoRepository {
             data: AuthInfoProfileData(
               user: AuthInfoUserData(
                 id: localUserData.id,
-                nickName: localUserData.nickName,
+                username: localUserData.username,
                 email: localUserData.email,
                 phoneNumber: localUserData.phoneNumber,
                 countryCode: 'localUserData.countryCode',
-                image: localUserData.image,
               ),
               device: AuthInfoDeviceData.defaultObj(),
             ),
@@ -99,8 +98,7 @@ class AuthInfoRepositoryImpl implements AuthInfoRepository {
 
   @override
   Future<Either<Failure, DataState<AuthInfoData>>> update({
-    required String nickName,
-    required Media? image,
+    required String username,
     required bool twoFactorEnabled,
   }) async {
     try {
@@ -113,8 +111,7 @@ class AuthInfoRepositoryImpl implements AuthInfoRepository {
 
       final remoteDataState = await _remoteDataSource.update(
         data: AuthInfoUpdateRequestDto(
-          nickName: nickName,
-          image: image?.toDto,
+          username: username,
           twoFactorEnabled: twoFactorEnabled,
         ),
       );

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../hooks/general/profile_nick_name_hook.dart';
+import '../../../../hooks/general/profile_username_hook.dart';
 import '../../../../providers/profile_controller_provider.dart';
 
 class ProfileGeneralInfoNameFieldView extends HookConsumerWidget {
@@ -28,14 +28,14 @@ class ProfileGeneralInfoNameFieldView extends HookConsumerWidget {
         )
         .user;
 
-    final nickNameTextEditingController = useProfileNickName(
+    final usernameTextEditingController = useProfileUsername(
       ref: ref,
-      initialText: user?.nickName ?? '',
+      initialText: user?.username ?? '',
     );
 
     return AppTextFieldWidget(
-      text: user?.nickName ?? '',
-      textController: nickNameTextEditingController,
+      text: user?.username ?? '',
+      textController: usernameTextEditingController,
       prefixIconData: MdiIcons.accountOutline,
       textAlign: TextAlign.start,
       hintText: null,

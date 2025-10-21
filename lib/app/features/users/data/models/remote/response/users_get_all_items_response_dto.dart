@@ -2,7 +2,7 @@ import 'package:ads_mah_mobile/app/features/medias/data/models/remote/media_dto.
 
 class UsersGetAllItemsResponseDto {
   final String id;
-  final String nickName;
+  final String username;
   final String email;
   final String phoneNumber;
   final MediaDto? image;
@@ -10,7 +10,7 @@ class UsersGetAllItemsResponseDto {
 
   UsersGetAllItemsResponseDto({
     required this.id,
-    required this.nickName,
+    required this.username,
     required this.email,
     required this.phoneNumber,
     required this.image,
@@ -22,7 +22,7 @@ class UsersGetAllItemsResponseDto {
   ) =>
       UsersGetAllItemsResponseDto(
         id: json['id'],
-        nickName: json['nickName'],
+        username: json['username'],
         email: json['email'],
         phoneNumber: json['phoneNumber'],
         image: json['image'] == null
@@ -35,7 +35,7 @@ class UsersGetAllItemsResponseDto {
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'id': id,
-        'nickName': nickName,
+        'username': username,
         'email': email,
         'phoneNumber': phoneNumber,
         'image': image?.toJson(),

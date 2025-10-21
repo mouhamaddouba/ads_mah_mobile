@@ -45,7 +45,7 @@ class ProfileGeneralInfoImageView extends HookConsumerWidget {
         .user;
 
     final imageState = useState<Media?>(
-      user?.image,
+      null,
     );
 
     final appAssets = ref.read(

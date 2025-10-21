@@ -15,11 +15,13 @@ import 'app_image_widget.dart';
 class AppLogoVersionWidget extends ConsumerWidget {
   final Color? color;
   final bool withVersion;
+  final bool withName;
 
   const AppLogoVersionWidget({
     super.key,
     this.color,
     this.withVersion = true,
+    this.withName = true,
   });
 
   @override
@@ -50,10 +52,20 @@ class AppLogoVersionWidget extends ConsumerWidget {
           ),
         ),
 
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding04,
-        ),
+        // Name
+        if (withName)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              top: AppDimensions.marginOrPadding06,
+            ),
+            child: AppTextWidget(
+              context.localization.appName,
+              textAlign: TextAlign.center,
+              textColor: color ?? context.theme.colorScheme.primary,
+              fontWeight: FontWeight.w700,
+              fontSize: AppDimensions.fontSize32,
+            ),
+          ),
 
         // Version
         if (withVersion)
@@ -67,16 +79,21 @@ class AppLogoVersionWidget extends ConsumerWidget {
                 appVersionProvider,
               );
 
-              return AppAsyncValueWidget(
-                value: version,
-                data: (String data) {
-                  return AppTextWidget(
-                    '${context.localization.version} $data',
-                    textAlign: TextAlign.center,
-                    textColor: color ?? context.theme.colorScheme.primary,
-                    fontWeight: FontWeight.w700,
-                  );
-                },
+              return Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  top: AppDimensions.marginOrPadding06,
+                ),
+                child: AppAsyncValueWidget(
+                  value: version,
+                  data: (String data) {
+                    return AppTextWidget(
+                      '${context.localization.version} $data',
+                      textAlign: TextAlign.center,
+                      textColor: color ?? context.theme.textTheme.titleSmall!.color,
+                      fontWeight: FontWeight.w700,
+                    );
+                  },
+                ),
               );
             },
           ),

@@ -95,6 +95,48 @@ abstract class AppLocalizations {
     Locale('en')
   ];
 
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Tarboosh'**
+  String get appName;
+
+  /// No description provided for @pleaseEnterYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your e-mail'**
+  String get pleaseEnterYourEmail;
+
+  /// No description provided for @weSentASixDigitCodeToYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent you a 6-digit code to your e-mail, if you don\'t find the message in your inbox, please make sure to check your spam/unwanted folder as messages sometimes get miscategorized by e-mail service providers like Gmail.'**
+  String get weSentASixDigitCodeToYourEmail;
+
+  /// No description provided for @pincode.
+  ///
+  /// In en, this message translates to:
+  /// **'Pincode'**
+  String get pincode;
+
+  /// No description provided for @pincodeDoesNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pincode doesn\'t match'**
+  String get pincodeDoesNotMatch;
+
+  /// No description provided for @step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step'**
+  String get step;
+
+  /// No description provided for @pincodeIsValidFor.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code is valid for'**
+  String get pincodeIsValidFor;
+
   /// No description provided for @gallery.
   ///
   /// In en, this message translates to:
@@ -203,11 +245,11 @@ abstract class AppLocalizations {
   /// **'Create a new account'**
   String get createANewAccount;
 
-  /// No description provided for @userName.
+  /// No description provided for @username.
   ///
   /// In en, this message translates to:
   /// **'User name'**
-  String get userName;
+  String get username;
 
   /// No description provided for @phoneNumber.
   ///
@@ -280,6 +322,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get name;
+
+  /// No description provided for @bio.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get bio;
+
+  /// No description provided for @mister.
+  ///
+  /// In en, this message translates to:
+  /// **'Mister'**
+  String get mister;
+
+  /// No description provided for @misses.
+  ///
+  /// In en, this message translates to:
+  /// **'Misses'**
+  String get misses;
+
+  /// No description provided for @locationOfResidenceHelpsShowingRelativeAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Location of residence helps showing you relative ads'**
+  String get locationOfResidenceHelpsShowingRelativeAds;
+
+  /// No description provided for @locationOfResidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Location of residence'**
+  String get locationOfResidence;
+
+  /// No description provided for @improvingContentRelativityOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Improving content relativity (Optional)'**
+  String get improvingContentRelativityOptional;
+
+  /// No description provided for @firstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get firstName;
+
+  /// No description provided for @lastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get lastName;
 
   /// No description provided for @subscriptions.
   ///
@@ -400,6 +490,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Year'**
   String get year;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// No description provided for @sendingPincodeToEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending PIN code to e-mail ...'**
+  String get sendingPincodeToEmail;
+
+  /// No description provided for @male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get male;
+
+  /// No description provided for @female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get female;
 
   /// No description provided for @term.
   ///
@@ -1241,6 +1355,12 @@ abstract class AppLocalizations {
   /// **'_ Email required.'**
   String get emailRequired;
 
+  /// No description provided for @emailAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This e-mail is already used before'**
+  String get emailAlreadyExists;
+
   /// No description provided for @phoneNumberOrEmailRequired.
   ///
   /// In en, this message translates to:
@@ -1252,6 +1372,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'_ Password required.'**
   String get passwordRequired;
+
+  /// No description provided for @passwordStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Password strength:'**
+  String get passwordStrength;
+
+  /// No description provided for @weak.
+  ///
+  /// In en, this message translates to:
+  /// **'weak'**
+  String get weak;
+
+  /// No description provided for @medium.
+  ///
+  /// In en, this message translates to:
+  /// **'medium'**
+  String get medium;
+
+  /// No description provided for @strong.
+  ///
+  /// In en, this message translates to:
+  /// **'strong'**
+  String get strong;
 
   /// No description provided for @alertWarning.
   ///
@@ -1295,6 +1439,12 @@ abstract class AppLocalizations {
   /// **'Email confirmation'**
   String get emailConfirmation;
 
+  /// No description provided for @emailVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verification'**
+  String get emailVerification;
+
   /// No description provided for @phoneNumberConfirmation.
   ///
   /// In en, this message translates to:
@@ -1306,6 +1456,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next'**
   String get next;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
 
   /// No description provided for @resendCode.
   ///
@@ -2555,6 +2711,18 @@ abstract class AppLocalizations {
   /// **'Confirmed'**
   String get confirmed;
 
+  /// No description provided for @notConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed'**
+  String get notConfirmed;
+
+  /// No description provided for @personalInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal information'**
+  String get personalInformation;
+
   /// No description provided for @processing.
   ///
   /// In en, this message translates to:
@@ -2746,6 +2914,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Value'**
   String get value;
+
+  /// No description provided for @invalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid data'**
+  String get invalidData;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid e-mail'**
+  String get invalidEmail;
+
+  /// No description provided for @invalidFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid first name'**
+  String get invalidFirstName;
+
+  /// No description provided for @invalidLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid last name'**
+  String get invalidLastName;
+
+  /// No description provided for @invalidUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid username'**
+  String get invalidUsername;
+
+  /// No description provided for @invalidBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid bio'**
+  String get invalidBio;
+
+  /// No description provided for @invalidResidenceLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid residence location'**
+  String get invalidResidenceLocation;
+
+  /// No description provided for @invalidPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid password'**
+  String get invalidPassword;
+
+  /// No description provided for @passwordDoesntMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Password doesn\'t match'**
+  String get passwordDoesntMatch;
 
   /// No description provided for @commercialRegistrationNumber.
   ///
@@ -3220,6 +3442,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Date of birth'**
   String get dateOfBirth;
+
+  /// No description provided for @mustBe18YearsOld.
+  ///
+  /// In en, this message translates to:
+  /// **'You must be at least 18 years old'**
+  String get mustBe18YearsOld;
 
   /// No description provided for @shippingInfo.
   ///

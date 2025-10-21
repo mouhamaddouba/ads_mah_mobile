@@ -84,14 +84,12 @@ class AuthService {
   }
 
   Future<void> updateUser({
-    required String nickName,
+    required String username,
     required Media? image,
   }) async {
     var currentAuthUserData = await _authData;
     currentAuthUserData = currentAuthUserData?.copyWith(
-      nickName: nickName,
-      image: image,
-      clearImage: image == null,
+      username: username,
     );
 
     return appStorage.writeSecure(
@@ -122,13 +120,11 @@ class AuthService {
 
   Future<String> get id async => (await user)?.id ?? '';
 
-  Future<String> get nickName async => (await user)?.nickName ?? '';
+  Future<String> get username async => (await user)?.username ?? '';
 
   Future<String> get email async => (await user)?.email ?? '';
 
   Future<String> get phoneNumber async => (await user)?.phoneNumber ?? '';
-
-  Future<List<String>> get topics async => (await user)?.topics ?? [];
 
   Future<String> get token async => appStorage.readSecure(
         key: AppStorageKeys.token,
@@ -224,27 +220,9 @@ class AuthService {
     );
   }
 
-  Future<List<String>> get roles async => (await user)?.roles ?? [];
-
-  Future<bool> get isAgent async => (await roles).contains(
-        AuthRolesEnum.agent.key,
-      );
-
-  Future<bool> get isGuest async => (await roles).contains(
-        AuthRolesEnum.guest.key,
-      );
-
-  Future<bool> get isOwner async => (await roles).contains(
-        AuthRolesEnum.owner.key,
-      );
-
-  Future<bool> get isBuyer async => (await roles).contains(
-        AuthRolesEnum.buyer.key,
-      );
-
-  // Future<bool> get canRegister async => (await roles).any(
-  //       (element) => AuthRolesEnum.canRegister.contains(
-  //         element,
-  //       ),
-  //     );
+// Future<bool> get canRegister async => (await roles).any(
+//       (element) => AuthRolesEnum.canRegister.contains(
+//         element,
+//       ),
+//     );
 }

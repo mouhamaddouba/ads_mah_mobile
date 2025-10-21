@@ -9,18 +9,9 @@ extension AuthDtoExtensions on AuthDto {
   AuthData get toDomain => AuthData(
         user: AuthUserData(
           id: user.id,
-          nickName: user.nickName,
+          username: user.username,
           email: user.email,
           phoneNumber: user.phoneNumber,
-          apiKey: user.apiKey,
-          roles: user.roles,
-          permissions: user.permissions,
-          image: user.image?.toDomain,
-          twoFactorEnabled: user.twoFactorEnabled,
-          show2faQrCode: user.show2faQrCode,
-          authenticatorKey: user.authenticatorKey!,
-          formattedKey: user.formattedKey!,
-          topics: user.topics,
         ),
         tokens: AuthTokensData(
           token: tokens.token,

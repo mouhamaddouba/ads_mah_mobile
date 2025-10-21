@@ -2,7 +2,7 @@ import 'package:ads_mah_mobile/app/features/medias/data/models/remote/media_dto.
 
 class AuthInfoUserDto {
   final String id;
-  final String nickName;
+  final String username;
   final String email;
   final String phoneNumber;
   final String countryCode;
@@ -10,7 +10,7 @@ class AuthInfoUserDto {
 
   AuthInfoUserDto({
     required this.id,
-    required this.nickName,
+    required this.username,
     required this.email,
     required this.phoneNumber,
     required this.countryCode,
@@ -22,7 +22,7 @@ class AuthInfoUserDto {
   ) =>
       AuthInfoUserDto(
         id: json['id'],
-        nickName: json['nickName'],
+        username: json['username'],
         email: json['email'],
         phoneNumber: json['phoneNumber'],
         countryCode: json['countryCode'] ?? '',

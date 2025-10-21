@@ -3,7 +3,7 @@ import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/review_i
 
 class UsersItem {
   final String id;
-  final String nickName;
+  final String username;
   final String email;
   final String? countryCode;
   final String phoneNumber;
@@ -12,7 +12,7 @@ class UsersItem {
 
   UsersItem({
     required this.id,
-    required this.nickName,
+    required this.username,
     required this.email,
     required this.countryCode,
     required this.phoneNumber,
@@ -23,7 +23,7 @@ class UsersItem {
   factory UsersItem.defaultObj() {
     return UsersItem(
       id: '',
-      nickName: '',
+      username: '',
       email: '',
       countryCode: null,
       phoneNumber: '',
@@ -34,6 +34,6 @@ class UsersItem {
 
   @override
   String toString() {
-    return '$id, $nickName, $email, $phoneNumber';
+    return '$id, $username, $email, $phoneNumber';
   }
 }

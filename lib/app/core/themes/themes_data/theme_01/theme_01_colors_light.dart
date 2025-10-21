@@ -344,4 +344,14 @@ abstract class Theme01ColorsLight {
 
     return Theme01FlavorsColorsLight.surfaceTintTarboosh;
   }
+
+  static Color get textPrimary {
+    final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
+
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.textPrimary;
+    }
+
+    return Theme01FlavorsColorsLight.textPrimary;
+  }
 }
