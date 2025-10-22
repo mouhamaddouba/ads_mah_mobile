@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../auth/domain/entities/auth_user_data.dart';
+
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({
     super.key,
@@ -23,38 +25,48 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
-      callback: () async {
-        final controller = ref.read(
+    ref
+        .read(
           profileControllerProvider.notifier,
+        )
+        .updateUser(
+          user: AuthUserData.defaultObject(),
         );
 
-        await controller.getAuthInfoProfile(
-          onFailure: (
-            String message,
-            DialogTypeEnum dialogTypeEnum,
-          ) async {
-            await context.showAlertDialog(
-              message: message,
-              dialogTypeEnum: dialogTypeEnum,
-              onOk: () {
-                context.pop();
-              },
-            );
-          },
-        );
-      },
-    );
+    // AppFunctionUtils.delay(
+    //   callback: () async {
+    //     final controller = ref.read(
+    //       profileControllerProvider.notifier,
+    //     );
+    //
+    //     await controller.getAuthInfoProfile(
+    //       onFailure: (
+    //         String message,
+    //         DialogTypeEnum dialogTypeEnum,
+    //       ) async {
+    //         await context.showAlertDialog(
+    //           message: message,
+    //           dialogTypeEnum: dialogTypeEnum,
+    //           onOk: () {
+    //             context.pop();
+    //           },
+    //         );
+    //       },
+    //     );
+    //   },
+    // );
   }
 
   @override
   Widget build(
     BuildContext context,
   ) {
-    return const AppBasePage(
-      appBar: ProfileAppBarView(),
-      content: ProfileContent(),
+    return AppBasePage(
+      appBar: const ProfileAppBarView(),
+      content: const ProfileContent(),
       withHorizontalPadding: false,
+      backgroundColor: context.backgroundForSplashAndAuthPages,
+      statusBarColor: context.backgroundForSplashAndAuthPages,
     );
   }
 }

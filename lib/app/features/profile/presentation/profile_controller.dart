@@ -14,6 +14,8 @@ import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../core/network/api_caller_provider.dart';
+import '../../../core/values/constants/app_urls.dart';
 import '../../auth/domain/entities/auth_tokens_data.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
 import '../../auth_info/domain/entities/auth_info_data.dart';
@@ -92,9 +94,9 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
     var validationMessage = '';
 
-    if (state.user?.username.isEmpty == true) {
-      validationMessage += '${localizations.nameRequired} \n';
-    }
+    // if (state.user?.username.isEmpty == true) {
+    //   validationMessage += '${localizations.nameRequired} \n';
+    // }
 
     if (validationMessage.isNotEmpty) {
       await onFailure(
@@ -111,7 +113,8 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
     final result = await updateUseCase.call(
       update_name.Params(
-        username: state.user?.username ?? '',
+        // username: state.user?.username ?? '',
+        username: '',
         twoFactorEnabled: false,
       ),
     );
@@ -132,12 +135,12 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         final authInfoTokenData = dataState.data.tokens;
 
         final updatedUserData = state.user?.copyWith(
-          id: authInfoUserData.id,
-          username: authInfoUserData.username,
-          email: authInfoUserData.email,
-          phoneNumber: authInfoUserData.phoneNumber,
-          // countryCode: authInfoUserData.countryCode,
-        );
+            // id: authInfoUserData.id,
+            // username: authInfoUserData.username,
+            // email: authInfoUserData.email,
+            // phoneNumber: authInfoUserData.phoneNumber,
+            // countryCode: authInfoUserData.countryCode,
+            );
 
         if (updatedUserData != null) {
           final authService = ref.read(
@@ -165,6 +168,89 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         );
       },
     );
+  }
+
+  Future<bool> getUser({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    bool gotUser = false;
+
+    state = state.copyWith(
+      isLoading: false,
+    );
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+
+    await apiCaller.get(
+      url: AppUrls.user,
+      token: '',
+      onSuccess: (
+        dynamic data,
+      ) async {
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        gotUser = true;
+      },
+      onError: (
+        String? key,
+        String message,
+      ) async {
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        // NEEDS TO BE FIXED LATER
+        if (message is Map<String, dynamic>) {
+          print("it is a map");
+          print(message);
+          print(message.toString());
+        }
+
+        if (message is int) {
+          print("it is a int");
+          print(message);
+          print(message.toString());
+        }
+
+        if (message is String) {
+          print("it is a string");
+          print(message);
+          print(message.toString());
+        }
+
+        // if (key != null) {
+        //   key.runtimeType.log();
+        // }
+
+        // if (key == 'emailExists' || message.contains('emailExists')) {
+        //   // Email exists 422
+        //   state = state.copyWith(
+        //     isEmailExists: true,
+        //     isSendingPincode: false,
+        //   );
+        // } else {
+        //   // Other failure
+        //   state = state.copyWith(
+        //     isEmailExists: false,
+        //     isSendingPincode: false,
+        //   );
+        // }
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+
+    return gotUser;
   }
 
   Future<void> getAuthInfoProfile({
@@ -218,12 +304,12 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         final authInfoUserData = dataState.data;
 
         final updatedLocalUserData = localUserData?.copyWith(
-          id: authInfoUserData.user.id,
-          username: authInfoUserData.user.username,
-          email: authInfoUserData.user.email,
-          phoneNumber: authInfoUserData.user.phoneNumber,
-          // countryCode: authInfoUserData.countryCode,
-        );
+            // id: authInfoUserData.user.id,
+            // username: authInfoUserData.user.username,
+            // email: authInfoUserData.user.email,
+            // phoneNumber: authInfoUserData.user.phoneNumber,
+            // countryCode: authInfoUserData.countryCode,
+            );
 
         if (updatedLocalUserData != null) {
           service.saveAuthUserData(

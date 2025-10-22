@@ -52,11 +52,16 @@ class AuthInfoRepositoryImpl implements AuthInfoRepository {
           DataState.done(
             data: AuthInfoProfileData(
               user: AuthInfoUserData(
-                id: localUserData.id,
-                username: localUserData.username,
-                email: localUserData.email,
-                phoneNumber: localUserData.phoneNumber,
-                countryCode: 'localUserData.countryCode',
+                // id: localUserData.id,
+                id: '',
+                // username: localUserData.username,
+                username: '',
+                // email: localUserData.email,
+                email: '',
+                // phoneNumber: localUserData.phoneNumber,
+                phoneNumber: '',
+                // countryCode: 'localUserData.countryCode',
+                countryCode: '',
               ),
               device: AuthInfoDeviceData.defaultObj(),
             ),

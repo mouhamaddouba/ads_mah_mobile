@@ -111,7 +111,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get setANewPassword => 'ضبط كلمة المرور';
 
   @override
-  String get newPassword => 'كلمة المرور';
+  String get newPassword => 'كلمة المرور الجديدة';
 
   @override
   String get confirmPassword => 'تأكيد كلمة المرور';
@@ -124,6 +124,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bio => 'السيرة الذاتية';
+
+  @override
+  String get personalTitle => 'اللقب';
 
   @override
   String get mister => 'السيد';
@@ -648,7 +651,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get passwordRequired => '- كلمة المرور مطلوبة.';
 
   @override
-  String get passwordStrength => 'مستوى صعوبة كلمة المرور:';
+  String get passwordStrength => 'مستوى صعوبة كلمة المرور';
 
   @override
   String get weak => 'ضعيفة';
@@ -1074,6 +1077,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get success => 'نجاح';
 
   @override
+  String get continueWord => 'متابعة';
+
+  @override
+  String get yourPasswordHasBeenResetSuccessfully => 'تم إعادة تعيين كلمة المررو خاصتك بنجاح';
+
+  @override
   String get badRequest => 'طلب غير صالح';
 
   @override
@@ -1440,10 +1449,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidResidenceLocation => 'عنوان السكن غير صالح';
 
   @override
+  String get invalidPasswordMustBe8CharactersAtLeast => 'كلمة المرور غير صالحة، يجب أن تحتوي الكلمة على 8 محارف على الأقل';
+
+  @override
   String get invalidPassword => 'كلمة المرور غير صالحة';
 
   @override
   String get passwordDoesntMatch => 'كلمة المرور غير متطابقة';
+
+  @override
+  String get invalidPhoneNumberOrEmail => 'رقم الهاتف أو البريد الإلكتروني غير صالح';
 
   @override
   String get commercialRegistrationNumber => 'رقم السجل التجاري';

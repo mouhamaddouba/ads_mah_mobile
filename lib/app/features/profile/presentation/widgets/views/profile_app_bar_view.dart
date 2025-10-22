@@ -19,7 +19,7 @@ class ProfileAppBarView extends StatelessWidget {
     return Row(
       children: [
         // Back
-        const AppBackWidget(),
+        // const AppBackWidget(),
 
         // Space
         const Gap(
@@ -38,7 +38,7 @@ class ProfileAppBarView extends StatelessWidget {
           ),
         ),
 
-        const ProfileEditView(),
+        // const ProfileEditView(),
       ],
     );
   }

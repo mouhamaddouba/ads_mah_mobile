@@ -83,14 +83,14 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
   }) {
     state = state.copyWith(
       // phoneNumber: phoneNumber,
-      purpose: AuthPurposeEnum.values.byName(
+      purpose: AuthOneTimePasswordPurposeEnum.values.byName(
         purpose,
       ),
       email: email,
       // password: password,
     );
 
-    if (state.purpose == AuthPurposeEnum.signup) {
+    if (state.purpose == AuthOneTimePasswordPurposeEnum.register) {
       sendCode(
         byEmail: true,
         onFailure: (

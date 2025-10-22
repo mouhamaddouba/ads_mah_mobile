@@ -31,8 +31,8 @@ extension LoginRoutingContext on BuildContext {
     );
   }
 
-  void toForgotPassword() {
-    pushNamed(
+  void loginToForgotPassword() {
+    goNamed(
       AppRouterEnum.forgotPassword.name,
     );
   }

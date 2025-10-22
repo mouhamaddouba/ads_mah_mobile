@@ -24,12 +24,9 @@ class RegisterStepsContainerView extends StatelessWidget {
   ) {
     return Column(
       children: [
+        // Step
         Consumer(
-          builder: (
-            BuildContext context,
-            WidgetRef ref,
-            Widget? child,
-          ) {
+          builder: (context, ref, child) {
             final step = ref.watch(
               registerControllerProvider.select(
                 (value) => value.step,
@@ -58,7 +55,7 @@ class RegisterStepsContainerView extends StatelessWidget {
           AppDimensions.marginOrPadding30,
         ),
 
-        // Login
+        // Login (only in first step)
         Consumer(
           builder: (context, ref, child) {
             final step = ref.watch(

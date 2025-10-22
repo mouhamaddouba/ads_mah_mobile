@@ -1,4 +1,7 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/profile/presentation/widgets/profile_section_card_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -24,34 +27,71 @@ class ProfileContent extends ConsumerWidget {
     );
 
     return Scaffold(
-      body: Column(
+      backgroundColor: context.backgroundForSplashAndAuthPages,
+      body: ListView(
+        padding: EdgeInsetsDirectional.all(
+          AppDimensions.marginOrPadding24,
+        ),
         children: [
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(
-                start: AppDimensions.marginOrPadding16,
-                end: AppDimensions.marginOrPadding16,
-              ),
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    // General info
-                    if (user != null) ProfileGeneralInfoView(),
-
-                    // Space
-                    if (user != null)
-                      Gap(
-                        AppDimensions.marginOrPadding16,
-                      ),
-                  ],
-                ),
-              ),
-            ),
+          const Gap(
+            AppDimensions.marginOrPadding24,
           ),
 
-          // Submit
-          const ProfileSubmitView(),
+          ProfileSectionCardWidget(
+            icon: Icons.shield_outlined,
+            title: 'الإعلانات المبوبة',
+            subTitle: 'إدارة إعلاناتي المبوبة المنشورة',
+          ),
+
+          // Space
+          const Gap(
+            AppDimensions.marginOrPadding24,
+          ),
+
+          ProfileSectionCardWidget(
+            icon: Icons.shield_outlined,
+            title: 'الإعلانات المبوبة',
+            subTitle: 'إدارة إعلاناتي المبوبة المنشورة',
+          ),
+
+          // Space
+          const Gap(
+            AppDimensions.marginOrPadding24,
+          ),
+
+          ProfileSectionCardWidget(
+            icon: Icons.shield_outlined,
+            title: 'الإعلانات المبوبة',
+            subTitle: 'إدارة إعلاناتي المبوبة المنشورة',
+          ),
+
+          // Space
+          const Gap(
+            AppDimensions.marginOrPadding24,
+          ),
+
+          ProfileSectionCardWidget(
+            icon: Icons.shield_outlined,
+            title: 'الإعلانات المبوبة',
+            subTitle: 'إدارة إعلاناتي المبوبة المنشورة',
+          ),
         ],
+
+        // SingleChildScrollView:
+        // child: Column(
+        //   children: [
+        // General info
+        // if (user != null) ProfileGeneralInfoView(),
+
+        // Space
+        // if (user != null)
+        //   Gap(
+        //     AppDimensions.marginOrPadding16,
+        //   ),
+        // Space
+
+        // ],
+        // ),
       ),
     );
   }

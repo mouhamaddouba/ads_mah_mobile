@@ -11,6 +11,15 @@ final class AppValidationUtils {
         email,
       );
 
+  /// Allows optional +, digits, spaces, dashes, parentheses
+  static bool isPhoneNumberValid({
+    required String phone,
+  }) =>
+      phone.isNotEmpty &&
+      RegExp(r'^\+?[\d\s\-\(\)]{7,15}$').hasMatch(
+        phone,
+      );
+
   static bool isUsernameValid({
     required String username,
   }) =>

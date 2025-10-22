@@ -1,12 +1,15 @@
-enum AuthPurposeEnum {
-  signup(
+enum AuthOneTimePasswordPurposeEnum {
+  register(
     key: 'signup',
+  ),
+  resetPassword(
+    key: 'resetPwd',
   ),
   ;
 
   final String key;
 
-  const AuthPurposeEnum({
+  const AuthOneTimePasswordPurposeEnum({
     required this.key,
   });
 }

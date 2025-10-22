@@ -35,6 +35,22 @@ class LoginFieldsView extends HookConsumerWidget {
       ),
     );
 
+    final isPasswordValid = ref.watch(
+      loginControllerProvider.select(
+        (value) => value.isPasswordValid,
+      ),
+    );
+
+    final isPasswordEmpty = password.isEmpty;
+
+    final isPhoneNumberOrEmailValid = ref.watch(
+      loginControllerProvider.select(
+        (value) => value.isPhoneNumberOrEmailValid,
+      ),
+    );
+
+    final isPhoneNumberOrEmailEmpty = phoneNumberOrEmail.isEmpty;
+
     final phoneNumberOrEmailTextEditingController = useLoginPhoneNumberOrEmail(
       initialText: phoneNumberOrEmail,
       ref: ref,
@@ -45,6 +61,7 @@ class LoginFieldsView extends HookConsumerWidget {
       ref: ref,
     );
 
+    // Is this redundant synchronization?
     useEffect(
       () {
         if (phoneNumberOrEmailTextEditingController.text != phoneNumberOrEmail) {
@@ -77,6 +94,7 @@ class LoginFieldsView extends HookConsumerWidget {
             textAlign: TextAlign.start,
             textController: phoneNumberOrEmailTextEditingController,
             text: phoneNumberOrEmail,
+            // textDirection: TextDirection.ltr,
             prefixIconData: MdiIcons.account,
             hintText: ' ',
             autofillHints: const [
@@ -86,6 +104,12 @@ class LoginFieldsView extends HookConsumerWidget {
             keyboardType: TextInputType.emailAddress,
           ),
           isRequired: true,
+          description: isPhoneNumberOrEmailEmpty
+              ? null
+              : !isPhoneNumberOrEmailValid
+                  ? context.localization.invalidEmail
+                  : null,
+          descriptionColor: context.theme.colorScheme.error,
         ),
 
         // Space
@@ -135,6 +159,12 @@ class LoginFieldsView extends HookConsumerWidget {
             },
           ),
           isRequired: true,
+          description: isPasswordEmpty
+              ? null
+              : !isPasswordValid
+                  ? context.localization.invalidPassword
+                  : null,
+          descriptionColor: context.theme.colorScheme.error,
         ),
       ],
     );

@@ -23,30 +23,24 @@ class ForgotPasswordSubmitView extends ConsumerWidget {
       ),
     );
 
+    final isPhoneNumberOrEmailValid = ref.watch(
+      forgotPasswordControllerProvider.select(
+        (value) => value.isPhoneNumberOrEmailValid,
+      ),
+    );
+
     return isLoading
         ? const AppProgressWidget()
         : AppButtonWidget(
             text: context.localization.send,
-            isGradient: true,
+            isGradient: false,
+            disabled: !isPhoneNumberOrEmailValid,
             onPressed: () {
-              ref
-                  .read(
+              final controller = ref.read(
                 forgotPasswordControllerProvider.notifier,
-              )
-                  .forgotPassword(
-                onFailure: (
-                  String message,
-                  DialogTypeEnum dialogTypeEnum,
-                ) async {
-                  await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: dialogTypeEnum,
-                    onOk: () {
-                      context.pop();
-                    },
-                  );
-                },
               );
+
+              controller.forgotPassword();
             },
           );
   }

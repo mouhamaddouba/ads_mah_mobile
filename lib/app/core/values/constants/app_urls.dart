@@ -649,6 +649,8 @@ abstract class AppUrls {
 
   ///region Users
 
+  static String get user => 'user';
+
   static String get usersUpdateFcmToken => 'mob/users/updateFcmToken';
 
   static String usersGetAllItems({

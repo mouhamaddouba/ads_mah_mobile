@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/providers/login_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
@@ -23,15 +24,33 @@ class LoginSubmitView extends ConsumerWidget {
       ),
     );
 
+    final isPhoneNumberOrEmailValid = ref.watch(
+      loginControllerProvider.select(
+        (value) => value.isPhoneNumberOrEmailValid,
+      ),
+    );
+
+    final isPasswordValid = ref.watch(
+      loginControllerProvider.select(
+        (value) => value.isPasswordValid,
+      ),
+    );
+
+    final isInputValid = isPhoneNumberOrEmailValid && isPasswordValid;
+
     return isLoading
-        ? const AppProgressWidget()
+        ? const AppProgressWidget(
+            size: AppDimensions.circleSize44,
+          )
         : AppButtonWidget(
             text: context.localization.login,
-            isGradient: true,
+            isGradient: false,
+            disabled: !isInputValid,
             onPressed: () {
               final controller = ref.read(
                 loginControllerProvider.notifier,
               );
+
               controller.login(
                 onFailure: (
                   String message,

@@ -24,7 +24,7 @@ class RegisterTitleView extends StatelessWidget {
           AppTextWidget(
             context.localization.createAccount,
             textColor: context.theme.colorScheme.primary,
-            fontSize: AppDimensions.fontSize24,
+            fontSize: AppDimensions.fontSize20,
             fontWeight: FontWeight.w600,
           ),
 

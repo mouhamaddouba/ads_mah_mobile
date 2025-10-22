@@ -27,9 +27,9 @@ class LoginRegisterView extends StatelessWidget {
       children: [
         // Don't have an account
         AppTextWidget(
-          context.localization.newToAppAndJoinUs,
+          context.localization.haveAnAccount,
           textAlign: TextAlign.center,
-          textColor: context.textColorForSplashAndAuthPages,
+          textColor: context.theme.textTheme.labelSmall!.color,
           fontWeight: FontWeight.w500,
         ),
 

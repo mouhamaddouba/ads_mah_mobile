@@ -26,21 +26,7 @@ class ForgotPasswordContainerView extends ConsumerWidget {
         AppDimensions.marginOrPadding16,
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Title
-          AppTextWidget(
-            context.localization.forgotPassword,
-            textColor: context.theme.colorScheme.primary,
-            fontSize: AppDimensions.fontSize20,
-            fontWeight: FontWeight.w500,
-          ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding16,
-          ),
-
           // Phone number or email
           const ForgotPasswordPhoneNumberOrEmailFieldView(),
 
@@ -50,9 +36,7 @@ class ForgotPasswordContainerView extends ConsumerWidget {
           ),
 
           // Submit view
-          const Center(
-            child: ForgotPasswordSubmitView(),
-          ),
+          const ForgotPasswordSubmitView(),
         ],
       ),
     );

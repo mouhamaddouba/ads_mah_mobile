@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/phone_number_info.dart';
 
+import '../../../core/values/enums/auth_personal_title_enum.dart';
 import '../../../core/values/enums/auth_register_step_enum.dart';
 
 @immutable
@@ -18,13 +19,13 @@ class RegisterUiState {
   final bool isCodeResendTimerActive;
   final int remainingCodeResendTimerSeconds;
   final bool isRegistering;
-
   final bool isEmailValid;
   final bool isEmailExists;
   final bool isUsernameValid;
   final bool isFirstNameValid;
   final bool isLastNameValid;
-  final bool isDateOfBirthPicked;
+
+  // final bool isDateOfBirthPicked;
   final bool isDateOfBirthValid;
   final bool isBioValid;
   final bool isResidenceLocationValid;
@@ -33,8 +34,8 @@ class RegisterUiState {
 
   // final Timer codeResendTimer;
 
-  final bool genderIsMale;
-  final DateTime dateOfBirth;
+  final AuthPersonalTitleEnum personalTitle;
+  final DateTime? dateOfBirth;
   final String username;
   final String firstName;
   final String lastName;
@@ -64,14 +65,14 @@ class RegisterUiState {
     required this.isUsernameValid,
     required this.isFirstNameValid,
     required this.isLastNameValid,
-    required this.isDateOfBirthPicked,
+    // required this.isDateOfBirthPicked,
     required this.isDateOfBirthValid,
     required this.isBioValid,
     required this.isResidenceLocationValid,
     required this.isPasswordValid,
     required this.isPasswordRepeatedCorrectly,
     // required this.codeResendTimer,
-    required this.genderIsMale,
+    required this.personalTitle,
     required this.dateOfBirth,
     required this.username,
     required this.firstName,
@@ -104,7 +105,7 @@ class RegisterUiState {
           isUsernameValid: false,
           isFirstNameValid: false,
           isLastNameValid: false,
-          isDateOfBirthPicked: false,
+          // isDateOfBirthPicked: false,
           isDateOfBirthValid: false,
           isBioValid: false,
           isResidenceLocationValid: false,
@@ -114,12 +115,8 @@ class RegisterUiState {
           //   Duration.zero,
           //   (timer) {},
           // ),
-          genderIsMale: true,
-          dateOfBirth: DateTime(
-            DateTime.now().year - 18,
-            DateTime.now().month,
-            DateTime.now().day,
-          ),
+          personalTitle: AuthPersonalTitleEnum.values.first,
+          dateOfBirth: null,
           username: '',
           firstName: '',
           lastName: '',
@@ -142,7 +139,7 @@ class RegisterUiState {
     bool? isSendingPincode,
     bool? isConfirmingEmail,
     bool? isEmailConfirmed,
-    bool? isCodeResendTimerGoing,
+    bool? isCodeResendTimerActive,
     int? remainingCodeResendTimerSeconds,
     bool? isRegistering,
     bool? isEmailValid,
@@ -150,14 +147,14 @@ class RegisterUiState {
     bool? isUsernameValid,
     bool? isFirstNameValid,
     bool? isLastNameValid,
-    bool? isDateOfBirthPicked,
+    // bool? isDateOfBirthPicked,
     bool? isDateOfBirthValid,
     bool? isBioValid,
     bool? isResidenceLocationValid,
     bool? isPasswordValid,
     bool? isPasswordRepeatedCorrectly,
     // Timer? codeResendTimer,
-    bool? genderIsMale,
+    AuthPersonalTitleEnum? personalTitle,
     DateTime? dateOfBirth,
     String? username,
     String? firstName,
@@ -180,7 +177,7 @@ class RegisterUiState {
         isSendingPincode: isSendingPincode ?? this.isSendingPincode,
         isConfirmingEmail: isConfirmingEmail ?? this.isConfirmingEmail,
         isEmailConfirmed: isEmailConfirmed ?? this.isEmailConfirmed,
-        isCodeResendTimerActive: isCodeResendTimerGoing ?? this.isCodeResendTimerActive,
+        isCodeResendTimerActive: isCodeResendTimerActive ?? this.isCodeResendTimerActive,
         remainingCodeResendTimerSeconds: remainingCodeResendTimerSeconds ?? this.remainingCodeResendTimerSeconds,
         isRegistering: isRegistering ?? this.isRegistering,
         isEmailValid: isEmailValid ?? this.isEmailValid,
@@ -188,14 +185,14 @@ class RegisterUiState {
         isUsernameValid: isUsernameValid ?? this.isUsernameValid,
         isFirstNameValid: isFirstNameValid ?? this.isFirstNameValid,
         isLastNameValid: isLastNameValid ?? this.isLastNameValid,
-        isDateOfBirthPicked: isDateOfBirthPicked ?? this.isDateOfBirthPicked,
+        // isDateOfBirthPicked: isDateOfBirthPicked ?? this.isDateOfBirthPicked,
         isDateOfBirthValid: isDateOfBirthValid ?? this.isDateOfBirthValid,
         isBioValid: isBioValid ?? this.isBioValid,
         isResidenceLocationValid: isResidenceLocationValid ?? this.isResidenceLocationValid,
         isPasswordValid: isPasswordValid ?? this.isPasswordValid,
         isPasswordRepeatedCorrectly: isPasswordRepeatedCorrectly ?? this.isPasswordRepeatedCorrectly,
         // codeResendTimer: codeResendTimer ?? this.codeResendTimer,
-        genderIsMale: genderIsMale ?? this.genderIsMale,
+        personalTitle: personalTitle ?? this.personalTitle,
         dateOfBirth: dateOfBirth ?? this.dateOfBirth,
         username: username ?? this.username,
         firstName: firstName ?? this.firstName,

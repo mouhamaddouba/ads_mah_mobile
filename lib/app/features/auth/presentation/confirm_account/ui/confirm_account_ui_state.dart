@@ -4,7 +4,7 @@ import '../../../core/values/enums/auth_purpose_enum.dart';
 
 @immutable
 class ConfirmAccountUiState {
-  final AuthPurposeEnum purpose;
+  final AuthOneTimePasswordPurposeEnum purpose;
 
   final bool isConfirmingEmail;
   final bool isConfirmingPhoneNumber;
@@ -48,7 +48,7 @@ class ConfirmAccountUiState {
 
   ConfirmAccountUiState.defaultObj()
       : this(
-          purpose: AuthPurposeEnum.signup,
+          purpose: AuthOneTimePasswordPurposeEnum.values.first,
           isConfirmingEmail: false,
           isConfirmingPhoneNumber: false,
           isResendingEmailCode: false,
@@ -67,7 +67,7 @@ class ConfirmAccountUiState {
         );
 
   ConfirmAccountUiState copyWith({
-    AuthPurposeEnum? purpose,
+    AuthOneTimePasswordPurposeEnum? purpose,
     bool? isConfirmingEmail,
     bool? isConfirmingPhoneNumber,
     bool? isResendingEmailCode,

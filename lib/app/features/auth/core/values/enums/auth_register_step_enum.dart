@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 enum AuthRegisterStepEnum {
   step01(
     key: 'step01',

@@ -79,8 +79,8 @@ class _ProfilePhoneNumberHookState extends HookState<TextEditingController, _Pro
         )
         .updateUser(
           user: user?.copyWith(
-            phoneNumber: _profilePhoneNumberTextEditingController.text,
-          ),
+              // phoneNumber: _profilePhoneNumberTextEditingController.text,
+              ),
         );
   }
 }

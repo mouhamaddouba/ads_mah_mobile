@@ -302,7 +302,7 @@ abstract class AppLocalizations {
   /// No description provided for @newPassword.
   ///
   /// In en, this message translates to:
-  /// **'Password'**
+  /// **'New password'**
   String get newPassword;
 
   /// No description provided for @confirmPassword.
@@ -328,6 +328,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bio'**
   String get bio;
+
+  /// No description provided for @personalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal title'**
+  String get personalTitle;
 
   /// No description provided for @mister.
   ///
@@ -1376,7 +1382,7 @@ abstract class AppLocalizations {
   /// No description provided for @passwordStrength.
   ///
   /// In en, this message translates to:
-  /// **'Password strength:'**
+  /// **'Password strength'**
   String get passwordStrength;
 
   /// No description provided for @weak.
@@ -2225,6 +2231,18 @@ abstract class AppLocalizations {
   /// **'Success'**
   String get success;
 
+  /// No description provided for @continueWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueWord;
+
+  /// No description provided for @yourPasswordHasBeenResetSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password has been reset successfully'**
+  String get yourPasswordHasBeenResetSuccessfully;
+
   /// No description provided for @badRequest.
   ///
   /// In en, this message translates to:
@@ -2957,6 +2975,12 @@ abstract class AppLocalizations {
   /// **'Invalid residence location'**
   String get invalidResidenceLocation;
 
+  /// No description provided for @invalidPasswordMustBe8CharactersAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid password, it must contain 8 characters at least'**
+  String get invalidPasswordMustBe8CharactersAtLeast;
+
   /// No description provided for @invalidPassword.
   ///
   /// In en, this message translates to:
@@ -2968,6 +2992,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password doesn\'t match'**
   String get passwordDoesntMatch;
+
+  /// No description provided for @invalidPhoneNumberOrEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid phone number or e-mail'**
+  String get invalidPhoneNumberOrEmail;
 
   /// No description provided for @commercialRegistrationNumber.
   ///

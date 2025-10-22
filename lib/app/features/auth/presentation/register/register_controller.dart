@@ -76,7 +76,6 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
   ///region Events
   void step01Next() async {
     final sent = await sendCode(
-      // seconds: AppConstants.resendCodeExpirationSeconds,
       seconds: AppConstants.resendCodeExpirationSeconds,
       onFailure: (
         message,
@@ -207,7 +206,7 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
       data: FormData.fromMap(
         {
           'email': email,
-          'purpose': AuthPurposeEnum.signup.key,
+          'purpose': AuthOneTimePasswordPurposeEnum.register.key,
         },
       ),
       onSuccess: (
@@ -376,7 +375,7 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
     required int seconds,
   }) {
     state.copyWith(
-      isCodeResendTimerGoing: true,
+      isCodeResendTimerActive: true,
       remainingCodeResendTimerSeconds: seconds,
     );
 
@@ -391,7 +390,7 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
 
         if (remainingSeconds >= 0) {
           state = state.copyWith(
-            isCodeResendTimerGoing: remainingSeconds > 0,
+            isCodeResendTimerActive: remainingSeconds > 0,
             remainingCodeResendTimerSeconds: remainingSeconds,
           );
         } else {
@@ -410,9 +409,9 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
   }) async {
     bool registered = false;
 
-    final localizations = ref.read(
-      appLocalizationsProvider,
-    );
+    // final localizations = ref.read(
+    //   appLocalizationsProvider,
+    // );
 
     // var validationMessage = '';
     //
@@ -453,9 +452,7 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
     //   deviceId: deviceId,
     // );
 
-    final personalTitle = AuthPersonalTitleEnum.values[state.genderIsMale ? 0 : 1].key;
-
-    final formattedDateOfBirth = state.dateOfBirth.toUtc().toString().toDate(
+    final formattedDateOfBirth = state.dateOfBirth!.toUtc().toString().toDate(
           formatType: DateTimeTypeEnum.dateFormat06,
         );
 
@@ -475,7 +472,7 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
           'email': state.email,
           'password': state.password,
           'pinCode': state.pincode,
-          'personalTitle': personalTitle,
+          'personalTitle': state.personalTitle.key,
           'firstName': state.firstName,
           'lastName': state.lastName,
           'dateOfBirth': formattedDateOfBirth,
@@ -620,15 +617,15 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
     );
   }
 
-  void updateGenderIsMale({
-    required bool genderIsMale,
+  void updatePersonalTitle({
+    required AuthPersonalTitleEnum personalTitle,
   }) {
-    if (genderIsMale == state.genderIsMale) {
+    if (personalTitle == state.personalTitle) {
       return;
     }
 
     state = state.copyWith(
-      genderIsMale: genderIsMale,
+      personalTitle: personalTitle,
     );
   }
 
@@ -686,7 +683,7 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
 
     state = state.copyWith(
       dateOfBirth: dateOfBirth,
-      isDateOfBirthPicked: true,
+      // isDateOfBirthPicked: true,
       isDateOfBirthValid: AppValidationUtils.isDateOfBirthValid(
         dateOfBirth: dateOfBirth,
       ),

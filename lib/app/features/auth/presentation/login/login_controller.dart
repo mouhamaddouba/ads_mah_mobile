@@ -2,6 +2,7 @@ import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import 'package:ads_mah_mobile/app/core/network/api_caller.dart';
 import 'package:ads_mah_mobile/app/core/network/api_caller_provider.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_network_utils.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_tokens_data.dart';
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
@@ -101,43 +102,43 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    final version = await AppPackageUtils.version;
-
-    final byEmail = state.phoneNumberOrEmail.contains(
-      '@',
-    );
-
-    final localizations = ref.read(
-      appLocalizationsProvider,
-    );
-
-    var validationMessage = '';
-
-    if (state.phoneNumberOrEmail.isEmpty) {
-      validationMessage += '${localizations.phoneNumberOrEmailRequired} \n';
-    }
-
-    if (state.password.isEmpty) {
-      validationMessage += '${localizations.passwordRequired} \n';
-    }
-
-    if (validationMessage.isNotEmpty) {
-      await onFailure(
-        validationMessage.trim(),
-        DialogTypeEnum.warning,
-      );
-
-      return;
-    }
-
-    final email = byEmail ? state.phoneNumberOrEmail : '';
-    final phoneNumber = !byEmail ? '${state.phoneNumberOrEmail.countryCode}${state.phoneNumberOrEmail}' : '';
-
-    final authDeviceIdService = ref.read(
-      authDeviceIdServiceProvider,
-    );
-
-    final deviceId = await authDeviceIdService.read();
+    // final version = await AppPackageUtils.version;
+    //
+    // final byEmail = state.phoneNumberOrEmail.contains(
+    //   '@',
+    // );
+    //
+    // final localizations = ref.read(
+    //   appLocalizationsProvider,
+    // );
+    //
+    // var validationMessage = '';
+    //
+    // if (state.phoneNumberOrEmail.isEmpty) {
+    //   validationMessage += '${localizations.phoneNumberOrEmailRequired} \n';
+    // }
+    //
+    // if (state.password.isEmpty) {
+    //   validationMessage += '${localizations.passwordRequired} \n';
+    // }
+    //
+    // if (validationMessage.isNotEmpty) {
+    //   await onFailure(
+    //     validationMessage.trim(),
+    //     DialogTypeEnum.warning,
+    //   );
+    //
+    //   return;
+    // }
+    //
+    // final email = byEmail ? state.phoneNumberOrEmail : '';
+    // final phoneNumber = !byEmail ? '${state.phoneNumberOrEmail.countryCode}${state.phoneNumberOrEmail}' : '';
+    //
+    // final authDeviceIdService = ref.read(
+    //   authDeviceIdServiceProvider,
+    // );
+    //
+    // final deviceId = await authDeviceIdService.read();
 
     state = state.copyWith(
       isLoading: true,
@@ -147,67 +148,70 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
     final apiCaller = ref.read(
       apiCallerProvider,
     );
-    String result = '';
 
     await apiCaller.postFormData(
       url: AppUrls.login,
       token: '',
       data: FormData.fromMap(
         {
-          'email': email,
+          'email': state.phoneNumberOrEmail,
           'password': state.password,
-          'device_name': deviceId,
+          'pinCode': '',
         },
       ),
       onSuccess: (
         dynamic data,
       ) async {
-        result = data as String;
-        result.log();
+        // result = data as String;
+        // result.log();
+        //
+        // final authService = ref.read(
+        //   authServiceProvider,
+        // );
+        //
+        // await authService.afterLoggedIn(
+        //   authData: AuthData(
+        //     user: AuthUserData.defaultObject().copyWith(
+        //       email: email,
+        //     ),
+        //     tokens: AuthTokensData.defaultObject().copyWith(
+        //       token: result,
+        //     ),
+        //   ),
+        // );
+        //
+        // final authNextStepService = ref.read(
+        //   authNextStepServiceProvider,
+        // );
+        //
+        // await authNextStepService.process(
+        //   onSuccess: () async {
+        //     ref.toDashboard();
+        //   },
+        //   onFailure: (
+        //     Failure failure,
+        //   ) async {
+        //     state = state.copyWith(
+        //       isLoading: false,
+        //     );
+        //
+        //     onFailure(
+        //       failure.message,
+        //       DialogTypeEnum.error,
+        //     );
+        //   },
+        // );
 
-        final authService = ref.read(
-          authServiceProvider,
-        );
+        ref.toDashboard();
 
-        await authService.afterLoggedIn(
-          authData: AuthData(
-            user: AuthUserData.defaultObject().copyWith(
-              email: email,
-            ),
-            tokens: AuthTokensData.defaultObject().copyWith(
-              token: result,
-            ),
-          ),
-        );
-
-        final authNextStepService = ref.read(
-          authNextStepServiceProvider,
-        );
-        await authNextStepService.process(
-          onSuccess: () async {
-            ref.toDashboard();
-          },
-          onFailure: (
-            Failure failure,
-          ) async {
-            state = state.copyWith(
-              isLoading: false,
-            );
-
-            onFailure(
-              failure.message,
-              DialogTypeEnum.error,
-            );
-          },
-        );
         return;
       },
       onError: (
         String? key,
         String message,
       ) async {
-        result = 'Login failed for some reason key: $key, message: $message';
-        result.log();
+        // result = 'Login failed for some reason key: $key, message: $message';
+        // result.log();
 
         state = state.copyWith(
           isLoading: false,
@@ -385,8 +389,17 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
       return;
     }
 
+    final isPhoneNumberOrEmailValid =
+        // AppValidationUtils.isPhoneNumberValid(
+        //   phone: phoneNumberOrEmail,
+        // ) ||
+        AppValidationUtils.isEmailValid(
+      email: phoneNumberOrEmail,
+    );
+
     state = state.copyWith(
       phoneNumberOrEmail: phoneNumberOrEmail,
+      isPhoneNumberOrEmailValid: isPhoneNumberOrEmailValid,
     );
   }
 
@@ -399,6 +412,9 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
 
     state = state.copyWith(
       password: password,
+      isPasswordValid: AppValidationUtils.isPasswordValid(
+        password: password,
+      ),
     );
   }
 

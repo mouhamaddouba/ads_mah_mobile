@@ -16,10 +16,10 @@ class ForgotPasswordAppBarView extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         // Back
-        AppBackWidget(
-          backgroundColor: context.backgroundForSplashAndAuthPages,
-          color: context.theme.colorScheme.primary,
-        ),
+        // AppBackWidget(
+        //   backgroundColor: context.backgroundForSplashAndAuthPages,
+        //   color: context.theme.colorScheme.primary,
+        // ),
 
         // KnowledgeBase
         KnowledgeBaseWidget(),

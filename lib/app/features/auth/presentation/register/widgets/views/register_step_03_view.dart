@@ -3,12 +3,14 @@ import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/enums/date_time_type_enum.dart';
+import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_personal_title_enum.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/register/hooks/register_last_name_hook.dart';
 import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/phone_number_info.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_choose_date_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_date_time_pick_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_gender_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_drop_down_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_gender_picker_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -93,10 +95,11 @@ class RegisterStep03View extends HookConsumerWidget {
         .isEmpty;
 
     final isDateOfBirthPicked = ref.watch(
-      registerControllerProvider.select(
-        (value) => value.isDateOfBirthPicked,
-      ),
-    );
+          registerControllerProvider.select(
+            (value) => value.dateOfBirth,
+          ),
+        ) !=
+        null;
 
     final isDateOfBirthValid = ref.watch(
       registerControllerProvider.select(
@@ -114,20 +117,41 @@ class RegisterStep03View extends HookConsumerWidget {
 
     return Column(
       children: [
-        // Gender
+        // Personal title
         AppLabelValueWidget(
-          label: context.localization.gender,
-          valueWidget: AppGenderWidget(
-            onChanged: (value) {
+          label: context.localization.personalTitle,
+          valueWidget: AppGenderPickerWidget<AuthPersonalTitleEnum>(
+            genderEnumerations: AuthPersonalTitleEnum.values,
+            genderEnumerationsLocalizations: [
+              context.localization.mister,
+              context.localization.misses,
+            ],
+            onChanged: (
+              value,
+            ) {
               final controller = ref.read(
                 registerControllerProvider.notifier,
               );
 
-              controller.updateGenderIsMale(
-                genderIsMale: value == GenderEnum.male,
+              controller.updatePersonalTitle(
+                personalTitle: value,
               );
             },
           ),
+          // valueWidget: AppDropDownWidget<AuthPersonalTitleEnum>(
+          //   builder: (
+          //     context,
+          //     index,
+          //   ) {
+          //     return AppTextWidget(
+          //       'testing',
+          //     );
+          //   },
+          //   items: AuthPersonalTitleEnum.values,
+          //   selectedItem: AppTextWidget(
+          //     'test',
+          //   ),
+          // ),
           isRequired: true,
         ),
 

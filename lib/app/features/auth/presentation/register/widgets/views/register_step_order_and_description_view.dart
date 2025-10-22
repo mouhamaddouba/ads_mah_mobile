@@ -6,8 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/register_controller_provider.dart';
-import 'register_step_01_view.dart';
-import 'register_step_02_view.dart';
 
 class RegisterStepDescriptionView extends ConsumerWidget {
   const RegisterStepDescriptionView({

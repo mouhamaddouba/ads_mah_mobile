@@ -15,6 +15,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import '../../providers/register_controller_provider.dart';
 import 'register_role_view.dart';
 
+/// UNUSED CLASS
 class RegisterStep02FieldsView extends HookConsumerWidget {
   const RegisterStep02FieldsView({
     super.key,

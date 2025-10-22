@@ -22,6 +22,12 @@ extension ForgotPasswordRoutingContext on BuildContext {
       AppRouterEnum.contactUs.name,
     );
   }
+
+  void forgotPasswordToLogin() {
+    goNamed(
+      AppRouterEnum.login.name,
+    );
+  }
 }
 
 extension ForgotPasswordRoutingRef on Ref {
@@ -46,6 +52,12 @@ extension ForgotPasswordRoutingRef on Ref {
         AppRouterKeys.phoneNumber: phoneNumber,
         AppRouterKeys.email: email,
       },
+    );
+  }
+
+  void forgotPasswordToLogin() {
+    router.goNamed(
+      AppRouterEnum.login.name,
     );
   }
 }

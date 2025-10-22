@@ -146,7 +146,7 @@ class RegisterStep05View extends HookConsumerWidget {
           description: isPasswordEmpty
               ? null
               : !isPasswordValid
-                  ? context.localization.invalidPassword
+                  ? context.localization.invalidPasswordMustBe8CharactersAtLeast
                   : null,
           descriptionColor: context.theme.colorScheme.error,
         ),
@@ -206,12 +206,13 @@ class RegisterStep05View extends HookConsumerWidget {
           descriptionColor: context.theme.colorScheme.error,
         ),
 
-        const Gap(
-          AppDimensions.marginOrPadding24,
-        ),
+        if (isPasswordRepeatedCorrectly && isPasswordValid)
+          const Gap(
+            AppDimensions.marginOrPadding24,
+          ),
 
         // Password strength
-        if (isPasswordRepeatedCorrectly)
+        if (isPasswordRepeatedCorrectly && isPasswordValid)
           AppTextWidget(
             '${context.localization.passwordStrength} ',
             textAlign: TextAlign.center,
@@ -237,8 +238,7 @@ class RegisterStep05View extends HookConsumerWidget {
         // Loading circle
         if (isLoading)
           Center(
-            child: AppProgressWidget(
-              color: context.theme.colorScheme.primary,
+            child: const AppProgressWidget(
               size: AppDimensions.circleSize44,
             ),
           ),

@@ -111,7 +111,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setANewPassword => 'Set a new password';
 
   @override
-  String get newPassword => 'Password';
+  String get newPassword => 'New password';
 
   @override
   String get confirmPassword => 'Confirm password';
@@ -124,6 +124,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bio => 'Bio';
+
+  @override
+  String get personalTitle => 'Personal title';
 
   @override
   String get mister => 'Mister';
@@ -648,7 +651,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordRequired => '_ Password required.';
 
   @override
-  String get passwordStrength => 'Password strength:';
+  String get passwordStrength => 'Password strength';
 
   @override
   String get weak => 'weak';
@@ -1074,6 +1077,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get success => 'Success';
 
   @override
+  String get continueWord => 'Continue';
+
+  @override
+  String get yourPasswordHasBeenResetSuccessfully => 'Your password has been reset successfully';
+
+  @override
   String get badRequest => 'Bad request';
 
   @override
@@ -1440,10 +1449,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidResidenceLocation => 'Invalid residence location';
 
   @override
+  String get invalidPasswordMustBe8CharactersAtLeast => 'Invalid password, it must contain 8 characters at least';
+
+  @override
   String get invalidPassword => 'Invalid password';
 
   @override
   String get passwordDoesntMatch => 'Password doesn\'t match';
+
+  @override
+  String get invalidPhoneNumberOrEmail => 'Invalid phone number or e-mail';
 
   @override
   String get commercialRegistrationNumber => 'Commercial registration number';

@@ -79,8 +79,8 @@ class _ProfileUsernameHookState extends HookState<TextEditingController, _Profil
         )
         .updateUser(
           user: user?.copyWith(
-            username: _profileusernameTextEditingController.text,
-          ),
+              // username: _profileusernameTextEditingController.text,
+              ),
         );
   }
 }

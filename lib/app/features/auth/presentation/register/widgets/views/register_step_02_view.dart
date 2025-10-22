@@ -74,7 +74,7 @@ class RegisterStep02View extends HookConsumerWidget {
       ),
     );
 
-    final isPincodeTried = pincode.length == AuthLengths.registerPincodeLength;
+    final isPincodeTried = pincode.length == AuthLengths.pincodeLength;
     final isLoading = isSendingPincode || isConfirmingEmail;
     final pincodeDoesNotMatch = isPincodeTried && !isLoading && !isEmailConfirmed;
     final canInputInPincode = isEmailConfirmed || !isCodeResendTimerGoing;
@@ -105,7 +105,7 @@ class RegisterStep02View extends HookConsumerWidget {
           child: Pinput(
             controller: pincodeTextEditingController,
             enabled: !canInputInPincode,
-            length: AuthLengths.registerPincodeLength,
+            length: AuthLengths.pincodeLength,
             defaultPinTheme: PinTheme(
               width: AppDimensions.width50,
               height: AppDimensions.height60,
@@ -214,11 +214,12 @@ class RegisterStep02View extends HookConsumerWidget {
             size: AppDimensions.circleSize44,
           ),
 
+        // Step navigation
         if (!isLoading)
           Row(
             spacing: AppDimensions.marginOrPadding10,
             children: [
-              // Step navigation - back
+              // Back
               if (!isCodeResendTimerGoing)
                 Expanded(
                   flex: 1,

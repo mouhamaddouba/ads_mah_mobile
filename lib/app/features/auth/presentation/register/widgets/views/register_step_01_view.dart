@@ -69,7 +69,7 @@ class RegisterStep01View extends HookConsumerWidget {
           valueWidget: AppTextFieldWidget(
             // textColor: isEmailValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
             isEnabled: !isSendingPincode,
-            textDirection: TextDirection.ltr,
+            // textDirection: TextDirection.ltr,
             textController: emailTextEditingController,
             hintText: ' ',
             prefixIconData: MdiIcons.email,
@@ -107,8 +107,7 @@ class RegisterStep01View extends HookConsumerWidget {
         // Loading circle
         if (isLoading)
           Center(
-            child: AppProgressWidget(
-              color: context.theme.colorScheme.primary,
+            child: const AppProgressWidget(
               size: AppDimensions.circleSize44,
             ),
           ),

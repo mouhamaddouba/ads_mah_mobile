@@ -89,8 +89,8 @@ class AuthService {
   }) async {
     var currentAuthUserData = await _authData;
     currentAuthUserData = currentAuthUserData?.copyWith(
-      username: username,
-    );
+        // username: username,
+        );
 
     return appStorage.writeSecure(
       key: AppStorageKeys.authUserData,
@@ -118,13 +118,17 @@ class AuthService {
     return authUserData;
   }
 
-  Future<String> get id async => (await user)?.id ?? '';
+  // Future<String> get id async => (await user)?.id ?? '';
+  Future<String> get id async => '';
 
-  Future<String> get username async => (await user)?.username ?? '';
+  // Future<String> get username async => (await user)?.username ?? '';
+  Future<String> get username async => '';
 
-  Future<String> get email async => (await user)?.email ?? '';
+  // Future<String> get email async => (await user)?.email ?? '';
+  Future<String> get email async => '';
 
-  Future<String> get phoneNumber async => (await user)?.phoneNumber ?? '';
+  // Future<String> get phoneNumber async => (await user)?.phoneNumber ?? '';
+  Future<String> get phoneNumber async => '';
 
   Future<String> get token async => appStorage.readSecure(
         key: AppStorageKeys.token,
