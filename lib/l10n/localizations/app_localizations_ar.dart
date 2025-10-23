@@ -171,6 +171,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settings => 'الإعدادات';
 
   @override
+  String get completeAndEditYourSettingsAndPreferences => 'إتمام وتعديل المعلومات الشخصية وضبط التفضيلات';
+
+  @override
+  String get classifiedAds => 'الإعلانات المبوبة';
+
+  @override
+  String get manageYourClassifiedAds => 'إدارة إعلاناتك المبوبة المنشورة';
+
+  @override
+  String get connectionAndSecurity => 'الاتصال والحماية';
+
+  @override
+  String get protectYourAccountAndReviewSecurityLevel => 'حماية الحساب ومراجعة حالته الأمنية';
+
+  @override
   String get share => 'مشاركة';
 
   @override
@@ -577,6 +592,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get delete => 'حذف';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
 
   @override
   String get comments => 'التعليقات';
@@ -1786,6 +1804,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountType => 'نوع الحساب';
+
+  @override
+  String get accountInformation => 'معلومات الحساب';
+
+  @override
+  String get onlineStatusVisibility => 'ظهور حالة متصل الآن للآخرين';
+
+  @override
+  String get onlineStatusVisibilityTip => 'يسمح هذا الخيار للمستخدمين الآخرين بمعرفة إذا ما كنت متصلا الآن وفقا لآخر ظهور لك على التطبيق، تظهر هذه المعلومة ضمن إعلاناتك المبوبة والمحادثات واستمارة التواصل وملفك الشخصي';
 
   @override
   String get title => 'العنوان';

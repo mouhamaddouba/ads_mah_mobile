@@ -43,6 +43,7 @@ class ProfileSectionCardWidget extends StatelessWidget {
         shadowBottom: true,
         shadowStart: true,
         shadowEnd: true,
+        width: double.infinity,
         color: context.theme.cardColor,
         borderRadius: AppDimensions.radius08,
         padding: const EdgeInsetsDirectional.all(
@@ -55,6 +56,8 @@ class ProfileSectionCardWidget extends StatelessWidget {
             if (hasImage)
               AppImageWidget(
                 path: imagePath,
+                width: 100,
+                height: 100,
                 // color: context.theme.colorScheme.primary,
               ),
 
@@ -62,10 +65,11 @@ class ProfileSectionCardWidget extends StatelessWidget {
             if (hasIcon)
               AppIconWidget(
                 iconData: icon,
-                size: AppDimensions.iconSize80,
+                size: AppDimensions.iconSize64,
                 color: context.theme.colorScheme.primary,
               ),
 
+            // Space
             if (hasTitle)
               Gap(
                 AppDimensions.marginOrPadding10,
@@ -77,9 +81,10 @@ class ProfileSectionCardWidget extends StatelessWidget {
                 title!,
                 // textColor: context.theme.colorScheme.primary,
                 fontWeight: FontWeight.w600,
-                fontSize: AppDimensions.fontSize26,
+                fontSize: AppDimensions.fontSize24,
               ),
 
+            // Space
             if (hasSubTitle)
               Gap(
                 AppDimensions.marginOrPadding10,
@@ -91,7 +96,7 @@ class ProfileSectionCardWidget extends StatelessWidget {
                 subTitle!,
                 // textColor: context.theme.colorScheme.primary,
                 fontWeight: FontWeight.w400,
-                fontSize: AppDimensions.fontSize20,
+                fontSize: AppDimensions.fontSize18,
               ),
           ],
         ),

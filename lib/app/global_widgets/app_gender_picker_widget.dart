@@ -1,10 +1,10 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_personal_title_enum.dart';
 import 'package:flutter/material.dart';
 import 'app_text_widget.dart';
 
 class AppGenderPickerWidget<GenderEnum extends Enum> extends StatefulWidget {
+  final GenderEnum? initialGender;
   final bool isEditingMode;
   final List<GenderEnum> genderEnumerations;
   final List<String> genderEnumerationsLocalizations;
@@ -12,6 +12,7 @@ class AppGenderPickerWidget<GenderEnum extends Enum> extends StatefulWidget {
 
   const AppGenderPickerWidget({
     super.key,
+    this.initialGender,
     this.isEditingMode = true,
     required this.genderEnumerations,
     required this.genderEnumerationsLocalizations,
@@ -26,12 +27,12 @@ class AppGenderPickerWidget<GenderEnum extends Enum> extends StatefulWidget {
 }
 
 class _AppGenderPickerWidgetState<GenderEnum extends Enum> extends State<AppGenderPickerWidget<GenderEnum>> {
-  GenderEnum? selectedPersonalTitle;
+  GenderEnum? selectedGender;
 
   @override
   void initState() {
     super.initState();
-    selectedPersonalTitle = widget.genderEnumerations.first;
+    selectedGender = widget.initialGender ?? widget.genderEnumerations.first;
   }
 
   @override
@@ -39,7 +40,7 @@ class _AppGenderPickerWidgetState<GenderEnum extends Enum> extends State<AppGend
     BuildContext context,
   ) {
     return DropdownButtonFormField<GenderEnum>(
-      value: selectedPersonalTitle,
+      value: selectedGender,
       isExpanded: true,
       decoration: InputDecoration(
         filled: true,
@@ -88,7 +89,7 @@ class _AppGenderPickerWidgetState<GenderEnum extends Enum> extends State<AppGend
               GenderEnum? value,
             ) {
               setState(
-                () => selectedPersonalTitle = value,
+                () => selectedGender = value,
               );
               widget.onChanged?.call(
                 value!,

@@ -7,6 +7,7 @@ import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/phone_nu
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_pincode_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -100,47 +101,18 @@ class RegisterStep02View extends HookConsumerWidget {
         // Pincode
         // AppLabelValueWidget(
         //   valueWidget:
-        Directionality(
+        AppPincodeWidget(
+          controller: pincodeTextEditingController,
           textDirection: TextDirection.ltr,
-          child: Pinput(
-            controller: pincodeTextEditingController,
-            enabled: !canInputInPincode,
-            length: AuthLengths.pincodeLength,
-            defaultPinTheme: PinTheme(
-              width: AppDimensions.width50,
-              height: AppDimensions.height60,
-              textStyle: TextStyle(
-                fontSize: AppDimensions.fontSize20,
-                color: context.theme.textTheme.bodySmall!.color,
-              ),
-              decoration: BoxDecoration(
-                color: context.theme.colorScheme.surfaceContainer,
-                // border: Border.all(
-                //   color: context.theme.colorScheme.onSurface,
-                // ),
-                borderRadius: BorderRadiusDirectional.circular(
-                  AppDimensions.radius08,
-                ),
-              ),
-            ),
-            closeKeyboardWhenCompleted: true,
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            onCompleted: (value) {
-              final controller = ref.read(
-                registerControllerProvider.notifier,
-              );
+          enabled: !canInputInPincode,
+          length: AuthLengths.pincodeLength,
+          onCompleted: (value) {
+            final controller = ref.read(
+              registerControllerProvider.notifier,
+            );
 
-              controller.step02Next();
-            },
-            onSubmitted: (value) {
-              final controller = ref.read(
-                registerControllerProvider.notifier,
-              );
-
-              // controller.nextStep();
-            },
-          ),
+            controller.step02Next();
+          },
         ),
         // isRequired: true,
         // label: context.localization.pincode,

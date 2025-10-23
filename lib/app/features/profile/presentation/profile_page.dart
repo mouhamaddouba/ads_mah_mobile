@@ -30,7 +30,9 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           profileControllerProvider.notifier,
         )
         .updateUser(
-          user: AuthUserData.defaultObject(),
+          user: AuthUserData.defaultObject().copyWith(
+            username: 'muhammadAzezy',
+          ),
         );
 
     // AppFunctionUtils.delay(

@@ -232,9 +232,9 @@ flutter:
     # tarboosh
     - assets/flavors/tarboosh/images/
     - assets/flavors/tarboosh/images/logo/
+    - assets/flavors/tarboosh/images/svgs/
     # - assets/flavors/tarboosh/icons/
     # - assets/flavors/tarboosh/jsons/
-    # - assets/flavors/tarboosh/svgs/
 
 
     # Splash

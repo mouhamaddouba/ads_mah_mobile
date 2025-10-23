@@ -33,6 +33,7 @@ import '../features/dashboard/presentation/dashboard_page.dart';
 import '../features/generic/image_editor/image_editor_page.dart';
 import '../features/knowledge_bases/presentation/knowledge_bases/knowledge_bases_page.dart';
 import '../features/notifications/presentation/notification_upsert/notification_upsert_page.dart';
+import '../features/settings/presentation/settings_page.dart';
 import '../global_pages/app_image_preview_page.dart';
 import '../global_pages/app_video_preview_page.dart';
 
@@ -211,16 +212,16 @@ abstract class AppRouterRoutes {
     ),
 
     // Settings
-    // GoRoute(
-    //   path: AppRouterEnum.settings.path,
-    //   name: AppRouterEnum.settings.name,
-    //   builder: (
-    //     BuildContext context,
-    //     GoRouterState state,
-    //   ) {
-    //     return const SettingsPage();
-    //   },
-    // ),
+    GoRoute(
+      path: AppRouterEnum.settings.path,
+      name: AppRouterEnum.settings.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const SettingsPage();
+      },
+    ),
 
     // Products
     GoRoute(

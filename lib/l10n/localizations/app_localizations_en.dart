@@ -171,6 +171,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
+  String get completeAndEditYourSettingsAndPreferences => 'Complete and edit your settings and preferences';
+
+  @override
+  String get classifiedAds => 'Classified Ads';
+
+  @override
+  String get manageYourClassifiedAds => 'Manage your classified ads';
+
+  @override
+  String get connectionAndSecurity => 'Connection and Security';
+
+  @override
+  String get protectYourAccountAndReviewSecurityLevel => 'Protect your account and review security level';
+
+  @override
   String get share => 'Share';
 
   @override
@@ -577,6 +592,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get deleteAccount => 'Delete account';
 
   @override
   String get comments => 'Comments';
@@ -1786,6 +1804,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountType => 'Account type';
+
+  @override
+  String get accountInformation => 'Account information';
+
+  @override
+  String get onlineStatusVisibility => 'Online status visibility';
+
+  @override
+  String get onlineStatusVisibilityTip => 'This setting allows other users to view if you\'re currently online depending on your last presence in the app, this information will be shown on your classified ads, chats, contact forms and your profile';
 
   @override
   String get title => 'Title';

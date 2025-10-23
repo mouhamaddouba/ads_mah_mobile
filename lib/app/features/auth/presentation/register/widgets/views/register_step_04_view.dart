@@ -47,41 +47,36 @@ class RegisterStep04View extends HookConsumerWidget {
     return Column(
       children: [
         // Residence location
-        Column(
-          children: [
-            // Field
-            AppLabelValueWidget(
-              label: context.localization.locationOfResidence,
-              valueWidget: AppTextFieldWidget(
-                textColor: isResidenceLocationValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
-                keyboardType: TextInputType.name,
-                textAlign: TextAlign.start,
-                textController: residenceLocationTextEditingController,
-                prefixIconData: Icons.location_on_rounded,
-                hintText: ' ',
-              ),
-              description: isResidenceLocationEmpty
-                  ? null
-                  : !isResidenceLocationValid
-                      ? context.localization.invalidResidenceLocation
-                      : null,
-              descriptionColor: context.theme.colorScheme.error,
-            ),
+        AppLabelValueWidget(
+          label: context.localization.locationOfResidence,
+          valueWidget: AppTextFieldWidget(
+            // textColor: isResidenceLocationValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
+            keyboardType: TextInputType.name,
+            textAlign: TextAlign.start,
+            textController: residenceLocationTextEditingController,
+            prefixIconData: Icons.location_on_rounded,
+            hintText: ' ',
+          ),
+          description: isResidenceLocationEmpty
+              ? null
+              : !isResidenceLocationValid
+                  ? context.localization.invalidResidenceLocation
+                  : null,
+          descriptionColor: context.theme.colorScheme.error,
+        ),
 
-            // Space
-            const Gap(
-              AppDimensions.marginOrPadding24,
-            ),
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
+        ),
 
-            // Tip
-            AppTextWidget(
-              context.localization.locationOfResidenceHelpsShowingRelativeAds,
-              fontSize: AppDimensions.fontSize14,
-              textColor: AppColors.yellow01,
-              textAlign: TextAlign.center,
-              fontWeight: FontWeight.w800,
-            ),
-          ],
+        // Tip
+        AppTextWidget(
+          context.localization.locationOfResidenceHelpsShowingRelativeAds,
+          fontSize: AppDimensions.fontSize14,
+          textColor: AppColors.yellow01,
+          textAlign: TextAlign.center,
+          fontWeight: FontWeight.w800,
         ),
 
         // Space

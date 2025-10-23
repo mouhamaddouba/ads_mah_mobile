@@ -67,20 +67,20 @@ class _ProfileUsernameHookState extends HookState<TextEditingController, _Profil
   }
 
   void listener() {
+    final controller = hook.ref.read(
+      profileControllerProvider.notifier,
+    );
+
     final user = hook.ref
         .read(
           profileControllerProvider,
         )
         .user;
 
-    hook.ref
-        .read(
-          profileControllerProvider.notifier,
-        )
-        .updateUser(
-          user: user?.copyWith(
-              // username: _profileusernameTextEditingController.text,
-              ),
-        );
+    controller.updateUser(
+      user: user?.copyWith(
+          // username: _profileusernameTextEditingController.text,
+          ),
+    );
   }
 }

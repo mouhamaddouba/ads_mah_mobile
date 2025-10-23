@@ -31,12 +31,12 @@ class ProfileGeneralInfoNameFieldView extends HookConsumerWidget {
     final usernameTextEditingController = useProfileUsername(
       ref: ref,
       // initialText: user?.username ?? '',
-      initialText: '',
+      initialText: 'testing',
     );
 
     return AppTextFieldWidget(
       // text: user?.username ?? '',
-      text: '',
+      text: 'testing',
       textController: usernameTextEditingController,
       prefixIconData: MdiIcons.accountOutline,
       textAlign: TextAlign.start,

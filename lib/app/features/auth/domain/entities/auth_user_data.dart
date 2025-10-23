@@ -8,6 +8,7 @@ class AuthUserData {
   final AuthPersonalTitleEnum personalTitle;
   final String firstName;
   final String lastName;
+  final String username;
   final DateTime dateOfBirth;
   final DateTime createdAt;
   final DateTime? deletedAt;
@@ -29,6 +30,7 @@ class AuthUserData {
     required this.personalTitle,
     required this.firstName,
     required this.lastName,
+    required this.username,
     required this.dateOfBirth,
     required this.createdAt,
     required this.deletedAt,
@@ -52,6 +54,7 @@ class AuthUserData {
           personalTitle: AuthPersonalTitleEnum.values.first,
           firstName: '',
           lastName: '',
+          username: '',
           dateOfBirth: DateTime.now(),
           createdAt: DateTime.now(),
           deletedAt: null,
@@ -77,6 +80,7 @@ class AuthUserData {
         personalTitle: json['personalTitle'],
         firstName: json['firstName'],
         lastName: json['lastName'],
+        username: json['username'],
         dateOfBirth: json['dateOfBirth'],
         createdAt: json['createdAt'],
         deletedAt: json['deletedAt'],
@@ -99,6 +103,7 @@ class AuthUserData {
         'personalTitle': personalTitle,
         'firstName': firstName,
         'lastName': lastName,
+        'username': username,
         'dateOfBirth': dateOfBirth,
         'createdAt': createdAt,
         'deletedAt': deletedAt,
@@ -121,6 +126,7 @@ class AuthUserData {
     AuthPersonalTitleEnum? personalTitle,
     String? firstName,
     String? lastName,
+    String? username,
     DateTime? dateOfBirth,
     DateTime? createdAt,
     DateTime? deletedAt,
@@ -142,6 +148,7 @@ class AuthUserData {
         personalTitle: personalTitle ?? this.personalTitle,
         firstName: firstName ?? this.firstName,
         lastName: lastName ?? this.lastName,
+        username: username ?? this.username,
         dateOfBirth: dateOfBirth ?? this.dateOfBirth,
         createdAt: createdAt ?? this.createdAt,
         deletedAt: deletedAt ?? this.deletedAt,

@@ -73,23 +73,24 @@ class AppDefaultDialogWidget extends StatelessWidget {
           ),
 
         // Ok
-        AppButtonWidget(
-          text: textConfirmTemp,
-          onPressed: onOk ??
-              () {
-                context.pop();
-              },
-          isGradient: false,
-          textColor: _getPrimaryColor(
-            context: context,
+        if (onOk != null) // Added this possibly missing condition
+          AppButtonWidget(
+            text: textConfirmTemp,
+            onPressed: onOk ??
+                () {
+                  context.pop();
+                },
+            isGradient: false,
+            textColor: _getPrimaryColor(
+              context: context,
+            ),
+            color: AppColors.transparent,
+            //_getPrimaryColor().applyOpacity(),
+            padding: EdgeInsetsDirectional.only(
+              start: AppDimensions.marginOrPadding08 * paddingConfirmFactor,
+              end: AppDimensions.marginOrPadding08 * paddingConfirmFactor,
+            ),
           ),
-          color: AppColors.transparent,
-          //_getPrimaryColor().applyOpacity(),
-          padding: EdgeInsetsDirectional.only(
-            start: AppDimensions.marginOrPadding08 * paddingConfirmFactor,
-            end: AppDimensions.marginOrPadding08 * paddingConfirmFactor,
-          ),
-        ),
       ];
     }
 
@@ -119,23 +120,26 @@ class AppDefaultDialogWidget extends StatelessWidget {
               children: [
                 // Icon & Title
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     // Icon
-                    (icon != null)
-                        ? icon!
-                        : AppIconWidget(
-                            iconData: _getIconData(),
-                            color: _getPrimaryColor(
-                              context: context,
+                    if (dialogTypeEnum != DialogTypeEnum.neutral)
+                      (icon != null)
+                          ? icon!
+                          : AppIconWidget(
+                              iconData: _getIconData(),
+                              color: _getPrimaryColor(
+                                context: context,
+                              ),
+                              withBackground: true,
+                              size: AppDimensions.iconSize18,
+                              backgroundSize: AppDimensions.iconSize30,
+                              backgroundColor: _getPrimaryColor(
+                                context: context,
+                              )!
+                                  .applyOpacity(),
                             ),
-                            withBackground: true,
-                            size: AppDimensions.iconSize18,
-                            backgroundSize: AppDimensions.iconSize30,
-                            backgroundColor: _getPrimaryColor(
-                              context: context,
-                            ).applyOpacity(),
-                          ),
 
                     // Space
                     const Gap(
@@ -143,18 +147,19 @@ class AppDefaultDialogWidget extends StatelessWidget {
                     ),
 
                     // Title
-                    if (title != null)
-                      Expanded(
-                        child: AppTextWidget(
-                          title ?? AppStrings.noticeLabel,
-                          textAlign: TextAlign.start,
-                          fontSize: AppDimensions.fontSize16,
-                          fontWeight: FontWeight.w600,
-                          textColor: _getPrimaryColor(
-                            context: context,
+                    if (dialogTypeEnum != DialogTypeEnum.neutral)
+                      if (title != null)
+                        Expanded(
+                          child: AppTextWidget(
+                            title ?? AppStrings.noticeLabel,
+                            textAlign: TextAlign.start,
+                            fontSize: AppDimensions.fontSize16,
+                            fontWeight: FontWeight.w600,
+                            textColor: _getPrimaryColor(
+                              context: context,
+                            ),
                           ),
                         ),
-                      ),
 
                     // Space
                     if (onClose != null)
@@ -168,7 +173,10 @@ class AppDefaultDialogWidget extends StatelessWidget {
                         iconData: Icons.clear,
                         color: AppColors.red01,
                         size: AppDimensions.iconSize24,
-                        onTap: onClose,
+                        onTap: () {
+                          onClose!.call();
+                          context.pop();
+                        },
                       ),
                   ],
                 ),
@@ -214,7 +222,7 @@ class AppDefaultDialogWidget extends StatelessWidget {
     );
   }
 
-  IconData _getIconData() {
+  IconData? _getIconData() {
     if (dialogTypeEnum == DialogTypeEnum.error) {
       return Icons.error_outline_rounded;
     }
@@ -238,7 +246,7 @@ class AppDefaultDialogWidget extends StatelessWidget {
     return Icons.check;
   }
 
-  Color _getPrimaryColor({
+  Color? _getPrimaryColor({
     required BuildContext context,
   }) {
     if (dialogTypeEnum == DialogTypeEnum.error) {
@@ -266,6 +274,7 @@ class AppDefaultDialogWidget extends StatelessWidget {
 }
 
 enum DialogTypeEnum {
+  neutral,
   primary,
   success,
   warning,

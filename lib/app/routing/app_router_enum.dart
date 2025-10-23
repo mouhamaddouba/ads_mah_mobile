@@ -53,12 +53,6 @@ enum AppRouterEnum {
     name: 'contactUs',
   ),
 
-  // Settings
-  settings(
-    path: '/settings',
-    name: 'settings',
-  ),
-
   // Category details
   categoryDetails(
     path: '/category',
@@ -159,6 +153,10 @@ enum AppRouterEnum {
   profile(
     path: '/profile',
     name: 'profile',
+  ),
+  settings(
+    path: '/profile/settings',
+    name: 'settings',
   ),
 
   // Home

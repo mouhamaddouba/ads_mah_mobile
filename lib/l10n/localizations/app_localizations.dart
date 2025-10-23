@@ -419,6 +419,36 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings;
 
+  /// No description provided for @completeAndEditYourSettingsAndPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete and edit your settings and preferences'**
+  String get completeAndEditYourSettingsAndPreferences;
+
+  /// No description provided for @classifiedAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Classified Ads'**
+  String get classifiedAds;
+
+  /// No description provided for @manageYourClassifiedAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your classified ads'**
+  String get manageYourClassifiedAds;
+
+  /// No description provided for @connectionAndSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection and Security'**
+  String get connectionAndSecurity;
+
+  /// No description provided for @protectYourAccountAndReviewSecurityLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect your account and review security level'**
+  String get protectYourAccountAndReviewSecurityLevel;
+
   /// No description provided for @share.
   ///
   /// In en, this message translates to:
@@ -1234,6 +1264,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
 
   /// No description provided for @comments.
   ///
@@ -3652,6 +3688,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account type'**
   String get accountType;
+
+  /// No description provided for @accountInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Account information'**
+  String get accountInformation;
+
+  /// No description provided for @onlineStatusVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Online status visibility'**
+  String get onlineStatusVisibility;
+
+  /// No description provided for @onlineStatusVisibilityTip.
+  ///
+  /// In en, this message translates to:
+  /// **'This setting allows other users to view if you\'re currently online depending on your last presence in the app, this information will be shown on your classified ads, chats, contact forms and your profile'**
+  String get onlineStatusVisibilityTip;
 
   /// No description provided for @title.
   ///
