@@ -4,13 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../auth/domain/entities/auth_user_data.dart';
+import '../../core/values/enums/settings_email_edit_step_enum.dart';
 
 @immutable
 class SettingsUiState {
   final bool isLoading;
   final AuthUserData? user;
+  final SettingsEmailEditStepEnum emailEditStep;
+  final String pincode;
   final bool isSubmitButtonEnabled;
   final bool isEditingMode;
+  final bool isSavingUser;
 
   final int sentFromUploadingImage;
   final int totalFromUploadingImage;
@@ -21,8 +25,11 @@ class SettingsUiState {
   const SettingsUiState({
     required this.isLoading,
     required this.user,
+    required this.emailEditStep,
+    required this.pincode,
     required this.isSubmitButtonEnabled,
     required this.isEditingMode,
+    required this.isSavingUser,
     required this.sentFromUploadingImage,
     required this.totalFromUploadingImage,
     required this.isUploading,
@@ -43,8 +50,11 @@ class SettingsUiState {
             bio: 'initialBio',
             residenceLocation: 'initialResidenceLocation',
           ),
+          emailEditStep: SettingsEmailEditStepEnum.values.first,
+          pincode: '',
           isSubmitButtonEnabled: false,
           isEditingMode: false,
+          isSavingUser: false,
           sentFromUploadingImage: 0,
           totalFromUploadingImage: 0,
           isUploading: false,
@@ -54,8 +64,11 @@ class SettingsUiState {
   SettingsUiState copyWith({
     bool? isLoading,
     AuthUserData? user,
+    SettingsEmailEditStepEnum? emailEditStep,
+    String? pincode,
     bool? isSubmitButtonEnabled,
     bool? isEditingMode,
+    bool? isSavingUser,
     int? sentFromUploadingImage,
     int? totalFromUploadingImage,
     bool? isUploading,
@@ -64,8 +77,11 @@ class SettingsUiState {
       SettingsUiState(
         isLoading: isLoading ?? this.isLoading,
         user: user ?? this.user,
+        emailEditStep: emailEditStep ?? this.emailEditStep,
+        pincode: pincode ?? this.pincode,
         isSubmitButtonEnabled: isSubmitButtonEnabled ?? this.isSubmitButtonEnabled,
         isEditingMode: isEditingMode ?? this.isEditingMode,
+        isSavingUser: isSavingUser ?? this.isSavingUser,
         sentFromUploadingImage: sentFromUploadingImage ?? this.sentFromUploadingImage,
         totalFromUploadingImage: totalFromUploadingImage ?? this.totalFromUploadingImage,
         isUploading: isUploading ?? this.isUploading,

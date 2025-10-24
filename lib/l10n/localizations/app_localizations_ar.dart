@@ -15,7 +15,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pleaseEnterYourEmail => 'الرجاء إدخال عنوان البريد الإلكتروني';
 
   @override
-  String get weSentASixDigitCodeToYourEmail => 'لقد قمنا بإرسال رمز تحقق مؤلف من 6 خانات إلى بريدك الإلكتروني، في حال عدم عثورك على الرسالة ضمن صندوق الوارد، تأكد من تفقد صندوق الرسائل الغير مرغوب بها وذلك لأنه في بعض الأحيان يتم تصنيف الرسائل بشكل غير دقيق من قبل مزودي خدمة البريد الإلكتروني متل Gmail.';
+  String get weSentASixDigitCodeToYourEmail => 'لقد قمنا بإرسال رمز تحقق مؤلف من 6 خانات إلى بريدك الإلكتروني';
+
+  @override
+  String get pleaseCheckSpam => 'في حال عدم عثورك على الرسالة ضمن صندوق الوارد، تأكد من تفقد صندوق الرسائل الغير مرغوب بها وذلك لأنه في بعض الأحيان يتم تصنيف الرسائل بشكل غير دقيق من قبل مزودي خدمة البريد الإلكتروني متل Gmail';
 
   @override
   String get pincode => 'رمز التحقق';
@@ -94,6 +97,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get email => 'البريد الإلكتروني';
+
+  @override
+  String get newEmail => 'البريد الإلكتروني الجديد';
 
   @override
   String get register => 'تسجيل';

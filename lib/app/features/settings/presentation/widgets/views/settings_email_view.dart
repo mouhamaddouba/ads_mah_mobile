@@ -20,10 +20,13 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../../auth/core/values/enums/auth_purpose_enum.dart';
+import '../../../../auth/presentation/verification/widgets/views/verification_view.dart';
 import '../../hooks/settings_email_hook.dart';
 import '../../providers/settings_controller_provider.dart';
+import 'settings_email_edit_steps_container.dart';
 
-class SettingsEmailView extends HookConsumerWidget {
+class SettingsEmailView extends ConsumerWidget {
   const SettingsEmailView({
     super.key,
   });
@@ -49,11 +52,13 @@ class SettingsEmailView extends HookConsumerWidget {
         children: [
           Row(
             children: [
-              AppIconWidget(
+              // Verified icon
+              const AppIconWidget(
                 iconData: Icons.verified_user_outlined,
               ),
 
-              Gap(
+              // Space
+              const Gap(
                 AppDimensions.marginOrPadding10,
               ),
 
@@ -61,7 +66,7 @@ class SettingsEmailView extends HookConsumerWidget {
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: AppTextWidget(
-                  user?.email ?? 'mouhammad2010@hotmail.com',
+                  user?.email ?? '',
                   textAlign: TextAlign.start,
                 ),
               ),
@@ -73,80 +78,17 @@ class SettingsEmailView extends HookConsumerWidget {
             AppDimensions.marginOrPadding24,
           ),
 
-          // Edit
+          // Edit steps container
           AppButtonWidget(
             text: context.localization.edit,
             // disabled: !inputIsValid,
             isGradient: false,
             onPressed: () {
-              final controller = ref.read(
-                settingsControllerProvider.notifier,
-              );
-
               context.showAlertDialog(
                 dialogTypeEnum: DialogTypeEnum.neutral,
                 onClose: () {},
-                content: AppContainerWidget(
-                  color: context.theme.scaffoldBackgroundColor,
-                  borderRadius: AppDimensions.radius08,
-                  padding: const EdgeInsetsDirectional.all(
-                    AppDimensions.marginOrPadding16,
-                  ),
-                  child: Column(
-                    children: [
-                      // We sent you a 6-digits verification code
-                      AppImageWidget(
-                        path: ref
-                            .read(
-                              appAssetsProvider,
-                            )
-                            .pincode,
-                        width: 100,
-                        height: 100,
-                      ),
-
-                      // Space
-                      const Gap(
-                        AppDimensions.marginOrPadding24,
-                      ),
-
-                      // We sent you a 6-digit code
-                      AppTextWidget(
-                        textAlign: TextAlign.center,
-                        context.localization.weSentASixDigitCodeToYourEmail,
-                        fontSize: AppDimensions.fontSize14,
-                        fontWeight: FontWeight.w800,
-                        textColor: AppColors.yellow01,
-                      ),
-
-                      // Space
-                      const Gap(
-                        AppDimensions.marginOrPadding24,
-                      ),
-
-                      // Pincode
-                      AppPincodeWidget(
-                        controller: TextEditingController(),
-                        textDirection: TextDirection.ltr,
-                        // enabled: !canInputInPincode,
-                        // length: AuthLengths.pincodeLength,
-                        // onCompleted: (value) {
-                        //   final controller = ref.read(
-                        //     registerControllerProvider.notifier,
-                        //   );
-                        //
-                        //   controller.step02Next();
-                        // },
-                      ),
-
-                      // CONTINUE HERE
-                      // ADD THE REST OF PINCODE CONFIGURATION LIKE RESEND AND LOADING FROM REGISTER STEP02
-                    ],
-                  ),
-                ),
+                content: SettingsEmailEditStepsContainer(),
               );
-
-              // controller.step03Next();
             },
           ),
         ],

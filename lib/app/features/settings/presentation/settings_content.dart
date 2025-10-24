@@ -19,7 +19,7 @@ import 'widgets/views/settings_delete_account_view.dart';
 import 'widgets/views/settings_email_view.dart';
 import 'widgets/views/settings_online_status_visibility_view.dart';
 
-class SettingsContent extends ConsumerWidget {
+class SettingsContent extends StatelessWidget {
   const SettingsContent({
     super.key,
   });
@@ -27,14 +27,7 @@ class SettingsContent extends ConsumerWidget {
   @override
   Widget build(
     BuildContext context,
-    WidgetRef ref,
   ) {
-    final user = ref.watch(
-      settingsControllerProvider.select(
-        (value) => value.user,
-      ),
-    );
-
     return Scaffold(
       backgroundColor: context.backgroundForSplashAndAuthPages,
       body: ListView(

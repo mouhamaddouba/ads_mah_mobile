@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:dio/dio.dart';
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
@@ -22,6 +23,7 @@ import '../../auth_info/domain/entities/auth_info_data.dart';
 import '../../auth_info/domain/use_cases/auth_info_update_use_case.dart' as update_name;
 import '../../auth_info/providers/auth_info_update_use_case_provider.dart';
 import '../../profile/presentation/ui/profile_ui_state.dart';
+import '../core/values/enums/settings_email_edit_step_enum.dart';
 import 'ui/settings_ui_state.dart';
 
 class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
@@ -75,6 +77,75 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
   //     user: user,
   //   );
   // }
+
+  Future<bool> saveUser({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    bool savedUser = false;
+
+    // Validation logic for everything
+
+    //
+
+    state = state.copyWith(
+      isSavingUser: true,
+    );
+
+    await Future.delayed(Duration(seconds: 3));
+
+    state = state.copyWith(
+      isSavingUser: false,
+    );
+
+    return savedUser;
+
+    // final apiCaller = ref.read(
+    //   apiCallerProvider,
+    // );
+    //
+    // await apiCaller.postFormData(
+    //   url: AppUrls.register,
+    //   token: '',
+    //   data: FormData.fromMap(
+    //     {
+    //       'email': state.email,
+    //       'password': state.password,
+    //       'pinCode': state.pincode,
+    //       'personalTitle': state.personalTitle.key,
+    //       'firstName': state.firstName,
+    //       'lastName': state.lastName,
+    //       'dateOfBirth': formattedDateOfBirth,
+    //       'username': state.username,
+    //       'bio': state.bio,
+    //       'address': state.residenceLocation,
+    //     },
+    //   ),
+    //   onSuccess: (
+    //     dynamic data,
+    //   ) async {
+    //     state = state.copyWith(
+    //       isSavingUser: false,
+    //     );
+    //
+    //   },
+    //   onError: (
+    //     String? key,
+    //     String message,
+    //   ) async {
+    //     state = state.copyWith(
+    //       isRegistering: false,
+    //     );
+    //
+    //     await onFailure(
+    //       message,
+    //       DialogTypeEnum.error,
+    //     );
+    //   },
+    // );
+  }
 
   void update({
     required Future<void> Function(
@@ -349,6 +420,42 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     state = state.copyWith(
       user: user,
       isSubmitButtonEnabled: user != await service.user,
+    );
+  }
+
+  void updatePincode({
+    required String pincode,
+  }) {
+    if (pincode == state.pincode) {
+      return;
+    }
+
+    state = state.copyWith(
+      pincode: pincode,
+    );
+  }
+
+  void updateEmailEditStep({
+    required SettingsEmailEditStepEnum emailEditStep,
+  }) {
+    if (emailEditStep == state.emailEditStep) {
+      return;
+    }
+
+    state = state.copyWith(
+      emailEditStep: emailEditStep,
+    );
+  }
+
+  void updateIsSavingUser({
+    required bool isSavingUser,
+  }) {
+    if (isSavingUser == state.isSavingUser) {
+      return;
+    }
+
+    state = state.copyWith(
+      isSavingUser: isSavingUser,
     );
   }
 

@@ -110,8 +110,14 @@ abstract class AppLocalizations {
   /// No description provided for @weSentASixDigitCodeToYourEmail.
   ///
   /// In en, this message translates to:
-  /// **'We sent you a 6-digit code to your e-mail, if you don\'t find the message in your inbox, please make sure to check your spam/unwanted folder as messages sometimes get miscategorized by e-mail service providers like Gmail.'**
+  /// **'We sent you a 6-digit verification code to your e-mail'**
   String get weSentASixDigitCodeToYourEmail;
+
+  /// No description provided for @pleaseCheckSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'If you don\'t find the message in your inbox, please make sure to check your spam/unwanted folder as messages sometimes get miscategorized by e-mail service providers like Gmail'**
+  String get pleaseCheckSpam;
 
   /// No description provided for @pincode.
   ///
@@ -266,8 +272,14 @@ abstract class AppLocalizations {
   /// No description provided for @email.
   ///
   /// In en, this message translates to:
-  /// **'Email'**
+  /// **'E-mail'**
   String get email;
+
+  /// No description provided for @newEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'New e-mail'**
+  String get newEmail;
 
   /// No description provided for @register.
   ///

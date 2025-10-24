@@ -15,7 +15,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pleaseEnterYourEmail => 'Please enter your e-mail';
 
   @override
-  String get weSentASixDigitCodeToYourEmail => 'We sent you a 6-digit code to your e-mail, if you don\'t find the message in your inbox, please make sure to check your spam/unwanted folder as messages sometimes get miscategorized by e-mail service providers like Gmail.';
+  String get weSentASixDigitCodeToYourEmail => 'We sent you a 6-digit verification code to your e-mail';
+
+  @override
+  String get pleaseCheckSpam => 'If you don\'t find the message in your inbox, please make sure to check your spam/unwanted folder as messages sometimes get miscategorized by e-mail service providers like Gmail';
 
   @override
   String get pincode => 'Pincode';
@@ -93,7 +96,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneNumberAfterCountryCode => 'Phone number (after country code)';
 
   @override
-  String get email => 'Email';
+  String get email => 'E-mail';
+
+  @override
+  String get newEmail => 'New e-mail';
 
   @override
   String get register => 'Register';

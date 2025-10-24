@@ -20,6 +20,8 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import 'package:pinput/pinput.dart';
 
 import '../../../../core/values/constants/auth_lengths.dart';
+import '../../../../core/values/enums/auth_purpose_enum.dart';
+import '../../../verification/widgets/views/verification_view.dart';
 import '../../hooks/register_username_hook.dart';
 import '../../hooks/register_pincode_hook.dart';
 import '../../providers/register_controller_provider.dart';
@@ -35,207 +37,234 @@ class RegisterStep02View extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final pincodeTextEditingController = useRegisterPincode(
-      ref: ref,
+    // final pincodeTextEditingController = useRegisterPincode(
+    //   ref: ref,
+    // );
+
+    final state = ref.read(
+      registerControllerProvider,
     );
 
-    final isEmailConfirmed = ref.watch(
-      registerControllerProvider.select(
-        (value) => value.isEmailConfirmed,
-      ),
-    );
-
-    final isConfirmingEmail = ref.watch(
-      registerControllerProvider.select(
-        (value) => value.isConfirmingEmail,
-      ),
-    );
-
-    final isSendingPincode = ref.watch(
-      registerControllerProvider.select(
-        (value) => value.isSendingPincode,
-      ),
-    );
-
-    final pincode = ref.watch(
-      registerControllerProvider.select(
-        (value) => value.pincode,
-      ),
-    );
-
-    final isCodeResendTimerGoing = ref.watch(
-      registerControllerProvider.select(
-        (value) => value.isCodeResendTimerActive,
-      ),
-    );
-
-    final remainingCodeResendTimerSeconds = ref.watch(
-      registerControllerProvider.select(
-        (value) => value.remainingCodeResendTimerSeconds,
-      ),
-    );
-
-    final isPincodeTried = pincode.length == AuthLengths.pincodeLength;
-    final isLoading = isSendingPincode || isConfirmingEmail;
-    final pincodeDoesNotMatch = isPincodeTried && !isLoading && !isEmailConfirmed;
-    final canInputInPincode = isEmailConfirmed || !isCodeResendTimerGoing;
-    final mustShowTimer = !isLoading && isCodeResendTimerGoing && !isEmailConfirmed;
-    final canResendCode = !isLoading && !isCodeResendTimerGoing && !isEmailConfirmed;
+    // final isEmailConfirmed = ref.watch(
+    //   registerControllerProvider.select(
+    //     (value) => value.isEmailConfirmed,
+    //   ),
+    // );
+    //
+    // final isConfirmingEmail = ref.watch(
+    //   registerControllerProvider.select(
+    //     (value) => value.isConfirmingEmail,
+    //   ),
+    // );
+    //
+    // final isSendingPincode = ref.watch(
+    //   registerControllerProvider.select(
+    //     (value) => value.isSendingPincode,
+    //   ),
+    // );
+    //
+    // final pincode = ref.watch(
+    //   registerControllerProvider.select(
+    //     (value) => value.pincode,
+    //   ),
+    // );
+    //
+    // final isCodeResendTimerGoing = ref.watch(
+    //   registerControllerProvider.select(
+    //     (value) => value.isCodeResendTimerActive,
+    //   ),
+    // );
+    //
+    // final remainingCodeResendTimerSeconds = ref.watch(
+    //   registerControllerProvider.select(
+    //     (value) => value.remainingCodeResendTimerSeconds,
+    //   ),
+    // );
+    //
+    // final isPincodeTried = pincode.length == AuthLengths.pincodeLength;
+    // final isLoading = isSendingPincode || isConfirmingEmail;
+    // final pincodeDoesNotMatch = isPincodeTried && !isLoading && !isEmailConfirmed;
+    // final canInputInPincode = isEmailConfirmed || !isCodeResendTimerGoing;
+    // final mustShowTimer = !isLoading && isCodeResendTimerGoing && !isEmailConfirmed;
+    // final canResendCode = !isLoading && !isCodeResendTimerGoing && !isEmailConfirmed;
 
     return Column(
       children: [
-        // We sent you a 6-digits verification code
-        AppTextWidget(
-          textAlign: TextAlign.center,
-          context.localization.weSentASixDigitCodeToYourEmail,
-          fontSize: AppDimensions.fontSize14,
-          fontWeight: FontWeight.w800,
-          textColor: AppColors.yellow01,
-        ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
-        ),
-
-        // Pincode
-        // AppLabelValueWidget(
-        //   valueWidget:
-        AppPincodeWidget(
-          controller: pincodeTextEditingController,
-          textDirection: TextDirection.ltr,
-          enabled: !canInputInPincode,
-          length: AuthLengths.pincodeLength,
-          onCompleted: (value) {
+        // Pincode verification
+        VerificationView(
+          email: state.email,
+          purpose: AuthOneTimePasswordPurposeEnum.resetPassword,
+          onVerified: (
+            String pincode,
+          ) {
             final controller = ref.read(
               registerControllerProvider.notifier,
             );
-
+            controller.updatePincode(
+              pincode: pincode,
+            );
             controller.step02Next();
           },
+          onBack: () {
+            final controller = ref.read(
+              registerControllerProvider.notifier,
+            );
+            controller.step02Back();
+          },
         ),
-        // isRequired: true,
-        // label: context.localization.pincode,
-        // ),
 
-        // Space
-        if (pincodeDoesNotMatch)
-          const Gap(
-            AppDimensions.marginOrPadding24,
-          ),
-
-        // Pincode does not match
-        if (pincodeDoesNotMatch)
-          AppTextWidget(
-            context.localization.pincodeDoesNotMatch,
-            textAlign: TextAlign.center,
-            textColor: context.theme.colorScheme.error,
-            fontSize: AppDimensions.fontSize14,
-            fontWeight: FontWeight.w800,
-          ),
-
-        // Space
-        if (mustShowTimer)
-          const Gap(
-            AppDimensions.marginOrPadding24,
-          ),
-
-        // Code valid for + resend timer
-        if (mustShowTimer)
-          AppTextWidget(
-            '${context.localization.pincodeIsValidFor} ${remainingCodeResendTimerSeconds.formatSecondsToMinutesAndSeconds}',
-            textAlign: TextAlign.center,
-            fontSize: AppDimensions.fontSize14,
-            fontWeight: FontWeight.w800,
-            textColor: context.theme.textTheme.bodySmall!.color,
-          ),
-
-        // Resend code text
-        // if (canResendCode)
-        //   Padding(
-        //     padding: EdgeInsetsDirectional.only(
-        //       top: pincodeDoesNotMatch ? AppDimensions.marginOrPadding06 : AppDimensions.marginOrPadding24,
-        //     ),
-        //     child: AppTextWidget(
-        //       context.localization.resendCode,
-        //       textColor: AppColors.blue01,
-        //       fontSize: AppDimensions.fontSize14,
-        //       fontWeight: FontWeight.w500,
-        //       onTap: () {
-        //
-        //       },
-        //     ),
-        //   ),
-
-        // Code confirmed
+        // // We sent you a 6-digits verification code
         // AppTextWidget(
-        //   isEmailConfirmed ? context.localization.confirmed : context.localization.notConfirmed,
-        //   textColor: isEmailConfirmed ? AppColors.green02 : AppColors.red01,
+        //   textAlign: TextAlign.center,
+        //   '${context.localization.weSentASixDigitCodeToYourEmail}, ${context.localization.pleaseCheckSpam}',
         //   fontSize: AppDimensions.fontSize14,
-        //   fontWeight: FontWeight.w500,
+        //   fontWeight: FontWeight.w800,
+        //   textColor: AppColors.yellow01,
         // ),
-
-        const Gap(
-          AppDimensions.marginOrPadding24,
-        ),
-
-        // Loading circle
-        if (isLoading)
-          AppProgressWidget(
-            color: context.theme.colorScheme.primary,
-            size: AppDimensions.circleSize44,
-          ),
-
-        // Step navigation
-        if (!isLoading)
-          Row(
-            spacing: AppDimensions.marginOrPadding10,
-            children: [
-              // Back
-              if (!isCodeResendTimerGoing)
-                Expanded(
-                  flex: 1,
-                  child: AppButtonWidget(
-                    text: context.localization.back,
-                    textColor: context.theme.colorScheme.onSurface,
-                    color: context.theme.colorScheme.surface,
-                    isGradient: false,
-                    onPressed: () {
-                      final controller = ref.read(
-                        registerControllerProvider.notifier,
-                      );
-
-                      controller.step02Back();
-                    },
-                  ),
-                ),
-
-              // Resend code
-              if (canResendCode)
-                Expanded(
-                  flex: 2,
-                  child: AppButtonWidget(
-                    text: context.localization.resendCode,
-                    isGradient: false,
-                    onPressed: () {
-                      final controller = ref.read(
-                        registerControllerProvider.notifier,
-                      );
-
-                      controller.sendCode(
-                        seconds: AppConstants.resendCodeExpirationSeconds,
-                        onFailure: (
-                          String message,
-                          DialogTypeEnum dialogTypeEnum,
-                        ) async {},
-                      );
-
-                      pincodeTextEditingController.clear();
-                    },
-                  ),
-                ),
-            ],
-          ),
+        //
+        // // Space
+        // const Gap(
+        //   AppDimensions.marginOrPadding24,
+        // ),
+        //
+        // // Pincode
+        // // AppLabelValueWidget(
+        // //   valueWidget:
+        // AppPincodeWidget(
+        //   controller: pincodeTextEditingController,
+        //   textDirection: TextDirection.ltr,
+        //   enabled: !canInputInPincode,
+        //   length: AuthLengths.pincodeLength,
+        //   onCompleted: (value) {
+        //     final controller = ref.read(
+        //       registerControllerProvider.notifier,
+        //     );
+        //
+        //     controller.step02Next();
+        //   },
+        // ),
+        // // isRequired: true,
+        // // label: context.localization.pincode,
+        // // ),
+        //
+        // // Space
+        // if (pincodeDoesNotMatch)
+        //   const Gap(
+        //     AppDimensions.marginOrPadding24,
+        //   ),
+        //
+        // // Pincode does not match
+        // if (pincodeDoesNotMatch)
+        //   AppTextWidget(
+        //     context.localization.pincodeDoesNotMatch,
+        //     textAlign: TextAlign.center,
+        //     textColor: context.theme.colorScheme.error,
+        //     fontSize: AppDimensions.fontSize14,
+        //     fontWeight: FontWeight.w800,
+        //   ),
+        //
+        // // Space
+        // if (mustShowTimer)
+        //   const Gap(
+        //     AppDimensions.marginOrPadding24,
+        //   ),
+        //
+        // // Code valid for + resend timer
+        // if (mustShowTimer)
+        //   AppTextWidget(
+        //     '${context.localization.pincodeIsValidFor} ${remainingCodeResendTimerSeconds.formatSecondsToMinutesAndSeconds}',
+        //     textAlign: TextAlign.center,
+        //     fontSize: AppDimensions.fontSize14,
+        //     fontWeight: FontWeight.w800,
+        //     textColor: context.theme.textTheme.bodySmall!.color,
+        //   ),
+        //
+        // // Resend code text
+        // // if (canResendCode)
+        // //   Padding(
+        // //     padding: EdgeInsetsDirectional.only(
+        // //       top: pincodeDoesNotMatch ? AppDimensions.marginOrPadding06 : AppDimensions.marginOrPadding24,
+        // //     ),
+        // //     child: AppTextWidget(
+        // //       context.localization.resendCode,
+        // //       textColor: AppColors.blue01,
+        // //       fontSize: AppDimensions.fontSize14,
+        // //       fontWeight: FontWeight.w500,
+        // //       onTap: () {
+        // //
+        // //       },
+        // //     ),
+        // //   ),
+        //
+        // // Code confirmed
+        // // AppTextWidget(
+        // //   isEmailConfirmed ? context.localization.confirmed : context.localization.notConfirmed,
+        // //   textColor: isEmailConfirmed ? AppColors.green02 : AppColors.red01,
+        // //   fontSize: AppDimensions.fontSize14,
+        // //   fontWeight: FontWeight.w500,
+        // // ),
+        //
+        // const Gap(
+        //   AppDimensions.marginOrPadding24,
+        // ),
+        //
+        // // Loading circle
+        // if (isLoading)
+        //   AppProgressWidget(
+        //     color: context.theme.colorScheme.primary,
+        //     size: AppDimensions.circleSize44,
+        //   ),
+        //
+        // // Step navigation
+        // if (!isLoading)
+        //   Row(
+        //     spacing: AppDimensions.marginOrPadding10,
+        //     children: [
+        //       // Back
+        //       if (!isCodeResendTimerGoing)
+        //         Expanded(
+        //           flex: 1,
+        //           child: AppButtonWidget(
+        //             text: context.localization.back,
+        //             textColor: context.theme.colorScheme.onSurface,
+        //             color: context.theme.colorScheme.surface,
+        //             isGradient: false,
+        //             onPressed: () {
+        //               final controller = ref.read(
+        //                 registerControllerProvider.notifier,
+        //               );
+        //
+        //               controller.step02Back();
+        //             },
+        //           ),
+        //         ),
+        //
+        //       // Resend code
+        //       if (canResendCode)
+        //         Expanded(
+        //           flex: 2,
+        //           child: AppButtonWidget(
+        //             text: context.localization.resendCode,
+        //             isGradient: false,
+        //             onPressed: () {
+        //               final controller = ref.read(
+        //                 registerControllerProvider.notifier,
+        //               );
+        //
+        //               controller.sendCode(
+        //                 seconds: AppConstants.resendCodeExpirationSeconds,
+        //                 onFailure: (
+        //                   String message,
+        //                   DialogTypeEnum dialogTypeEnum,
+        //                 ) async {},
+        //               );
+        //
+        //               pincodeTextEditingController.clear();
+        //             },
+        //           ),
+        //         ),
+        //     ],
+        //   ),
       ],
     );
   }

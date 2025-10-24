@@ -70,13 +70,11 @@ class _SettingsFirstNameHookState extends HookState<TextEditingController, _Sett
     final controller = hook.ref.read(
       settingsControllerProvider.notifier,
     );
-
     final user = hook.ref
         .read(
           settingsControllerProvider,
         )
         .user;
-
     controller.updateUser(
       user: user?.copyWith(
         firstName: _settingsFirstNameTextEditingController.text,

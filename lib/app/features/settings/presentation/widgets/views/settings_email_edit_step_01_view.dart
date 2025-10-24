@@ -33,11 +33,12 @@ class SettingsEmailEditStep01View extends ConsumerWidget {
           height: AppDimensions.height100,
         ),
 
+        // Space
         const Gap(
           AppDimensions.marginOrPadding10,
         ),
 
-        // Pioncode verification
+        // Pincode verification
         VerificationView(
           isMessageWithCheckSpam: false,
           // email: user?.email ?? '',

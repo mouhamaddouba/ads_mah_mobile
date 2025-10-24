@@ -75,30 +75,11 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
 
   ///region Events
   void step01Next() async {
-    final sent = await sendCode(
-      seconds: AppConstants.resendCodeExpirationSeconds,
-      onFailure: (
-        message,
-        dialogTypeEnum,
-      ) async {},
-    );
-
-    if (sent) {
-      goToNextStep();
-    }
+    goToNextStep();
   }
 
   void step02Next() async {
-    final verified = await verifyCode(
-      onFailure: (
-        message,
-        dialogTypeEnum,
-      ) async {},
-    );
-
-    if (verified) {
-      goToNextStep();
-    }
+    goToNextStep();
   }
 
   void step02Back() {

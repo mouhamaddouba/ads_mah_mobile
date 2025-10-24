@@ -84,6 +84,8 @@ class AppAssets {
 
   String get pincode => '$_imagesFlavors/img_pincode.png';
 
+  String get emailFlavor => '$_imagesFlavors/img_email.png';
+
   String get logoWhite => '$_imagesFlavors/logo/img_logo_white.png';
 
   String get logoColored => '$_imagesFlavors/logo/img_logo_colored.png';

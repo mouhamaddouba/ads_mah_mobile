@@ -71,17 +71,7 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
   ///region Events
 
   void step01Next() async {
-    final sent = await sendCode(
-      seconds: AppConstants.resendCodeExpirationSeconds,
-      onFailure: (
-        message,
-        dialogTypeEnum,
-      ) async {},
-    );
-
-    if (sent) {
-      goToNextStep();
-    }
+    goToNextStep();
   }
 
   void step01Back() {
@@ -89,16 +79,7 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
   }
 
   void step02Next() async {
-    final verified = await verifyCode(
-      onFailure: (
-        message,
-        dialogTypeEnum,
-      ) async {},
-    );
-
-    if (verified) {
-      goToNextStep();
-    }
+    goToNextStep();
   }
 
   void step02Back() {
