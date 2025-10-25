@@ -3,8 +3,7 @@ import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/app_hive_adapter_enum.dart';
 import 'package:ads_mah_mobile/app/features/addresses/providers/addresses_service_provider.dart';
-import 'package:ads_mah_mobile/app/features/generic/platform_initialization/domain/use_cases/platform_initialization_use_case.dart'
-    as initialization;
+import 'package:ads_mah_mobile/app/features/generic/platform_initialization/domain/use_cases/platform_initialization_use_case.dart' as initialization;
 import 'package:ads_mah_mobile/app/features/generic/platform_initialization/providers/platform_initialization_use_case_provider.dart';
 import 'package:ads_mah_mobile/app/features/settings/providers/settings_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/splash/presentation/routing/splash_routing.dart';
@@ -99,13 +98,13 @@ class SplashController extends AutoDisposeNotifier<SplashUiState> {
         //   localeProvider,
         // );
 
-        final settingsService = ref.read(
-          settingsServiceProvider,
-        );
-        await settingsService.prepareGeneral(
-          onFailure: (Failure failure) async {},
-          onSuccess: () async {},
-        );
+        // final settingsService = ref.read(
+        //   settingsServiceProvider,
+        // );
+        // await settingsService.prepareGeneral(
+        //   onFailure: (Failure failure) async {},
+        //   onSuccess: () async {},
+        // );
 
         final addressesService = ref.read(
           addressesServiceProvider,

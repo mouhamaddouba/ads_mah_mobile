@@ -65,7 +65,7 @@ class FavoritesController extends AutoDisposeNotifier<FavoritesUiState> {
     final authService = ref.read(
       authServiceProvider,
     );
-    final isGuest = await authService.isGuest;
+    final isGuest = false;
 
     if (!isGuest) {
       prepareFavoriteTypesViewModels(

@@ -5,6 +5,9 @@ import 'package:gap/gap.dart';
 import 'widgets/views/forgot_password_contact_us_view.dart';
 import 'widgets/views/forgot_password_container_view.dart';
 import 'widgets/views/forgot_password_logo_view.dart';
+import 'widgets/views/forgot_password_step_description_view.dart';
+import 'widgets/views/forgot_password_steps_container_view.dart';
+import 'widgets/views/forgot_password_title_view.dart';
 
 class ForgotPasswordContent extends StatelessWidget {
   const ForgotPasswordContent({
@@ -29,16 +32,32 @@ class ForgotPasswordContent extends StatelessWidget {
             AppDimensions.marginOrPadding50,
           ),
 
-          // Container
-          ForgotPasswordContainerView(),
+          // Title and step order
+          ForgotPasswordTitleView(),
 
           // Space
           Gap(
-            AppDimensions.marginOrPadding50,
+            AppDimensions.marginOrPadding10,
           ),
 
+          // Step description
+          ForgotPasswordStepDescriptionView(),
+
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding30,
+          ),
+
+          // Container
+          ForgotPasswordStepsContainerView(),
+
+          // Space
+          // Gap(
+          //   AppDimensions.marginOrPadding50,
+          // ),
+
           // Contact us
-          ForgotPasswordContactUsView(),
+          // ForgotPasswordContactUsView(),
 
           // Space
           Gap(

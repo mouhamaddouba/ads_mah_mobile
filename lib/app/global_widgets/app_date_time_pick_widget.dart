@@ -22,6 +22,7 @@ class AppDateTimePickWidget extends HookWidget {
   final bool withTime;
   final bool isEnabled;
   final bool canClear;
+  final Color? textColor;
 
   const AppDateTimePickWidget({
     super.key,
@@ -33,6 +34,7 @@ class AppDateTimePickWidget extends HookWidget {
     this.withTime = true,
     this.isEnabled = true,
     this.canClear = true,
+    this.textColor,
   }) : assert(
           withDate || withTime,
         );
@@ -53,7 +55,7 @@ class AppDateTimePickWidget extends HookWidget {
 
     return AppTextWidget(
       text,
-      textColor: isEnabled ? null : context.disabledColor,
+      textColor: isEnabled ? (textColor ?? context.theme.textTheme.bodyLarge!.color) : context.disabledColor,
       textAlign: TextAlign.start,
       isAutoSized: true,
       withBackground: true,

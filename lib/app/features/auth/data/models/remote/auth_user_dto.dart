@@ -2,7 +2,7 @@ import 'package:ads_mah_mobile/app/features/medias/data/models/remote/media_dto.
 
 class AuthUserDto {
   final String id;
-  final String nickName;
+  final String username;
   final String email;
   final String phoneNumber;
   final String apiKey;
@@ -17,7 +17,7 @@ class AuthUserDto {
 
   AuthUserDto({
     required this.id,
-    required this.nickName,
+    required this.username,
     required this.email,
     required this.phoneNumber,
     required this.apiKey,
@@ -36,7 +36,7 @@ class AuthUserDto {
   ) =>
       AuthUserDto(
         id: json['id'],
-        nickName: json['nickName'],
+        username: json['username'],
         email: json['email'],
         phoneNumber: json['phoneNumber'],
         apiKey: json['apiKey'],

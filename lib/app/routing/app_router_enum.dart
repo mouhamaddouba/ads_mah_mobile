@@ -53,12 +53,6 @@ enum AppRouterEnum {
     name: 'contactUs',
   ),
 
-  // Settings
-  settings(
-    path: '/settings',
-    name: 'settings',
-  ),
-
   // Category details
   categoryDetails(
     path: '/category',
@@ -160,6 +154,10 @@ enum AppRouterEnum {
     path: '/profile',
     name: 'profile',
   ),
+  settings(
+    path: '/profile/settings',
+    name: 'settings',
+  ),
 
   // Home
   home(
@@ -185,7 +183,7 @@ enum AppRouterEnum {
     name: 'notificationDetails',
   ),
 
-  // About adsMah_mobile
+  // About tarboosh_mobile
   about(
     path: '/about',
     name: 'about',

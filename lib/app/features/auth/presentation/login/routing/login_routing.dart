@@ -12,14 +12,27 @@ extension LoginRoutingContext on BuildContext {
     );
   }
 
-  void toRegister() {
+  void loginToRegister() {
     goNamed(
       AppRouterEnum.register.name,
     );
   }
 
-  void toForgotPassword() {
-    pushNamed(
+  void toConfirmAccount({
+    required String purpose,
+    required String email,
+  }) {
+    goNamed(
+      AppRouterEnum.confirmAccount.name,
+      extra: {
+        AppRouterKeys.purpose: purpose,
+        AppRouterKeys.email: email,
+      },
+    );
+  }
+
+  void loginToForgotPassword() {
+    goNamed(
       AppRouterEnum.forgotPassword.name,
     );
   }
@@ -38,23 +51,21 @@ extension LoginRoutingRef on Ref {
     );
   }
 
-  void toRegister() {
+  void loginToRegister() {
     router.goNamed(
       AppRouterEnum.register.name,
     );
   }
 
   void toConfirmAccount({
-    required String phoneNumber,
+    required String purpose,
     required String email,
-    required String password,
   }) {
     router.goNamed(
       AppRouterEnum.confirmAccount.name,
       extra: {
-        AppRouterKeys.phoneNumber: phoneNumber,
+        AppRouterKeys.purpose: purpose,
         AppRouterKeys.email: email,
-        AppRouterKeys.password: password,
       },
     );
   }

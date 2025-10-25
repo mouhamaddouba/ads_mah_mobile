@@ -20,7 +20,7 @@ class LoginForgotPasswordView extends StatelessWidget {
       fontSize: AppDimensions.fontSize12,
       isFlexible: true,
       onTap: () {
-        context.toForgotPassword();
+        context.loginToForgotPassword();
       },
     );
   }

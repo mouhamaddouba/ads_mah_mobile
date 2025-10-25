@@ -11,8 +11,7 @@ abstract class AuthInfoRepository {
   Future<Either<Failure, DataState<AuthInfoProfileData>>> profile();
 
   Future<Either<Failure, DataState<AuthInfoData>>> update({
-    required String nickName,
-    required Media? image,
+    required String username,
     required bool twoFactorEnabled,
   });
 

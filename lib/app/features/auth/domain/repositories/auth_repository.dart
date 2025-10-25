@@ -6,7 +6,7 @@ import '../entities/auth_data.dart';
 
 abstract class AuthRepository {
   Future<Either<Failure, DataState<Unit>>> register({
-    required String nickName,
+    required String username,
     required String email,
     required String countryCode,
     required String phoneNumber,

@@ -56,9 +56,9 @@ class UserWidget extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Nickname
+            // username
             AppTextWidget(
-              user.nickName,
+              user.username,
             ),
 
             // Info

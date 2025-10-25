@@ -1,7 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/register/hooks/register_email_hook.dart';
-import 'package:ads_mah_mobile/app/features/auth/presentation/register/hooks/register_nick_name_hook.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/register/hooks/register_username_hook.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/register/hooks/register_password_hook.dart';
 import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/phone_number_info.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
@@ -13,9 +13,11 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../providers/register_controller_provider.dart';
+import 'register_role_view.dart';
 
-class RegisterFieldsView extends HookConsumerWidget {
-  const RegisterFieldsView({
+/// UNUSED CLASS
+class RegisterStep02FieldsView extends HookConsumerWidget {
+  const RegisterStep02FieldsView({
     super.key,
   });
 
@@ -24,13 +26,13 @@ class RegisterFieldsView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final nickNameTextEditingController = useRegisterNickName(
+    final usernameTextEditingController = useRegisterUsername(
       ref: ref,
     );
 
-    final emailTextEditingController = useRegisterEmail(
-      ref: ref,
-    );
+    // final emailTextEditingController = useRegisterEmail(
+    //   ref: ref,
+    // );
 
     final passwordTextEditingController = useRegisterPassword(
       ref: ref,
@@ -39,12 +41,20 @@ class RegisterFieldsView extends HookConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Account Type
+        // const RegisterRoleView(),
+
+        // Space
+        // const Gap(
+        //   AppDimensions.marginOrPadding10,
+        // ),
+
         // User name
         AppLabelValueWidget(
-          label: context.localization.userName,
+          label: context.localization.username,
           valueWidget: AppTextFieldWidget(
             textAlign: TextAlign.start,
-            textController: nickNameTextEditingController,
+            textController: usernameTextEditingController,
             prefixIconData: MdiIcons.account,
             hintText: ' ',
           ),
@@ -76,71 +86,71 @@ class RegisterFieldsView extends HookConsumerWidget {
         ),
 
         // Space
-        const Gap(
-          AppDimensions.marginOrPadding10,
-        ),
-
-        // Email
-        AppLabelValueWidget(
-          label: context.localization.email,
-          valueWidget: AppTextFieldWidget(
-            textController: emailTextEditingController,
-            hintText: ' ',
-            prefixIconData: MdiIcons.email,
-            textAlign: TextAlign.start,
-            keyboardType: TextInputType.emailAddress,
-          ),
-          isRequired: true,
-        ),
+        // const Gap(
+        //   AppDimensions.marginOrPadding10,
+        // ),
+        //
+        // Email - already passed from previous step
+        // AppLabelValueWidget(
+        //   label: context.localization.email,
+        //   valueWidget: AppTextFieldWidget(
+        //     textController: emailTextEditingController,
+        //     hintText: ' ',
+        //     prefixIconData: MdiIcons.email,
+        //     textAlign: TextAlign.start,
+        //     keyboardType: TextInputType.emailAddress,
+        //   ),
+        //   isRequired: true,
+        // ),
 
         // Space
-        const Gap(
-          AppDimensions.marginOrPadding10,
-        ),
-
-        // Password
-        AppLabelValueWidget(
-          label: context.localization.password,
-          valueWidget: Consumer(
-            builder: (
-              BuildContext context,
-              WidgetRef ref,
-              Widget? child,
-            ) {
-              final password = ref.watch(
-                registerControllerProvider.select(
-                  (value) => value.password,
-                ),
-              );
-
-              final isPasswordShown = ref.watch(
-                registerControllerProvider.select(
-                  (value) => value.isPasswordShown,
-                ),
-              );
-
-              return AppTextFieldWidget(
-                textAlign: TextAlign.start,
-                textController: passwordTextEditingController,
-                text: password,
-                hintText: ' ',
-                obscureText: !isPasswordShown,
-                maxLines: 1,
-                prefixIconData: Icons.lock,
-                suffixIconData: isPasswordShown ? Icons.visibility : Icons.visibility_off,
-                onSuffixIconTap: () {
-                  ref
-                      .read(
-                        registerControllerProvider.notifier,
-                      )
-                      .isFullScreenEnabledPasswordVisibility();
-                },
-                textInputAction: TextInputAction.done,
-              );
-            },
-          ),
-          isRequired: true,
-        ),
+        // const Gap(
+        //   AppDimensions.marginOrPadding10,
+        // ),
+        //
+        // Password will be passed in the next step
+        // AppLabelValueWidget(
+        //   label: context.localization.password,
+        //   valueWidget: Consumer(
+        //     builder: (
+        //       BuildContext context,
+        //       WidgetRef ref,
+        //       Widget? child,
+        //     ) {
+        //       final password = ref.watch(
+        //         registerControllerProvider.select(
+        //           (value) => value.password,
+        //         ),
+        //       );
+        //
+        //       final isPasswordShown = ref.watch(
+        //         registerControllerProvider.select(
+        //           (value) => value.isPasswordShown,
+        //         ),
+        //       );
+        //
+        //       return AppTextFieldWidget(
+        //         textAlign: TextAlign.start,
+        //         textController: passwordTextEditingController,
+        //         text: password,
+        //         hintText: ' ',
+        //         obscureText: !isPasswordShown,
+        //         maxLines: 1,
+        //         prefixIconData: Icons.lock,
+        //         suffixIconData: isPasswordShown ? Icons.visibility : Icons.visibility_off,
+        //         onSuffixIconTap: () {
+        //           ref
+        //               .read(
+        //                 registerControllerProvider.notifier,
+        //               )
+        //               .isFullScreenEnabledPasswordVisibility();
+        //         },
+        //         textInputAction: TextInputAction.done,
+        //       );
+        //     },
+        //   ),
+        //   isRequired: true,
+        // ),
       ],
     );
   }

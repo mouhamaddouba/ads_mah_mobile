@@ -17,7 +17,7 @@ extension UsersGetAllItemsDtoExtensions on UsersGetAllItemsResponseDto {
         deletedById: '',
         isVisible: false,
         displayOrder: 0,
-        nickName: nickName,
+        username: username,
         email: email,
         phoneNumber: phoneNumber,
         image: image?.toDomain,
@@ -36,7 +36,7 @@ extension UserEntityExtensions on UserEntity {
         deletedById: deletedById,
         isVisible: isVisible,
         displayOrder: displayOrder,
-        nickName: nickName,
+        username: username,
         email: email,
         phoneNumber: phoneNumber,
         image: image?.toDomain,
@@ -47,7 +47,7 @@ extension UserEntityExtensions on UserEntity {
 extension UserExtensions on User {
   UsersItem get toUserItem => UsersItem(
         id: id,
-        nickName: nickName,
+        username: username,
         email: email,
         countryCode: null,
         phoneNumber: phoneNumber,

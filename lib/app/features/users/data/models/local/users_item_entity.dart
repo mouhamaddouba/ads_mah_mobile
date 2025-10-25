@@ -9,7 +9,7 @@ part 'users_item_entity.g.dart';
 )
 class UsersItemEntity extends BaseEntity {
   @HiveField(9)
-  final String nickName;
+  final String username;
 
   @HiveField(10)
   final String email;
@@ -27,7 +27,7 @@ class UsersItemEntity extends BaseEntity {
     required super.deletedById,
     required super.isVisible,
     required super.displayOrder,
-    required this.nickName,
+    required this.username,
     required this.email,
     required this.phoneNumber,
   });

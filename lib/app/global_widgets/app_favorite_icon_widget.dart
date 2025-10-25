@@ -39,7 +39,6 @@ class AppFavoriteIconWidget extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-
     if (!EnvUiConfigs.areFavoritesShown) {
       return SizedBox.shrink();
     }
@@ -72,7 +71,7 @@ class AppFavoriteIconWidget extends HookConsumerWidget {
         final authService = ref.read(
           authServiceProvider,
         );
-        final isGuest = await authService.isGuest;
+        final isGuest = false;
         if (isGuest) {
           return context.showAlertDialog(
             message: context.localization.youMustLogin,

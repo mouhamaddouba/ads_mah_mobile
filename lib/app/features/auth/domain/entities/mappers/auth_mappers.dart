@@ -7,21 +7,18 @@ import '../auth_user_data.dart';
 
 extension AuthDtoExtensions on AuthDto {
   AuthData get toDomain => AuthData(
-        user: AuthUserData(
-          id: user.id,
-          nickName: user.nickName,
-          email: user.email,
-          phoneNumber: user.phoneNumber,
-          apiKey: user.apiKey,
-          roles: user.roles,
-          permissions: user.permissions,
-          image: user.image?.toDomain,
-          twoFactorEnabled: user.twoFactorEnabled,
-          show2faQrCode: user.show2faQrCode,
-          authenticatorKey: user.authenticatorKey!,
-          formattedKey: user.formattedKey!,
-          topics: user.topics,
-        ),
+        user: AuthUserData.defaultObject(
+            // email: '',
+            // personalTitle: '',
+            // firstName: '',
+            // lastName: '',
+            // dateOfBirth: '',
+            // bio: '',
+            // residenceLocation: '',
+            // isOnlineVisible: '',
+            // password: '',
+            // isTwoFactorAuthEnabled: '',
+            ),
         tokens: AuthTokensData(
           token: tokens.token,
           refreshToken: tokens.refreshToken,

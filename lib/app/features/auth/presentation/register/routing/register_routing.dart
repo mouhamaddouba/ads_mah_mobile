@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 extension RegisterRoutingContext on BuildContext {
-  void toLogin() {
+  void registerToLogin() {
     goNamed(
       AppRouterEnum.login.name,
     );
@@ -26,18 +26,24 @@ extension RegisterRoutingContext on BuildContext {
 }
 
 extension RegisterRoutingRef on Ref {
-  void toLogin({
-    required String phoneNumber,
-    required String email,
-    required String password,
-  }) {
+  // void toLogin({
+  //   required String phoneNumber,
+  //   required String email,
+  //   required String password,
+  // }) {
+  //   router.goNamed(
+  //     AppRouterEnum.login.name,
+  //     extra: {
+  //       AppRouterKeys.phoneNumber: phoneNumber,
+  //       AppRouterKeys.email: email,
+  //       AppRouterKeys.password: password,
+  //     },
+  //   );
+  // }
+
+  void registerToLogin() {
     router.goNamed(
       AppRouterEnum.login.name,
-      extra: {
-        AppRouterKeys.phoneNumber: phoneNumber,
-        AppRouterKeys.email: email,
-        AppRouterKeys.password: password,
-      },
     );
   }
 

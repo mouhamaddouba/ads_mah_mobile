@@ -26,7 +26,7 @@ class UsersItemEntityAdapter extends TypeAdapter<UsersItemEntity> {
       deletedById: fields[6] as String?,
       isVisible: fields[7] as bool,
       displayOrder: fields[8] as int,
-      nickName: fields[9] as String,
+      username: fields[9] as String,
       email: fields[10] as String,
       phoneNumber: fields[11] as String,
     );
@@ -37,7 +37,7 @@ class UsersItemEntityAdapter extends TypeAdapter<UsersItemEntity> {
     writer
       ..writeByte(12)
       ..writeByte(9)
-      ..write(obj.nickName)
+      ..write(obj.username)
       ..writeByte(10)
       ..write(obj.email)
       ..writeByte(11)
@@ -67,8 +67,5 @@ class UsersItemEntityAdapter extends TypeAdapter<UsersItemEntity> {
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UsersItemEntityAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
+      identical(this, other) || other is UsersItemEntityAdapter && runtimeType == other.runtimeType && typeId == other.typeId;
 }

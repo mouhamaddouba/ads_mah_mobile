@@ -5,6 +5,7 @@ import 'package:ads_mah_mobile/app/core/values/app_fonts.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:flutter/material.dart';
 
+import 'theme_01_colors_dark.dart';
 import 'theme_01_flavors_colors_dark.dart';
 import 'theme_01_scheme_dark.dart';
 
@@ -113,83 +114,83 @@ final themeData01Dark = ThemeData(
       SystemMouseCursors.click,
     ),
   ),
-  textTheme: const TextTheme(
-      // displayLarge: TextStyle(
-      //   fontSize: AppDimensions.fontSize96,
-      //   fontWeight: FontWeight.w300,
-      //   color: AppColors.gray01,
-      // ),
-      // displayMedium: TextStyle(
-      //   fontSize: AppDimensions.fontSize60,
-      //   fontWeight: FontWeight.w400,
-      //   color: AppColors.gray01,
-      // ),
-      // displaySmall: TextStyle(
-      //   fontSize: AppDimensions.fontSize48,
-      //   fontWeight: FontWeight.w400,
-      //   color: AppColors.gray01,
-      // ),
-      // headlineMedium: TextStyle(
-      //   fontSize: AppDimensions.fontSize24,
-      //   fontWeight: FontWeight.w500,
-      //   color: AppColors.gray01,
-      // ),
-      // headlineSmall: TextStyle(
-      //   fontSize: AppDimensions.fontSize18,
-      //   fontWeight: FontWeight.w500,
-      //   color: AppColors.gray01,
-      // ),
-      // headlineLarge: TextStyle(
-      //   fontSize: AppDimensions.fontSize34,
-      //   fontWeight: FontWeight.w500,
-      //   color: AppColors.gray01,
-      // ),
-      // titleLarge: TextStyle(
-      //   fontSize: AppDimensions.fontSize20,
-      //   fontWeight: FontWeight.w500,
-      //   color: AppColors.gray01,
-      // ),
-      // titleMedium: TextStyle(
-      //   fontSize: AppDimensions.fontSize16,
-      //   fontWeight: FontWeight.w500,
-      //   color: AppColors.gray01,
-      // ),
-      // titleSmall: TextStyle(
-      //   fontSize: AppDimensions.fontSize12,
-      //   fontWeight: FontWeight.w500,
-      //   color: AppColors.subtitleTextDark,
-      // ),
-      // bodyLarge: TextStyle(
-      //   fontSize: AppDimensions.fontSize16,
-      //   fontWeight: FontWeight.w400,
-      //   color: AppColors.gray01,
-      // ),
-      // bodyMedium: TextStyle(
-      //   fontSize: AppDimensions.fontSize14,
-      //   fontWeight: FontWeight.w400,
-      //   color: AppColors.gray01,
-      // ),
-      // bodySmall: TextStyle(
-      //   fontSize: AppDimensions.fontSize12,
-      //   fontWeight: FontWeight.w400,
-      //   color: AppColors.gray01,
-      // ),
-      // labelLarge: TextStyle(
-      //   fontSize: AppDimensions.fontSize14,
-      //   fontWeight: FontWeight.w500,
-      //   color: AppColors.labelTextDark,
-      // ),
-      // labelMedium: TextStyle(
-      //   fontSize: AppDimensions.fontSize12,
-      //   fontWeight: FontWeight.w500,
-      //   color: AppColors.labelTextDark,
-      // ),
-      // labelSmall: TextStyle(
-      //   fontSize: AppDimensions.fontSize08,
-      //   fontWeight: FontWeight.w500,
-      //   color: AppColors.labelTextDark,
-      // ),
-      ),
+  textTheme: TextTheme(
+    displayLarge: TextStyle(
+      fontSize: AppDimensions.fontSize96,
+      fontWeight: FontWeight.w300,
+      color: AppColors.gray01,
+    ),
+    displayMedium: TextStyle(
+      fontSize: AppDimensions.fontSize60,
+      fontWeight: FontWeight.w400,
+      color: AppColors.gray01,
+    ),
+    displaySmall: TextStyle(
+      fontSize: AppDimensions.fontSize48,
+      fontWeight: FontWeight.w400,
+      color: AppColors.gray01,
+    ),
+    headlineMedium: TextStyle(
+      fontSize: AppDimensions.fontSize24,
+      fontWeight: FontWeight.w500,
+      color: AppColors.gray01,
+    ),
+    headlineSmall: TextStyle(
+      fontSize: AppDimensions.fontSize18,
+      fontWeight: FontWeight.w500,
+      color: AppColors.gray01,
+    ),
+    headlineLarge: TextStyle(
+      fontSize: AppDimensions.fontSize34,
+      fontWeight: FontWeight.w500,
+      color: AppColors.gray01,
+    ),
+    titleLarge: TextStyle(
+      fontSize: AppDimensions.fontSize20,
+      fontWeight: FontWeight.w500,
+      color: Theme01ColorsDark.textPrimary,
+    ),
+    titleMedium: TextStyle(
+      fontSize: AppDimensions.fontSize16,
+      fontWeight: FontWeight.w500,
+      color: AppColors.gray01,
+    ),
+    titleSmall: TextStyle(
+      fontSize: AppDimensions.fontSize12,
+      fontWeight: FontWeight.w500,
+      color: Theme01ColorsDark.textPrimary,
+    ),
+    bodyLarge: TextStyle(
+      fontSize: AppDimensions.fontSize16,
+      fontWeight: FontWeight.w400,
+      color: Theme01ColorsDark.textPrimary,
+    ),
+    bodyMedium: TextStyle(
+      fontSize: AppDimensions.fontSize14,
+      fontWeight: FontWeight.w400,
+      color: AppColors.gray01,
+    ),
+    bodySmall: TextStyle(
+      fontSize: AppDimensions.fontSize12,
+      fontWeight: FontWeight.w400,
+      color: AppColors.gray01,
+    ),
+    labelLarge: TextStyle(
+      fontSize: AppDimensions.fontSize14,
+      fontWeight: FontWeight.w500,
+      color: AppColors.labelTextDark,
+    ),
+    labelMedium: TextStyle(
+      fontSize: AppDimensions.fontSize12,
+      fontWeight: FontWeight.w500,
+      color: Theme01ColorsDark.textPrimary,
+    ),
+    labelSmall: TextStyle(
+      fontSize: AppDimensions.fontSize08,
+      fontWeight: FontWeight.w500,
+      color: AppColors.labelTextDark,
+    ),
+  ),
   textSelectionTheme: const TextSelectionThemeData(),
   tooltipTheme: TooltipThemeData(
     textStyle: TextStyle(

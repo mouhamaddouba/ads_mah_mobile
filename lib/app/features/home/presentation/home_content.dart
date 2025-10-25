@@ -37,9 +37,9 @@ class HomeContent extends HookWidget {
         ),
 
         // Categories
-        SliverToBoxAdapter(
-          child: HomeCategoriesSelectView(),
-        ),
+        // SliverToBoxAdapter(
+        //   child: HomeCategoriesSelectView(),
+        // ),
 
         // Space
         SliverToBoxAdapter(

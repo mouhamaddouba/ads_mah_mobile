@@ -26,6 +26,17 @@ extension ConfirmAccountRoutingContext on BuildContext {
       },
     );
   }
+
+  void confirmAccountToRegister({
+    required String email,
+  }) {
+    goNamed(
+      AppRouterEnum.register.name,
+      extra: {
+        AppRouterKeys.email: email,
+      },
+    );
+  }
 }
 
 extension ConfirmAccountRef on Ref {
@@ -38,6 +49,17 @@ extension ConfirmAccountRef on Ref {
   void toLogin() {
     router.goNamed(
       AppRouterEnum.login.name,
+    );
+  }
+
+  void confirmAccountToRegister({
+    required String email,
+  }) {
+    router.goNamed(
+      AppRouterEnum.register.name,
+      extra: {
+        AppRouterKeys.email: email,
+      },
     );
   }
 }

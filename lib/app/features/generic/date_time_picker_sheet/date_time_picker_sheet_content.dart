@@ -139,7 +139,7 @@ class DateTimePickerSheetContent extends ConsumerWidget {
           children: [
             AppTextWidget(
               state.currentDateTime.toUtc().toString().toDate(
-                    formatType: DateTimeTypeEnum.dateTimeFormat06,
+                    formatType: DateTimeTypeEnum.dateFormat06,
                   ),
               fontSize: AppDimensions.fontSize16,
               textAlign: TextAlign.left,
@@ -156,7 +156,7 @@ class DateTimePickerSheetContent extends ConsumerWidget {
 
         // Ok
         AppButtonWidget(
-          isGradient: true,
+          isGradient: false,
           text: context.localization.save,
           onPressed: () {
             context.pop(

@@ -19,21 +19,18 @@ class AuthInfoUpdateUseCase extends UseCase<DataState<AuthInfoData>, Params> {
     Params params,
   ) {
     return _repository.update(
-      nickName: params.nickName,
-      image: params.image,
+      username: params.username,
       twoFactorEnabled: params.twoFactorEnabled,
     );
   }
 }
 
 class Params {
-  final String nickName;
-  final Media? image;
+  final String username;
   final bool twoFactorEnabled;
 
   Params({
-    required this.nickName,
-    required this.image,
+    required this.username,
     required this.twoFactorEnabled,
   });
 }

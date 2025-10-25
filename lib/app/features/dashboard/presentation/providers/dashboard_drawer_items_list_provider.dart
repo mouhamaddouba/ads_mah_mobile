@@ -33,7 +33,7 @@ final dashboardDrawerItemsListProvider = FutureProvider.autoDispose.family<List<
     final authService = ref.read(
       authServiceProvider,
     );
-    final isGuest = await authService.isGuest;
+    final isGuest = false;
 
     return [
       // Profile

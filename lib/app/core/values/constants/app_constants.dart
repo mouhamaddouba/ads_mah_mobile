@@ -2,7 +2,8 @@ import 'package:ads_mah_mobile/app/core/env/env_configs.dart';
 
 abstract class AppConstants {
   static const defaultShortString = 'Default';
-  static const defaultLongString = 'Default default default default default default default default default default default default default default default default';
+  static const defaultLongString =
+      'Default default default default default default default default default default default default default default default default';
 
   static const maxChunksCount = 5;
 
@@ -20,7 +21,7 @@ abstract class AppConstants {
 
   static const splashDelay = 3;
 
-  static const videoSeekingSeconds = 10;
+  static const videoSeekingSeconds = 60 * 2;
 
   static const buildDelay = 200;
 
@@ -28,7 +29,9 @@ abstract class AppConstants {
     microseconds: buildDelay,
   );
 
-  static const resendCodeExpirationSeconds = 120;
+  static const resendCodeExpirationSeconds = 60 * 2;
+
+  static const userBioMaxCharacters = 1000;
 
   static const dashSeparator = '-';
 
@@ -59,6 +62,7 @@ abstract class AppConstants {
   static const subjects = 'subjects';
   static const protectedToken = 'protected';
   static const eduVideosToken = 'eduvideos';
+  static const status = 'status';
   static const dashToken = '-';
 
   static const imagesToken = 'images';

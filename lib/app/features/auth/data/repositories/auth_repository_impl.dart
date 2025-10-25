@@ -26,7 +26,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Either<Failure, DataState<Unit>>> register({
-    required String nickName,
+    required String username,
     required String email,
     required String countryCode,
     required String phoneNumber,
@@ -45,7 +45,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
       final remoteDataState = await _remoteDataSource.register(
         data: AuthRegisterRequestDto(
-          nickName: nickName,
+          username: username,
           email: email,
           countryCode: countryCode,
           phoneNumber: phoneNumber,

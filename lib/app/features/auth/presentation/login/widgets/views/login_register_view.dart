@@ -4,11 +4,15 @@ import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_fonts.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/login/providers/login_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/routing/login_routing.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:gap/gap.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../../../core/values/enums/auth_purpose_enum.dart';
 
 class LoginRegisterView extends StatelessWidget {
   const LoginRegisterView({
@@ -23,9 +27,9 @@ class LoginRegisterView extends StatelessWidget {
       children: [
         // Don't have an account
         AppTextWidget(
-          context.localization.newToAppAndJoinUs,
+          context.localization.haveAnAccount,
           textAlign: TextAlign.center,
-          textColor: context.textColorForSplashAndAuthPages,
+          textColor: context.theme.textTheme.labelSmall!.color,
           fontWeight: FontWeight.w500,
         ),
 
@@ -43,7 +47,7 @@ class LoginRegisterView extends StatelessWidget {
           isGradient: false,
           isBordered: true,
           onPressed: () {
-            context.toRegister();
+            context.loginToRegister();
           },
         ).addMargin(
           start: AppDimensions.marginOrPadding16,

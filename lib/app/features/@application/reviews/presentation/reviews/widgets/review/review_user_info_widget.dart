@@ -56,7 +56,7 @@ class ReviewUserInfoWidget extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AppTextWidget(
-              user?.nickName ?? '',
+              user?.username ?? '',
             ),
             AppTextWidget(
               user?.email ?? '',

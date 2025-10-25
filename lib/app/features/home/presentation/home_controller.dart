@@ -58,7 +58,7 @@ class HomeController extends AutoDisposeNotifier<HomeUiState> {
     final authService = ref.read(
       authServiceProvider,
     );
-    final isGuest = await authService.isGuest;
+    final isGuest = false;
 
     state = state.copyWith(
       isGuest: isGuest,

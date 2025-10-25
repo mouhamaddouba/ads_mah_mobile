@@ -52,7 +52,7 @@ class ChooseUsersWidget extends HookConsumerWidget {
     );
 
     return AppTextWidget(
-      userState.value?.nickName ?? '',
+      userState.value?.username ?? '',
       textColor: isEnabled ? null : context.disabledColor,
       isAutoSized: true,
       withBackground: true,

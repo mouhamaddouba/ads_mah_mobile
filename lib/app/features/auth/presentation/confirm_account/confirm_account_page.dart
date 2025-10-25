@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/confirm_account/providers/confirm_account_controller_provider.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/confirm_account/ui/confirm_account_ui_state.dart';
 import 'package:ads_mah_mobile/app/global_pages/app_base_page.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -9,15 +10,18 @@ import 'confirm_account_content.dart';
 import 'widgets/views/confirm_account_app_bar_view.dart';
 
 class ConfirmAccountPage extends ConsumerStatefulWidget {
-  final String phoneNumber;
+  // final String phoneNumber;
+  final String purpose;
   final String email;
-  final String password;
+
+  // final String password;
 
   const ConfirmAccountPage({
     super.key,
-    required this.phoneNumber,
+    // required this.phoneNumber,
+    required this.purpose,
     required this.email,
-    required this.password,
+    // required this.password,
   });
 
   @override
@@ -36,9 +40,10 @@ class _ConfirmAccountPageState extends ConsumerState<ConfirmAccountPage> {
         );
 
         controller.afterViewReady(
-          phoneNumber: widget.phoneNumber,
+          // phoneNumber: widget.phoneNumber,
+          purpose: widget.purpose,
           email: widget.email,
-          password: widget.password,
+          // password: widget.password,
         );
 
         controller.prepareInitialData();

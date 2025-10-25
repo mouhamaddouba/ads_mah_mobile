@@ -16,7 +16,7 @@ class AuthRegisterUseCase extends UseCase<DataState<Unit>, Params> {
     Params params,
   ) {
     return _repository.register(
-      nickName: params.nickName,
+      username: params.username,
       email: params.email,
       countryCode: params.countryCode,
       phoneNumber: params.phoneNumber,
@@ -29,7 +29,7 @@ class AuthRegisterUseCase extends UseCase<DataState<Unit>, Params> {
 }
 
 class Params {
-  final String nickName;
+  final String username;
   final String email;
   final String countryCode;
   final String phoneNumber;
@@ -39,7 +39,7 @@ class Params {
   final String usedAppVersion;
 
   Params({
-    required this.nickName,
+    required this.username,
     required this.email,
     required this.countryCode,
     required this.phoneNumber,

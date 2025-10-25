@@ -45,7 +45,7 @@ class ProfileGeneralInfoImageView extends HookConsumerWidget {
         .user;
 
     final imageState = useState<Media?>(
-      user?.image,
+      null,
     );
 
     final appAssets = ref.read(
@@ -68,8 +68,8 @@ class ProfileGeneralInfoImageView extends HookConsumerWidget {
           clipBehavior: Clip.antiAlias,
           child: AppImageWidget(
             path: imageState.value != null ? imageState.value!.fullUrl.toResourcesUploadsUrl : profilePath,
-            height: AppDimensions.height150,
-            width: AppDimensions.width150,
+            height: AppDimensions.height100,
+            width: AppDimensions.width100,
             isCircle: true,
             isCenter: true,
             fit: BoxFit.cover,
@@ -115,16 +115,16 @@ class ProfileGeneralInfoImageView extends HookConsumerWidget {
         ),
 
         // Choose image
-        if (isEditingMode)
+        if (true)
           PositionedDirectional(
-            bottom: AppDimensions.offset08,
-            end: AppDimensions.offset08,
+            bottom: AppDimensions.zero,
+            end: AppDimensions.zero,
             child: AppIconWidget(
               iconData: MdiIcons.camera,
               color: context.theme.colorScheme.onPrimary,
               size: AppDimensions.iconSize20,
               onTap: () async {
-                if (!isEditingMode) {
+                if (!true) {
                   return;
                 }
 
@@ -169,8 +169,8 @@ class ProfileGeneralInfoImageView extends HookConsumerWidget {
         // Delete image
         if (imageState.value != null && isEditingMode)
           PositionedDirectional(
-            bottom: AppDimensions.offset08,
-            start: AppDimensions.offset08,
+            bottom: AppDimensions.zero,
+            start: AppDimensions.zero,
             child: AppIconWidget(
               onTap: () {
                 final controller = ref.read(

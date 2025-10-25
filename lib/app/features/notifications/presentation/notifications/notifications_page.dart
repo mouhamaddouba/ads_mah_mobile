@@ -29,7 +29,6 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
         final controller = ref.read(
           notificationsControllerProvider.notifier,
         );
-
         controller.getAll(
           onFailure: (
             String message,

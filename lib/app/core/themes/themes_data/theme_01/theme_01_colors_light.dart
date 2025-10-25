@@ -8,340 +8,350 @@ abstract class Theme01ColorsLight {
   static Color get primary {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.primaryAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.primaryTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.primaryAdsMah;
+    return Theme01FlavorsColorsLight.primaryTarboosh;
   }
 
   static Color get onPrimary {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.onPrimaryAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.onPrimaryTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.onPrimaryAdsMah;
+    return Theme01FlavorsColorsLight.onPrimaryTarboosh;
   }
 
   static Color get primaryContainer {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.primaryContainerAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.primaryContainerTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.primaryContainerAdsMah;
+    return Theme01FlavorsColorsLight.primaryContainerTarboosh;
   }
 
   static Color get onPrimaryContainer {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.onPrimaryContainerAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.onPrimaryContainerTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.onPrimaryContainerAdsMah;
+    return Theme01FlavorsColorsLight.onPrimaryContainerTarboosh;
   }
 
   static Color get secondary {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.secondaryAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.secondaryTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.secondaryAdsMah;
+    return Theme01FlavorsColorsLight.secondaryTarboosh;
   }
 
   static Color get onSecondary {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.onSecondaryAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.onSecondaryTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.onSecondaryAdsMah;
+    return Theme01FlavorsColorsLight.onSecondaryTarboosh;
   }
 
   static Color get secondaryContainer {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.secondaryContainerAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.secondaryContainerTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.secondaryContainerAdsMah;
+    return Theme01FlavorsColorsLight.secondaryContainerTarboosh;
   }
 
   static Color get onSecondaryContainer {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.onSecondaryContainerAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.onSecondaryContainerTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.onSecondaryContainerAdsMah;
+    return Theme01FlavorsColorsLight.onSecondaryContainerTarboosh;
   }
 
   static Color get tertiary {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.tertiaryAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.tertiaryTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.tertiaryAdsMah;
+    return Theme01FlavorsColorsLight.tertiaryTarboosh;
   }
 
   static Color get onTertiary {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.onTertiaryAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.onTertiaryTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.onTertiaryAdsMah;
+    return Theme01FlavorsColorsLight.onTertiaryTarboosh;
   }
 
   static Color get tertiaryContainer {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.tertiaryContainerAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.tertiaryContainerTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.tertiaryContainerAdsMah;
+    return Theme01FlavorsColorsLight.tertiaryContainerTarboosh;
   }
 
   static Color get onTertiaryContainer {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.onTertiaryContainerAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.onTertiaryContainerTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.onTertiaryContainerAdsMah;
+    return Theme01FlavorsColorsLight.onTertiaryContainerTarboosh;
   }
 
   static Color get error {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.errorAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.errorTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.errorAdsMah;
+    return Theme01FlavorsColorsLight.errorTarboosh;
   }
 
   static Color get onError {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.onErrorAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.onErrorTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.onErrorAdsMah;
+    return Theme01FlavorsColorsLight.onErrorTarboosh;
   }
 
   static Color get errorContainer {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.errorContainerAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.errorContainerTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.errorContainerAdsMah;
+    return Theme01FlavorsColorsLight.errorContainerTarboosh;
   }
 
   static Color get onErrorContainer {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.onErrorContainerAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.onErrorContainerTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.onErrorContainerAdsMah;
+    return Theme01FlavorsColorsLight.onErrorContainerTarboosh;
   }
 
   static Color get surface {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.surfaceAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.surfaceTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.surfaceAdsMah;
+    return Theme01FlavorsColorsLight.surfaceTarboosh;
   }
 
   static Color get onSurface {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.onSurfaceAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.onSurfaceTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.onSurfaceAdsMah;
+    return Theme01FlavorsColorsLight.onSurfaceTarboosh;
   }
 
   static Color get surfaceDim {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.surfaceDimAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.surfaceDimTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.surfaceDimAdsMah;
+    return Theme01FlavorsColorsLight.surfaceDimTarboosh;
   }
 
   static Color get surfaceBright {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.surfaceBrightAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.surfaceBrightTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.surfaceBrightAdsMah;
+    return Theme01FlavorsColorsLight.surfaceBrightTarboosh;
   }
 
   static Color get surfaceContainerLowest {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.surfaceContainerLowestAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.surfaceContainerLowestTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.surfaceContainerLowestAdsMah;
+    return Theme01FlavorsColorsLight.surfaceContainerLowestTarboosh;
   }
 
   static Color get surfaceContainerLow {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.surfaceContainerLowAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.surfaceContainerLowTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.surfaceContainerLowAdsMah;
+    return Theme01FlavorsColorsLight.surfaceContainerLowTarboosh;
   }
 
   static Color get surfaceContainer {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.surfaceContainerAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.surfaceContainerTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.surfaceContainerAdsMah;
+    return Theme01FlavorsColorsLight.surfaceContainerTarboosh;
   }
 
   static Color get surfaceContainerHigh {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.surfaceContainerHighAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.surfaceContainerHighTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.surfaceContainerHighAdsMah;
+    return Theme01FlavorsColorsLight.surfaceContainerHighTarboosh;
   }
 
   static Color get surfaceContainerHighest {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.surfaceContainerHighestAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.surfaceContainerHighestTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.surfaceContainerHighestAdsMah;
+    return Theme01FlavorsColorsLight.surfaceContainerHighestTarboosh;
   }
 
   static Color get onSurfaceVariant {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.onSurfaceVariantAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.onSurfaceVariantTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.onSurfaceVariantAdsMah;
+    return Theme01FlavorsColorsLight.onSurfaceVariantTarboosh;
   }
 
   static Color get outline {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.outlineAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.outlineTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.outlineAdsMah;
+    return Theme01FlavorsColorsLight.outlineTarboosh;
   }
 
   static Color get outlineVariant {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.outlineVariantAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.outlineVariantTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.outlineVariantAdsMah;
+    return Theme01FlavorsColorsLight.outlineVariantTarboosh;
   }
 
   static Color get shadow {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.shadowAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.shadowTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.shadowAdsMah;
+    return Theme01FlavorsColorsLight.shadowTarboosh;
   }
 
   static Color get scrim {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.scrimAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.scrimTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.scrimAdsMah;
+    return Theme01FlavorsColorsLight.scrimTarboosh;
   }
 
   static Color get inverseSurface {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.inverseSurfaceAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.inverseSurfaceTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.inverseSurfaceAdsMah;
+    return Theme01FlavorsColorsLight.inverseSurfaceTarboosh;
   }
 
   static Color get onInverseSurface {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.onInverseSurfaceAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.onInverseSurfaceTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.onInverseSurfaceAdsMah;
+    return Theme01FlavorsColorsLight.onInverseSurfaceTarboosh;
   }
 
   static Color get inversePrimary {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.inversePrimaryAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.inversePrimaryTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.inversePrimaryAdsMah;
+    return Theme01FlavorsColorsLight.inversePrimaryTarboosh;
   }
 
   static Color get surfaceTint {
     final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
 
-    if (flavor == FlavorEnum.adsMah) {
-      return Theme01FlavorsColorsLight.surfaceTintAdsMah;
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.surfaceTintTarboosh;
     }
 
-    return Theme01FlavorsColorsLight.surfaceTintAdsMah;
+    return Theme01FlavorsColorsLight.surfaceTintTarboosh;
+  }
+
+  static Color get textPrimary {
+    final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
+
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsLight.textPrimary;
+    }
+
+    return Theme01FlavorsColorsLight.textPrimary;
   }
 }

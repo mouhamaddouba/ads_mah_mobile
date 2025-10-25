@@ -29,11 +29,13 @@ class ProfileGeneralInfoPhoneNumberFieldView extends HookConsumerWidget {
 
     final phoneNumberTextEditingController = useProfilePhoneNumber(
       ref: ref,
-      initialText: user?.phoneNumber ?? '',
+      // initialText: user?.phoneNumber ?? '',
+      initialText: '',
     );
 
     return AppTextFieldWidget(
-      text: user?.phoneNumber ?? '',
+      // text: user?.phoneNumber ?? '',
+      text: '',
       textController: phoneNumberTextEditingController,
       prefixIconData: Icons.phone_android_outlined,
       hintText: AppConstants.spaceText01,

@@ -25,24 +25,7 @@ class LoginContainerView extends StatelessWidget {
         AppDimensions.marginOrPadding16,
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          // Title
-          Align(
-            alignment: AlignmentDirectional.topStart,
-            child: AppTextWidget(
-              context.localization.login,
-              textColor: context.theme.colorScheme.primary,
-              fontSize: AppDimensions.fontSize20,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding16,
-          ),
-
           // Fields
           const LoginFieldsView(),
 
@@ -52,7 +35,10 @@ class LoginContainerView extends StatelessWidget {
           ),
 
           // Forgot password
-          const LoginForgotPasswordView(),
+          const Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: LoginForgotPasswordView(),
+          ),
 
           // Space
           const Gap(
@@ -60,9 +46,7 @@ class LoginContainerView extends StatelessWidget {
           ),
 
           // Submit view
-          const Center(
-            child: LoginSubmitView(),
-          ),
+          const LoginSubmitView(),
         ],
       ),
     );

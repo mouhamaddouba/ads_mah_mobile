@@ -1,64 +1,67 @@
 import 'package:flutter/material.dart';
 
 import '../../../utils/app_colors_utils.dart';
+import '../../../values/app_colors.dart';
 
 abstract class Theme01FlavorsColorsLight {
-  ///region AdsMah
+  ///region Tarboosh
 
-  static const scaffoldBackgroundColor = Color(0xfff7f7f7);
+  static const scaffoldBackgroundColor = Color(0xfff1f1f1);
 
-  static const primaryAdsMah = Color(0xFF3B7C4E);
-  static const onPrimaryAdsMah = Color(0xFFFCFCFC);
-  static final primaryContainerAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.2);
-  static final onPrimaryContainerAdsMah = AppColorsUtils.shade(primaryAdsMah, 0.8);
-  static final primaryFixedAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.4);
-  static final primaryFixedDimAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.6);
-  static final onPrimaryFixedAdsMah = AppColorsUtils.shade(primaryAdsMah, 0.7);
-  static final onPrimaryFixedVariantAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.3);
+  static const primaryTarboosh = Color(0xFFDC3545);
+  static const onPrimaryTarboosh = Color(0xFFFCFCFC);
+  static final primaryContainerTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.2);
+  static final onPrimaryContainerTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.8);
+  static final primaryFixedTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.4);
+  static final primaryFixedDimTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.6);
+  static final onPrimaryFixedTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.7);
+  static final onPrimaryFixedVariantTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.3);
 
-  static const secondaryAdsMah = Color(0xFF3B7C4E);
-  static final onSecondaryAdsMah = AppColorsUtils.shade(secondaryAdsMah, 0.9);
-  static final secondaryContainerAdsMah = AppColorsUtils.tint(secondaryAdsMah, 0.6);
-  static final onSecondaryContainerAdsMah = AppColorsUtils.shade(secondaryAdsMah, 0.8);
-  static final secondaryFixedAdsMah = AppColorsUtils.tint(secondaryAdsMah, 0.7);
-  static final secondaryFixedDimAdsMah = AppColorsUtils.tint(secondaryAdsMah, 0.8);
-  static final onSecondaryFixedAdsMah = AppColorsUtils.shade(secondaryAdsMah, 0.7);
-  static final onSecondaryFixedVariantAdsMah = AppColorsUtils.tint(secondaryAdsMah, 0.4);
+  static final secondaryTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.4);
+  static final onSecondaryTarboosh = AppColorsUtils.shade(secondaryTarboosh, 0.9);
+  static final secondaryContainerTarboosh = AppColorsUtils.tint(secondaryTarboosh, 0.6);
+  static final onSecondaryContainerTarboosh = AppColorsUtils.shade(secondaryTarboosh, 0.8);
+  static final secondaryFixedTarboosh = AppColorsUtils.tint(secondaryTarboosh, 0.7);
+  static final secondaryFixedDimTarboosh = AppColorsUtils.tint(secondaryTarboosh, 0.8);
+  static final onSecondaryFixedTarboosh = AppColorsUtils.shade(secondaryTarboosh, 0.7);
+  static final onSecondaryFixedVariantTarboosh = AppColorsUtils.tint(secondaryTarboosh, 0.4);
 
-  static final tertiaryAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.5);
-  static final onTertiaryAdsMah = AppColorsUtils.shade(primaryAdsMah, 0.9);
-  static final tertiaryContainerAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.7);
-  static final onTertiaryContainerAdsMah = AppColorsUtils.shade(primaryAdsMah, 0.8);
-  static final tertiaryFixedAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.7);
-  static final tertiaryFixedDimAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.8);
-  static final onTertiaryFixedAdsMah = AppColorsUtils.shade(primaryAdsMah, 0.8);
-  static final onTertiaryFixedVariantAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.5);
+  static final tertiaryTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.5);
+  static final onTertiaryTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.9);
+  static final tertiaryContainerTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.7);
+  static final onTertiaryContainerTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.8);
+  static final tertiaryFixedTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.7);
+  static final tertiaryFixedDimTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.8);
+  static final onTertiaryFixedTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.8);
+  static final onTertiaryFixedVariantTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.5);
 
-  static const errorAdsMah = Color(0xFFF2B8B5);
-  static const onErrorAdsMah = Color(0xFF601410);
-  static const errorContainerAdsMah = Color(0xFF8C1D18);
-  static const onErrorContainerAdsMah = Color(0xFFF9DEDC);
+  static const errorTarboosh = Color(0xFFC9322A);
+  static const onErrorTarboosh = Color(0xFF601410);
+  static const errorContainerTarboosh = Color(0xFF8C1D18);
+  static const onErrorContainerTarboosh = Color(0xFFF9DEDC);
 
-  static const surfaceAdsMah = Color(0xffffffff); // 0xfff8f8f8
-  static const onSurfaceAdsMah = Color(0xFF121814);
-  static final surfaceDimAdsMah = AppColorsUtils.tint(surfaceAdsMah, 0.2);
-  static final surfaceBrightAdsMah = AppColorsUtils.shade(surfaceAdsMah, 0.2);
-  static final surfaceContainerLowestAdsMah = AppColorsUtils.tint(surfaceAdsMah, 0.5);
-  static final surfaceContainerLowAdsMah = AppColorsUtils.tint(surfaceAdsMah, 0.4);
-  static final surfaceContainerAdsMah = AppColorsUtils.tint(surfaceAdsMah, 0.3);
-  static final surfaceContainerHighAdsMah = AppColorsUtils.shade(surfaceAdsMah, 0.3);
-  static final surfaceContainerHighestAdsMah = AppColorsUtils.shade(surfaceAdsMah, 0.5);
+  static const surfaceTarboosh = Color(0xffffffff); // 0xfff8f8f8
+  static const onSurfaceTarboosh = Color(0xFF121814);
+  static final surfaceDimTarboosh = AppColorsUtils.tint(surfaceTarboosh, 0.2);
+  static final surfaceBrightTarboosh = AppColorsUtils.shade(surfaceTarboosh, 0.2);
+  static final surfaceContainerLowestTarboosh = AppColorsUtils.tint(surfaceTarboosh, 0.5);
+  static final surfaceContainerLowTarboosh = AppColorsUtils.tint(surfaceTarboosh, 0.4);
+  static final surfaceContainerTarboosh = AppColorsUtils.tint(surfaceTarboosh, 0.3);
+  static final surfaceContainerHighTarboosh = AppColorsUtils.shade(surfaceTarboosh, 0.3);
+  static final surfaceContainerHighestTarboosh = AppColorsUtils.shade(surfaceTarboosh, 0.5);
 
-  static final onSurfaceVariantAdsMah = AppColorsUtils.tint(onSurfaceAdsMah, 0.2);
-  static final outlineAdsMah = AppColorsUtils.tint(onSurfaceAdsMah, 0.4);
-  static final outlineVariantAdsMah = AppColorsUtils.tint(onSurfaceAdsMah, 0.6);
+  static final onSurfaceVariantTarboosh = AppColorsUtils.tint(onSurfaceTarboosh, 0.2);
+  static final outlineTarboosh = AppColorsUtils.tint(onSurfaceTarboosh, 0.4);
+  static final outlineVariantTarboosh = AppColorsUtils.tint(onSurfaceTarboosh, 0.6);
 
-  static const shadowAdsMah = Color(0xFF000000); // Black
-  static const scrimAdsMah = Color(0xFF000000); // Black
-  static final inverseSurfaceAdsMah = AppColorsUtils.shade(surfaceAdsMah, 0.9);
-  static final onInverseSurfaceAdsMah = AppColorsUtils.tint(surfaceAdsMah, 0.9);
-  static final inversePrimaryAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.7);
-  static final surfaceTintAdsMah = AppColorsUtils.tint(primaryAdsMah, 0.3);
+  static const shadowTarboosh = Color(0xFF000000); // Black
+  static const scrimTarboosh = Color(0xFF000000); // Black
+  static final inverseSurfaceTarboosh = AppColorsUtils.shade(surfaceTarboosh, 0.9);
+  static final onInverseSurfaceTarboosh = AppColorsUtils.tint(surfaceTarboosh, 0.9);
+  static final inversePrimaryTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.7);
+  static final surfaceTintTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.3);
 
-  ///endregion AdsMah
+  static final textPrimary = Color(0xFF000000);
+
+  ///endregion Tarboosh
 }

@@ -15,8 +15,8 @@ class ForgotPasswordPage extends StatelessWidget {
     BuildContext context,
   ) {
     return AppBasePage(
-      content: const ForgotPasswordContent(),
       appBar: const ForgotPasswordAppBarView(),
+      content: const ForgotPasswordContent(),
       withHorizontalPadding: false,
       backgroundColor: context.backgroundForSplashAndAuthPages,
       statusBarColor: context.backgroundForSplashAndAuthPages,

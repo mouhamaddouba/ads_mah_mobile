@@ -33,6 +33,7 @@ import '../features/dashboard/presentation/dashboard_page.dart';
 import '../features/generic/image_editor/image_editor_page.dart';
 import '../features/knowledge_bases/presentation/knowledge_bases/knowledge_bases_page.dart';
 import '../features/notifications/presentation/notification_upsert/notification_upsert_page.dart';
+import '../features/settings/presentation/settings_page.dart';
 import '../global_pages/app_image_preview_page.dart';
 import '../global_pages/app_video_preview_page.dart';
 
@@ -131,14 +132,16 @@ abstract class AppRouterRoutes {
         if (state.extra != null && state.extra is Map<String, dynamic>) {
           final extra = state.extra as Map<String, dynamic>;
 
-          final phoneNumber = extra[AppRouterKeys.phoneNumber] as String;
+          // final phoneNumber = extra[AppRouterKeys.phoneNumber] as String;
+          final purpose = extra[AppRouterKeys.purpose] as String;
           final email = extra[AppRouterKeys.email] as String;
-          final password = extra[AppRouterKeys.password] as String;
+          // final password = extra[AppRouterKeys.password] as String;
 
           return ConfirmAccountPage(
-            phoneNumber: phoneNumber,
+            // phoneNumber: phoneNumber,
+            purpose: purpose,
             email: email,
-            password: password,
+            // password: password,
           );
         }
 
@@ -196,7 +199,7 @@ abstract class AppRouterRoutes {
       },
     ),
 
-    // About adsMah_mobile
+    // About tarboosh_mobile
     GoRoute(
       path: AppRouterEnum.about.path,
       name: AppRouterEnum.about.name,
@@ -209,16 +212,16 @@ abstract class AppRouterRoutes {
     ),
 
     // Settings
-    // GoRoute(
-    //   path: AppRouterEnum.settings.path,
-    //   name: AppRouterEnum.settings.name,
-    //   builder: (
-    //     BuildContext context,
-    //     GoRouterState state,
-    //   ) {
-    //     return const SettingsPage();
-    //   },
-    // ),
+    GoRoute(
+      path: AppRouterEnum.settings.path,
+      name: AppRouterEnum.settings.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const SettingsPage();
+      },
+    ),
 
     // Products
     GoRoute(

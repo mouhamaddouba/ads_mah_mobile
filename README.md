@@ -1,6 +1,6 @@
-# ads_mah_mobile
+# tarboosh_mobile
 
-New prodects Ads mah
+New project Tarboosh
 
 ## Getting Started
 

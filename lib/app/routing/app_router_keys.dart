@@ -94,4 +94,5 @@ abstract class AppRouterKeys {
   static const isFavorite = 'isFavorite';
   static const type = 'type';
   static const onlyMine = 'onlyMine';
+  static const purpose = 'purpose';
 }

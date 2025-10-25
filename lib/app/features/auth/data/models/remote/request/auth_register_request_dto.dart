@@ -1,5 +1,5 @@
 class AuthRegisterRequestDto {
-  final String nickName;
+  final String username;
   final String email;
   final String countryCode;
   final String phoneNumber;
@@ -9,7 +9,7 @@ class AuthRegisterRequestDto {
   final String usedAppVersion;
 
   AuthRegisterRequestDto({
-    required this.nickName,
+    required this.username,
     required this.email,
     required this.countryCode,
     required this.phoneNumber,
@@ -20,7 +20,7 @@ class AuthRegisterRequestDto {
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'nickName': nickName,
+        'username': username,
         'email': email,
         'countryCode': countryCode,
         'phoneNumber': phoneNumber,

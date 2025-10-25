@@ -1,3 +1,11 @@
+import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
+import 'package:ads_mah_mobile/app/core/network/api_caller.dart';
+import 'package:ads_mah_mobile/app/core/network/api_caller_provider.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_network_utils.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_tokens_data.dart';
+import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
 import 'package:dartz/dartz.dart';
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
@@ -11,6 +19,7 @@ import 'package:ads_mah_mobile/app/features/auth/providers/auth_login_use_case_p
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
+import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../domain/entities/auth_data.dart';
@@ -93,123 +102,215 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    final version = await AppPackageUtils.version;
-
-    final byEmail = state.phoneNumberOrEmail.contains(
-      '@',
-    );
-
-    final localizations = ref.read(
-      appLocalizationsProvider,
-    );
-
-    var validationMessage = '';
-
-    if (state.phoneNumberOrEmail.isEmpty) {
-      validationMessage += '${localizations.phoneNumberOrEmailRequired} \n';
-    }
-
-    if (state.password.isEmpty) {
-      validationMessage += '${localizations.passwordRequired} \n';
-    }
-
-    if (validationMessage.isNotEmpty) {
-      await onFailure(
-        validationMessage.trim(),
-        DialogTypeEnum.warning,
-      );
-
-      return;
-    }
-
-    final email = byEmail ? state.phoneNumberOrEmail : '';
-    final phoneNumber = !byEmail ? '${state.phoneNumberOrEmail.countryCode}${state.phoneNumberOrEmail}' : '';
-
-    final authDeviceIdService = ref.read(
-      authDeviceIdServiceProvider,
-    );
-
-    final deviceId = await authDeviceIdService.read();
+    // final version = await AppPackageUtils.version;
+    //
+    // final byEmail = state.phoneNumberOrEmail.contains(
+    //   '@',
+    // );
+    //
+    // final localizations = ref.read(
+    //   appLocalizationsProvider,
+    // );
+    //
+    // var validationMessage = '';
+    //
+    // if (state.phoneNumberOrEmail.isEmpty) {
+    //   validationMessage += '${localizations.phoneNumberOrEmailRequired} \n';
+    // }
+    //
+    // if (state.password.isEmpty) {
+    //   validationMessage += '${localizations.passwordRequired} \n';
+    // }
+    //
+    // if (validationMessage.isNotEmpty) {
+    //   await onFailure(
+    //     validationMessage.trim(),
+    //     DialogTypeEnum.warning,
+    //   );
+    //
+    //   return;
+    // }
+    //
+    // final email = byEmail ? state.phoneNumberOrEmail : '';
+    // final phoneNumber = !byEmail ? '${state.phoneNumberOrEmail.countryCode}${state.phoneNumberOrEmail}' : '';
+    //
+    // final authDeviceIdService = ref.read(
+    //   authDeviceIdServiceProvider,
+    // );
+    //
+    // final deviceId = await authDeviceIdService.read();
 
     state = state.copyWith(
       isLoading: true,
     );
 
-    final loginUseCase = ref.read(
-      authLoginUseCaseProvider,
+    /// region Implementing direct api call here
+    final apiCaller = ref.read(
+      apiCallerProvider,
     );
 
-    final result = await loginUseCase.call(
-      login_use_case.Params(
-        email: email,
-        phoneNumber: phoneNumber,
-        password: state.password,
-        byEmail: byEmail,
-        deviceId: deviceId,
-        usedAppVersion: version,
+    await apiCaller.postFormData(
+      url: AppUrls.login,
+      token: '',
+      data: FormData.fromMap(
+        {
+          'email': state.phoneNumberOrEmail,
+          'password': state.password,
+          'pinCode': '',
+        },
       ),
-    );
+      onSuccess: (
+        dynamic data,
+      ) async {
+        // result = data as String;
+        // result.log();
+        //
+        // final authService = ref.read(
+        //   authServiceProvider,
+        // );
+        //
+        // await authService.afterLoggedIn(
+        //   authData: AuthData(
+        //     user: AuthUserData.defaultObject().copyWith(
+        //       email: email,
+        //     ),
+        //     tokens: AuthTokensData.defaultObject().copyWith(
+        //       token: result,
+        //     ),
+        //   ),
+        // );
+        //
+        // final authNextStepService = ref.read(
+        //   authNextStepServiceProvider,
+        // );
+        //
+        // await authNextStepService.process(
+        //   onSuccess: () async {
+        //     ref.toDashboard();
+        //   },
+        //   onFailure: (
+        //     Failure failure,
+        //   ) async {
+        //     state = state.copyWith(
+        //       isLoading: false,
+        //     );
+        //
+        //     onFailure(
+        //       failure.message,
+        //       DialogTypeEnum.error,
+        //     );
+        //   },
+        // );
 
-    result.fold(
-      (Failure failure) async {
+        ref.toDashboard();
+
+        return;
+      },
+      onError: (
+        String? key,
+        String message,
+      ) async {
+        // result = 'Login failed for some reason key: $key, message: $message';
+        // result.log();
+
         state = state.copyWith(
           isLoading: false,
         );
 
-        if (failure.key == AuthErrors.emailNotConfirmedKey || failure.key == AuthErrors.phoneNumberNotConfirmedKey) {
-          _resendCode(
-            byEmail: byEmail,
-            onFailure: onFailure,
-          );
-        } else {
-          await onFailure(
-            failure.message,
-            DialogTypeEnum.error,
-          );
-        }
-      },
-      (DataState<AuthData> dataState) async {
-        final authService = ref.read(
-          authServiceProvider,
-        );
-        await authService.afterLoggedIn(
-          authData: dataState.data,
-        );
-
-        // final isClient = await authService.isClient;
-        // if (!isClient) {
-        //   state = state.copyWith(
-        //     isLoading: false,
+        // if (failure.key == AuthErrors.emailNotConfirmedKey || failure.key == AuthErrors.phoneNumberNotConfirmedKey) {
+        //   _resendCode(
+        //     byEmail: byEmail,
+        //     onFailure: onFailure,
         //   );
-        //
-        //   return onFailure(
-        //     localizations.youDoNotHaveSufficientPermissionsToAccessTheApplication,
-        //     DialogTypeEnum.error,
-        //   );
+        // } else {
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
         // }
-
-        final authNextStepService = ref.read(
-          authNextStepServiceProvider,
-        );
-        await authNextStepService.process(
-          onSuccess: () async {
-            ref.toDashboard();
-          },
-          onFailure: (
-            Failure failure,
-          ) async {
-            state = state.copyWith(
-              isLoading: false,
-            );
-
-            onFailure(
-              failure.message,
-              DialogTypeEnum.error,
-            );
-          },
-        );
+        return;
       },
     );
+
+    /// endregion Implementing direct api call here
+
+    /// region Original login via loginUseCase
+    // final loginUseCase = ref.read(
+    //   authLoginUseCaseProvider,
+    // );
+    //
+    // final result = await loginUseCase.call(
+    //   login_use_case.Params(
+    //     email: email,
+    //     phoneNumber: phoneNumber,
+    //     password: state.password,
+    //     byEmail: byEmail,
+    //     deviceId: deviceId,
+    //     usedAppVersion: version,
+    //   ),
+    // );
+    //
+    // result.fold(
+    //   (Failure failure) async {
+    //     state = state.copyWith(
+    //       isLoading: false,
+    //     );
+    //
+    //     if (failure.key == AuthErrors.emailNotConfirmedKey || failure.key == AuthErrors.phoneNumberNotConfirmedKey) {
+    //       _resendCode(
+    //         byEmail: byEmail,
+    //         onFailure: onFailure,
+    //       );
+    //     } else {
+    //       await onFailure(
+    //         failure.message,
+    //         DialogTypeEnum.error,
+    //       );
+    //     }
+    //   },
+    //   (DataState<AuthData> dataState) async {
+    //     final authService = ref.read(
+    //       authServiceProvider,
+    //     );
+    //     await authService.afterLoggedIn(
+    //       authData: dataState.data,
+    //     );
+    //
+    //     // final isClient = await authService.isClient;
+    //     // if (!isClient) {
+    //     //   state = state.copyWith(
+    //     //     isLoading: false,
+    //     //   );
+    //     //
+    //     //   return onFailure(
+    //     //     localizations.youDoNotHaveSufficientPermissionsToAccessTheApplication,
+    //     //     DialogTypeEnum.error,
+    //     //   );
+    //     // }
+    //
+    //     final authNextStepService = ref.read(
+    //       authNextStepServiceProvider,
+    //     );
+    //     await authNextStepService.process(
+    //       onSuccess: () async {
+    //         ref.toDashboard();
+    //       },
+    //       onFailure: (
+    //         Failure failure,
+    //       ) async {
+    //         state = state.copyWith(
+    //           isLoading: false,
+    //         );
+    //
+    //         onFailure(
+    //           failure.message,
+    //           DialogTypeEnum.error,
+    //         );
+    //       },
+    //     );
+    //   },
+    // );
+    /// endregion Original login via loginUseCase
   }
 
   void loginAsGuest({
@@ -288,8 +389,17 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
       return;
     }
 
+    final isPhoneNumberOrEmailValid =
+        // AppValidationUtils.isPhoneNumberValid(
+        //   phone: phoneNumberOrEmail,
+        // ) ||
+        AppValidationUtils.isEmailValid(
+      email: phoneNumberOrEmail,
+    );
+
     state = state.copyWith(
       phoneNumberOrEmail: phoneNumberOrEmail,
+      isPhoneNumberOrEmailValid: isPhoneNumberOrEmailValid,
     );
   }
 
@@ -302,6 +412,9 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
 
     state = state.copyWith(
       password: password,
+      isPasswordValid: AppValidationUtils.isPasswordValid(
+        password: password,
+      ),
     );
   }
 
@@ -309,57 +422,57 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
 
   ///region Private functions
 
-  Future<void> _resendCode({
-    required bool byEmail,
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) async {
-    final useCase = ref.read(
-      authResendConfirmCodeUseCaseProvider,
-    );
-
-    final email = byEmail ? state.phoneNumberOrEmail : '';
-    final phoneNumber = !byEmail ? '${state.phoneNumberOrEmail.countryCode}${state.phoneNumberOrEmail}' : '';
-
-    final localizations = ref.read(
-      appLocalizationsProvider,
-    );
-
-    ref.showLoading(
-      title: localizations.yourAccountIsNotConfirmed,
-      description: localizations.sendingConfirmationCode,
-    );
-
-    final result = await useCase.call(
-      resend_use_case.Params(
-        email: email,
-        phoneNumber: phoneNumber,
-        byEmail: byEmail,
-      ),
-    );
-
-    result.fold(
-      (Failure failure) async {
-        ref.hideLoading();
-
-        await onFailure(
-          failure.message,
-          DialogTypeEnum.error,
-        );
-      },
-      (DataState<Unit> dataState) {
-        ref.hideLoading();
-
-        ref.toConfirmAccount(
-          phoneNumber: phoneNumber,
-          email: email,
-          password: state.password,
-        );
-      },
-    );
-  }
+// Future<void> _resendCode({
+//   required bool byEmail,
+//   required Future<void> Function(
+//     String message,
+//     DialogTypeEnum dialogTypeEnum,
+//   ) onFailure,
+// }) async {
+//   final useCase = ref.read(
+//     authResendConfirmCodeUseCaseProvider,
+//   );
+//
+//   final email = byEmail ? state.phoneNumberOrEmail : '';
+//   final phoneNumber = !byEmail ? '${state.phoneNumberOrEmail.countryCode}${state.phoneNumberOrEmail}' : '';
+//
+//   final localizations = ref.read(
+//     appLocalizationsProvider,
+//   );
+//
+//   ref.showLoading(
+//     title: localizations.yourAccountIsNotConfirmed,
+//     description: localizations.sendingConfirmationCode,
+//   );
+//
+//   final result = await useCase.call(
+//     resend_use_case.Params(
+//       email: email,
+//       phoneNumber: phoneNumber,
+//       byEmail: byEmail,
+//     ),
+//   );
+//
+//   result.fold(
+//     (Failure failure) async {
+//       ref.hideLoading();
+//
+//       await onFailure(
+//         failure.message,
+//         DialogTypeEnum.error,
+//       );
+//     },
+//     (DataState<Unit> dataState) {
+//       ref.hideLoading();
+//
+//       ref.toConfirmAccount(
+//         phoneNumber: phoneNumber,
+//         email: email,
+//         password: state.password,
+//       );
+//     },
+//   );
+// }
 
   ///endregion Private functions
 }

@@ -10,6 +10,7 @@ class AppAssets {
   static const _assetsCommon = 'assets/common';
 
   static final _imagesFlavors = '$_assetsFlavors/images';
+  static final _svgsFlavors = '$_imagesFlavors/svgs';
 
   static const _imagesCommon = '$_assetsCommon/images';
   static const _iconsCommon = '$_assetsCommon/icons';
@@ -75,6 +76,16 @@ class AppAssets {
 
   ///region Images
 
+  String get classifiedAds => '$_imagesFlavors/img_classified_ads.png';
+
+  String get connectionAndSecurity => '$_imagesFlavors/img_connection_and_security.png';
+
+  String get settings => '$_imagesFlavors/img_settings.png';
+
+  String get pincode => '$_imagesFlavors/img_pincode.png';
+
+  String get emailFlavor => '$_imagesFlavors/img_email.png';
+
   String get logoWhite => '$_imagesFlavors/logo/img_logo_white.png';
 
   String get logoColored => '$_imagesFlavors/logo/img_logo_colored.png';
@@ -99,6 +110,12 @@ class AppAssets {
   ///endregion Images
 
   ///region Svgs
+
+  // String get classifiedAds => '$_svgsFlavors/img_classified_ads.svg';
+  //
+  // String get connectionAndSecurity => '$_svgsFlavors/img_connection_and_security.svg';
+  //
+  // String get settings => '$_svgsFlavors/img_settings.svg';
 
   ///endregion Svgs
 

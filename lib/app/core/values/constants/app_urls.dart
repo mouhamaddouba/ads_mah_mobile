@@ -3,26 +3,31 @@ import 'package:ads_mah_mobile/app/core/env/env_configs.dart';
 import 'app_constants.dart';
 
 abstract class AppUrls {
-  static var serverUrl = EnvConfigs.serverUrl;
+  // static var serverUrl = EnvConfigs.serverUrl;
+  static var serverUrl = 'https://tarboosh.cloud';
   static var apiUrl = '$serverUrl/api/';
 
   ///region Auth
 
-  static String get login => 'mob/auth/login';
+  static String get login => 'auth/login';
+
+  static String get register => 'auth/register';
+
+  static String get resetPassword => 'auth/reset-password';
+
+  static String get otp => 'auth/otp';
+
+  static String get verify => 'auth/verify';
 
   static String get loginAsGuest => 'mob/auth/loginAsGuest';
 
   static String get refresh => 'mob/auth/refresh';
-
-  static String get register => 'mob/auth/create';
 
   static String get confirm => 'mob/auth/confirm';
 
   static String get resendConfirmCode => 'mob/auth/resendConfirmCode';
 
   static String get forgotPassword => 'mob/auth/forgotPassword';
-
-  static String get resetPassword => 'mob/auth/resetPassword';
 
   ///endregion Auth
 
@@ -643,6 +648,8 @@ abstract class AppUrls {
   ///endregion Maintenance
 
   ///region Users
+
+  static String get user => 'user';
 
   static String get usersUpdateFcmToken => 'mob/users/updateFcmToken';
 

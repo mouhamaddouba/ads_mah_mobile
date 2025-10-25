@@ -9,6 +9,30 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get appName => 'طربوش';
+
+  @override
+  String get pleaseEnterYourEmail => 'الرجاء إدخال عنوان البريد الإلكتروني';
+
+  @override
+  String get weSentASixDigitCodeToYourEmail => 'لقد قمنا بإرسال رمز تحقق مؤلف من 6 خانات إلى بريدك الإلكتروني';
+
+  @override
+  String get pleaseCheckSpam => 'في حال عدم عثورك على الرسالة ضمن صندوق الوارد، تأكد من تفقد صندوق الرسائل الغير مرغوب بها وذلك لأنه في بعض الأحيان يتم تصنيف الرسائل بشكل غير دقيق من قبل مزودي خدمة البريد الإلكتروني متل Gmail';
+
+  @override
+  String get pincode => 'رمز التحقق';
+
+  @override
+  String get pincodeDoesNotMatch => 'رمز التحقق غير متطابق';
+
+  @override
+  String get step => 'الخطوة';
+
+  @override
+  String get pincodeIsValidFor => 'رمز التحقق صالح لمدة';
+
+  @override
   String get gallery => 'المعرض';
 
   @override
@@ -36,7 +60,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backToLogin => 'العودة لتسجيل الدخول';
 
   @override
-  String get phoneNumberAfterCountryCodeOrEmail => 'رقم الجوال (بعد رمز البلد) أو الإيميل';
+  String get phoneNumberAfterCountryCodeOrEmail => 'رقم الجوال (بعد رمز البلد) أو البريد الإلكتروني';
 
   @override
   String get password => 'كلمة المرور';
@@ -63,7 +87,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createANewAccount => 'إنشاء حساب جديد';
 
   @override
-  String get userName => 'اسم المستخدم';
+  String get username => 'اسم المستخدم';
 
   @override
   String get phoneNumber => 'رقم الجوال';
@@ -72,7 +96,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phoneNumberAfterCountryCode => 'رقم الجوال(بعد رمز البلد)';
 
   @override
-  String get email => 'الإيميل';
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get newEmail => 'البريد الإلكتروني الجديد';
 
   @override
   String get register => 'تسجيل';
@@ -90,7 +117,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get setANewPassword => 'ضبط كلمة المرور';
 
   @override
-  String get newPassword => 'كلمة المرور';
+  String get newPassword => 'كلمة المرور الجديدة';
 
   @override
   String get confirmPassword => 'تأكيد كلمة المرور';
@@ -100,6 +127,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get name => 'الاسم';
+
+  @override
+  String get bio => 'السيرة الذاتية';
+
+  @override
+  String get personalTitle => 'اللقب';
+
+  @override
+  String get mister => 'السيد';
+
+  @override
+  String get misses => 'السيدة';
+
+  @override
+  String get locationOfResidenceHelpsShowingRelativeAds => 'يساعد عنوان السكن في عرض إعلانات مبوبة ذات صلة';
+
+  @override
+  String get locationOfResidence => 'عنوان السكن';
+
+  @override
+  String get improvingContentRelativityOptional => 'تحسين صلة المحتوى (اختياري)';
+
+  @override
+  String get firstName => 'الاسم';
+
+  @override
+  String get lastName => 'الكنية';
 
   @override
   String get subscriptions => 'اشترك بمادة جديدة';
@@ -121,6 +175,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settings => 'الإعدادات';
+
+  @override
+  String get completeAndEditYourSettingsAndPreferences => 'إتمام وتعديل المعلومات الشخصية وضبط التفضيلات';
+
+  @override
+  String get classifiedAds => 'الإعلانات المبوبة';
+
+  @override
+  String get manageYourClassifiedAds => 'إدارة إعلاناتك المبوبة المنشورة';
+
+  @override
+  String get connectionAndSecurity => 'الاتصال والحماية';
+
+  @override
+  String get protectYourAccountAndReviewSecurityLevel => 'حماية الحساب ومراجعة حالته الأمنية';
 
   @override
   String get share => 'مشاركة';
@@ -160,6 +229,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get year => 'السنة';
+
+  @override
+  String get gender => 'الجنس';
+
+  @override
+  String get sendingPincodeToEmail => 'جار إرسال رمز التحقق إلى البريد الإلكتروني ...';
+
+  @override
+  String get male => 'ذكر';
+
+  @override
+  String get female => 'أنثى';
 
   @override
   String get term => 'الفصل';
@@ -519,6 +600,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get delete => 'حذف';
 
   @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
   String get comments => 'التعليقات';
 
   @override
@@ -579,13 +663,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phoneNumberRequired => '- رقم الجوال مطلوب.';
 
   @override
-  String get emailRequired => '- الإيميل مطلوب.';
+  String get emailRequired => '- البريد الإلكتروني مطلوب.';
 
   @override
-  String get phoneNumberOrEmailRequired => '- رقم الجوال أو الإيميل مطلوب.';
+  String get emailAlreadyExists => 'عنوان البريد الإلكتروني هذا مستخدم مسبقا';
+
+  @override
+  String get phoneNumberOrEmailRequired => '- رقم الجوال أو البريد الإلكتروني مطلوب.';
 
   @override
   String get passwordRequired => '- كلمة المرور مطلوبة.';
+
+  @override
+  String get passwordStrength => 'مستوى صعوبة كلمة المرور';
+
+  @override
+  String get weak => 'ضعيفة';
+
+  @override
+  String get medium => 'متوسطة';
+
+  @override
+  String get strong => 'قوية';
 
   @override
   String get alertWarning => 'تحذير';
@@ -606,13 +705,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get confirmCodeRequired => '- كود التحقق مطلوب.';
 
   @override
-  String get emailConfirmation => 'تأكيد الإيميل';
+  String get emailConfirmation => 'تأكيد البريد الإلكتروني';
+
+  @override
+  String get emailVerification => 'التحقق من البريد الإلكتروني';
 
   @override
   String get phoneNumberConfirmation => 'تأكيد رقم الجوال';
 
   @override
   String get next => 'التالي';
+
+  @override
+  String get back => 'رجوع';
 
   @override
   String get resendCode => 'إعادة الإرسال';
@@ -624,7 +729,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get codeSentToPhoneNumber => 'تم إرسال الكود إلى رقم الجوال';
 
   @override
-  String get codeSentToEmail => 'تم إرسال الكود إلى الإيميل';
+  String get codeSentToEmail => 'تم إرسال الكود إلى البريد الإلكتروني';
 
   @override
   String get createAccount => 'إنشاء حساب';
@@ -685,12 +790,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whyAreWeHereQuestion => 'لماذا نحن هنا؟';
-
-  @override
-  String get whichIsSnaQuestion => 'من هو adsMah؟';
-
-  @override
-  String get causeOfadsMahBirthQuestion => 'سبب ولادة adsMah؟';
 
   @override
   String get rightsProperty => 'حقوق الملكية © ';
@@ -1002,6 +1101,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get success => 'نجاح';
 
   @override
+  String get continueWord => 'متابعة';
+
+  @override
+  String get yourPasswordHasBeenResetSuccessfully => 'تم إعادة تعيين كلمة المررو خاصتك بنجاح';
+
+  @override
   String get badRequest => 'طلب غير صالح';
 
   @override
@@ -1245,6 +1350,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get confirmed => 'مؤكد';
 
   @override
+  String get notConfirmed => 'لم يتم التأكيد';
+
+  @override
+  String get personalInformation => 'المعلومات الشخصية';
+
+  @override
   String get processing => 'جاري المعالجة';
 
   @override
@@ -1339,6 +1450,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get value => 'القيمة';
+
+  @override
+  String get invalidData => 'البيانات غير صالحة';
+
+  @override
+  String get invalidEmail => 'البريد الإلكتروني غير صالح';
+
+  @override
+  String get invalidFirstName => 'الاسم غير صالح';
+
+  @override
+  String get invalidLastName => 'الكنية غير صالحة';
+
+  @override
+  String get invalidUsername => 'اسم المستخدم غير صالح';
+
+  @override
+  String get invalidBio => 'السيرة الذاتية غير صالحة';
+
+  @override
+  String get invalidResidenceLocation => 'عنوان السكن غير صالح';
+
+  @override
+  String get invalidPasswordMustBe8CharactersAtLeast => 'كلمة المرور غير صالحة، يجب أن تحتوي الكلمة على 8 محارف على الأقل';
+
+  @override
+  String get invalidPassword => 'كلمة المرور غير صالحة';
+
+  @override
+  String get passwordDoesntMatch => 'كلمة المرور غير متطابقة';
+
+  @override
+  String get invalidPhoneNumberOrEmail => 'رقم الهاتف أو البريد الإلكتروني غير صالح';
 
   @override
   String get commercialRegistrationNumber => 'رقم السجل التجاري';
@@ -1578,6 +1722,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dateOfBirth => 'تاريخ الميلاد';
 
   @override
+  String get mustBe18YearsOld => 'يجب أن تبلغ من العمر 18 سنة على الأقل';
+
+  @override
   String get shippingInfo => 'تفاصيل الشحن';
 
   @override
@@ -1663,6 +1810,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountType => 'نوع الحساب';
+
+  @override
+  String get accountInformation => 'معلومات الحساب';
+
+  @override
+  String get onlineStatusVisibility => 'ظهور حالة متصل الآن للآخرين';
+
+  @override
+  String get onlineStatusVisibilityTip => 'يسمح هذا الخيار للمستخدمين الآخرين بمعرفة إذا ما كنت متصلا الآن وفقا لآخر ظهور لك على التطبيق، تظهر هذه المعلومة ضمن إعلاناتك المبوبة والمحادثات واستمارة التواصل وملفك الشخصي';
 
   @override
   String get title => 'العنوان';

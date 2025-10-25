@@ -19,7 +19,7 @@ class ProfileAppBarView extends StatelessWidget {
     return Row(
       children: [
         // Back
-        const AppBackWidget(),
+        // const AppBackWidget(),
 
         // Space
         const Gap(
@@ -32,13 +32,14 @@ class ProfileAppBarView extends StatelessWidget {
             context.localization.profile,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-            textColor: context.theme.textTheme.headlineSmall!.color,
+            // textColor: context.theme.textTheme.headlineSmall!.color,
+            textColor: context.theme.colorScheme.primary,
             fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
             maxLines: 1,
           ),
         ),
 
-        const ProfileEditView(),
+        // const ProfileEditView(),
       ],
     );
   }

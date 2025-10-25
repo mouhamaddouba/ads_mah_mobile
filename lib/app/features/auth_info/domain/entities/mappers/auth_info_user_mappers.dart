@@ -6,10 +6,9 @@ import '../../../data/models/remote/auth_info_user_dto.dart';
 extension AuthInfoDtoExtensions on AuthInfoUserDto {
   AuthInfoUserData get toDomain => AuthInfoUserData(
         id: id,
-        nickName: nickName,
+        username: username,
         email: email,
         phoneNumber: phoneNumber,
         countryCode: countryCode,
-        image: image?.toDomain,
       );
 }
