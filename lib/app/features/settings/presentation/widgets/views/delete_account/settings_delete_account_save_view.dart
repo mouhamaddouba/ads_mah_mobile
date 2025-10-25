@@ -36,26 +36,33 @@ class SettingsDeleteAccountSaveView extends ConsumerWidget {
 
     final isLoading = isDeletingUser;
 
-    return isLoading
-        // Loading circle
-        ? const Center(
-            child: AppProgressWidget(
-              size: AppDimensions.circleSize44,
-            ),
-          )
-        // Save button
-        : AppButtonWidget(
-            text: context.localization.delete,
-            // disabled: !inputIsValid,
-            color: AppColors.black01,
-            isGradient: false,
-            onPressed: () {
-              final controller = ref.read(
-                settingsControllerProvider.notifier,
-              );
+    // Loading circle
+    if (isLoading) {
+      return const Center(
+        child: AppProgressWidget(
+          size: AppDimensions.circleSize44,
+        ),
+      );
+    }
 
-              // controller.step03Next();
-            },
-          );
+    // Save button
+    return AppButtonWidget(
+      text: context.localization.delete,
+      color: AppColors.black01,
+      // disabled: !isInputValid,
+      isGradient: false,
+      onPressed: () {
+        final controller = ref.read(
+          settingsControllerProvider.notifier,
+        );
+        // controller.saveUser(
+        //   saveType: SettingsSaveTypeEnum.email,
+        //   onFailure: (
+        //     String message,
+        //     DialogTypeEnum dialogTypeEnum,
+        //   ) async {},
+        // );
+      },
+    );
   }
 }

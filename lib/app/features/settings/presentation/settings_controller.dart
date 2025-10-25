@@ -103,6 +103,9 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     ) onFailure,
   }) async {
     bool savedUser = false;
+    if (state.isSavingUserAccountInformation || state.isSavingUserEmail || state.isSavingUserResidenceLocation) {
+      return savedUser;
+    }
 
     state = state.copyWith(
       isSavingUserAccountInformation: saveType == SettingsSaveTypeEnum.accountInformation,

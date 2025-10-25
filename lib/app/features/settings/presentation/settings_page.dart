@@ -24,11 +24,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   void initState() {
     super.initState();
 
-    final controller = ref.read(
-      settingsControllerProvider.notifier,
-    );
     AppFunctionUtils.delay(
       callback: () {
+        final controller = ref.read(
+          settingsControllerProvider.notifier,
+        );
         controller.loadUser();
       },
     );

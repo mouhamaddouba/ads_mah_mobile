@@ -28,13 +28,13 @@ class SettingsEmailSaveView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    // final email = ref.watch(
-    //   settingsControllerProvider.select(
-    //     (value) => value.user.email,
-    //   ),
-    // );
+    final email = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.user.email,
+      ),
+    );
 
-    final isEmailValid = ref.watch(
+    final isEmailValid = ref.read(
       settingsControllerProvider.select(
         (value) => value.user.isEmailValid,
       ),

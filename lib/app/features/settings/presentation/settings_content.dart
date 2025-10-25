@@ -50,7 +50,7 @@ class SettingsContent extends StatelessWidget {
           ),
 
           // Account information settings
-          SettingsAccountInformationView(),
+          const SettingsAccountInformationView(),
 
           // Space
           const Gap(
@@ -72,7 +72,7 @@ class SettingsContent extends StatelessWidget {
           ),
 
           // Residence location settings
-          SettingsResidenceLocationView(),
+          const SettingsResidenceLocationView(),
 
           // Space
           const Gap(
@@ -94,7 +94,7 @@ class SettingsContent extends StatelessWidget {
           ),
 
           // Email settings
-          SettingsEmailView(),
+          const SettingsEmailView(),
 
           // Space
           const Gap(
@@ -116,7 +116,7 @@ class SettingsContent extends StatelessWidget {
           ),
 
           // Online status visibility settings
-          SettingsOnlineStatusVisibilityView(),
+          const SettingsOnlineStatusVisibilityView(),
 
           // Space
           const Gap(
@@ -137,8 +137,8 @@ class SettingsContent extends StatelessWidget {
             AppDimensions.marginOrPadding24,
           ),
 
-          // Online status visibility settings
-          SettingsDeleteAccountView(),
+          // Delete account
+          const SettingsDeleteAccountView(),
         ],
       ),
     );

@@ -34,7 +34,7 @@ class SettingsAccountInformationFirstNameView extends HookConsumerWidget {
 
     useEffect(
       () {
-        if (firstNameTextEditingController.text != firstName) {
+        if (firstName != firstNameTextEditingController.text) {
           firstNameTextEditingController.text = firstName;
         }
         return;

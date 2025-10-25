@@ -67,6 +67,10 @@ class _SettingsFirstNameHookState extends HookState<TextEditingController, _Sett
   }
 
   void listener() {
+    if (hook.initialText != _settingsFirstNameTextEditingController.text) {
+      _settingsFirstNameTextEditingController.text = hook.initialText;
+    }
+
     final controller = hook.ref.read(
       settingsControllerProvider.notifier,
     );
@@ -76,7 +80,7 @@ class _SettingsFirstNameHookState extends HookState<TextEditingController, _Sett
         )
         .user;
     controller.updateUser(
-      user: user?.copyWith(
+      user: user.copyWith(
         firstName: _settingsFirstNameTextEditingController.text,
       ),
     );
