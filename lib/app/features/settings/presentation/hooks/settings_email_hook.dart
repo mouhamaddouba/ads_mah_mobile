@@ -70,13 +70,11 @@ class _SettingsEmailHookState extends HookState<TextEditingController, _Settings
     final controller = hook.ref.read(
       settingsControllerProvider.notifier,
     );
-
     final user = hook.ref
         .read(
           settingsControllerProvider,
         )
         .user;
-
     controller.updateUser(
       user: user?.copyWith(
         email: _settingsEmailTextEditingController.text,

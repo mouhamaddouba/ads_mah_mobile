@@ -21,11 +21,11 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:pinput/pinput.dart';
 
-import '../../../../core/values/constants/auth_lengths.dart';
+import '../../core/values/constants/auth_lengths.dart';
 import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 
-import '../../hooks/verification_pincode_hook.dart';
-import '../../providers/verification_controller_provider.dart';
+import 'hooks/verification_pincode_hook.dart';
+import 'providers/verification_controller_provider.dart';
 
 class VerificationView extends StatefulHookConsumerWidget {
   // possible parameters here and callbacks
@@ -84,46 +84,44 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
   }
 
   @override
-  Widget build(
-    BuildContext context,
-  ) {
+  Widget build(BuildContext context,) {
     final pincodeTextEditingController = useVerificationPincode(
       ref: ref,
     );
 
     final isEmailVerified = ref.watch(
       verificationControllerProvider.select(
-        (value) => value.isEmailVerified,
+            (value) => value.isEmailVerified,
       ),
     );
 
     final isVerifyingEmail = ref.watch(
       verificationControllerProvider.select(
-        (value) => value.isVerifyingEmail,
+            (value) => value.isVerifyingEmail,
       ),
     );
 
     final isSendingPincode = ref.watch(
       verificationControllerProvider.select(
-        (value) => value.isSendingPincode,
+            (value) => value.isSendingPincode,
       ),
     );
 
     final pincode = ref.watch(
       verificationControllerProvider.select(
-        (value) => value.pincode,
+            (value) => value.pincode,
       ),
     );
 
     final isCodeResendTimerGoing = ref.watch(
       verificationControllerProvider.select(
-        (value) => value.isCodeResendTimerActive,
+            (value) => value.isCodeResendTimerActive,
       ),
     );
 
     final remainingCodeResendTimerSeconds = ref.watch(
       verificationControllerProvider.select(
-        (value) => value.remainingCodeResendTimerSeconds,
+            (value) => value.remainingCodeResendTimerSeconds,
       ),
     );
 

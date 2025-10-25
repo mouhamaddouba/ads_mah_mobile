@@ -8,10 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../hooks/settings_bio_hook.dart';
-import '../../hooks/settings_first_name_hook.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../hooks/settings_bio_hook.dart';
+import '../../../hooks/settings_first_name_hook.dart';
+import '../../../providers/settings_controller_provider.dart';
 
 class SettingsAccountInformationBioView extends HookConsumerWidget {
   const SettingsAccountInformationBioView({
@@ -23,28 +23,34 @@ class SettingsAccountInformationBioView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final user = ref
-        .read(
-          settingsControllerProvider,
-        )
-        .user;
-
-    final bioTextEditingController = useSettingsBio(
-      ref: ref,
-      initialText: user?.bio ?? '',
-    );
-
     final bio = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.user?.bio,
+        (value) => value.user.bio,
       ),
     );
 
-    final isBioValid = bio == null
-        ? false
-        : AppValidationUtils.isBioValid(
-            bio: bio,
-          );
+    final bioTextEditingController = useSettingsBio(
+      ref: ref,
+      initialText: bio,
+    );
+
+    useEffect(
+      () {
+        if (bioTextEditingController.text != bio) {
+          bioTextEditingController.text = bio;
+        }
+        return;
+      },
+      [
+        bio,
+      ],
+    );
+
+    final isBioValid = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.user.isBioValid,
+      ),
+    );
 
     return AppLabelValueWidget(
       label: context.localization.bio,

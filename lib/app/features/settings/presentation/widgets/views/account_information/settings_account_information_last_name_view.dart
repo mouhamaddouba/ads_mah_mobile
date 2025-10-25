@@ -7,10 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../hooks/settings_first_name_hook.dart';
-import '../../hooks/settings_last_name_hook.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../hooks/settings_first_name_hook.dart';
+import '../../../hooks/settings_last_name_hook.dart';
+import '../../../providers/settings_controller_provider.dart';
 
 class SettingsAccountInformationLastNameView extends HookConsumerWidget {
   const SettingsAccountInformationLastNameView({
@@ -22,30 +22,32 @@ class SettingsAccountInformationLastNameView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final user = ref
-        .read(
-          settingsControllerProvider,
-        )
-        .user;
-
-    final lastNameTextEditingController = useSettingsLastName(
-      ref: ref,
-      initialText: user?.lastName ?? '',
-    );
-
     final lastName = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.user?.lastName,
+        (value) => value.user.lastName,
       ),
     );
 
-    final isLastNameEmpty = lastName?.isEmpty ?? true;
+    final lastNameTextEditingController = useSettingsLastName(
+      ref: ref,
+      initialText: lastName,
+    );
 
-    final isLastNameValid = lastName == null
-        ? false
-        : AppValidationUtils.isLastNameValid(
-            lastName: lastName,
-          );
+    useEffect(
+      () {
+        if (lastNameTextEditingController.text != lastName) {
+          lastNameTextEditingController.text = lastName;
+        }
+        return;
+      },
+      [lastName],
+    );
+
+    final isLastNameValid = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.user.isLastNameValid,
+      ),
+    );
 
     return AppLabelValueWidget(
       label: context.localization.lastName,
@@ -58,7 +60,7 @@ class SettingsAccountInformationLastNameView extends HookConsumerWidget {
         hintText: ' ',
       ),
       isRequired: true,
-      description: isLastNameEmpty
+      description: lastNameTextEditingController.text.isEmpty
           ? null
           : !isLastNameValid
               ? context.localization.invalidLastName

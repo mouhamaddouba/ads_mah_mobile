@@ -4,17 +4,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../auth/domain/entities/auth_user_data.dart';
-import '../../core/values/enums/settings_email_edit_step_enum.dart';
+import '../../core/values/enums/settings_email_step_enum.dart';
 
 @immutable
 class SettingsUiState {
   final bool isLoading;
-  final AuthUserData? user;
-  final SettingsEmailEditStepEnum emailEditStep;
+  final AuthUserData userBeforeUpdate;
+  final AuthUserData user;
+  final SettingsEmailStepEnum emailEditStep;
   final String pincode;
   final bool isSubmitButtonEnabled;
   final bool isEditingMode;
-  final bool isSavingUser;
+  final bool isSavingUserAccountInformation;
+  final bool isSavingUserEmail;
+  final bool isSavingUserResidenceLocation;
+  final bool isDeletingUser;
 
   final int sentFromUploadingImage;
   final int totalFromUploadingImage;
@@ -24,12 +28,16 @@ class SettingsUiState {
 
   const SettingsUiState({
     required this.isLoading,
+    required this.userBeforeUpdate,
     required this.user,
     required this.emailEditStep,
     required this.pincode,
     required this.isSubmitButtonEnabled,
     required this.isEditingMode,
-    required this.isSavingUser,
+    required this.isSavingUserAccountInformation,
+    required this.isSavingUserEmail,
+    required this.isSavingUserResidenceLocation,
+    required this.isDeletingUser,
     required this.sentFromUploadingImage,
     required this.totalFromUploadingImage,
     required this.isUploading,
@@ -46,15 +54,37 @@ class SettingsUiState {
             firstName: 'initialFirstName',
             lastName: 'initialLastName',
             username: 'initialUsername',
-            dateOfBirth: DateTime.now(),
+            dateOfBirth: DateTime(
+              DateTime.now().year - 20,
+              1,
+              1,
+            ),
             bio: 'initialBio',
             residenceLocation: 'initialResidenceLocation',
           ),
-          emailEditStep: SettingsEmailEditStepEnum.values.first,
+          userBeforeUpdate: AuthUserData.defaultObject().copyWith(
+            isOnlineVisible: false,
+            personalTitle: AuthPersonalTitleEnum.misses,
+            email: 'initialEmail@hotmail.com',
+            firstName: 'initialFirstName',
+            lastName: 'initialLastName',
+            username: 'initialUsername',
+            dateOfBirth: DateTime(
+              DateTime.now().year - 20,
+              1,
+              1,
+            ),
+            bio: 'initialBio',
+            residenceLocation: 'initialResidenceLocation',
+          ),
+          emailEditStep: SettingsEmailStepEnum.values.first,
           pincode: '',
           isSubmitButtonEnabled: false,
           isEditingMode: false,
-          isSavingUser: false,
+          isSavingUserAccountInformation: false,
+          isSavingUserEmail: false,
+          isSavingUserResidenceLocation: false,
+          isDeletingUser: false,
           sentFromUploadingImage: 0,
           totalFromUploadingImage: 0,
           isUploading: false,
@@ -64,11 +94,15 @@ class SettingsUiState {
   SettingsUiState copyWith({
     bool? isLoading,
     AuthUserData? user,
-    SettingsEmailEditStepEnum? emailEditStep,
+    AuthUserData? userBeforeUpdate,
+    SettingsEmailStepEnum? emailEditStep,
     String? pincode,
     bool? isSubmitButtonEnabled,
     bool? isEditingMode,
-    bool? isSavingUser,
+    bool? isSavingUserAccountInformation,
+    bool? isSavingUserEmail,
+    bool? isSavingUserResidenceLocation,
+    bool? isDeletingUser,
     int? sentFromUploadingImage,
     int? totalFromUploadingImage,
     bool? isUploading,
@@ -77,11 +111,15 @@ class SettingsUiState {
       SettingsUiState(
         isLoading: isLoading ?? this.isLoading,
         user: user ?? this.user,
+        userBeforeUpdate: userBeforeUpdate ?? this.userBeforeUpdate,
         emailEditStep: emailEditStep ?? this.emailEditStep,
         pincode: pincode ?? this.pincode,
         isSubmitButtonEnabled: isSubmitButtonEnabled ?? this.isSubmitButtonEnabled,
         isEditingMode: isEditingMode ?? this.isEditingMode,
-        isSavingUser: isSavingUser ?? this.isSavingUser,
+        isSavingUserAccountInformation: isSavingUserAccountInformation ?? this.isSavingUserAccountInformation,
+        isSavingUserEmail: isSavingUserEmail ?? this.isSavingUserEmail,
+        isSavingUserResidenceLocation: isSavingUserResidenceLocation ?? this.isSavingUserResidenceLocation,
+        isDeletingUser: isDeletingUser ?? this.isDeletingUser,
         sentFromUploadingImage: sentFromUploadingImage ?? this.sentFromUploadingImage,
         totalFromUploadingImage: totalFromUploadingImage ?? this.totalFromUploadingImage,
         isUploading: isUploading ?? this.isUploading,

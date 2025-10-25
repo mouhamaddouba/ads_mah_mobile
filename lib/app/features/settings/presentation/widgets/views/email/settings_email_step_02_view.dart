@@ -6,11 +6,11 @@ import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'settings_email_edit_email_view.dart';
-import 'settings_email_edit_save_view.dart';
+import 'settings_email_input_view.dart';
+import 'settings_email_save_view.dart';
 
-class SettingsEmailEditStep02View extends ConsumerWidget {
-  const SettingsEmailEditStep02View({
+class SettingsEmailStep02View extends ConsumerWidget {
+  const SettingsEmailStep02View({
     super.key,
   });
 
@@ -52,7 +52,7 @@ class SettingsEmailEditStep02View extends ConsumerWidget {
         ),
 
         // New email
-        const SettingsEmailEditEmailView(),
+        const SettingsEmailInputView(),
 
         // Space
         const Gap(
@@ -60,7 +60,7 @@ class SettingsEmailEditStep02View extends ConsumerWidget {
         ),
 
         // Save
-        const SettingsEmailEditSaveView(),
+        const SettingsEmailSaveView(),
       ],
     );
   }

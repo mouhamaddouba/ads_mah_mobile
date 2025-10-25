@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../hooks/settings_first_name_hook.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../hooks/settings_first_name_hook.dart';
+import '../../../providers/settings_controller_provider.dart';
 
 class SettingsAccountInformationFirstNameView extends HookConsumerWidget {
   const SettingsAccountInformationFirstNameView({
@@ -21,30 +21,34 @@ class SettingsAccountInformationFirstNameView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final user = ref
-        .read(
-          settingsControllerProvider,
-        )
-        .user;
-
-    final firstNameTextEditingController = useSettingsFirstName(
-      ref: ref,
-      initialText: user?.firstName ?? '',
-    );
-
     final firstName = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.user?.firstName,
+        (value) => value.user.firstName,
       ),
     );
 
-    final isFirstNameEmpty = firstName?.isEmpty ?? true;
+    final firstNameTextEditingController = useSettingsFirstName(
+      ref: ref,
+      initialText: firstName,
+    );
 
-    final isFirstNameValid = firstName == null
-        ? false
-        : AppValidationUtils.isFirstNameValid(
-            firstName: firstName,
-          );
+    useEffect(
+      () {
+        if (firstNameTextEditingController.text != firstName) {
+          firstNameTextEditingController.text = firstName;
+        }
+        return;
+      },
+      [
+        firstName,
+      ],
+    );
+
+    final isFirstNameValid = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.user.isFirstNameValid,
+      ),
+    );
 
     return AppLabelValueWidget(
       label: context.localization.firstName,
@@ -57,7 +61,7 @@ class SettingsAccountInformationFirstNameView extends HookConsumerWidget {
         hintText: ' ',
       ),
       isRequired: true,
-      description: isFirstNameEmpty
+      description: firstNameTextEditingController.text.isEmpty
           ? null
           : !isFirstNameValid
               ? context.localization.invalidFirstName

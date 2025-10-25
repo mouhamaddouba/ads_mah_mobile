@@ -8,14 +8,14 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../hooks/settings_email_hook.dart';
-import '../../hooks/settings_first_name_hook.dart';
-import '../../hooks/settings_username_hook.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../hooks/settings_email_hook.dart';
+import '../../../hooks/settings_first_name_hook.dart';
+import '../../../hooks/settings_username_hook.dart';
+import '../../../providers/settings_controller_provider.dart';
 
-class SettingsEmailEditEmailView extends HookConsumerWidget {
-  const SettingsEmailEditEmailView({
+class SettingsEmailInputView extends HookConsumerWidget {
+  const SettingsEmailInputView({
     super.key,
   });
 
@@ -24,34 +24,38 @@ class SettingsEmailEditEmailView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final user = ref
-        .read(
-          settingsControllerProvider,
-        )
-        .user;
-
-    final emailTextEditingController = useSettingsEmail(
-      ref: ref,
-      initialText: user?.email ?? '',
-    );
-
     final email = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.user?.email,
+        (value) => value.user.email,
       ),
     );
 
-    final isEmailEmpty = email?.isEmpty ?? true;
+    final emailTextEditingController = useSettingsEmail(
+      ref: ref,
+      initialText: email,
+    );
 
-    final isEmailValid = email == null
-        ? false
-        : AppValidationUtils.isEmailValid(
-            email: email,
-          );
+    useEffect(
+      () {
+        if (emailTextEditingController.text != email) {
+          emailTextEditingController.text = email;
+        }
+        return;
+      },
+      [
+        email,
+      ],
+    );
 
-    final isSavingUser = ref.watch(
+    final isEmailValid = ref.read(
       settingsControllerProvider.select(
-        (value) => value.isSavingUser,
+        (value) => value.user.isEmailValid,
+      ),
+    );
+
+    final isSavingUserEmail = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.isSavingUserEmail,
       ),
     );
 
@@ -59,7 +63,7 @@ class SettingsEmailEditEmailView extends HookConsumerWidget {
       label: context.localization.newEmail,
       valueWidget: AppTextFieldWidget(
         // textColor: isEmailValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
-        isEnabled: !isSavingUser,
+        isEnabled: !isSavingUserEmail,
         // textDirection: TextDirection.ltr,
         textController: emailTextEditingController,
         hintText: ' ',
@@ -68,7 +72,7 @@ class SettingsEmailEditEmailView extends HookConsumerWidget {
         keyboardType: TextInputType.emailAddress,
       ),
       isRequired: true,
-      description: isEmailEmpty
+      description: emailTextEditingController.text.isEmpty
           ? null
           : !isEmailValid
               ? context.localization.invalidEmail

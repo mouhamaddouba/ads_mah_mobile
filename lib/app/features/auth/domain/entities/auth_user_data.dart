@@ -1,3 +1,5 @@
+import 'package:ads_mah_mobile/app/core/extensions/datetime_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 
 import '../../core/values/enums/auth_personal_title_enum.dart';
@@ -23,6 +25,36 @@ class AuthUserData {
   final String password;
   final bool isTwoFactorAuthEnabled;
   final Media? profilePicture;
+
+  bool get isEmailValid => AppValidationUtils.isEmailValid(
+        email: email,
+      );
+
+  bool get isUsernameValid => AppValidationUtils.isUsernameValid(
+        username: username,
+      );
+
+  bool get isFirstNameValid => AppValidationUtils.isFirstNameValid(
+        firstName: firstName,
+      );
+
+  bool get isLastNameValid => AppValidationUtils.isLastNameValid(
+        lastName: lastName,
+      );
+
+  bool get isDateOfBirthValid => dateOfBirth == null
+      ? false
+      : AppValidationUtils.isDateOfBirthValid(
+          dateOfBirth: dateOfBirth!,
+        );
+
+  bool get isBioValid => AppValidationUtils.isBioValid(
+        bio: bio,
+      );
+
+  bool get isResidenceLocationValid => AppValidationUtils.isResidenceLocationValid(
+        residenceLocation: residenceLocation,
+      );
 
   const AuthUserData({
     required this.id,

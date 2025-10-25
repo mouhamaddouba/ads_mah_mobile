@@ -21,7 +21,7 @@ import 'package:pinput/pinput.dart';
 
 import '../../../../core/values/constants/auth_lengths.dart';
 import '../../../../core/values/enums/auth_purpose_enum.dart';
-import '../../../verification/widgets/views/verification_view.dart';
+import '../../../verification/verification_view.dart';
 import '../../hooks/register_username_hook.dart';
 import '../../hooks/register_pincode_hook.dart';
 import '../../providers/register_controller_provider.dart';
@@ -33,10 +33,8 @@ class RegisterStep02View extends HookConsumerWidget {
   });
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
+  Widget build(BuildContext context,
+      WidgetRef ref,) {
     // final pincodeTextEditingController = useRegisterPincode(
     //   ref: ref,
     // );
@@ -94,9 +92,7 @@ class RegisterStep02View extends HookConsumerWidget {
         VerificationView(
           email: state.email,
           purpose: AuthOneTimePasswordPurposeEnum.resetPassword,
-          onVerified: (
-            String pincode,
-          ) {
+          onVerified: (String pincode,) {
             final controller = ref.read(
               registerControllerProvider.notifier,
             );

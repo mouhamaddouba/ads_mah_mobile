@@ -1,4 +1,11 @@
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
 import 'package:dio/dio.dart';
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
@@ -23,7 +30,8 @@ import '../../auth_info/domain/entities/auth_info_data.dart';
 import '../../auth_info/domain/use_cases/auth_info_update_use_case.dart' as update_name;
 import '../../auth_info/providers/auth_info_update_use_case_provider.dart';
 import '../../profile/presentation/ui/profile_ui_state.dart';
-import '../core/values/enums/settings_email_edit_step_enum.dart';
+import '../core/values/enums/settings_email_step_enum.dart';
+import '../core/values/enums/settings_save_type_enum.dart';
 import 'ui/settings_ui_state.dart';
 
 class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
@@ -70,15 +78,25 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
 
   ///region Events
 
-  // void afterViewReady({
-  //   required AuthUserData? user,
-  // }) {
-  //   state = state.copyWith(
-  //     user: user,
-  //   );
-  // }
+  void afterViewReady({
+    required AuthUserData? user,
+  }) {
+    state = state.copyWith(
+      user: user,
+    );
+  }
+
+  void loadUser() {
+    final user = AuthUserData.defaultObject();
+
+    state = state.copyWith(
+      userBeforeUpdate: user.copyWith(),
+      user: user.copyWith(),
+    );
+  }
 
   Future<bool> saveUser({
+    required SettingsSaveTypeEnum saveType,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -86,18 +104,20 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
   }) async {
     bool savedUser = false;
 
-    // Validation logic for everything
-
-    //
-
     state = state.copyWith(
-      isSavingUser: true,
+      isSavingUserAccountInformation: saveType == SettingsSaveTypeEnum.accountInformation,
+      isSavingUserEmail: saveType == SettingsSaveTypeEnum.email,
+      isSavingUserResidenceLocation: saveType == SettingsSaveTypeEnum.residenceLocation,
+      isDeletingUser: false,
     );
 
     await Future.delayed(Duration(seconds: 3));
 
     state = state.copyWith(
-      isSavingUser: false,
+      isSavingUserAccountInformation: false,
+      isSavingUserEmail: saveType == false,
+      isSavingUserResidenceLocation: false,
+      isDeletingUser: false,
     );
 
     return savedUser;
@@ -436,7 +456,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
   }
 
   void updateEmailEditStep({
-    required SettingsEmailEditStepEnum emailEditStep,
+    required SettingsEmailStepEnum emailEditStep,
   }) {
     if (emailEditStep == state.emailEditStep) {
       return;
@@ -444,18 +464,6 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
 
     state = state.copyWith(
       emailEditStep: emailEditStep,
-    );
-  }
-
-  void updateIsSavingUser({
-    required bool isSavingUser,
-  }) {
-    if (isSavingUser == state.isSavingUser) {
-      return;
-    }
-
-    state = state.copyWith(
-      isSavingUser: isSavingUser,
     );
   }
 

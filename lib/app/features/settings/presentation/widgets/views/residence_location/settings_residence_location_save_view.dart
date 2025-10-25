@@ -12,10 +12,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../hooks/settings_bio_hook.dart';
-import '../../hooks/settings_first_name_hook.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../../core/values/enums/settings_save_type_enum.dart';
+import '../../../hooks/settings_bio_hook.dart';
+import '../../../hooks/settings_first_name_hook.dart';
+import '../../../providers/settings_controller_provider.dart';
 
 class SettingsResidenceLocationSaveView extends ConsumerWidget {
   const SettingsResidenceLocationSaveView({
@@ -29,7 +30,7 @@ class SettingsResidenceLocationSaveView extends ConsumerWidget {
   ) {
     final residenceLocation = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.user?.residenceLocation,
+        (value) => value.user.residenceLocation,
       ),
     );
     final isResidenceLocationValid = residenceLocation == null
@@ -38,13 +39,13 @@ class SettingsResidenceLocationSaveView extends ConsumerWidget {
             residenceLocation: residenceLocation,
           );
 
-    final isSavingUser = ref.watch(
+    final isSavingUserResidenceLocation = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.isSavingUser,
+        (value) => value.isSavingUserResidenceLocation,
       ),
     );
 
-    final isLoading = isSavingUser;
+    final isLoading = isSavingUserResidenceLocation;
 
     final isInputValid = isResidenceLocationValid;
 
@@ -65,20 +66,11 @@ class SettingsResidenceLocationSaveView extends ConsumerWidget {
                 settingsControllerProvider.notifier,
               );
               controller.saveUser(
+                saveType: SettingsSaveTypeEnum.residenceLocation,
                 onFailure: (
                   String message,
                   DialogTypeEnum dialogTypeEnum,
-                ) async {
-                  final controller = ref.read(
-                    settingsControllerProvider.notifier,
-                  );
-                  controller.saveUser(
-                    onFailure: (
-                      String message,
-                      DialogTypeEnum dialogTypeEnum,
-                    ) async {},
-                  );
-                },
+                ) async {},
               );
             },
           );

@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../providers/settings_controller_provider.dart';
 
 class SettingsAccountInformationPersonalTitleView extends HookConsumerWidget {
   const SettingsAccountInformationPersonalTitleView({
@@ -24,11 +24,13 @@ class SettingsAccountInformationPersonalTitleView extends HookConsumerWidget {
         )
         .user;
 
-    final isSavingUser = ref.watch(
+    final isSavingUserAccountInformation = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.isSavingUser,
+        (value) => value.isSavingUserAccountInformation,
       ),
     );
+
+    final isLoading = isSavingUserAccountInformation; // Use this to disable the dropdown menu
 
     return AppLabelValueWidget(
       label: context.localization.personalTitle,
@@ -45,13 +47,11 @@ class SettingsAccountInformationPersonalTitleView extends HookConsumerWidget {
           final controller = ref.read(
             settingsControllerProvider.notifier,
           );
-
           final user = ref
               .read(
                 settingsControllerProvider,
               )
               .user;
-
           controller.updateUser(
             user: user?.copyWith(
               personalTitle: value,

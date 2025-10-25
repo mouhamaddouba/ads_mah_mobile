@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
@@ -12,13 +13,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../hooks/settings_bio_hook.dart';
-import '../../hooks/settings_first_name_hook.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../hooks/settings_bio_hook.dart';
+import '../../../hooks/settings_first_name_hook.dart';
+import '../../../providers/settings_controller_provider.dart';
 
-class SettingsEmailEditSaveView extends ConsumerWidget {
-  const SettingsEmailEditSaveView({
+class SettingsDeleteAccountSaveView extends ConsumerWidget {
+  const SettingsDeleteAccountSaveView({
     super.key,
   });
 
@@ -27,27 +28,13 @@ class SettingsEmailEditSaveView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isSavingUser = ref.watch(
+    final isDeletingUser = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.isSavingUser,
+        (value) => value.isDeletingUser,
       ),
     );
 
-    final email = ref.watch(
-      settingsControllerProvider.select(
-        (value) => value.user?.email,
-      ),
-    );
-
-    final isEmailValid = email == null
-        ? false
-        : AppValidationUtils.isEmailValid(
-            email: email,
-          );
-
-    final isLoading = isSavingUser;
-
-    final isInputValid = isEmailValid;
+    final isLoading = isDeletingUser;
 
     return isLoading
         // Loading circle
@@ -58,29 +45,16 @@ class SettingsEmailEditSaveView extends ConsumerWidget {
           )
         // Save button
         : AppButtonWidget(
-            text: context.localization.edit,
-            disabled: !isInputValid,
+            text: context.localization.delete,
+            // disabled: !inputIsValid,
+            color: AppColors.black01,
             isGradient: false,
             onPressed: () {
               final controller = ref.read(
                 settingsControllerProvider.notifier,
               );
-              controller.saveUser(
-                onFailure: (
-                  String message,
-                  DialogTypeEnum dialogTypeEnum,
-                ) async {
-                  final controller = ref.read(
-                    settingsControllerProvider.notifier,
-                  );
-                  controller.saveUser(
-                    onFailure: (
-                      String message,
-                      DialogTypeEnum dialogTypeEnum,
-                    ) async {},
-                  );
-                },
-              );
+
+              // controller.step03Next();
             },
           );
   }

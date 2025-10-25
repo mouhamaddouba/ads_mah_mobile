@@ -4,7 +4,7 @@ import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_purpose_enum.dart';
-import 'package:ads_mah_mobile/app/features/auth/presentation/verification/widgets/views/verification_view.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/verification/verification_view.dart';
 import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/phone_number_info.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
@@ -32,10 +32,8 @@ class ForgotPasswordStep02View extends HookConsumerWidget {
   });
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
+  Widget build(BuildContext context,
+      WidgetRef ref,) {
     // final pincodeTextEditingController = useForgotPasswordPincode(
     //   ref: ref,
     // );
@@ -93,9 +91,7 @@ class ForgotPasswordStep02View extends HookConsumerWidget {
         VerificationView(
           email: state.phoneNumberOrEmail,
           purpose: AuthOneTimePasswordPurposeEnum.resetPassword,
-          onVerified: (
-            String pincode,
-          ) {
+          onVerified: (String pincode,) {
             final controller = ref.read(
               forgotPasswordControllerProvider.notifier,
             );

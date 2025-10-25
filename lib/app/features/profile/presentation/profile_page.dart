@@ -25,15 +25,16 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
   void initState() {
     super.initState();
 
-    ref
-        .read(
-          profileControllerProvider.notifier,
-        )
-        .updateUser(
-          user: AuthUserData.defaultObject().copyWith(
-            username: 'muhammadAzezy',
-          ),
-        );
+    final user = AuthUserData.defaultObject().copyWith(
+      username: 'muhammadAzezy',
+    );
+
+    final controller = ref.read(
+      profileControllerProvider.notifier,
+    );
+    controller.updateUser(
+      user: user,
+    );
 
     // AppFunctionUtils.delay(
     //   callback: () async {

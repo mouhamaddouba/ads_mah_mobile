@@ -16,8 +16,8 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../providers/settings_controller_provider.dart';
 
 class SettingsOnlineStatusVisibilityView extends HookConsumerWidget {
   const SettingsOnlineStatusVisibilityView({
@@ -29,11 +29,11 @@ class SettingsOnlineStatusVisibilityView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final user = ref
-        .read(
-          settingsControllerProvider,
-        )
-        .user;
+    final isOnlineVisible = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.user.isOnlineVisible,
+      ),
+    );
 
     return AppContainerWidget(
       color: context.theme.scaffoldBackgroundColor,
@@ -45,21 +45,26 @@ class SettingsOnlineStatusVisibilityView extends HookConsumerWidget {
         children: [
           // Online status visibility
           AppSwitchWidget(
-            initialValue: user?.isOnlineVisible ?? true,
+            initialValue: isOnlineVisible,
             text: context.localization.onlineStatusVisibility,
             onChanged: (value) {
               final controller = ref.read(
                 settingsControllerProvider.notifier,
               );
-
+              final user = ref
+                  .read(
+                    settingsControllerProvider,
+                  )
+                  .user;
               controller.updateUser(
-                user: user?.copyWith(
-                  isOnlineVisible: value,
+                user: user.copyWith(
+                  isOnlineVisible: isOnlineVisible,
                 ),
               );
             },
           ),
 
+          // Space
           const Gap(
             AppDimensions.marginOrPadding24,
           ),

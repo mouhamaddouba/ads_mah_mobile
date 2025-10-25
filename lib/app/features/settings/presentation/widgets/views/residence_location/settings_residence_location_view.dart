@@ -14,8 +14,8 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../providers/settings_controller_provider.dart';
 import 'settings_residence_location_input_view.dart';
 import 'settings_residence_location_save_view.dart';
 

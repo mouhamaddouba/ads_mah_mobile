@@ -70,13 +70,11 @@ class _SettingsBioHookState extends HookState<TextEditingController, _SettingsBi
     final controller = hook.ref.read(
       settingsControllerProvider.notifier,
     );
-
     final user = hook.ref
         .read(
           settingsControllerProvider,
         )
         .user;
-
     controller.updateUser(
       user: user?.copyWith(
         bio: _settingsBioTextEditingController.text,

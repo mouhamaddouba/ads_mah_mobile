@@ -43,7 +43,7 @@ final class AppValidationUtils {
   static bool isBioValid({
     required String bio,
   }) =>
-      bio.length > 3;
+      bio.isEmpty || bio.length > 3;
 
   /// 18 years old or more
   static bool isDateOfBirthValid({

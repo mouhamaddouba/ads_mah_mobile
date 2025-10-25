@@ -13,12 +13,12 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../hooks/settings_bio_hook.dart';
-import '../../hooks/settings_first_name_hook.dart';
-import '../../hooks/settings_last_name_hook.dart';
-import '../../hooks/settings_username_hook.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../hooks/settings_bio_hook.dart';
+import '../../../hooks/settings_first_name_hook.dart';
+import '../../../hooks/settings_last_name_hook.dart';
+import '../../../hooks/settings_username_hook.dart';
+import '../../../providers/settings_controller_provider.dart';
 import 'settings_account_information_bio_view.dart';
 import 'settings_account_information_date_of_birth_view.dart';
 import 'settings_account_information_first_name_view.dart';
@@ -27,7 +27,7 @@ import 'settings_account_information_personal_title_view.dart';
 import 'settings_account_information_save_view.dart';
 import 'settings_account_information_username_view.dart';
 
-class SettingsAccountInformationView extends HookConsumerWidget {
+class SettingsAccountInformationView extends StatelessWidget {
   const SettingsAccountInformationView({
     super.key,
   });
@@ -35,14 +35,7 @@ class SettingsAccountInformationView extends HookConsumerWidget {
   @override
   Widget build(
     BuildContext context,
-    WidgetRef ref,
   ) {
-    final user = ref
-        .read(
-          settingsControllerProvider,
-        )
-        .user;
-
     return AppContainerWidget(
       color: context.theme.scaffoldBackgroundColor,
       borderRadius: AppDimensions.radius08,

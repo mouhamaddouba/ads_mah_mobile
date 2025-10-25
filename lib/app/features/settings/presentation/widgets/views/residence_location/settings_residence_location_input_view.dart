@@ -8,11 +8,11 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../hooks/settings_first_name_hook.dart';
-import '../../hooks/settings_residence_location_hook.dart';
-import '../../hooks/settings_username_hook.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../hooks/settings_first_name_hook.dart';
+import '../../../hooks/settings_residence_location_hook.dart';
+import '../../../hooks/settings_username_hook.dart';
+import '../../../providers/settings_controller_provider.dart';
 
 class SettingsResidenceLocationInputView extends HookConsumerWidget {
   const SettingsResidenceLocationInputView({
@@ -24,30 +24,34 @@ class SettingsResidenceLocationInputView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final user = ref
-        .read(
-          settingsControllerProvider,
-        )
-        .user;
-
-    final residenceLocationTextEditingController = useSettingsResidenceLocation(
-      ref: ref,
-      initialText: user?.residenceLocation ?? '',
-    );
-
     final residenceLocation = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.user?.residenceLocation,
+        (value) => value.user.residenceLocation,
       ),
     );
 
-    final isResidenceLocationEmpty = residenceLocation?.isEmpty ?? true;
+    final residenceLocationTextEditingController = useSettingsResidenceLocation(
+      ref: ref,
+      initialText: residenceLocation,
+    );
 
-    final isResidenceLocationValid = residenceLocation == null
-        ? false
-        : AppValidationUtils.isResidenceLocationValid(
-            residenceLocation: residenceLocation,
-          );
+    useEffect(
+      () {
+        if (residenceLocationTextEditingController.text != residenceLocation) {
+          residenceLocationTextEditingController.text = residenceLocation;
+        }
+        return;
+      },
+      [
+        residenceLocation,
+      ],
+    );
+
+    final isResidenceLocationValid = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.user.isResidenceLocationValid,
+      ),
+    );
 
     return AppLabelValueWidget(
       label: context.localization.locationOfResidence,
@@ -59,7 +63,7 @@ class SettingsResidenceLocationInputView extends HookConsumerWidget {
         prefixIconData: Icons.location_on_rounded,
         hintText: ' ',
       ),
-      description: isResidenceLocationEmpty
+      description: residenceLocationTextEditingController.text.isEmpty
           ? null
           : !isResidenceLocationValid
               ? context.localization.invalidResidenceLocation

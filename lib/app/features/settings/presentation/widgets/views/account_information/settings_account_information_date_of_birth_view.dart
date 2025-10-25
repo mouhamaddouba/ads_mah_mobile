@@ -9,10 +9,10 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../hooks/settings_first_name_hook.dart';
-import '../../hooks/settings_username_hook.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../hooks/settings_first_name_hook.dart';
+import '../../../hooks/settings_username_hook.dart';
+import '../../../providers/settings_controller_provider.dart';
 
 class SettingsAccountInformationDateOfBirthView extends HookConsumerWidget {
   const SettingsAccountInformationDateOfBirthView({
@@ -24,33 +24,27 @@ class SettingsAccountInformationDateOfBirthView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final user = ref
-        .read(
-          settingsControllerProvider,
-        )
-        .user;
-
     final dateOfBirth = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.user?.dateOfBirth,
+        (value) => value.user.dateOfBirth,
       ),
     );
 
-    final isDateOfBirthPicked = dateOfBirth != null;
-
-    final isDateOfBirthValid = dateOfBirth == null
-        ? false
-        : AppValidationUtils.isDateOfBirthValid(
-            dateOfBirth: dateOfBirth,
-          );
+    final isDateOfBirthValid = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.user.isDateOfBirthValid,
+      ),
+    );
 
     return AppLabelValueWidget(
       label: context.localization.dateOfBirth,
       valueWidget: AppDateTimePickWidget(
         // textColor: isDateOfBirthValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
         withTime: false,
-        dateTime: user?.dateOfBirth,
-        onChange: (dateTime) {
+        dateTime: dateOfBirth,
+        onChange: (
+          DateTime? dateTime,
+        ) {
           if (dateTime == null) {
             return;
           }
@@ -58,15 +52,13 @@ class SettingsAccountInformationDateOfBirthView extends HookConsumerWidget {
           final controller = ref.read(
             settingsControllerProvider.notifier,
           );
-
           final user = ref
               .read(
                 settingsControllerProvider,
               )
               .user;
-
           controller.updateUser(
-            user: user?.copyWith(
+            user: user.copyWith(
               dateOfBirth: dateTime,
             ),
           );
@@ -74,11 +66,11 @@ class SettingsAccountInformationDateOfBirthView extends HookConsumerWidget {
         canClear: false,
       ),
       isRequired: true,
-      description: !isDateOfBirthPicked
-          ? null
-          : !isDateOfBirthValid
-              ? context.localization.mustBe18YearsOld
-              : null,
+      description:
+          // !isDateOfBirthPicked
+          //     ? null
+          //     :
+          !isDateOfBirthValid ? context.localization.mustBe18YearsOld : null,
       descriptionColor: context.theme.colorScheme.error,
     );
   }

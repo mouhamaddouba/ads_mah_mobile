@@ -8,10 +8,10 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../hooks/settings_first_name_hook.dart';
-import '../../hooks/settings_username_hook.dart';
-import '../../providers/settings_controller_provider.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../hooks/settings_first_name_hook.dart';
+import '../../../hooks/settings_username_hook.dart';
+import '../../../providers/settings_controller_provider.dart';
 
 class SettingsAccountInformationUsernameView extends HookConsumerWidget {
   const SettingsAccountInformationUsernameView({
@@ -23,30 +23,34 @@ class SettingsAccountInformationUsernameView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final user = ref
-        .read(
-          settingsControllerProvider,
-        )
-        .user;
-
-    final usernameTextEditingController = useSettingsUsername(
-      ref: ref,
-      initialText: user?.username ?? '',
-    );
-
     final username = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.user?.username,
+        (value) => value.user.username,
       ),
     );
 
-    final isUsernameEmpty = username?.isEmpty ?? true;
+    final usernameTextEditingController = useSettingsUsername(
+      ref: ref,
+      initialText: username,
+    );
 
-    final isUsernameValid = username == null
-        ? false
-        : AppValidationUtils.isUsernameValid(
-            username: username,
-          );
+    useEffect(
+      () {
+        if (usernameTextEditingController.text != username) {
+          usernameTextEditingController.text = username;
+        }
+        return;
+      },
+      [
+        username,
+      ],
+    );
+
+    final isUsernameValid = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.user.isUsernameValid,
+      ),
+    );
 
     return AppLabelValueWidget(
       label: context.localization.username,
@@ -59,7 +63,7 @@ class SettingsAccountInformationUsernameView extends HookConsumerWidget {
         hintText: ' ',
       ),
       isRequired: true,
-      description: isUsernameEmpty
+      description: usernameTextEditingController.text.isEmpty
           ? null
           : !isUsernameValid
               ? context.localization.invalidUsername

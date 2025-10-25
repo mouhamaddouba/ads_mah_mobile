@@ -19,12 +19,12 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../../../auth/core/values/enums/auth_purpose_enum.dart';
-import '../../../../auth/presentation/verification/widgets/views/verification_view.dart';
-import '../../hooks/settings_email_hook.dart';
-import '../../providers/settings_controller_provider.dart';
-import 'settings_email_edit_steps_container.dart';
+import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
+import '../../../../../auth/core/values/enums/auth_purpose_enum.dart';
+import '../../../../../auth/presentation/verification/verification_view.dart';
+import '../../../hooks/settings_email_hook.dart';
+import '../../../providers/settings_controller_provider.dart';
+import 'settings_email_steps_container.dart';
 
 class SettingsEmailView extends ConsumerWidget {
   const SettingsEmailView({
@@ -78,7 +78,7 @@ class SettingsEmailView extends ConsumerWidget {
             AppDimensions.marginOrPadding24,
           ),
 
-          // Edit steps container
+          // Steps container
           AppButtonWidget(
             text: context.localization.edit,
             // disabled: !inputIsValid,
@@ -87,7 +87,7 @@ class SettingsEmailView extends ConsumerWidget {
               context.showAlertDialog(
                 dialogTypeEnum: DialogTypeEnum.neutral,
                 onClose: () {},
-                content: SettingsEmailEditStepsContainer(),
+                content: SettingsEmailStepsContainer(),
               );
             },
           ),

@@ -56,8 +56,8 @@ class ProfileSectionCardWidget extends StatelessWidget {
             if (hasImage)
               AppImageWidget(
                 path: imagePath,
-                width: 100,
-                height: 100,
+                width: AppDimensions.width80,
+                height: AppDimensions.height80,
                 // color: context.theme.colorScheme.primary,
               ),
 
