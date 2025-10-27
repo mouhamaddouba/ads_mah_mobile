@@ -76,7 +76,7 @@ class _SettingsBioHookState extends HookState<TextEditingController, _SettingsBi
         )
         .user;
     controller.updateUser(
-      user: user?.copyWith(
+      user: user.copyWith(
         bio: _settingsBioTextEditingController.text,
       ),
     );

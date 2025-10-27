@@ -55,37 +55,37 @@ class SettingsAccountInformationView extends StatelessWidget {
           // First name
           SettingsAccountInformationFirstNameView(),
 
-          // // Space
-          // Gap(
-          //   AppDimensions.marginOrPadding10,
-          // ),
-          //
-          // // Last name
-          // SettingsAccountInformationLastNameView(),
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding10,
+          ),
 
-          // // Space
-          // Gap(
-          //   AppDimensions.marginOrPadding10,
-          // ),
-          //
-          // // Username
-          // SettingsAccountInformationUsernameView(),
-          //
-          // // Space
-          // Gap(
-          //   AppDimensions.marginOrPadding10,
-          // ),
-          //
-          // // Date of birth
-          // SettingsAccountInformationDateOfBirthView(),
-          //
-          // // Space
-          // Gap(
-          //   AppDimensions.marginOrPadding10,
-          // ),
-          //
-          // // Bio
-          // SettingsAccountInformationBioView(),
+          // Last name
+          SettingsAccountInformationLastNameView(),
+
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding10,
+          ),
+
+          // Username
+          SettingsAccountInformationUsernameView(),
+
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding10,
+          ),
+
+          // Date of birth
+          SettingsAccountInformationDateOfBirthView(),
+
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding10,
+          ),
+
+          // Bio
+          SettingsAccountInformationBioView(),
 
           // Space
           Gap(

@@ -67,12 +67,18 @@ class _RegisterResidenceLocationHookState extends HookState<TextEditingControlle
   }
 
   void listener() {
-    hook.ref
+    final controller = hook.ref.read(
+      registerControllerProvider.notifier,
+    );
+    final user = hook.ref
         .read(
-          registerControllerProvider.notifier,
+          registerControllerProvider,
         )
-        .updateResidenceLocation(
-          residenceLocation: _registerResidenceLocationTextEditingController.text,
-        );
+        .user;
+    controller.updateUser(
+      user: user.copyWith(
+        residenceLocation: _registerResidenceLocationTextEditingController.text,
+      ),
+    );
   }
 }

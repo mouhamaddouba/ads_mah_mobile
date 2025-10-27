@@ -55,16 +55,31 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
 
   ///region Events
 
-  void sendCode({
+  void prepare({
     required String email,
+    required bool isMessageWithCheckSpam,
     required AuthOneTimePasswordPurposeEnum purpose,
     required int resendSeconds,
-    required Future<void> Function() onSuccess,
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) async {
+    required void Function()? onCodeSent,
+    required void Function()? onCodeNotSent,
+    required void Function(String pinCode)? onVerified,
+    required void Function()? onNotVerified,
+    required void Function()? onBack,
+  }) {
+    state = state.copyWith(
+      email: email,
+      isMessageWithCheckSpam: isMessageWithCheckSpam,
+      purpose: purpose,
+      resendSeconds: resendSeconds,
+      onCodeSent: onCodeSent,
+      onCodeNotSent: onCodeNotSent,
+      onVerified: onVerified,
+      onNotVerified: onNotVerified,
+      onBack: onBack,
+    );
+  }
+
+  void sendCode() async {
     if (state.isCodeResendTimerActive) {
       return;
     }
@@ -72,116 +87,73 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
     state = state.copyWith(
       // isEmailExists: false,
       isEmailVerified: false,
-      isSendingPincode: true,
+      isSendingPinCode: true,
     );
 
     final apiCaller = ref.read(
       apiCallerProvider,
     );
 
-    await apiCaller.postFormData(
-      url: AppUrls.otp,
-      token: '',
-      data: FormData.fromMap(
-        {
-          'email': email,
-          'purpose': purpose.key,
+    try {
+      await apiCaller.postFormData(
+        url: AppUrls.otp,
+        token: '',
+        data: FormData.fromMap(
+          {
+            'email': state.email,
+            'purpose': state.purpose.key,
+          },
+        ),
+        onSuccess: (
+          dynamic data,
+        ) async {
+          state = state.copyWith(
+            isSendingPinCode: false,
+          );
+
+          _startCodeResendTimer(
+            seconds: state.resendSeconds,
+          );
+
+          state.onCodeSent?.call();
         },
-      ),
-      onSuccess: (
-        dynamic data,
-      ) async {
-        state = state.copyWith(
-          isSendingPincode: false,
-        );
+        onError: (
+          String? key,
+          String message,
+        ) async {
+          state = state.copyWith(
+            // isEmailExists: false,
+            isSendingPinCode: false,
+          );
 
-        _startCodeResendTimer(
-          seconds: resendSeconds,
-        );
-
-        await onSuccess();
-      },
-      onError: (
-        String? key,
-        String message,
-      ) async {
-        state = state.copyWith(
-          // isEmailExists: false,
-          isSendingPincode: false,
-        );
-
-        // NEEDS TO BE FIXED LATER
-        if (message is Map<String, dynamic>) {
-          print("it is a map");
-          print(message);
-          print(message.toString());
-        }
-
-        if (message is int) {
-          print("it is a int");
-          print(message);
-          print(message.toString());
-        }
-
-        if (message is String) {
-          print("it is a string");
-          print(message);
-          print(message.toString());
-        }
-
-        // if (key != null) {
-        //   key.runtimeType.log();
-        // }
-
-        // if (key == 'emailExists' || message.contains('emailExists')) {
-        //   // Email exists 422
-        //   state = state.copyWith(
-        //     isEmailExists: true,
-        //     isSendingPincode: false,
-        //   );
-        // } else {
-        //   // Other failure
-        //   state = state.copyWith(
-        //     isEmailExists: false,
-        //     isSendingPincode: false,
-        //   );
-        // }
-
-        await onFailure(
-          message,
-          DialogTypeEnum.error,
-        );
-      },
-    );
+          state.onCodeNotSent?.call();
+        },
+      );
+    } catch (e) {
+      state = state.copyWith(
+        // isEmailExists: false,
+        isSendingPinCode: false,
+      );
+    }
   }
 
-  void verifyCode({
-    required String email,
-    required Future<void> Function() onSuccess,
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) async {
+  void verifyCode() async {
     final localizations = ref.read(
       appLocalizationsProvider,
     );
 
     var validationMessage = '';
 
-    if (state.pincode.isEmpty) {
+    if (state.pinCode.isEmpty) {
       validationMessage += '${localizations.confirmCodeRequired} \n';
     }
 
-    if (state.pincode.isEmpty) {
+    if (state.pinCode.isEmpty) {
       validationMessage += '${localizations.confirmCodeRequired} \n';
     }
 
     if (validationMessage.isNotEmpty) {
-      await onFailure(
-        validationMessage.trim(),
-        DialogTypeEnum.warning,
-      );
+      state.onNotVerified?.call();
     }
 
     state = state.copyWith(
@@ -192,49 +164,55 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
       apiCallerProvider,
     );
 
-    await apiCaller.postFormData(
-      url: AppUrls.verify,
-      token: '',
-      data: FormData.fromMap(
-        {
-          'email': email,
-          'token': state.pincode,
-        },
-      ),
-      onSuccess: (
-        dynamic data,
-      ) async {
-        if (data is Map<String, dynamic> && data[AppConstants.status] == true) {
-          // _stopCodeResendTimer();
-          state = state.copyWith(
-            isVerifyingEmail: false,
-            // remainingCodeResendTimerSeconds: 0,
-            isEmailVerified: true,
-          );
+    try {
+      await apiCaller.postFormData(
+        url: AppUrls.verify,
+        token: '',
+        data: FormData.fromMap(
+          {
+            'email': state.email,
+            'token': state.pinCode,
+          },
+        ),
+        onSuccess: (
+          dynamic data,
+        ) async {
+          if (data is Map<String, dynamic> && data[AppConstants.status] == true) {
+            // _stopCodeResendTimer();
+            state = state.copyWith(
+              isVerifyingEmail: false,
+              // remainingCodeResendTimerSeconds: 0,
+              isEmailVerified: true,
+            );
 
-          await onSuccess();
-        } else {
+            state.onVerified?.call(
+              state.pinCode,
+            );
+          } else {
+            state = state.copyWith(
+              isVerifyingEmail: false,
+              isEmailVerified: false,
+            );
+          }
+        },
+        onError: (
+          String? key,
+          String message,
+        ) async {
           state = state.copyWith(
             isVerifyingEmail: false,
             isEmailVerified: false,
           );
-        }
-      },
-      onError: (
-        String? key,
-        String message,
-      ) async {
-        state = state.copyWith(
-          isVerifyingEmail: false,
-          isEmailVerified: false,
-        );
 
-        await onFailure(
-          message,
-          DialogTypeEnum.error,
-        );
-      },
-    );
+          state.onNotVerified?.call();
+        },
+      );
+    } catch (e) {
+      state = state.copyWith(
+        isVerifyingEmail: false,
+        isEmailVerified: false,
+      );
+    }
   }
 
   void _startCodeResendTimer({
@@ -267,15 +245,15 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
     );
   }
 
-  void updatePincode({
-    required String pincode,
+  void updatePinCode({
+    required String pinCode,
   }) {
-    if (pincode == state.pincode) {
+    if (pinCode == state.pinCode) {
       return;
     }
 
     state = state.copyWith(
-      pincode: pincode,
+      pinCode: pinCode,
     );
   }
 

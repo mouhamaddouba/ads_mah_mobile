@@ -14,6 +14,7 @@ import 'package:ads_mah_mobile/app/features/dashboard/presentation/providers/das
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../l10n/providers/app_localization_provider.dart';
 import '../../auth_info/providers/auth_info_logout_use_case_provider.dart';
 import '../core/values/enums/auth_roles_enum.dart';
 import '../domain/entities/auth_data.dart';

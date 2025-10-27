@@ -36,7 +36,7 @@ final class AppValidationUtils {
   static bool isResidenceLocationValid({
     required String residenceLocation,
   }) =>
-      residenceLocation.length > 3;
+      residenceLocation.isEmpty || residenceLocation.length > 3;
 
   static bool isBioValid({
     required String bio,

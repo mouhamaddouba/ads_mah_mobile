@@ -67,12 +67,11 @@ class _RegisterPincodeHookState extends HookState<TextEditingController, _Regist
   }
 
   void listener() {
-    hook.ref
-        .read(
-          registerControllerProvider.notifier,
-        )
-        .updatePincode(
-          pincode: _registerPincodeTextEditingController.text,
-        );
+    final controller = hook.ref.read(
+      registerControllerProvider.notifier,
+    );
+    controller.updatePinCode(
+      pinCode: _registerPincodeTextEditingController.text,
+    );
   }
 }

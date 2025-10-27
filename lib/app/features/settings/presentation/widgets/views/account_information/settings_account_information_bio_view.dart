@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../auth/core/values/constants/auth_constants.dart';
 import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
 import '../../../hooks/settings_bio_hook.dart';
 import '../../../hooks/settings_first_name_hook.dart';
@@ -34,38 +35,41 @@ class SettingsAccountInformationBioView extends HookConsumerWidget {
       initialText: bio,
     );
 
-    useEffect(
-      () {
-        if (bioTextEditingController.text != bio) {
-          bioTextEditingController.text = bio;
-        }
-        return;
-      },
-      [
-        bio,
-      ],
-    );
-
     final isBioValid = ref.read(
       settingsControllerProvider.select(
         (value) => value.user.isBioValid,
       ),
     );
 
+    final isSavingUserAccountInformation = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.isSavingUserAccountInformation,
+      ),
+    );
+
+    final isBioEmpty = bioTextEditingController.text.isEmpty;
+
+
     return AppLabelValueWidget(
       label: context.localization.bio,
       valueWidget: AppTextFieldWidget(
+        text: bio,
+        textController: bioTextEditingController,
+        isEnabled: !isSavingUserAccountInformation,
         // textColor: isBioValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
-        maxLength: AppConstants.userBioMaxCharacters,
+        maxLength: AuthConstants.userBioMaxCharacters,
         minLines: 5,
         maxLines: 5,
         keyboardType: TextInputType.multiline,
         textAlign: TextAlign.start,
-        textController: bioTextEditingController,
         prefixIconData: Icons.description_rounded,
         hintText: ' ',
       ),
-      description: !isBioValid ? context.localization.invalidBio : null,
+      description: isBioEmpty
+          ? null
+          : isBioValid
+              ? null
+              : context.localization.invalidBio,
       descriptionColor: context.theme.colorScheme.error,
     );
   }

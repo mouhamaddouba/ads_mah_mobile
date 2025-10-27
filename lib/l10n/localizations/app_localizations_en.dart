@@ -21,16 +21,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pleaseCheckSpam => 'If you don\'t find the message in your inbox, please make sure to check your spam/unwanted folder as messages sometimes get miscategorized by e-mail service providers like Gmail';
 
   @override
-  String get pincode => 'Pincode';
+  String get pinCode => 'PIN code';
 
   @override
-  String get pincodeDoesNotMatch => 'Pincode doesn\'t match';
+  String get pinCodeDoesNotMatch => 'PIN code doesn\'t match';
 
   @override
   String get step => 'Step';
 
   @override
-  String get pincodeIsValidFor => 'PIN code is valid for';
+  String get pinCodeIsValidFor => 'PIN code is valid for';
 
   @override
   String get gallery => 'Gallery';

@@ -35,48 +35,40 @@ class SettingsEmailInputView extends HookConsumerWidget {
       initialText: email,
     );
 
-    useEffect(
-      () {
-        if (emailTextEditingController.text != email) {
-          emailTextEditingController.text = email;
-        }
-        return;
-      },
-      [
-        email,
-      ],
-    );
-
     final isEmailValid = ref.read(
       settingsControllerProvider.select(
         (value) => value.user.isEmailValid,
       ),
     );
 
-    final isSavingUserEmail = ref.watch(
+    final isSavingUserEmail = ref.read(
       settingsControllerProvider.select(
         (value) => value.isSavingUserEmail,
       ),
     );
 
+    final isEmailEmpty = emailTextEditingController.text.isEmpty;
+
+
     return AppLabelValueWidget(
       label: context.localization.newEmail,
       valueWidget: AppTextFieldWidget(
-        // textColor: isEmailValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
-        isEnabled: !isSavingUserEmail,
-        // textDirection: TextDirection.ltr,
+        text: email,
         textController: emailTextEditingController,
+        isEnabled: !isSavingUserEmail,
+        // textColor: isEmailValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
+        // textDirection: TextDirection.ltr,
         hintText: ' ',
         prefixIconData: MdiIcons.email,
         textAlign: TextAlign.start,
         keyboardType: TextInputType.emailAddress,
       ),
       isRequired: true,
-      description: emailTextEditingController.text.isEmpty
+      description: isEmailEmpty
           ? null
-          : !isEmailValid
-              ? context.localization.invalidEmail
-              : null,
+          : isEmailValid
+              ? null
+              : context.localization.invalidEmail,
       descriptionColor: context.theme.colorScheme.error,
     );
   }

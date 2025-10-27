@@ -13,6 +13,8 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../core/values/constants/auth_constants.dart';
+
 class ConfirmAccountResendPhoneNumberTimerView extends ConsumerWidget {
   const ConfirmAccountResendPhoneNumberTimerView({
     super.key,
@@ -75,7 +77,7 @@ class ConfirmAccountResendPhoneNumberTimerView extends ConsumerWidget {
                   if (remainingPhoneNumberTimerSeconds == 0) {
                     controller.sendCode(
                       byEmail: false,
-                      seconds: AppConstants.resendCodeExpirationSeconds,
+                      seconds: AuthConstants.resendCodeExpirationSeconds,
                       onFailure: (
                         String message,
                         DialogTypeEnum dialogTypeEnum,

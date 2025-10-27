@@ -44,37 +44,9 @@ class SettingsUiState {
 
   SettingsUiState.defaultObj()
       : this(
-          isLoading: false,
-          user: AuthUserData.defaultObject().copyWith(
-            isOnlineVisible: false,
-            personalTitle: AuthPersonalTitleEnum.misses,
-            email: 'initialEmail@hotmail.com',
-            firstName: 'initialFirstName',
-            lastName: 'initialLastName',
-            username: 'initialUsername',
-            dateOfBirth: DateTime(
-              DateTime.now().year - 20,
-              1,
-              1,
-            ),
-            bio: 'initialBio',
-            residenceLocation: 'initialResidenceLocation',
-          ),
-          userBeforeUpdate: AuthUserData.defaultObject().copyWith(
-            isOnlineVisible: false,
-            personalTitle: AuthPersonalTitleEnum.misses,
-            email: 'initialEmail@hotmail.com',
-            firstName: 'initialFirstName',
-            lastName: 'initialLastName',
-            username: 'initialUsername',
-            dateOfBirth: DateTime(
-              DateTime.now().year - 20,
-              1,
-              1,
-            ),
-            bio: 'initialBio',
-            residenceLocation: 'initialResidenceLocation',
-          ),
+          isLoading: true,
+          user: AuthUserData.defaultObject(),
+          userBeforeUpdate: AuthUserData.defaultObject(),
           emailEditStep: SettingsEmailStepEnum.values.first,
           pinCode: '',
           isEditingMode: false,

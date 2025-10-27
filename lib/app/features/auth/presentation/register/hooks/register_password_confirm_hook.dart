@@ -67,12 +67,11 @@ class _RegisterPasswordConfirmHookState extends HookState<TextEditingController,
   }
 
   void listener() {
-    hook.ref
-        .read(
-          registerControllerProvider.notifier,
-        )
-        .updatePasswordConfirm(
-          passwordConfirm: _registerPasswordConfirmTextEditingController.text,
-        );
+    final controller = hook.ref.read(
+      registerControllerProvider.notifier,
+    );
+    controller.updatePasswordConfirm(
+      passwordConfirm: _registerPasswordConfirmTextEditingController.text,
+    );
   }
 }

@@ -67,12 +67,18 @@ class _RegisterBioHookState extends HookState<TextEditingController, _RegisterBi
   }
 
   void listener() {
-    hook.ref
+    final controller = hook.ref.read(
+      registerControllerProvider.notifier,
+    );
+    final user = hook.ref
         .read(
-          registerControllerProvider.notifier,
+          registerControllerProvider,
         )
-        .updateBio(
-          bio: _registerBioTextEditingController.text,
-        );
+        .user;
+    controller.updateUser(
+      user: user.copyWith(
+        bio: _registerBioTextEditingController.text,
+      ),
+    );
   }
 }

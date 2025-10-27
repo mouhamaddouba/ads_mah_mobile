@@ -17,7 +17,6 @@ import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/network/api_caller_provider.dart';
-import '../../../../core/utils/app_password_utils.dart';
 import '../../core/values/constants/auth_errors.dart';
 import '../../core/values/enums/auth_forgot_password_step_enum.dart';
 import '../../core/values/enums/auth_purpose_enum.dart';
@@ -550,9 +549,6 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
         password: newPassword,
       ),
       isNewPasswordRepeatedCorrectly: newPassword == state.newPasswordConfirm,
-      newPasswordStrength: AppPasswordUtils.getPasswordStrength(
-        password: newPassword,
-      ),
     );
   }
 

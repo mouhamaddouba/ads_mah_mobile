@@ -9,7 +9,7 @@ import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/phone_nu
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_pincode_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_pin_code_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -21,7 +21,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:pinput/pinput.dart';
 
-import '../../../../core/values/constants/auth_lengths.dart';
+import '../../../../core/values/constants/auth_constants.dart';
 import '../../hooks/forgot_password_pincode_hook.dart';
 import '../../providers/forgot_password_controller_provider.dart';
 import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';

@@ -24,9 +24,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../core/network/api_caller_provider.dart';
-import '../../../../core/utils/app_password_utils.dart';
 import '../../../../core/utils/app_validation_utils.dart';
 import '../../core/values/enums/auth_personal_title_enum.dart';
+import '../../domain/entities/auth_user_data.dart';
 import '../../domain/use_cases/auth_register_use_case.dart';
 import '../../providers/auth_register_use_case_provider.dart';
 import 'ui/register_ui_state.dart';
@@ -109,8 +109,8 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
   void step05Next() async {
     final registered = await register(
       onFailure: (
-        message,
-        dialogTypeEnum,
+        String message,
+        DialogTypeEnum dialogTypeEnum,
       ) async {},
     );
 
@@ -155,231 +155,6 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
         stepOrder: currentStepOrder - 1,
       );
     }
-  }
-
-  Future<bool> sendCode({
-    required int seconds,
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) async {
-    bool sent = false;
-    if (state.isCodeResendTimerActive) {
-      return sent;
-    }
-
-    final email = state.email;
-
-    state = state.copyWith(
-      isEmailExists: false,
-      isEmailConfirmed: false,
-      isSendingPincode: true,
-    );
-
-    final apiCaller = ref.read(
-      apiCallerProvider,
-    );
-
-    await apiCaller.postFormData(
-      url: AppUrls.otp,
-      token: '',
-      data: FormData.fromMap(
-        {
-          'email': email,
-          'purpose': AuthOneTimePasswordPurposeEnum.register.key,
-        },
-      ),
-      onSuccess: (
-        dynamic data,
-      ) async {
-        state = state.copyWith(
-          isSendingPincode: false,
-        );
-
-        _startCodeResendTimer(
-          seconds: seconds,
-        );
-
-        sent = true;
-      },
-      onError: (
-        String? key,
-        String message,
-      ) async {
-        state = state.copyWith(
-          isEmailExists: false,
-          isSendingPincode: false,
-        );
-
-        // NEEDS TO BE FIXED LATER
-        if (message is Map<String, dynamic>) {
-          print("it is a map");
-          print(message);
-          print(message.toString());
-        }
-
-        if (message is int) {
-          print("it is a int");
-          print(message);
-          print(message.toString());
-        }
-
-        if (message is String) {
-          print("it is a string");
-          print(message);
-          print(message.toString());
-        }
-
-        // if (key != null) {
-        //   key.runtimeType.log();
-        // }
-
-        // if (key == 'emailExists' || message.contains('emailExists')) {
-        //   // Email exists 422
-        //   state = state.copyWith(
-        //     isEmailExists: true,
-        //     isSendingPincode: false,
-        //   );
-        // } else {
-        //   // Other failure
-        //   state = state.copyWith(
-        //     isEmailExists: false,
-        //     isSendingPincode: false,
-        //   );
-        // }
-
-        await onFailure(
-          message,
-          DialogTypeEnum.error,
-        );
-      },
-    );
-
-    return sent;
-  }
-
-  Future<bool> verifyCode({
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) async {
-    bool verified = false;
-
-    final localizations = ref.read(
-      appLocalizationsProvider,
-    );
-
-    final email = state.email;
-    final pincode = state.pincode;
-
-    var validationMessage = '';
-
-    if (state.pincode.isEmpty) {
-      validationMessage += '${localizations.confirmCodeRequired} \n';
-    }
-
-    if (state.pincode.isEmpty) {
-      validationMessage += '${localizations.confirmCodeRequired} \n';
-    }
-
-    if (validationMessage.isNotEmpty) {
-      await onFailure(
-        validationMessage.trim(),
-        DialogTypeEnum.warning,
-      );
-
-      return verified;
-    }
-
-    state = state.copyWith(
-      isConfirmingEmail: true,
-    );
-
-    final apiCaller = ref.read(
-      apiCallerProvider,
-    );
-
-    await apiCaller.postFormData(
-      url: AppUrls.verify,
-      token: '',
-      data: FormData.fromMap(
-        {
-          'email': email,
-          'token': pincode,
-        },
-      ),
-      onSuccess: (
-        dynamic data,
-      ) async {
-        if (data is Map<String, dynamic> && data[AppConstants.status] == true) {
-          // _stopCodeResendTimer();
-          state = state.copyWith(
-            isConfirmingEmail: false,
-            // remainingCodeResendTimerSeconds: 0,
-            isEmailConfirmed: true,
-          );
-
-          verified = true;
-        } else {
-          state = state.copyWith(
-            isConfirmingEmail: false,
-            isEmailConfirmed: false,
-          );
-        }
-      },
-      onError: (
-        String? key,
-        String message,
-      ) async {
-        state = state.copyWith(
-          isConfirmingEmail: false,
-          isEmailConfirmed: false,
-        );
-
-        await onFailure(
-          message,
-          DialogTypeEnum.error,
-        );
-      },
-    );
-
-    return verified;
-  }
-
-  void _stopCodeResendTimer() {
-    // state.codeResendTimer.cancel();
-  }
-
-  void _startCodeResendTimer({
-    required int seconds,
-  }) {
-    state.copyWith(
-      isCodeResendTimerActive: true,
-      remainingCodeResendTimerSeconds: seconds,
-    );
-
-    // state = state.copyWith(
-    //     codeResendTimer:
-    Timer.periodic(
-      const Duration(
-        seconds: 1,
-      ),
-      (timer) {
-        final remainingSeconds = seconds - timer.tick;
-
-        if (remainingSeconds >= 0) {
-          state = state.copyWith(
-            isCodeResendTimerActive: remainingSeconds > 0,
-            remainingCodeResendTimerSeconds: remainingSeconds,
-          );
-        } else {
-          timer.cancel();
-        }
-      },
-      // )
-    );
   }
 
   Future<bool> register({
@@ -433,7 +208,7 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
     //   deviceId: deviceId,
     // );
 
-    final formattedDateOfBirth = state.dateOfBirth!.toUtc().toString().toDate(
+    final formattedDateOfBirth = state.user.dateOfBirth!.toUtc().toString().toDate(
           formatType: DateTimeTypeEnum.dateFormat06,
         );
 
@@ -445,46 +220,52 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
       apiCallerProvider,
     );
 
-    await apiCaller.postFormData(
-      url: AppUrls.register,
-      token: '',
-      data: FormData.fromMap(
-        {
-          'email': state.email,
-          'password': state.password,
-          'pinCode': state.pincode,
-          'personalTitle': state.personalTitle.key,
-          'firstName': state.firstName,
-          'lastName': state.lastName,
-          'dateOfBirth': formattedDateOfBirth,
-          'username': state.username,
-          'bio': state.bio,
-          'address': state.residenceLocation,
+    try {
+      await apiCaller.postFormData(
+        url: AppUrls.register,
+        token: '',
+        data: FormData.fromMap(
+          {
+            'email': state.user.email,
+            'password': state.password,
+            'pinCode': state.pinCode,
+            'personalTitle': state.user.personalTitle.key,
+            'firstName': state.user.firstName,
+            'lastName': state.user.lastName,
+            'dateOfBirth': formattedDateOfBirth,
+            'username': state.user.username,
+            'bio': state.user.bio,
+            'address': state.user.residenceLocation,
+          },
+        ),
+        onSuccess: (
+          dynamic data,
+        ) async {
+          state = state.copyWith(
+            isRegistering: false,
+          );
+
+          registered = true;
         },
-      ),
-      onSuccess: (
-        dynamic data,
-      ) async {
-        state = state.copyWith(
-          isRegistering: false,
-        );
+        onError: (
+          String? key,
+          String message,
+        ) async {
+          state = state.copyWith(
+            isRegistering: false,
+          );
 
-        registered = true;
-      },
-      onError: (
-        String? key,
-        String message,
-      ) async {
-        state = state.copyWith(
-          isRegistering: false,
-        );
-
-        await onFailure(
-          message,
-          DialogTypeEnum.error,
-        );
-      },
-    );
+          await onFailure(
+            message,
+            DialogTypeEnum.error,
+          );
+        },
+      );
+    } catch (e) {
+      state = state.copyWith(
+        isRegistering: false,
+      );
+    }
 
     return registered;
 
@@ -559,145 +340,27 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
     );
   }
 
-  void updatePhoneNumber({
-    required PhoneNumberInfo phoneNumberInfo,
-  }) {
-    if (phoneNumberInfo == state.phoneNumberInfo) {
+  Future<void> updateUser({
+    required AuthUserData? user,
+  }) async {
+    if (user == state.user) {
       return;
     }
 
     state = state.copyWith(
-      phoneNumberInfo: phoneNumberInfo,
+      user: user,
     );
   }
 
-  void updateEmail({
-    required String email,
+  void updatePinCode({
+    required String pinCode,
   }) {
-    if (email == state.email) {
+    if (pinCode == state.pinCode) {
       return;
     }
 
     state = state.copyWith(
-      email: email,
-      isEmailValid: AppValidationUtils.isEmailValid(
-        email: email,
-      ),
-    );
-  }
-
-  void updatePincode({
-    required String pincode,
-  }) {
-    if (pincode == state.pincode) {
-      return;
-    }
-
-    state = state.copyWith(
-      pincode: pincode,
-    );
-  }
-
-  void updatePersonalTitle({
-    required AuthPersonalTitleEnum personalTitle,
-  }) {
-    if (personalTitle == state.personalTitle) {
-      return;
-    }
-
-    state = state.copyWith(
-      personalTitle: personalTitle,
-    );
-  }
-
-  void updateUsername({
-    required String username,
-  }) {
-    if (username == state.username) {
-      return;
-    }
-
-    state = state.copyWith(
-      username: username,
-      isUsernameValid: AppValidationUtils.isUsernameValid(
-        username: username,
-      ),
-    );
-  }
-
-  void updateFirstName({
-    required String firstName,
-  }) {
-    if (firstName == state.firstName) {
-      return;
-    }
-
-    state = state.copyWith(
-      firstName: firstName,
-      isFirstNameValid: AppValidationUtils.isFirstNameValid(
-        firstName: firstName,
-      ),
-    );
-  }
-
-  void updateLastName({
-    required String lastName,
-  }) {
-    if (lastName == state.lastName) {
-      return;
-    }
-
-    state = state.copyWith(
-      lastName: lastName,
-      isLastNameValid: AppValidationUtils.isLastNameValid(
-        lastName: lastName,
-      ),
-    );
-  }
-
-  void updateDateOfBirth({
-    required DateTime dateOfBirth,
-  }) {
-    if (dateOfBirth == state.dateOfBirth) {
-      return;
-    }
-
-    state = state.copyWith(
-      dateOfBirth: dateOfBirth,
-      // isDateOfBirthPicked: true,
-      isDateOfBirthValid: AppValidationUtils.isDateOfBirthValid(
-        dateOfBirth: dateOfBirth,
-      ),
-    );
-  }
-
-  void updateBio({
-    required String bio,
-  }) {
-    if (bio == state.bio) {
-      return;
-    }
-
-    state = state.copyWith(
-      bio: bio,
-      isBioValid: AppValidationUtils.isBioValid(
-        bio: bio,
-      ),
-    );
-  }
-
-  void updateResidenceLocation({
-    required String residenceLocation,
-  }) {
-    if (residenceLocation == state.residenceLocation) {
-      return;
-    }
-
-    state = state.copyWith(
-      residenceLocation: residenceLocation,
-      isResidenceLocationValid: AppValidationUtils.isResidenceLocationValid(
-        residenceLocation: residenceLocation,
-      ),
+      pinCode: pinCode,
     );
   }
 
@@ -710,13 +373,6 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
 
     state = state.copyWith(
       password: password,
-      isPasswordValid: AppValidationUtils.isPasswordValid(
-        password: password,
-      ),
-      isPasswordRepeatedCorrectly: password == state.passwordConfirm,
-      passwordStrength: AppPasswordUtils.getPasswordStrength(
-        password: password,
-      ),
     );
   }
 
@@ -729,19 +385,6 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
 
     state = state.copyWith(
       passwordConfirm: passwordConfirm,
-      isPasswordRepeatedCorrectly: passwordConfirm == state.password,
-    );
-  }
-
-  void updateRole({
-    required String value,
-  }) {
-    if (value == state.role) {
-      return;
-    }
-
-    state = state.copyWith(
-      role: value,
     );
   }
 

@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/datetime_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
@@ -13,10 +14,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../../../core/utils/settings_comparison_utils.dart';
 import '../../../../core/values/enums/settings_save_type_enum.dart';
 import '../../../hooks/settings_bio_hook.dart';
-import '../../../hooks/settings_first_name_hook.dart';
 import '../../../providers/settings_controller_provider.dart';
 
 class SettingsAccountInformationSaveView extends HookConsumerWidget {
@@ -35,28 +34,17 @@ class SettingsAccountInformationSaveView extends HookConsumerWidget {
       ),
     );
 
-    final user = ref.watch(
+    final personalTitle = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.user,
+        (value) => value.user.personalTitle,
       ),
     );
 
-    final userDataChanged = !SettingsComparisonUtils.isEqualAccountInformation(
-      first: user,
-      second: userBeforeUpdate,
-    );
-
-    final isSavingUserAccountInformation = ref.watch(
+    final firstName = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.isSavingUserAccountInformation,
+        (value) => value.user.firstName,
       ),
     );
-
-    // final firstName = ref.watch(
-    //   settingsControllerProvider.select(
-    //     (value) => value.user.firstName,
-    //   ),
-    // );
 
     final isFirstNameValid = ref.read(
       settingsControllerProvider.select(
@@ -64,11 +52,11 @@ class SettingsAccountInformationSaveView extends HookConsumerWidget {
       ),
     );
 
-    // final lastName = ref.watch(
-    //   settingsControllerProvider.select(
-    //     (value) => value.user.lastName,
-    //   ),
-    // );
+    final lastName = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.user.lastName,
+      ),
+    );
 
     final isLastNameValid = ref.read(
       settingsControllerProvider.select(
@@ -76,11 +64,11 @@ class SettingsAccountInformationSaveView extends HookConsumerWidget {
       ),
     );
 
-    // final username = ref.watch(
-    //   settingsControllerProvider.select(
-    //     (value) => value.user.username,
-    //   ),
-    // );
+    final username = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.user.username,
+      ),
+    );
 
     final isUsernameValid = ref.read(
       settingsControllerProvider.select(
@@ -88,11 +76,11 @@ class SettingsAccountInformationSaveView extends HookConsumerWidget {
       ),
     );
 
-    // final dateOfBirth = ref.watch(
-    //   settingsControllerProvider.select(
-    //     (value) => value.user.dateOfBirth,
-    //   ),
-    // );
+    final dateOfBirth = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.user.dateOfBirth,
+      ),
+    );
 
     final isDateOfBirthValid = ref.read(
       settingsControllerProvider.select(
@@ -100,15 +88,32 @@ class SettingsAccountInformationSaveView extends HookConsumerWidget {
       ),
     );
 
-    // final bio = ref.watch(
-    //   settingsControllerProvider.select(
-    //     (value) => value.user.bio,
-    //   ),
-    // );
+    final bio = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.user.bio,
+      ),
+    );
 
     final isBioValid = ref.read(
       settingsControllerProvider.select(
         (value) => value.user.isBioValid,
+      ),
+    );
+
+    final personalTitleChanged = userBeforeUpdate.personalTitle != personalTitle;
+    final firstNameChanged = userBeforeUpdate.firstName != firstName;
+    final lastNameChanged = userBeforeUpdate.lastName != lastName;
+    final usernameChanged = userBeforeUpdate.username != username;
+    final dateOfBirthChanged = !userBeforeUpdate.dateOfBirth!.isEqual(
+      dateOfBirth!,
+    );
+    final bioChanged = userBeforeUpdate.bio != bio;
+
+    final userDataChanged = personalTitleChanged || firstNameChanged || lastNameChanged || usernameChanged || dateOfBirthChanged || bioChanged;
+
+    final isSavingUserAccountInformation = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.isSavingUserAccountInformation,
       ),
     );
 

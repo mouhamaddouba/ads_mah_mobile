@@ -16,6 +16,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../core/network/api_caller_provider.dart';
 import '../../../core/values/constants/app_urls.dart';
+import '../../auth/core/values/enums/auth_personal_title_enum.dart';
 import '../../auth/domain/entities/auth_tokens_data.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
 import '../../auth_info/domain/entities/auth_info_data.dart';
@@ -77,12 +78,29 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     );
   }
 
-  void loadUser() {
-    final user = AuthUserData.defaultObject();
+  void loadUser() async {
+    await Future.delayed(
+      Duration(
+        seconds: 3,
+      ),
+    );
+
+    final defaultUser = AuthUserData.defaultObject().copyWith(
+      id: '1',
+      personalTitle: AuthPersonalTitleEnum.mister,
+      firstName: 'initialFirstName',
+      lastName: 'initialLastName',
+      username: 'initialUsername',
+      residenceLocation: 'initialResidenceLocation',
+      email: 'muhammadazezy98@gmail.com',
+      dateOfBirth: DateTime(1990, 1, 1),
+      bio: 'This is my bio',
+    );
 
     state = state.copyWith(
-      userBeforeUpdate: user.copyWith(),
-      user: user.copyWith(),
+      user: defaultUser.copyWith(),
+      userBeforeUpdate: defaultUser.copyWith(),
+      isLoading: false,
     );
   }
 

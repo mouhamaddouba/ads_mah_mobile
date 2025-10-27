@@ -21,16 +21,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pleaseCheckSpam => 'في حال عدم عثورك على الرسالة ضمن صندوق الوارد، تأكد من تفقد صندوق الرسائل الغير مرغوب بها وذلك لأنه في بعض الأحيان يتم تصنيف الرسائل بشكل غير دقيق من قبل مزودي خدمة البريد الإلكتروني متل Gmail';
 
   @override
-  String get pincode => 'رمز التحقق';
+  String get pinCode => 'رمز التحقق';
 
   @override
-  String get pincodeDoesNotMatch => 'رمز التحقق غير متطابق';
+  String get pinCodeDoesNotMatch => 'رمز التحقق غير متطابق';
 
   @override
   String get step => 'الخطوة';
 
   @override
-  String get pincodeIsValidFor => 'رمز التحقق صالح لمدة';
+  String get pinCodeIsValidFor => 'رمز التحقق صالح لمدة';
 
   @override
   String get gallery => 'المعرض';

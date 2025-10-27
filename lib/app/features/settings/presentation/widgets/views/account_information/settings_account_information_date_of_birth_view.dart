@@ -30,15 +30,22 @@ class SettingsAccountInformationDateOfBirthView extends HookConsumerWidget {
       ),
     );
 
-    final isDateOfBirthValid = ref.watch(
+    final isDateOfBirthValid = ref.read(
       settingsControllerProvider.select(
         (value) => value.user.isDateOfBirthValid,
+      ),
+    );
+
+    final isSavingUserAccountInformation = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.isSavingUserAccountInformation,
       ),
     );
 
     return AppLabelValueWidget(
       label: context.localization.dateOfBirth,
       valueWidget: AppDateTimePickWidget(
+        isEnabled: !isSavingUserAccountInformation,
         // textColor: isDateOfBirthValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
         withTime: false,
         dateTime: dateOfBirth,

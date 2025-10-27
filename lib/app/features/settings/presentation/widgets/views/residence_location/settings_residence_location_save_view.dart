@@ -19,6 +19,12 @@ class SettingsResidenceLocationSaveView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final userBeforeUpdate = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.userBeforeUpdate,
+      ),
+    );
+
     final residenceLocation = ref.watch(
       settingsControllerProvider.select(
         (value) => value.user.residenceLocation,
@@ -39,7 +45,9 @@ class SettingsResidenceLocationSaveView extends ConsumerWidget {
 
     final isLoading = isSavingUserResidenceLocation;
 
-    final isInputValid = isResidenceLocationValid;
+    final residenceLocationChanged = userBeforeUpdate.residenceLocation != residenceLocation;
+
+    final isInputValid = residenceLocationChanged && isResidenceLocationValid;
 
     // Loading circle
     if (isLoading) {
@@ -60,7 +68,7 @@ class SettingsResidenceLocationSaveView extends ConsumerWidget {
           settingsControllerProvider.notifier,
         );
         controller.saveUser(
-          saveType: SettingsSaveTypeEnum.email,
+          saveType: SettingsSaveTypeEnum.residenceLocation,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

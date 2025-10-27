@@ -29,10 +29,6 @@ abstract class AppConstants {
     microseconds: buildDelay,
   );
 
-  static const resendCodeExpirationSeconds = 60 * 2;
-
-  static const userBioMaxCharacters = 1000;
-
   static const dashSeparator = '-';
 
   static const countryCode = '+963';

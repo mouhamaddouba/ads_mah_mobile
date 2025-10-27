@@ -30,39 +30,37 @@ class SettingsAccountInformationFirstNameView extends HookConsumerWidget {
       initialText: firstName,
     );
 
-    final isFirstNameValid = ref.watch(
+    final isFirstNameValid = ref.read(
       settingsControllerProvider.select(
         (value) => value.user.isFirstNameValid,
       ),
     );
 
-    useEffect(
-      () {
-        if (firstName != firstNameTextEditingController.text) {
-          firstNameTextEditingController.text = firstName;
-        }
-
-        return null;
-      },
-      [
-        firstName,
-      ],
+    final isSavingUserAccountInformation = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.isSavingUserAccountInformation,
+      ),
     );
 
-    'First name built'.log();
-    'isFirstNameValid: $isFirstNameValid'.log();
+    final isFirstNameEmpty = firstNameTextEditingController.text.isEmpty;
 
     return AppLabelValueWidget(
       label: context.localization.firstName,
       valueWidget: AppTextFieldWidget(
+        text: firstName,
+        textController: firstNameTextEditingController,
+        isEnabled: !isSavingUserAccountInformation,
         keyboardType: TextInputType.name,
         textAlign: TextAlign.start,
-        textController: firstNameTextEditingController,
         prefixIconData: Icons.short_text_rounded,
         hintText: ' ',
       ),
       isRequired: true,
-      description: isFirstNameValid ? null : context.localization.invalidFirstName,
+      description: isFirstNameEmpty
+          ? null
+          : isFirstNameValid
+              ? null
+              : context.localization.invalidFirstName,
       descriptionColor: context.theme.colorScheme.error,
     );
   }

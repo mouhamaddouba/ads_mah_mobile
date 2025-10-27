@@ -10,7 +10,7 @@ class AuthUserData {
   final String firstName;
   final String lastName;
   final String username;
-  final DateTime dateOfBirth;
+  final DateTime? dateOfBirth;
   final DateTime createdAt;
   final DateTime? deletedAt;
   final DateTime? emailVerifiedAt;
@@ -41,9 +41,11 @@ class AuthUserData {
         lastName: lastName,
       );
 
-  bool get isDateOfBirthValid => AppValidationUtils.isDateOfBirthValid(
-        dateOfBirth: dateOfBirth,
-      );
+  bool get isDateOfBirthValid => dateOfBirth == null
+      ? false
+      : AppValidationUtils.isDateOfBirthValid(
+          dateOfBirth: dateOfBirth!,
+        );
 
   bool get isBioValid => AppValidationUtils.isBioValid(
         bio: bio,

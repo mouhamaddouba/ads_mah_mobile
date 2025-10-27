@@ -72,11 +72,6 @@ class _SettingsFirstNameHookState extends HookState<TextEditingController, _Sett
           settingsControllerProvider,
         )
         .user;
-
-    // if (user.firstName == _settingsFirstNameTextEditingController.text) {
-    //   return;
-    // }
-
     final controller = hook.ref.read(
       settingsControllerProvider.notifier,
     );

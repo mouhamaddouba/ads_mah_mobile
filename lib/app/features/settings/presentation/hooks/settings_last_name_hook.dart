@@ -67,10 +67,6 @@ class _SettingsLastNameHookState extends HookState<TextEditingController, _Setti
   }
 
   void listener() {
-    if (hook.initialText == _settingsLastNameTextEditingController.text) {
-      return;
-    }
-
     final controller = hook.ref.read(
       settingsControllerProvider.notifier,
     );

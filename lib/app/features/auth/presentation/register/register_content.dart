@@ -10,7 +10,7 @@ import 'widgets/views/register_contact_us_view.dart';
 import 'widgets/views/register_steps_container_view.dart';
 import 'widgets/views/register_login_view.dart';
 import 'widgets/views/register_logo_view.dart';
-import 'widgets/views/register_step_01_view.dart';
+import 'widgets/views/step_01/register_step_01_view.dart';
 import 'widgets/views/register_step_order_and_description_view.dart';
 import 'widgets/views/register_title_view.dart';
 

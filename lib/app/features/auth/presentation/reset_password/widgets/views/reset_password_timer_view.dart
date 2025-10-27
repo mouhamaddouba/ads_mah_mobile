@@ -13,6 +13,8 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../core/values/constants/auth_constants.dart';
+
 class ResetPasswordTimerView extends ConsumerWidget {
   const ResetPasswordTimerView({
     super.key,
@@ -132,7 +134,7 @@ class ResetPasswordTimerView extends ConsumerWidget {
                       );
 
                       controller.startTimer(
-                        seconds: AppConstants.resendCodeExpirationSeconds,
+                        seconds: AuthConstants.resendCodeExpirationSeconds,
                       );
                     }
                   },

@@ -67,12 +67,18 @@ class _RegisterLastNameHookState extends HookState<TextEditingController, _Regis
   }
 
   void listener() {
-    hook.ref
+    final controller = hook.ref.read(
+      registerControllerProvider.notifier,
+    );
+    final user = hook.ref
         .read(
-          registerControllerProvider.notifier,
+          registerControllerProvider,
         )
-        .updateLastName(
-          lastName: _registerLastNameTextEditingController.text,
-        );
+        .user;
+    controller.updateUser(
+      user: user.copyWith(
+        lastName: _registerLastNameTextEditingController.text,
+      ),
+    );
   }
 }

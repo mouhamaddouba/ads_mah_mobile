@@ -28,6 +28,12 @@ class SettingsEmailSaveView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final userBeforeUpdate = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.userBeforeUpdate,
+      ),
+    );
+
     final email = ref.watch(
       settingsControllerProvider.select(
         (value) => value.user.email,
@@ -48,7 +54,9 @@ class SettingsEmailSaveView extends ConsumerWidget {
 
     final isLoading = isSavingUserEmail;
 
-    final isInputValid = isEmailValid;
+    final emailChanged = userBeforeUpdate.email != email;
+
+    final isInputValid = emailChanged && isEmailValid;
 
     // Loading circle
     if (isLoading) {

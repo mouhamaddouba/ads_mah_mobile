@@ -35,39 +35,38 @@ class SettingsResidenceLocationInputView extends HookConsumerWidget {
       initialText: residenceLocation,
     );
 
-    useEffect(
-      () {
-        if (residenceLocationTextEditingController.text != residenceLocation) {
-          residenceLocationTextEditingController.text = residenceLocation;
-        }
-        return;
-      },
-      [
-        residenceLocation,
-      ],
-    );
-
     final isResidenceLocationValid = ref.read(
       settingsControllerProvider.select(
         (value) => value.user.isResidenceLocationValid,
       ),
     );
 
+    final isSavingUserResidenceLocation = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.isSavingUserResidenceLocation,
+      ),
+    );
+
+      final isResidenceLocationEmpty = residenceLocationTextEditingController.text.isEmpty;
+
+
     return AppLabelValueWidget(
       label: context.localization.locationOfResidence,
       valueWidget: AppTextFieldWidget(
+        text: residenceLocation,
+        textController: residenceLocationTextEditingController,
+        isEnabled: !isSavingUserResidenceLocation,
         // textColor: isResidenceLocationValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
         keyboardType: TextInputType.name,
         textAlign: TextAlign.start,
-        textController: residenceLocationTextEditingController,
         prefixIconData: Icons.location_on_rounded,
         hintText: ' ',
       ),
-      description: residenceLocationTextEditingController.text.isEmpty
+      description: isResidenceLocationEmpty
           ? null
-          : !isResidenceLocationValid
-              ? context.localization.invalidResidenceLocation
-              : null,
+          : isResidenceLocationValid
+              ? null
+              : context.localization.invalidResidenceLocation,
       descriptionColor: context.theme.colorScheme.error,
     );
   }

@@ -77,9 +77,9 @@ class RegisterStep02FieldsView extends HookConsumerWidget {
                 registerControllerProvider.notifier,
               );
 
-              controller.updatePhoneNumber(
-                phoneNumberInfo: value,
-              );
+              // controller.updatePhoneNumber(
+              //   phoneNumberInfo: value,
+              // );
             },
           ),
           isRequired: true,

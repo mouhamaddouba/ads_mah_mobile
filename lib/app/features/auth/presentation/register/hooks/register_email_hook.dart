@@ -67,12 +67,18 @@ class _RegisterEmailHookState extends HookState<TextEditingController, _Register
   }
 
   void listener() {
-    hook.ref
+    final controller = hook.ref.read(
+      registerControllerProvider.notifier,
+    );
+    final user = hook.ref
         .read(
-          registerControllerProvider.notifier,
+          registerControllerProvider,
         )
-        .updateEmail(
-          email: _registerEmailTextEditingController.text,
-        );
+        .user;
+    controller.updateUser(
+      user: user.copyWith(
+        email: _registerEmailTextEditingController.text,
+      ),
+    );
   }
 }

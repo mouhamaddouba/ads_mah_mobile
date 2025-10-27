@@ -9,7 +9,7 @@ import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/phone_nu
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_pincode_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_pin_code_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -21,11 +21,16 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:pinput/pinput.dart';
 
-import '../../core/values/constants/auth_lengths.dart';
+import '../../core/values/constants/auth_constants.dart';
 import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 
-import 'hooks/verification_pincode_hook.dart';
+import 'hooks/verification_pin_code_hook.dart';
 import 'providers/verification_controller_provider.dart';
+import 'widgets/views/verification_controls_view.dart';
+import 'widgets/views/verification_not_match_tip_view..dart';
+import 'widgets/views/verification_pin_code_view.dart';
+import 'widgets/views/verification_sent_tip_view.dart';
+import 'widgets/views/verification_timer_view.dart';
 
 class VerificationView extends StatefulHookConsumerWidget {
   // possible parameters here and callbacks
@@ -35,7 +40,7 @@ class VerificationView extends StatefulHookConsumerWidget {
   final int resendSeconds;
   final void Function()? onCodeSent;
   final void Function()? onCodeNotSent;
-  final void Function(String pincode)? onVerified;
+  final void Function(String pinCode)? onVerified;
   final void Function()? onNotVerified;
   final void Function()? onBack;
 
@@ -46,7 +51,7 @@ class VerificationView extends StatefulHookConsumerWidget {
     required this.email,
     this.isMessageWithCheckSpam = true,
     required this.purpose,
-    this.resendSeconds = AppConstants.resendCodeExpirationSeconds,
+    this.resendSeconds = AuthConstants.resendCodeExpirationSeconds,
     this.onCodeSent,
     this.onCodeNotSent,
     this.onVerified,
@@ -68,79 +73,36 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
         final controller = ref.read(
           verificationControllerProvider.notifier,
         );
-        controller.sendCode(
+        controller.prepare(
           email: widget.email,
+          isMessageWithCheckSpam: widget.isMessageWithCheckSpam,
           purpose: widget.purpose,
           resendSeconds: widget.resendSeconds,
-          onSuccess: () async {
-            widget.onCodeSent?.call();
-          },
-          onFailure: (message, dialogTypeEnum) async {
-            widget.onCodeNotSent?.call();
-          },
+          onCodeSent: widget.onCodeSent,
+          onCodeNotSent: widget.onCodeNotSent,
+          onVerified: widget.onVerified,
+          onNotVerified: widget.onNotVerified,
+          onBack: widget.onBack,
         );
+        controller.sendCode();
       },
     );
   }
 
   @override
-  Widget build(BuildContext context,) {
-    final pincodeTextEditingController = useVerificationPincode(
+  Widget build(
+    BuildContext context,
+  ) {
+    // Only declared here to pass it as parameter
+    final pinCodeTextEditingController = useVerificationPinCode(
       ref: ref,
     );
-
-    final isEmailVerified = ref.watch(
-      verificationControllerProvider.select(
-            (value) => value.isEmailVerified,
-      ),
-    );
-
-    final isVerifyingEmail = ref.watch(
-      verificationControllerProvider.select(
-            (value) => value.isVerifyingEmail,
-      ),
-    );
-
-    final isSendingPincode = ref.watch(
-      verificationControllerProvider.select(
-            (value) => value.isSendingPincode,
-      ),
-    );
-
-    final pincode = ref.watch(
-      verificationControllerProvider.select(
-            (value) => value.pincode,
-      ),
-    );
-
-    final isCodeResendTimerGoing = ref.watch(
-      verificationControllerProvider.select(
-            (value) => value.isCodeResendTimerActive,
-      ),
-    );
-
-    final remainingCodeResendTimerSeconds = ref.watch(
-      verificationControllerProvider.select(
-            (value) => value.remainingCodeResendTimerSeconds,
-      ),
-    );
-
-    final isPincodeTried = pincode.length == AuthLengths.pincodeLength;
-    final isLoading = isSendingPincode || isVerifyingEmail;
-    final pincodeDoesNotMatch = isPincodeTried && !isLoading && !isEmailVerified;
-    final canInputInPincode = isEmailVerified || !isCodeResendTimerGoing;
-    final mustShowTimer = !isLoading && isCodeResendTimerGoing && !isEmailVerified;
-    final canResendCode = !isLoading && !isCodeResendTimerGoing && !isEmailVerified;
 
     return Column(
       children: [
         // We sent you a 6-digits verification code
-        AppTextWidget(
-          '${context.localization.weSentASixDigitCodeToYourEmail}${widget.isMessageWithCheckSpam ? ', ${context.localization.pleaseCheckSpam}' : ''}',
-          textAlign: TextAlign.center,
-          fontSize: AppDimensions.fontSize14,
-          fontWeight: FontWeight.w800,
-          textColor: AppColors.yellow01,
+        VerificationSentTipView(
+          isMessageWithCheckSpam: widget.isMessageWithCheckSpam,
         ),
 
         // Space
@@ -148,71 +110,22 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
           AppDimensions.marginOrPadding24,
         ),
 
-        // Pincode
-        // AppLabelValueWidget(
-        //   valueWidget:
-        AppPincodeWidget(
-          controller: pincodeTextEditingController,
-          textDirection: TextDirection.ltr,
-          enabled: !canInputInPincode,
-          length: AuthLengths.pincodeLength,
-          onCompleted: (value) {
-            final controller = ref.read(
-              verificationControllerProvider.notifier,
-            );
-
-            controller.verifyCode(
-              email: widget.email,
-              onSuccess: () async {
-                widget.onVerified?.call(pincode);
-              },
-              onFailure: (message, dialogTypeEnum) async {
-                widget.onNotVerified?.call();
-              },
-            );
-          },
+        // Pin code
+        VerificationPinCodeView(
+          pinCodeTextEditingController: pinCodeTextEditingController,
         ),
-        // isRequired: true,
-        // label: context.localization.pincode,
-        // ),
 
-        // Space
-        if (pincodeDoesNotMatch)
-          const Gap(
-            AppDimensions.marginOrPadding24,
-          ),
+        // Pin code does not match
+        const VerificationNotMatchTipView(),
 
-        // Pincode does not match
-        if (pincodeDoesNotMatch)
-          AppTextWidget(
-            context.localization.pincodeDoesNotMatch,
-            textAlign: TextAlign.center,
-            textColor: context.theme.colorScheme.error,
-            fontSize: AppDimensions.fontSize14,
-            fontWeight: FontWeight.w800,
-          ),
-
-        // Space
-        if (mustShowTimer)
-          const Gap(
-            AppDimensions.marginOrPadding24,
-          ),
-
-        // Code valid for + resend timer
-        if (mustShowTimer)
-          AppTextWidget(
-            '${context.localization.pincodeIsValidFor} ${remainingCodeResendTimerSeconds.formatSecondsToMinutesAndSeconds}',
-            textAlign: TextAlign.center,
-            fontSize: AppDimensions.fontSize14,
-            fontWeight: FontWeight.w800,
-            textColor: context.theme.textTheme.bodySmall!.color,
-          ),
+        // Code timer
+        const VerificationTimerView(),
 
         // Resend code text
         // if (canResendCode)
         //   Padding(
         //     padding: EdgeInsetsDirectional.only(
-        //       top: pincodeDoesNotMatch ? AppDimensions.marginOrPadding06 : AppDimensions.marginOrPadding24,
+        //       top: pinCodeDoesNotMatch ? AppDimensions.marginOrPadding06 : AppDimensions.marginOrPadding24,
         //     ),
         //     child: AppTextWidget(
         //       context.localization.resendCode,
@@ -233,67 +146,14 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
         //   fontWeight: FontWeight.w500,
         // ),
 
+        // Space
         const Gap(
           AppDimensions.marginOrPadding24,
         ),
 
-        // Loading circle
-        if (isLoading)
-          AppProgressWidget(
-            color: context.theme.colorScheme.primary,
-            size: AppDimensions.circleSize44,
-          ),
-
-        // Step navigation
-        if (!isLoading)
-          Row(
-            spacing: AppDimensions.marginOrPadding10,
-            children: [
-              // Back
-              if (widget.onBack != null && !isCodeResendTimerGoing)
-                Expanded(
-                  flex: 1,
-                  child: AppButtonWidget(
-                    text: context.localization.back,
-                    textColor: context.theme.colorScheme.onSurface,
-                    color: context.theme.colorScheme.surface,
-                    isGradient: false,
-                    onPressed: () {
-                      widget.onBack!();
-                    },
-                  ),
-                ),
-
-              // Resend code
-              if (canResendCode)
-                Expanded(
-                  flex: 2,
-                  child: AppButtonWidget(
-                    text: context.localization.resendCode,
-                    isGradient: false,
-                    onPressed: () {
-                      final controller = ref.read(
-                        verificationControllerProvider.notifier,
-                      );
-
-                      controller.sendCode(
-                        email: widget.email,
-                        purpose: widget.purpose,
-                        resendSeconds: widget.resendSeconds,
-                        onSuccess: () async {
-                          widget.onCodeSent?.call();
-                        },
-                        onFailure: (message, dialogTypeEnum) async {
-                          widget.onCodeNotSent?.call();
-                        },
-                      );
-
-                      pincodeTextEditingController.clear();
-                    },
-                  ),
-                ),
-            ],
-          ),
+        VerificationControlsView(
+          pinCodeTextEditingController: pinCodeTextEditingController,
+        ),
       ],
     );
   }

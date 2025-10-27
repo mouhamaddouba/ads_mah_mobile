@@ -34,40 +34,39 @@ class SettingsAccountInformationUsernameView extends HookConsumerWidget {
       initialText: username,
     );
 
-    useEffect(
-      () {
-        if (usernameTextEditingController.text != username) {
-          usernameTextEditingController.text = username;
-        }
-        return;
-      },
-      [
-        username,
-      ],
-    );
-
     final isUsernameValid = ref.read(
       settingsControllerProvider.select(
         (value) => value.user.isUsernameValid,
       ),
     );
 
+    final isSavingUserAccountInformation = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.isSavingUserAccountInformation,
+      ),
+    );
+
+    final isUsernameEmpty = usernameTextEditingController.text.isEmpty;
+
+
     return AppLabelValueWidget(
       label: context.localization.username,
       valueWidget: AppTextFieldWidget(
+        text: username,
+        textController: usernameTextEditingController,
+        isEnabled: !isSavingUserAccountInformation,
         // textColor: isUsernameValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
         keyboardType: TextInputType.name,
         textAlign: TextAlign.start,
-        textController: usernameTextEditingController,
         prefixIconData: MdiIcons.account,
         hintText: ' ',
       ),
       isRequired: true,
-      description: usernameTextEditingController.text.isEmpty
+      description: isUsernameEmpty
           ? null
-          : !isUsernameValid
-              ? context.localization.invalidUsername
-              : null,
+          : isUsernameValid
+              ? null
+              : context.localization.invalidUsername,
       descriptionColor: context.theme.colorScheme.error,
     );
   }

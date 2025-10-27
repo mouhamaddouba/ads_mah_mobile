@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:flutter/material.dart';
@@ -29,40 +30,37 @@ class SettingsAccountInformationLastNameView extends HookConsumerWidget {
       initialText: lastName,
     );
 
-    useEffect(
-      () {
-        if (lastName != lastNameTextEditingController.text) {
-          lastNameTextEditingController.text = lastName;
-        }
-
-        return;
-      },
-      [
-        lastName,
-      ],
-    );
-
     final isLastNameValid = ref.read(
       settingsControllerProvider.select(
         (value) => value.user.isLastNameValid,
       ),
     );
 
+    final isSavingUserAccountInformation = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.isSavingUserAccountInformation,
+      ),
+    );
+
+    final isLastNameEmpty = lastNameTextEditingController.text.isEmpty;
+
     return AppLabelValueWidget(
       label: context.localization.lastName,
       valueWidget: AppTextFieldWidget(
+        text: lastName,
+        textController: lastNameTextEditingController,
+        isEnabled: !isSavingUserAccountInformation,
         keyboardType: TextInputType.name,
         textAlign: TextAlign.start,
-        textController: lastNameTextEditingController,
         prefixIconData: Icons.short_text_rounded,
         hintText: ' ',
       ),
       isRequired: true,
-      description: lastNameTextEditingController.text.isEmpty
+      description: isLastNameEmpty
           ? null
-          : !isLastNameValid
-              ? context.localization.invalidLastName
-              : null,
+          : isLastNameValid
+              ? null
+              : context.localization.invalidLastName,
       descriptionColor: context.theme.colorScheme.error,
     );
   }

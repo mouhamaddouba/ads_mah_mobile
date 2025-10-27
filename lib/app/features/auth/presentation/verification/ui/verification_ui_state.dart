@@ -1,47 +1,94 @@
+import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_purpose_enum.dart';
 import 'package:flutter/widgets.dart';
 
 @immutable
 class VerificationUiState {
-  final bool isSendingPincode;
+  final bool isSendingPinCode;
   final bool isVerifyingEmail;
   final bool isEmailVerified;
   final bool isCodeResendTimerActive;
   final int remainingCodeResendTimerSeconds;
-  final String pincode;
+  final String pinCode;
+
+  final String email;
+  final bool isMessageWithCheckSpam;
+  final AuthOneTimePasswordPurposeEnum purpose;
+  final int resendSeconds;
+  final void Function()? onCodeSent;
+  final void Function()? onCodeNotSent;
+  final void Function(String pinCode)? onVerified;
+  final void Function()? onNotVerified;
+  final void Function()? onBack;
 
   const VerificationUiState({
-    required this.isSendingPincode,
+    required this.isSendingPinCode,
     required this.isVerifyingEmail,
     required this.isEmailVerified,
     required this.isCodeResendTimerActive,
     required this.remainingCodeResendTimerSeconds,
-    required this.pincode,
+    required this.pinCode,
+    required this.email,
+    required this.isMessageWithCheckSpam,
+    required this.purpose,
+    required this.resendSeconds,
+    required this.onCodeSent,
+    required this.onCodeNotSent,
+    required this.onVerified,
+    required this.onNotVerified,
+    required this.onBack,
   });
 
-  const VerificationUiState.defaultObj()
+  VerificationUiState.defaultObj()
       : this(
-    isSendingPincode: false,
-    isVerifyingEmail: false,
-    isEmailVerified: false,
-    isCodeResendTimerActive: false,
-    remainingCodeResendTimerSeconds: 0,
-    pincode: '',
-  );
+          isSendingPinCode: false,
+          isVerifyingEmail: false,
+          isEmailVerified: false,
+          isCodeResendTimerActive: false,
+          remainingCodeResendTimerSeconds: 0,
+          pinCode: '',
+          email: '',
+          isMessageWithCheckSpam: true,
+          purpose: AuthOneTimePasswordPurposeEnum.values.first,
+          resendSeconds: 0,
+          onCodeSent: null,
+          onCodeNotSent: null,
+          onVerified: null,
+          onNotVerified: null,
+          onBack: null,
+        );
 
   VerificationUiState copyWith({
-    bool? isSendingPincode,
+    bool? isSendingPinCode,
     bool? isVerifyingEmail,
     bool? isEmailVerified,
     bool? isCodeResendTimerActive,
     int? remainingCodeResendTimerSeconds,
-    String? pincode,
+    String? pinCode,
+    String? email,
+    bool? isMessageWithCheckSpam,
+    AuthOneTimePasswordPurposeEnum? purpose,
+    int? resendSeconds,
+    void Function()? onCodeSent,
+    void Function()? onCodeNotSent,
+    void Function(String pinCode)? onVerified,
+    void Function()? onNotVerified,
+    void Function()? onBack,
   }) =>
       VerificationUiState(
-        isSendingPincode: isSendingPincode ?? this.isSendingPincode,
+        isSendingPinCode: isSendingPinCode ?? this.isSendingPinCode,
         isVerifyingEmail: isVerifyingEmail ?? this.isVerifyingEmail,
         isEmailVerified: isEmailVerified ?? this.isEmailVerified,
         isCodeResendTimerActive: isCodeResendTimerActive ?? this.isCodeResendTimerActive,
         remainingCodeResendTimerSeconds: remainingCodeResendTimerSeconds ?? this.remainingCodeResendTimerSeconds,
-        pincode: pincode ?? this.pincode,
+        pinCode: pinCode ?? this.pinCode,
+        email: email ?? this.email,
+        isMessageWithCheckSpam: isMessageWithCheckSpam ?? this.isMessageWithCheckSpam,
+        purpose: purpose ?? this.purpose,
+        resendSeconds: resendSeconds ?? this.resendSeconds,
+        onCodeSent: onCodeSent ?? this.onCodeSent,
+        onCodeNotSent: onCodeNotSent ?? this.onCodeNotSent,
+        onVerified: onVerified ?? this.onVerified,
+        onNotVerified: onNotVerified ?? this.onNotVerified,
+        onBack: onBack ?? this.onBack,
       );
 }

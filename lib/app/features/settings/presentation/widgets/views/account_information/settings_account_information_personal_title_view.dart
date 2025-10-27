@@ -30,19 +30,18 @@ class SettingsAccountInformationPersonalTitleView extends HookConsumerWidget {
       ),
     );
 
-    final isLoading = isSavingUserAccountInformation; // Use this to disable the dropdown menu
-
     return AppLabelValueWidget(
       label: context.localization.personalTitle,
       valueWidget: AppGenderPickerWidget<AuthPersonalTitleEnum>(
-        initialGender: user?.personalTitle,
+        isEditingMode: !isSavingUserAccountInformation,
+        initialGender: user.personalTitle,
         genderEnumerations: AuthPersonalTitleEnum.values,
         genderEnumerationsLocalizations: [
           context.localization.mister,
           context.localization.misses,
         ],
         onChanged: (
-          value,
+          AuthPersonalTitleEnum value,
         ) {
           final controller = ref.read(
             settingsControllerProvider.notifier,
@@ -53,7 +52,7 @@ class SettingsAccountInformationPersonalTitleView extends HookConsumerWidget {
               )
               .user;
           controller.updateUser(
-            user: user?.copyWith(
+            user: user.copyWith(
               personalTitle: value,
             ),
           );

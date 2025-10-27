@@ -13,6 +13,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../core/values/constants/auth_constants.dart';
 import '../../domain/use_cases/auth_forgot_password_use_case.dart' as forgot_password;
 import '../../domain/use_cases/auth_reset_password_use_case.dart' as reset_password;
 import '../../providers/auth_forgot_password_use_case_provider.dart';
@@ -26,7 +27,7 @@ class ResetPasswordController extends AutoDisposeNotifier<ResetPasswordUiState> 
     final state = _onInit();
 
     startTimer(
-      seconds: AppConstants.resendCodeExpirationSeconds,
+      seconds: AuthConstants.resendCodeExpirationSeconds,
     );
 
     ref.onResume(

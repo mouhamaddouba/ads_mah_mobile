@@ -5,7 +5,7 @@ import 'package:pinput/pinput.dart';
 
 import '../core/values/app_dimensions.dart';
 
-class AppPincodeWidget extends StatelessWidget {
+class AppPinCodeWidget extends StatelessWidget {
   final TextEditingController controller;
   final bool enabled;
   final bool closeKeyboardWhenCompleted;
@@ -27,7 +27,7 @@ class AppPincodeWidget extends StatelessWidget {
     String value,
   )? onChanged;
 
-  const AppPincodeWidget({
+  const AppPinCodeWidget({
     super.key,
     required this.controller,
     this.enabled = true,

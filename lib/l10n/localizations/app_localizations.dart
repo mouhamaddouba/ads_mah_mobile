@@ -119,17 +119,17 @@ abstract class AppLocalizations {
   /// **'If you don\'t find the message in your inbox, please make sure to check your spam/unwanted folder as messages sometimes get miscategorized by e-mail service providers like Gmail'**
   String get pleaseCheckSpam;
 
-  /// No description provided for @pincode.
+  /// No description provided for @pinCode.
   ///
   /// In en, this message translates to:
-  /// **'Pincode'**
-  String get pincode;
+  /// **'PIN code'**
+  String get pinCode;
 
-  /// No description provided for @pincodeDoesNotMatch.
+  /// No description provided for @pinCodeDoesNotMatch.
   ///
   /// In en, this message translates to:
-  /// **'Pincode doesn\'t match'**
-  String get pincodeDoesNotMatch;
+  /// **'PIN code doesn\'t match'**
+  String get pinCodeDoesNotMatch;
 
   /// No description provided for @step.
   ///
@@ -137,11 +137,11 @@ abstract class AppLocalizations {
   /// **'Step'**
   String get step;
 
-  /// No description provided for @pincodeIsValidFor.
+  /// No description provided for @pinCodeIsValidFor.
   ///
   /// In en, this message translates to:
   /// **'PIN code is valid for'**
-  String get pincodeIsValidFor;
+  String get pinCodeIsValidFor;
 
   /// No description provided for @gallery.
   ///
