@@ -50,8 +50,8 @@ class SettingsEmailStep01View extends ConsumerWidget {
             final controller = ref.read(
               settingsControllerProvider.notifier,
             );
-            controller.updatePincode(
-              pincode: pincode,
+            controller.updatePinCode(
+              pinCode: pincode,
             );
             controller.updateEmailEditStep(
               emailEditStep: SettingsEmailStepEnum.step02,

@@ -1,13 +1,11 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_gender_picker_widget.dart';
+import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../auth/core/values/enums/auth_personal_title_enum.dart';
 import '../../../hooks/settings_first_name_hook.dart';
 import '../../../providers/settings_controller_provider.dart';
 
@@ -32,28 +30,31 @@ class SettingsAccountInformationFirstNameView extends HookConsumerWidget {
       initialText: firstName,
     );
 
+    final isFirstNameValid = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.user.isFirstNameValid,
+      ),
+    );
+
     useEffect(
       () {
         if (firstName != firstNameTextEditingController.text) {
           firstNameTextEditingController.text = firstName;
         }
-        return;
+
+        return null;
       },
       [
         firstName,
       ],
     );
 
-    final isFirstNameValid = ref.read(
-      settingsControllerProvider.select(
-        (value) => value.user.isFirstNameValid,
-      ),
-    );
+    'First name built'.log();
+    'isFirstNameValid: $isFirstNameValid'.log();
 
     return AppLabelValueWidget(
       label: context.localization.firstName,
       valueWidget: AppTextFieldWidget(
-        // textColor: isFirstNameValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
         keyboardType: TextInputType.name,
         textAlign: TextAlign.start,
         textController: firstNameTextEditingController,
@@ -61,11 +62,7 @@ class SettingsAccountInformationFirstNameView extends HookConsumerWidget {
         hintText: ' ',
       ),
       isRequired: true,
-      description: firstNameTextEditingController.text.isEmpty
-          ? null
-          : !isFirstNameValid
-              ? context.localization.invalidFirstName
-              : null,
+      description: isFirstNameValid ? null : context.localization.invalidFirstName,
       descriptionColor: context.theme.colorScheme.error,
     );
   }

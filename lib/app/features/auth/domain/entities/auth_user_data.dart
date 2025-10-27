@@ -1,4 +1,3 @@
-import 'package:ads_mah_mobile/app/core/extensions/datetime_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 
@@ -42,11 +41,9 @@ class AuthUserData {
         lastName: lastName,
       );
 
-  bool get isDateOfBirthValid => dateOfBirth == null
-      ? false
-      : AppValidationUtils.isDateOfBirthValid(
-          dateOfBirth: dateOfBirth!,
-        );
+  bool get isDateOfBirthValid => AppValidationUtils.isDateOfBirthValid(
+        dateOfBirth: dateOfBirth,
+      );
 
   bool get isBioValid => AppValidationUtils.isBioValid(
         bio: bio,
