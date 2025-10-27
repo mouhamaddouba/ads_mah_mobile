@@ -76,7 +76,7 @@ class _SettingsResidenceLocationHookState extends HookState<TextEditingControlle
         )
         .user;
     controller.updateUser(
-      user: user?.copyWith(
+      user: user.copyWith(
         residenceLocation: _settingsResidenceLocationTextEditingController.text,
       ),
     );

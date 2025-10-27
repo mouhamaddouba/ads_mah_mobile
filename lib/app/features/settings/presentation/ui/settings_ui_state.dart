@@ -12,8 +12,7 @@ class SettingsUiState {
   final AuthUserData userBeforeUpdate;
   final AuthUserData user;
   final SettingsEmailStepEnum emailEditStep;
-  final String pincode;
-  final bool isSubmitButtonEnabled;
+  final String pinCode;
   final bool isEditingMode;
   final bool isSavingUserAccountInformation;
   final bool isSavingUserEmail;
@@ -31,8 +30,7 @@ class SettingsUiState {
     required this.userBeforeUpdate,
     required this.user,
     required this.emailEditStep,
-    required this.pincode,
-    required this.isSubmitButtonEnabled,
+    required this.pinCode,
     required this.isEditingMode,
     required this.isSavingUserAccountInformation,
     required this.isSavingUserEmail,
@@ -78,8 +76,7 @@ class SettingsUiState {
             residenceLocation: 'initialResidenceLocation',
           ),
           emailEditStep: SettingsEmailStepEnum.values.first,
-          pincode: '',
-          isSubmitButtonEnabled: false,
+          pinCode: '',
           isEditingMode: false,
           isSavingUserAccountInformation: false,
           isSavingUserEmail: false,
@@ -96,8 +93,7 @@ class SettingsUiState {
     AuthUserData? user,
     AuthUserData? userBeforeUpdate,
     SettingsEmailStepEnum? emailEditStep,
-    String? pincode,
-    bool? isSubmitButtonEnabled,
+    String? pinCode,
     bool? isEditingMode,
     bool? isSavingUserAccountInformation,
     bool? isSavingUserEmail,
@@ -113,8 +109,7 @@ class SettingsUiState {
         user: user ?? this.user,
         userBeforeUpdate: userBeforeUpdate ?? this.userBeforeUpdate,
         emailEditStep: emailEditStep ?? this.emailEditStep,
-        pincode: pincode ?? this.pincode,
-        isSubmitButtonEnabled: isSubmitButtonEnabled ?? this.isSubmitButtonEnabled,
+        pinCode: pinCode ?? this.pinCode,
         isEditingMode: isEditingMode ?? this.isEditingMode,
         isSavingUserAccountInformation: isSavingUserAccountInformation ?? this.isSavingUserAccountInformation,
         isSavingUserEmail: isSavingUserEmail ?? this.isSavingUserEmail,

@@ -1,24 +1,16 @@
-import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
-import 'package:dio/dio.dart';
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/use_case/use_case.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/auth_info_profile_data.dart';
-import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/auth_info_user_data.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/providers/auth_info_profile_use_case_provider.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:ads_mah_mobile/app/features/medias/providers/medias_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
+import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -29,7 +21,6 @@ import '../../auth/domain/entities/auth_user_data.dart';
 import '../../auth_info/domain/entities/auth_info_data.dart';
 import '../../auth_info/domain/use_cases/auth_info_update_use_case.dart' as update_name;
 import '../../auth_info/providers/auth_info_update_use_case_provider.dart';
-import '../../profile/presentation/ui/profile_ui_state.dart';
 import '../core/values/enums/settings_email_step_enum.dart';
 import '../core/values/enums/settings_save_type_enum.dart';
 import 'ui/settings_ui_state.dart';
@@ -102,7 +93,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    bool savedUser = false;
+    var savedUser = false;
     if (state.isSavingUserAccountInformation || state.isSavingUserEmail || state.isSavingUserResidenceLocation) {
       return savedUser;
     }
@@ -229,7 +220,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
         final authInfoUserData = dataState.data.user;
         final authInfoTokenData = dataState.data.tokens;
 
-        final updatedUserData = state.user?.copyWith(
+        final updatedUserData = state.user.copyWith(
             // id: authInfoUserData.id,
             // username: authInfoUserData.username,
             // email: authInfoUserData.email,
@@ -237,20 +228,18 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
             // countryCode: authInfoUserData.countryCode,
             );
 
-        if (updatedUserData != null) {
-          final authService = ref.read(
-            authServiceProvider,
-          );
-          authService.saveAuthUserData(
-            authUserData: updatedUserData,
-          );
-          authService.saveTokens(
-            tokens: AuthTokensData(
-              token: authInfoTokenData.token,
-              refreshToken: authInfoTokenData.refreshToken,
-            ),
-          );
-        }
+        final authService = ref.read(
+          authServiceProvider,
+        );
+        authService.saveAuthUserData(
+          authUserData: updatedUserData,
+        );
+        authService.saveTokens(
+          tokens: AuthTokensData(
+            token: authInfoTokenData.token,
+            refreshToken: authInfoTokenData.refreshToken,
+          ),
+        );
 
         state = state.copyWith(
           isLoading: false,
@@ -424,8 +413,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
 
   void deleteImage() {
     state = state.copyWith(
-      user: state.user?.copyWith(),
-      isSubmitButtonEnabled: true,
+      user: state.user.copyWith(),
     );
   }
 
@@ -436,25 +424,20 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       return;
     }
 
-    final service = ref.read(
-      authServiceProvider,
-    );
-
     state = state.copyWith(
       user: user,
-      isSubmitButtonEnabled: user != await service.user,
     );
   }
 
-  void updatePincode({
-    required String pincode,
+  void updatePinCode({
+    required String pinCode,
   }) {
-    if (pincode == state.pincode) {
+    if (pinCode == state.pinCode) {
       return;
     }
 
     state = state.copyWith(
-      pincode: pincode,
+      pinCode: pinCode,
     );
   }
 
@@ -504,9 +487,8 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
         Media media,
       ) async {
         state = state.copyWith(
-          user: state.user?.copyWith(),
+          user: state.user.copyWith(),
           isUploading: false,
-          isSubmitButtonEnabled: true,
         );
 
         onSuccess(
