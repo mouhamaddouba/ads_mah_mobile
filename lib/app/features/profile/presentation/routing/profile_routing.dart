@@ -6,7 +6,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 extension ProfileRouting on BuildContext {
   void profileToSettings() {
-    goNamed(
+    pushNamed(
       AppRouterEnum.settings.name,
     );
   }
@@ -14,7 +14,7 @@ extension ProfileRouting on BuildContext {
 
 extension ProfileRoutingRef on Ref {
   void profileToSettings() {
-    router.goNamed(
+    router.pushNamed(
       AppRouterEnum.settings.name,
     );
   }

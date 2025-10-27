@@ -19,7 +19,7 @@ class SettingsAppBarView extends StatelessWidget {
     return Row(
       children: [
         // Back
-        // const AppBackWidget(),
+        const AppBackWidget(),
 
         // Space
         const Gap(
@@ -37,7 +37,7 @@ class SettingsAppBarView extends StatelessWidget {
             fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
             maxLines: 1,
             onTap: () {
-              context.settingsToProfile();
+              // context.settingsToProfile();
             },
             children: [
               // Settings

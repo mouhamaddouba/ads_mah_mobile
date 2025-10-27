@@ -1,0 +1,38 @@
+{
+	// Use IntelliSense to learn about possible attributes.
+	// Hover to view descriptions of existing attributes.
+	// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "tarboosh.production",
+			"request": "launch",
+			"type": "dart",
+			"flutterMode": "debug",
+			"program": "lib/main.dart",
+			"args": [
+				"--dart-define=FLAVOR=tarboosh",
+				"--dart-define=ENV=production",
+				"--flavor",
+				"tarboosh",
+			],
+		},
+		{
+			"name": "ads_mah_mobile",
+			"request": "launch",
+			"type": "dart"
+		},
+		{
+			"name": "ads_mah_mobile (profile mode)",
+			"request": "launch",
+			"type": "dart",
+			"flutterMode": "profile"
+		},
+		{
+			"name": "ads_mah_mobile (release mode)",
+			"request": "launch",
+			"type": "dart",
+			"flutterMode": "release"
+		}
+	]
+}
