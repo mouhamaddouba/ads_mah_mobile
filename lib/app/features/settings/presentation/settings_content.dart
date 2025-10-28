@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/settings/presentation/widgets/views/residence_location/settings_residence_location_view.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -57,19 +58,12 @@ class SettingsContent extends ConsumerWidget {
         // Account information settings
         const SettingsAccountInformationView(),
 
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
-        ),
-
         // Divider
-        Divider(
+        AppDividerWidget(
           color: context.theme.colorScheme.onSurface,
-        ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
+          top: AppDimensions.marginOrPadding24,
+          bottom: AppDimensions.marginOrPadding24,
+          height: AppDimensions.marginOrPadding24,
         ),
 
         // Location of residence title
@@ -89,19 +83,12 @@ class SettingsContent extends ConsumerWidget {
         // Residence location settings
         const SettingsResidenceLocationView(),
 
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
-        ),
-
         // Divider
-        Divider(
+        AppDividerWidget(
           color: context.theme.colorScheme.onSurface,
-        ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
+          top: AppDimensions.marginOrPadding24,
+          bottom: AppDimensions.marginOrPadding24,
+          height: AppDimensions.marginOrPadding24,
         ),
 
         // Email title
@@ -121,19 +108,12 @@ class SettingsContent extends ConsumerWidget {
         // Email settings
         const SettingsEmailView(),
 
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
-        ),
-
         // Divider
-        Divider(
+        AppDividerWidget(
           color: context.theme.colorScheme.onSurface,
-        ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
+          top: AppDimensions.marginOrPadding24,
+          bottom: AppDimensions.marginOrPadding24,
+          height: AppDimensions.marginOrPadding24,
         ),
 
         // Online status visibility title

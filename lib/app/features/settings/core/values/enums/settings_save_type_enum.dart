@@ -1,4 +1,4 @@
-enum SettingsSaveTypeEnum {
+enum SettingsTypeEnum {
   accountInformation,
   email,
   residenceLocation,

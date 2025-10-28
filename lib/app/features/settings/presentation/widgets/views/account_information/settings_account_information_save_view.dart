@@ -139,8 +139,8 @@ class SettingsAccountInformationSaveView extends HookConsumerWidget {
         final controller = ref.read(
           settingsControllerProvider.notifier,
         );
-        controller.saveUser(
-          saveType: SettingsSaveTypeEnum.accountInformation,
+        controller.updateUserSettings(
+          settingsType: SettingsTypeEnum.accountInformation,
           onSuccess: () async {
             context.showToast(
               'Saved account information successfully',

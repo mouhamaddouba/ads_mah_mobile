@@ -1,27 +1,15 @@
-import 'package:ads_mah_mobile/app/core/data/data_state.dart';
-import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
-import 'package:ads_mah_mobile/app/core/use_case/use_case.dart';
-import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
-import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/auth_info_profile_data.dart';
-import 'package:ads_mah_mobile/app/features/auth_info/providers/auth_info_profile_use_case_provider.dart';
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
-import 'package:ads_mah_mobile/app/features/medias/providers/medias_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
-import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/network/api_caller_provider.dart';
+import '../../../core/network/graph_ql_service_provider.dart';
 import '../../../core/values/constants/app_urls.dart';
+import '../../../core/values/constants/enums/date_time_type_enum.dart';
 import '../../auth/core/values/enums/auth_personal_title_enum.dart';
-import '../../auth/domain/entities/auth_tokens_data.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
-import '../../auth_info/domain/entities/auth_info_data.dart';
-import '../../auth_info/domain/use_cases/auth_info_update_use_case.dart' as update_name;
-import '../../auth_info/providers/auth_info_update_use_case_provider.dart';
 import '../core/values/enums/settings_email_step_enum.dart';
 import '../core/values/enums/settings_save_type_enum.dart';
 import 'ui/settings_ui_state.dart';
@@ -96,8 +84,8 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     );
   }
 
-  Future<void> saveUser({
-    required SettingsSaveTypeEnum saveType,
+  Future<void> updateUserSettings({
+    required SettingsTypeEnum settingsType,
     required Future<void> Function() onSuccess,
     required Future<void> Function(
       String message,
@@ -109,26 +97,88 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     }
 
     state = state.copyWith(
-      isSavingUserAccountInformation: saveType == SettingsSaveTypeEnum.accountInformation,
-      isSavingUserEmail: saveType == SettingsSaveTypeEnum.email,
-      isSavingUserResidenceLocation: saveType == SettingsSaveTypeEnum.residenceLocation,
+      isSavingUserAccountInformation: settingsType == SettingsTypeEnum.accountInformation,
+      isSavingUserEmail: settingsType == SettingsTypeEnum.email,
+      isSavingUserResidenceLocation: settingsType == SettingsTypeEnum.residenceLocation,
       isDeletingUser: false,
     );
 
-    await Future.delayed(
-      Duration(
-        seconds: 3,
-      ),
+    // await Future.delayed(
+    //   Duration(
+    //     seconds: 3,
+    //   ),
+    // );
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
     );
+
+    final formattedDateOfBirth = state.user.dateOfBirth!.toUtc().toString().toDate(
+          formatType: DateTimeTypeEnum.dateFormat06,
+        );
+
+    final variables = {
+      'id': state.user.id,
+      'username': state.user.username,
+      'personalTitle': state.user.personalTitle.key,
+      'firstName': state.user.firstName,
+      'lastName': state.user.lastName,
+      'dateOfBirth': formattedDateOfBirth,
+      'bio': state.user.bio,
+    };
+
+    final result = await graphQLService.mutate(
+      document: '''
+      mutation updateUserSettings(
+        \$id: Int!,
+        \$username: String!,
+        \$personalTitle: String!,
+        \$firstName: String!,
+        \$lastName: String!,
+        \$dateOfBirth: String!,
+        \$bio: String!
+      ) {
+        updateUser(
+          id: \$id,
+          username: \$username,
+          personalTitle: \$personalTitle,
+          firstName: \$firstName,
+          lastName: \$lastName,
+          dateOfBirth: \$dateOfBirth,
+          bio: \$bio
+        ) {
+          status
+          message
+        }
+      }
+    ''',
+      variables: variables,
+    );
+
+    if (result.hasException) {
+      throw result.exception!;
+    }
+
+    if (result.data != null) {
+      final status = result.data?['status'] as String;
+      final message = result.data?['message'] as String;
+
+      if (status == 'Success') {
+        await onSuccess();
+      } else {
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      }
+    }
 
     state = state.copyWith(
       isSavingUserAccountInformation: false,
-      isSavingUserEmail: saveType == false,
+      isSavingUserEmail: settingsType == false,
       isSavingUserResidenceLocation: false,
       isDeletingUser: false,
     );
-
-    await onSuccess();
 
     // final apiCaller = ref.read(
     //   apiCallerProvider,
@@ -184,88 +234,88 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       String message,
     ) onSuccess,
   }) async {
-    final updateUseCase = ref.read(
-      authInfoUpdateUseCaseProvider,
-    );
-
-    final localizations = ref.read(
-      appLocalizationsProvider,
-    );
-
-    var validationMessage = '';
-
-    // if (state.user?.username.isEmpty == true) {
-    //   validationMessage += '${localizations.nameRequired} \n';
+    // final updateUseCase = ref.read(
+    //   authInfoUpdateUseCaseProvider,
+    // );
+    //
+    // final localizations = ref.read(
+    //   appLocalizationsProvider,
+    // );
+    //
+    // var validationMessage = '';
+    //
+    // // if (state.user?.username.isEmpty == true) {
+    // //   validationMessage += '${localizations.nameRequired} \n';
+    // // }
+    //
+    // if (validationMessage.isNotEmpty) {
+    //   await onFailure(
+    //     validationMessage.trim(),
+    //     DialogTypeEnum.warning,
+    //   );
+    //
+    //   return;
     // }
-
-    if (validationMessage.isNotEmpty) {
-      await onFailure(
-        validationMessage.trim(),
-        DialogTypeEnum.warning,
-      );
-
-      return;
-    }
-
-    state = state.copyWith(
-      isLoading: true,
-    );
-
-    final result = await updateUseCase.call(
-      update_name.Params(
-        // username: state.user?.username ?? '',
-        username: '',
-        twoFactorEnabled: false,
-      ),
-    );
-
-    result.fold(
-      (Failure failure) async {
-        state = state.copyWith(
-          isLoading: false,
-        );
-
-        await onFailure(
-          failure.message,
-          DialogTypeEnum.error,
-        );
-      },
-      (DataState<AuthInfoData> dataState) async {
-        final authInfoUserData = dataState.data.user;
-        final authInfoTokenData = dataState.data.tokens;
-
-        final updatedUserData = state.user.copyWith(
-            // id: authInfoUserData.id,
-            // username: authInfoUserData.username,
-            // email: authInfoUserData.email,
-            // phoneNumber: authInfoUserData.phoneNumber,
-            // countryCode: authInfoUserData.countryCode,
-            );
-
-        final authService = ref.read(
-          authServiceProvider,
-        );
-        authService.saveAuthUserData(
-          authUserData: updatedUserData,
-        );
-        authService.saveTokens(
-          tokens: AuthTokensData(
-            token: authInfoTokenData.token,
-            refreshToken: authInfoTokenData.refreshToken,
-          ),
-        );
-
-        state = state.copyWith(
-          isLoading: false,
-          user: updatedUserData,
-          isEditingMode: false,
-        );
-
-        onSuccess(
-          localizations.operationIsDone,
-        );
-      },
-    );
+    //
+    // state = state.copyWith(
+    //   isLoading: true,
+    // );
+    //
+    // final result = await updateUseCase.call(
+    //   update_name.Params(
+    //     // username: state.user?.username ?? '',
+    //     username: '',
+    //     twoFactorEnabled: false,
+    //   ),
+    // );
+    //
+    // result.fold(
+    //   (Failure failure) async {
+    //     state = state.copyWith(
+    //       isLoading: false,
+    //     );
+    //
+    //     await onFailure(
+    //       failure.message,
+    //       DialogTypeEnum.error,
+    //     );
+    //   },
+    //   (DataState<AuthInfoData> dataState) async {
+    //     final authInfoUserData = dataState.data.user;
+    //     final authInfoTokenData = dataState.data.tokens;
+    //
+    //     final updatedUserData = state.user.copyWith(
+    //         // id: authInfoUserData.id,
+    //         // username: authInfoUserData.username,
+    //         // email: authInfoUserData.email,
+    //         // phoneNumber: authInfoUserData.phoneNumber,
+    //         // countryCode: authInfoUserData.countryCode,
+    //         );
+    //
+    //     final authService = ref.read(
+    //       authServiceProvider,
+    //     );
+    //     authService.saveAuthUserData(
+    //       authUserData: updatedUserData,
+    //     );
+    //     authService.saveTokens(
+    //       tokens: AuthTokensData(
+    //         token: authInfoTokenData.token,
+    //         refreshToken: authInfoTokenData.refreshToken,
+    //       ),
+    //     );
+    //
+    //     state = state.copyWith(
+    //       isLoading: false,
+    //       user: updatedUserData,
+    //       isEditingMode: false,
+    //     );
+    //
+    //     onSuccess(
+    //       localizations.operationIsDone,
+    //     );
+    //   },
+    // );
   }
 
   Future<bool> getUser({
@@ -357,78 +407,78 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    final useCase = ref.read(
-      authInfoProfileUseCaseProvider,
-    );
-
-    state = state.copyWith(
-      isLoading: true,
-    );
-
-    final localization = ref.read(
-      appLocalizationsProvider,
-    );
-
-    ref.showLoading(
-      title: localization.pleaseWait,
-      description: localization.loading,
-    );
-
-    final result = await useCase.call(
-      NoParams(),
-    );
-
-    final service = ref.read(
-      authServiceProvider,
-    );
-
-    final localUserData = await service.getAuthUserData();
-
-    result.fold(
-      (Failure failure) async {
-        state = state.copyWith(
-          isLoading: false,
-          user: localUserData,
-        );
-
-        ref.hideLoading();
-
-        await onFailure(
-          failure.message,
-          DialogTypeEnum.error,
-        );
-      },
-      (DataState<AuthInfoProfileData> dataState) async {
-        final authInfoUserData = dataState.data;
-
-        final updatedLocalUserData = localUserData?.copyWith(
-            // id: authInfoUserData.user.id,
-            // username: authInfoUserData.user.username,
-            // email: authInfoUserData.user.email,
-            // phoneNumber: authInfoUserData.user.phoneNumber,
-            // countryCode: authInfoUserData.countryCode,
-            );
-
-        if (updatedLocalUserData != null) {
-          service.saveAuthUserData(
-            authUserData: updatedLocalUserData,
-          );
-        }
-
-        state = state.copyWith(
-          isLoading: false,
-          user: updatedLocalUserData,
-        );
-
-        ref.hideLoading();
-      },
-    );
+    // final useCase = ref.read(
+    //   authInfoProfileUseCaseProvider,
+    // );
+    //
+    // state = state.copyWith(
+    //   isLoading: true,
+    // );
+    //
+    // final localization = ref.read(
+    //   appLocalizationsProvider,
+    // );
+    //
+    // ref.showLoading(
+    //   title: localization.pleaseWait,
+    //   description: localization.loading,
+    // );
+    //
+    // final result = await useCase.call(
+    //   NoParams(),
+    // );
+    //
+    // final service = ref.read(
+    //   authServiceProvider,
+    // );
+    //
+    // final localUserData = await service.getAuthUserData();
+    //
+    // result.fold(
+    //   (Failure failure) async {
+    //     state = state.copyWith(
+    //       isLoading: false,
+    //       user: localUserData,
+    //     );
+    //
+    //     ref.hideLoading();
+    //
+    //     await onFailure(
+    //       failure.message,
+    //       DialogTypeEnum.error,
+    //     );
+    //   },
+    //   (DataState<AuthInfoProfileData> dataState) async {
+    //     final authInfoUserData = dataState.data;
+    //
+    //     final updatedLocalUserData = localUserData?.copyWith(
+    //         // id: authInfoUserData.user.id,
+    //         // username: authInfoUserData.user.username,
+    //         // email: authInfoUserData.user.email,
+    //         // phoneNumber: authInfoUserData.user.phoneNumber,
+    //         // countryCode: authInfoUserData.countryCode,
+    //         );
+    //
+    //     if (updatedLocalUserData != null) {
+    //       service.saveAuthUserData(
+    //         authUserData: updatedLocalUserData,
+    //       );
+    //     }
+    //
+    //     state = state.copyWith(
+    //       isLoading: false,
+    //       user: updatedLocalUserData,
+    //     );
+    //
+    //     ref.hideLoading();
+    //   },
+    // );
   }
 
   void deleteImage() {
-    state = state.copyWith(
-      user: state.user.copyWith(),
-    );
+    // state = state.copyWith(
+    //   user: state.user.copyWith(),
+    // );
   }
 
   Future<void> updateUser({
@@ -483,59 +533,59 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       Media media,
     ) onSuccess,
   }) async {
-    if (files.length != 1) {
-      return;
-    }
-
-    final service = ref.read(
-      mediasServiceProvider,
-    );
-
-    state = state.copyWith(
-      isUploading: true,
-    );
-
-    final result = await service.upload(
-      file: files.first,
-      onSuccess: (
-        Media media,
-      ) async {
-        state = state.copyWith(
-          user: state.user.copyWith(),
-          isUploading: false,
-        );
-
-        onSuccess(
-          media,
-        );
-      },
-      onError: (
-        String? key,
-        String errorMessage,
-      ) {
-        state = state.copyWith(
-          isUploading: false,
-        );
-
-        onFailure(
-          errorMessage,
-          DialogTypeEnum.error,
-        );
-      },
-      onSendProgress: (
-        int sent,
-        int total,
-      ) {
-        state = state.copyWith(
-          sentFromUploadingImage: sent,
-          totalFromUploadingImage: total,
-        );
-      },
-      cancelToken: CancelToken(),
-      isProtected: false,
-      isEncrypted: false,
-      isPublic: false,
-    );
+    // if (files.length != 1) {
+    //   return;
+    // }
+    //
+    // final service = ref.read(
+    //   mediasServiceProvider,
+    // );
+    //
+    // state = state.copyWith(
+    //   isUploading: true,
+    // );
+    //
+    // final result = await service.upload(
+    //   file: files.first,
+    //   onSuccess: (
+    //     Media media,
+    //   ) async {
+    //     state = state.copyWith(
+    //       user: state.user.copyWith(),
+    //       isUploading: false,
+    //     );
+    //
+    //     onSuccess(
+    //       media,
+    //     );
+    //   },
+    //   onError: (
+    //     String? key,
+    //     String errorMessage,
+    //   ) {
+    //     state = state.copyWith(
+    //       isUploading: false,
+    //     );
+    //
+    //     onFailure(
+    //       errorMessage,
+    //       DialogTypeEnum.error,
+    //     );
+    //   },
+    //   onSendProgress: (
+    //     int sent,
+    //     int total,
+    //   ) {
+    //     state = state.copyWith(
+    //       sentFromUploadingImage: sent,
+    //       totalFromUploadingImage: total,
+    //     );
+    //   },
+    //   cancelToken: CancelToken(),
+    //   isProtected: false,
+    //   isEncrypted: false,
+    //   isPublic: false,
+    // );
   }
 
   ///endregion Events
