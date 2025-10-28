@@ -54,7 +54,7 @@ class ForgotPasswordStep05NavigationView extends ConsumerWidget {
           child: AppButtonWidget(
             text: context.localization.back,
             textColor: context.theme.colorScheme.onSurface,
-            color: context.theme.colorScheme.surface,
+            color: context.theme.colorScheme.secondary,
             isGradient: false,
             onPressed: () {
               final controller = ref.read(

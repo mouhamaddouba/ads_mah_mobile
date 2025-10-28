@@ -77,6 +77,7 @@ class AppLabelValueWidget extends StatelessWidget {
           child: AppLabelWidget(
             label: label.trim(),
             textColor: labelTextColor ?? context.theme.textTheme.labelLarge!.color,
+            // textColor: labelTextColor ?? context.theme.colorScheme.primary,
             fontSize: labelFontSize ?? context.theme.textTheme.labelLarge!.fontSize,
             fontWeight: labelFontWeight ?? context.theme.textTheme.labelLarge!.fontWeight,
             textStyle: labelTextStyle,

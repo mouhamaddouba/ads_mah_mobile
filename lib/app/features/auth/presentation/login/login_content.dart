@@ -21,7 +21,7 @@ class LoginContent extends StatelessWidget {
   ) {
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: AppDimensions.marginOrPadding16,
+        horizontal: AppDimensions.marginOrPadding24,
       ),
       child: ListView(
         children: [

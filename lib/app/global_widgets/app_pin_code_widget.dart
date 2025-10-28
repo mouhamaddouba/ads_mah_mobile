@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pinput/pinput.dart';
 
+import '../core/values/app_colors.dart';
 import '../core/values/app_dimensions.dart';
 
 class AppPinCodeWidget extends StatelessWidget {
@@ -63,7 +64,13 @@ class AppPinCodeWidget extends StatelessWidget {
             ),
         decoration: decoration ??
             BoxDecoration(
-              color: context.theme.colorScheme.surfaceContainer,
+              color: AppColors.fillingSecondary,
+              // border: Border(
+              //   bottom: BorderSide(
+              //     width: 2,
+              //     color: AppColors.gray00,
+              //   ),
+              // ),
               borderRadius: BorderRadiusDirectional.circular(
                 AppDimensions.radius08,
               ),

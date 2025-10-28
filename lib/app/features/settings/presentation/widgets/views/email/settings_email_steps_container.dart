@@ -1,6 +1,3 @@
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -23,16 +20,9 @@ class SettingsEmailStepsContainer extends ConsumerWidget {
       (value) => value.emailEditStep,
     ));
 
-    return AppContainerWidget(
-      color: context.theme.scaffoldBackgroundColor,
-      borderRadius: AppDimensions.radius08,
-      padding: const EdgeInsetsDirectional.all(
-        AppDimensions.marginOrPadding16,
-      ),
-      child: switch (emailEditStep) {
-        SettingsEmailStepEnum.step01 => const SettingsEmailStep01View(),
-        SettingsEmailStepEnum.step02 => const SettingsEmailStep02View(),
-      },
-    );
+    return switch (emailEditStep) {
+      SettingsEmailStepEnum.step01 => const SettingsEmailStep01View(),
+      SettingsEmailStepEnum.step02 => const SettingsEmailStep02View(),
+    };
   }
 }

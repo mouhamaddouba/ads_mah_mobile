@@ -78,6 +78,8 @@ abstract class AppColors {
   static const baseShimmerDark = Color(0xFF333333);
   static const highlightShimmerDark = Color(0xFF555555);
 
+  static const fillingSecondary = Color(0xFFF6F6F6);
+
   ///region Gradients
 
   static const linearGradientBlackTop = LinearGradient(

@@ -17,13 +17,11 @@ class RegisterStep03UsernameView extends HookConsumerWidget {
   });
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
+  Widget build(BuildContext context,
+      WidgetRef ref,) {
     final username = ref.watch(
       registerControllerProvider.select(
-        (value) => value.user.username,
+            (value) => value.user.username,
       ),
     );
 
@@ -34,7 +32,7 @@ class RegisterStep03UsernameView extends HookConsumerWidget {
 
     final isUsernameValid = ref.read(
       registerControllerProvider.select(
-        (value) => value.user.isUsernameValid,
+            (value) => value.user.isUsernameValid,
       ),
     );
 
@@ -47,15 +45,15 @@ class RegisterStep03UsernameView extends HookConsumerWidget {
         textController: usernameTextEditingController,
         keyboardType: TextInputType.name,
         textAlign: TextAlign.start,
-        prefixIconData: Icons.short_text_rounded,
+        prefixIconData: Icons.person,
         hintText: ' ',
       ),
       isRequired: true,
       description: isUsernameEmpty
           ? null
           : isUsernameValid
-              ? null
-              : context.localization.invalidUsername,
+          ? null
+          : context.localization.invalidUsername,
       descriptionColor: context.theme.colorScheme.error,
     );
   }

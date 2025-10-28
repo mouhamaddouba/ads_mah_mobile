@@ -105,6 +105,11 @@ class AppTextFieldWidget extends HookWidget {
   Widget build(
     BuildContext context,
   ) {
+    if (focusNode != null) {
+      // useListenable(focusNode!);
+    }
+    final hasFocus = focusNode?.hasFocus ?? false;
+
     final textEditingController = textController ??
         useTextEditingController(
           text: text,
@@ -170,22 +175,26 @@ class AppTextFieldWidget extends HookWidget {
           ),
           enabled: isEnabled,
           filled: true,
-          fillColor: isEnabled ? backgroundColor ?? context.theme.colorScheme.surface : context.theme.colorScheme.surface,
+          fillColor: isEnabled ? backgroundColor ?? AppColors.fillingSecondary : AppColors.fillingSecondary,
           contentPadding: EdgeInsets.symmetric(
             horizontal: horizontalPadding,
             vertical: (minLines ?? 1) != 1 ? AppDimensions.marginOrPadding08 : verticalPadding,
           ),
           border: _getBorder(
             context: context,
+            hasFocus: hasFocus,
           ),
           enabledBorder: _getBorder(
             context: context,
+            hasFocus: hasFocus,
           ),
           focusedBorder: _getBorder(
             context: context,
+            hasFocus: hasFocus,
           ),
           disabledBorder: _getBorder(
             context: context,
+            hasFocus: hasFocus,
           ),
           prefixIcon: _getPrefixIconWidget(),
           suffixIcon: _getSuffixIconWidget(),
@@ -195,9 +204,15 @@ class AppTextFieldWidget extends HookWidget {
     );
   }
 
-  OutlineInputBorder _getBorder({
+  InputBorder _getBorder({
     required BuildContext context,
+    required bool hasFocus,
   }) {
+    // return _getBorderUnderline(
+    //   context: context,
+    //   hasFocus: hasFocus,
+    // );
+
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(
         radius,
@@ -209,6 +224,22 @@ class AppTextFieldWidget extends HookWidget {
                 ? context.theme.colorScheme.surface
                 : context.theme.colorScheme.surface,
         width: focused ? AppDimensions.borderWidth : AppDimensions.selectedBorderWidth,
+      ),
+    );
+  }
+
+  UnderlineInputBorder _getBorderUnderline({
+    required BuildContext context,
+    required bool hasFocus,
+  }) {
+    return UnderlineInputBorder(
+      borderSide: BorderSide(
+        color: hasFocus
+            ? context.theme.colorScheme.primary
+            : isEnabled
+                ? AppColors.gray00
+                : AppColors.gray00,
+        width: hasFocus ? 2 : 2,
       ),
     );
   }

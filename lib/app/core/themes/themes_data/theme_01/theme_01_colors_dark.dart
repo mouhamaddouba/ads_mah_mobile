@@ -355,4 +355,14 @@ abstract class Theme01ColorsDark {
 
     return Theme01FlavorsColorsDark.textPrimary;
   }
+
+  static Color get fillingSecondary {
+    final flavor = EnvConfigs.currentFlavor.toFlavorEnum;
+
+    if (flavor == FlavorEnum.tarboosh) {
+      return Theme01FlavorsColorsDark.fillingSecondary;
+    }
+
+    return Theme01FlavorsColorsDark.fillingSecondary;
+  }
 }

@@ -62,6 +62,16 @@ class SettingsContent extends ConsumerWidget {
           AppDimensions.marginOrPadding24,
         ),
 
+        // Divider
+        Divider(
+          color: context.theme.colorScheme.onSurface,
+        ),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
+        ),
+
         // Location of residence title
         AppTextWidget(
           context.localization.locationOfResidence,
@@ -84,6 +94,16 @@ class SettingsContent extends ConsumerWidget {
           AppDimensions.marginOrPadding24,
         ),
 
+        // Divider
+        Divider(
+          color: context.theme.colorScheme.onSurface,
+        ),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
+        ),
+
         // Email title
         AppTextWidget(
           context.localization.email,
@@ -100,6 +120,16 @@ class SettingsContent extends ConsumerWidget {
 
         // Email settings
         const SettingsEmailView(),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
+        ),
+
+        // Divider
+        Divider(
+          color: context.theme.colorScheme.onSurface,
+        ),
 
         // Space
         const Gap(

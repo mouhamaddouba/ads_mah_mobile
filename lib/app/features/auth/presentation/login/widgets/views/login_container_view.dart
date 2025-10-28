@@ -1,7 +1,4 @@
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -18,37 +15,30 @@ class LoginContainerView extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return AppContainerWidget(
-      color: context.theme.scaffoldBackgroundColor,
-      borderRadius: AppDimensions.radius08,
-      padding: EdgeInsetsDirectional.all(
-        AppDimensions.marginOrPadding16,
-      ),
-      child: Column(
-        children: [
-          // Fields
-          const LoginFieldsView(),
+    return Column(
+      children: [
+        // Fields
+        const LoginFieldsView(),
 
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding08,
-          ),
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding08,
+        ),
 
-          // Forgot password
-          const Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: LoginForgotPasswordView(),
-          ),
+        // Forgot password
+        const Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: LoginForgotPasswordView(),
+        ),
 
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding24,
-          ),
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
+        ),
 
-          // Submit view
-          const LoginSubmitView(),
-        ],
-      ),
+        // Submit view
+        const LoginSubmitView(),
+      ],
     );
   }
 }

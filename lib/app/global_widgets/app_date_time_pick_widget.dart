@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/enums/date_time_type_enum.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
@@ -23,6 +24,7 @@ class AppDateTimePickWidget extends HookWidget {
   final bool isEnabled;
   final bool canClear;
   final Color? textColor;
+  final IconData? prefixIcon;
 
   const AppDateTimePickWidget({
     super.key,
@@ -35,6 +37,7 @@ class AppDateTimePickWidget extends HookWidget {
     this.isEnabled = true,
     this.canClear = true,
     this.textColor,
+    this.prefixIcon,
   }) : assert(
           withDate || withTime,
         );
@@ -59,6 +62,19 @@ class AppDateTimePickWidget extends HookWidget {
       textAlign: TextAlign.start,
       isAutoSized: true,
       withBackground: true,
+      backgroundColor: AppColors.fillingSecondary,
+      prefix: prefixIcon == null
+          ? null
+          : Padding(
+              padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: AppDimensions.marginOrPadding08,
+              ),
+              child: AppIconWidget(
+                iconData: prefixIcon!,
+                size: AppDimensions.fontSize20,
+                color: isEnabled ? null : context.disabledColor,
+              ),
+            ),
       suffix: dateTimeState.value == null || !canClear
           ? SizedBox.shrink()
           : AppIconWidget(

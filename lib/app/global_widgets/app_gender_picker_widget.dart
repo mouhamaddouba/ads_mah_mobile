@@ -1,6 +1,9 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
+
+import 'app_icon_widget.dart';
 import 'app_text_widget.dart';
 
 class AppGenderPickerWidget<GenderEnum extends Enum> extends StatefulWidget {
@@ -42,27 +45,16 @@ class _AppGenderPickerWidgetState<GenderEnum extends Enum> extends State<AppGend
     return DropdownButtonFormField<GenderEnum>(
       value: selectedGender,
       isExpanded: true,
+      icon: AppIconWidget(
+        iconData: selectedGender == widget.genderEnumerations.first ? Icons.male : Icons.female,
+        size: AppDimensions.fontSize20,
+        color: widget.isEditingMode ? null : context.disabledColor,
+      ),
       decoration: InputDecoration(
         filled: true,
-        fillColor: context.theme.colorScheme.surface,
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(
-            AppDimensions.radius08,
-          ),
-          borderSide: BorderSide(
-            color: context.theme.colorScheme.surface,
-            width: AppDimensions.borderWidth,
-          ),
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(
-            AppDimensions.radius08,
-          ),
-          borderSide: BorderSide(
-            color: context.theme.colorScheme.surface,
-            width: AppDimensions.borderWidth,
-          ),
-        ),
+        fillColor: AppColors.fillingSecondary,
+        enabledBorder: _getBorder(),
+        border: _getBorder(),
         enabled: widget.isEditingMode,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppDimensions.marginOrPadding12,
@@ -96,6 +88,15 @@ class _AppGenderPickerWidgetState<GenderEnum extends Enum> extends State<AppGend
               );
             }
           : null,
+    );
+  }
+
+  InputBorder _getBorder() {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(
+        AppDimensions.radius08,
+      ),
+      borderSide: BorderSide.none,
     );
   }
 }

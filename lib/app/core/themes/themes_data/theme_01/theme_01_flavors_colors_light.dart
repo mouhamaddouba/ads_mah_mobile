@@ -1,7 +1,7 @@
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:flutter/material.dart';
 
 import '../../../utils/app_colors_utils.dart';
-import '../../../values/app_colors.dart';
 
 abstract class Theme01FlavorsColorsLight {
   ///region Tarboosh
@@ -17,7 +17,8 @@ abstract class Theme01FlavorsColorsLight {
   static final onPrimaryFixedTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.7);
   static final onPrimaryFixedVariantTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.3);
 
-  static final secondaryTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.4);
+  // static final secondaryTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.4);
+  static final secondaryTarboosh = Color(0xFFFFEEEE);
   static final onSecondaryTarboosh = AppColorsUtils.shade(secondaryTarboosh, 0.9);
   static final secondaryContainerTarboosh = AppColorsUtils.tint(secondaryTarboosh, 0.6);
   static final onSecondaryContainerTarboosh = AppColorsUtils.shade(secondaryTarboosh, 0.8);
@@ -62,6 +63,7 @@ abstract class Theme01FlavorsColorsLight {
   static final surfaceTintTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.3);
 
   static final textPrimary = Color(0xFF000000);
+  static final fillingSecondary = AppColors.fillingSecondary;
 
   ///endregion Tarboosh
 }

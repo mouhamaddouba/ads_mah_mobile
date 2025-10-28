@@ -2,8 +2,6 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
-import 'widgets/views/forgot_password_contact_us_view.dart';
-import 'widgets/views/forgot_password_container_view.dart';
 import 'widgets/views/forgot_password_logo_view.dart';
 import 'widgets/views/forgot_password_step_description_view.dart';
 import 'widgets/views/forgot_password_steps_container_view.dart';
@@ -20,7 +18,7 @@ class ForgotPasswordContent extends StatelessWidget {
   ) {
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: AppDimensions.marginOrPadding16,
+        horizontal: AppDimensions.marginOrPadding24,
       ),
       child: ListView(
         children: [

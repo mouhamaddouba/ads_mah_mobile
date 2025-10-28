@@ -1,7 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -32,7 +31,7 @@ class ForgotPasswordStep01NavigationView extends ConsumerWidget {
           child: AppButtonWidget(
             text: context.localization.back,
             textColor: context.theme.colorScheme.onSurface,
-            color: context.theme.colorScheme.surface,
+            color: context.theme.colorScheme.secondary,
             isGradient: false,
             onPressed: () {
               final controller = ref.read(

@@ -122,6 +122,7 @@ class AppBasePage extends ConsumerWidget {
         bottom: !overlapSystemBars,
         child: Scaffold(
           key: key,
+          // backgroundColor: backgroundColor ?? context.theme.scaffoldBackgroundColor,
           backgroundColor: backgroundColor ?? context.theme.scaffoldBackgroundColor,
           extendBodyBehindAppBar: overlapSystemBars,
           extendBody: overlapSystemBars,

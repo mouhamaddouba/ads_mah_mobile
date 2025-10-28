@@ -1,14 +1,10 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_pin_code_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../core/values/constants/auth_constants.dart';
-import '../../hooks/verification_pin_code_hook.dart';
 import '../../providers/verification_controller_provider.dart';
 
 class VerificationControlsView extends ConsumerWidget {
@@ -73,8 +69,10 @@ class VerificationControlsView extends ConsumerWidget {
             flex: 1,
             child: AppButtonWidget(
               text: context.localization.back,
-              textColor: context.theme.colorScheme.onSurface,
+              textColor: context.theme.colorScheme.primary,
               color: context.theme.colorScheme.surface,
+              isBordered: true,
+              borderColor: context.theme.colorScheme.primary,
               isGradient: false,
               onPressed: () {
                 onBack!();
