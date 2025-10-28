@@ -20,6 +20,7 @@ import '../../../../core/network/api_caller_provider.dart';
 import '../../core/values/constants/auth_errors.dart';
 import '../../core/values/enums/auth_forgot_password_step_enum.dart';
 import '../../core/values/enums/auth_purpose_enum.dart';
+import '../../domain/entities/auth_user_data.dart';
 import '../../domain/use_cases/auth_forgot_password_use_case.dart';
 import '../../domain/use_cases/auth_resend_confirm_code_use_case.dart' as resend_use_case;
 import '../../providers/auth_resend_confirm_code_use_case_provider.dart';
@@ -250,9 +251,9 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
       token: '',
       data: FormData.fromMap(
         {
-          'email': state.phoneNumberOrEmail,
-          'password': state.newPassword,
-          'pincode': state.pincode,
+          'email': state.user.email,
+          'password': state.password,
+          'pincode': state.pinCode,
         },
       ),
       onSuccess: (
@@ -282,298 +283,63 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
     return hasResetPassword;
   }
 
-  Future<bool> sendCode({
-    required int seconds,
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
+  Future<void> updateUser({
+    required AuthUserData? user,
   }) async {
-    bool sent = false;
-    if (state.isCodeResendTimerActive) {
-      return sent;
-    }
-
-    final phoneNumberOrEmail = state.phoneNumberOrEmail;
-
-    state = state.copyWith(
-      // isEmailExists: false,
-      isEmailConfirmed: false,
-      isSendingPincode: true,
-    );
-
-    final apiCaller = ref.read(
-      apiCallerProvider,
-    );
-
-    await apiCaller.postFormData(
-      url: AppUrls.otp,
-      token: '',
-      data: FormData.fromMap(
-        {
-          'email': phoneNumberOrEmail,
-          'purpose': AuthOneTimePasswordPurposeEnum.resetPassword.key,
-        },
-      ),
-      onSuccess: (
-        dynamic data,
-      ) async {
-        state = state.copyWith(
-          isSendingPincode: false,
-        );
-
-        _startCodeResendTimer(
-          seconds: seconds,
-        );
-
-        sent = true;
-      },
-      onError: (
-        String? key,
-        String message,
-      ) async {
-        state = state.copyWith(
-          // isEmailExists: false,
-          isSendingPincode: false,
-        );
-
-        // NEEDS TO BE FIXED LATER
-        if (message is Map<String, dynamic>) {
-          print("it is a map");
-          print(message);
-          print(message.toString());
-        }
-
-        if (message is int) {
-          print("it is a int");
-          print(message);
-          print(message.toString());
-        }
-
-        if (message is String) {
-          print("it is a string");
-          print(message);
-          print(message.toString());
-        }
-
-        // if (key != null) {
-        //   key.runtimeType.log();
-        // }
-
-        // if (key == 'emailExists' || message.contains('emailExists')) {
-        //   // Email exists 422
-        //   state = state.copyWith(
-        //     isEmailExists: true,
-        //     isSendingPincode: false,
-        //   );
-        // } else {
-        //   // Other failure
-        //   state = state.copyWith(
-        //     isEmailExists: false,
-        //     isSendingPincode: false,
-        //   );
-        // }
-
-        await onFailure(
-          message,
-          DialogTypeEnum.error,
-        );
-      },
-    );
-
-    return sent;
-  }
-
-  Future<bool> verifyCode({
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) async {
-    bool verified = false;
-
-    final localizations = ref.read(
-      appLocalizationsProvider,
-    );
-
-    final phoneNumberOrEmail = state.phoneNumberOrEmail;
-    final pincode = state.pincode;
-
-    var validationMessage = '';
-
-    if (state.pincode.isEmpty) {
-      validationMessage += '${localizations.confirmCodeRequired} \n';
-    }
-
-    if (state.pincode.isEmpty) {
-      validationMessage += '${localizations.confirmCodeRequired} \n';
-    }
-
-    if (validationMessage.isNotEmpty) {
-      await onFailure(
-        validationMessage.trim(),
-        DialogTypeEnum.warning,
-      );
-
-      return verified;
-    }
-
-    state = state.copyWith(
-      isConfirmingEmail: true,
-    );
-
-    final apiCaller = ref.read(
-      apiCallerProvider,
-    );
-
-    await apiCaller.postFormData(
-      url: AppUrls.verify,
-      token: '',
-      data: FormData.fromMap(
-        {
-          'email': phoneNumberOrEmail,
-          'token': pincode,
-        },
-      ),
-      onSuccess: (
-        dynamic data,
-      ) async {
-        if (data is Map<String, dynamic> && data[AppConstants.status] == true) {
-          // _stopCodeResendTimer();
-          state = state.copyWith(
-            isConfirmingEmail: false,
-            // remainingCodeResendTimerSeconds: 0,
-            isEmailConfirmed: true,
-          );
-
-          verified = true;
-        } else {
-          state = state.copyWith(
-            isConfirmingEmail: false,
-            isEmailConfirmed: false,
-          );
-        }
-      },
-      onError: (
-        String? key,
-        String message,
-      ) async {
-        state = state.copyWith(
-          isConfirmingEmail: false,
-          isEmailConfirmed: false,
-        );
-
-        await onFailure(
-          message,
-          DialogTypeEnum.error,
-        );
-      },
-    );
-
-    return verified;
-  }
-
-  void _startCodeResendTimer({
-    required int seconds,
-  }) {
-    state.copyWith(
-      isCodeResendTimerActive: true,
-      remainingCodeResendTimerSeconds: seconds,
-    );
-
-    // state = state.copyWith(
-    //     codeResendTimer:
-    Timer.periodic(
-      const Duration(
-        seconds: 1,
-      ),
-      (timer) {
-        final remainingSeconds = seconds - timer.tick;
-
-        if (remainingSeconds >= 0) {
-          state = state.copyWith(
-            isCodeResendTimerActive: remainingSeconds > 0,
-            remainingCodeResendTimerSeconds: remainingSeconds,
-          );
-        } else {
-          timer.cancel();
-        }
-      },
-      // )
-    );
-  }
-
-  void updatePhoneNumberOrEmail({
-    required String phoneNumberOrEmail,
-  }) {
-    if (phoneNumberOrEmail == state.phoneNumberOrEmail) {
-      return;
-    }
-
-    final isPhoneNumberOrEmailValid =
-        // AppValidationUtils.isPhoneNumberValid(
-        //   phone: phoneNumberOrEmail,
-        // ) ||
-        AppValidationUtils.isEmailValid(
-      email: phoneNumberOrEmail,
-    );
-
-    state = state.copyWith(
-      phoneNumberOrEmail: phoneNumberOrEmail,
-      isPhoneNumberOrEmailValid: isPhoneNumberOrEmailValid,
-    );
-  }
-
-  void updatePincode({
-    required String pincode,
-  }) {
-    if (pincode == state.pincode) {
+    if (user == state.user) {
       return;
     }
 
     state = state.copyWith(
-      pincode: pincode,
+      user: user,
     );
   }
 
-  void updateNewPassword({
-    required String newPassword,
+  void updatePinCode({
+    required String pinCode,
   }) {
-    if (newPassword == state.newPassword) {
+    if (pinCode == state.pinCode) {
       return;
     }
 
     state = state.copyWith(
-      newPassword: newPassword,
-      isNewPasswordValid: AppValidationUtils.isPasswordValid(
-        password: newPassword,
-      ),
-      isNewPasswordRepeatedCorrectly: newPassword == state.newPasswordConfirm,
+      pinCode: pinCode,
     );
   }
 
-  void updateNewPasswordConfirm({
-    required String newPasswordConfirm,
+  void updatePassword({
+    required String password,
   }) {
-    if (newPasswordConfirm == state.newPasswordConfirm) {
+    if (password == state.password) {
       return;
     }
 
     state = state.copyWith(
-      newPasswordConfirm: newPasswordConfirm,
-      isNewPasswordRepeatedCorrectly: newPasswordConfirm == state.newPassword,
+      password: password,
     );
   }
 
-  void isFullScreenEnabledNewPasswordVisibility() {
+  void updatePasswordConfirm({
+    required String passwordConfirm,
+  }) {
+    if (passwordConfirm == state.passwordConfirm) {
+      return;
+    }
+
     state = state.copyWith(
-      isNewPasswordShown: !state.isNewPasswordShown,
+      passwordConfirm: passwordConfirm,
     );
   }
 
-  void isFullScreenEnabledNewPasswordConfirmVisibility() {
+  void isFullScreenEnabledPasswordVisibility() {
     state = state.copyWith(
-      isNewPasswordConfirmShown: !state.isNewPasswordConfirmShown,
+      isPasswordShown: !state.isPasswordShown,
+    );
+  }
+
+  void isFullScreenEnabledPasswordConfirmVisibility() {
+    state = state.copyWith(
+      isPasswordConfirmShown: !state.isPasswordConfirmShown,
     );
   }
 
@@ -588,48 +354,48 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    final useCase = ref.read(
-      authResendConfirmCodeUseCaseProvider,
-    );
+    // final useCase = ref.read(
+    //   authResendConfirmCodeUseCaseProvider,
+    // );
 
-    final email = byEmail ? state.phoneNumberOrEmail : '';
-    final phoneNumber = !byEmail ? '${state.phoneNumberOrEmail.countryCode}${state.phoneNumberOrEmail}' : '';
+    // final email = byEmail ? state.phoneNumberOrEmail : '';
+    // final phoneNumber = !byEmail ? '${state.phoneNumberOrEmail.countryCode}${state.phoneNumberOrEmail}' : '';
 
-    final localizations = ref.read(
-      appLocalizationsProvider,
-    );
+    // final localizations = ref.read(
+    //   appLocalizationsProvider,
+    // );
 
-    ref.showLoading(
-      title: localizations.yourAccountIsNotConfirmed,
-      description: localizations.sendingConfirmationCode,
-    );
+    // ref.showLoading(
+    //   title: localizations.yourAccountIsNotConfirmed,
+    //   description: localizations.sendingConfirmationCode,
+    // );
 
-    final result = await useCase.call(
-      resend_use_case.Params(
-        email: email,
-        phoneNumber: phoneNumber,
-        byEmail: byEmail,
-      ),
-    );
+    // final result = await useCase.call(
+    //   resend_use_case.Params(
+    //     email: email,
+    //     phoneNumber: phoneNumber,
+    //     byEmail: byEmail,
+    //   ),
+    // );
 
-    result.fold(
-      (Failure failure) async {
-        ref.hideLoading();
+    // result.fold(
+    //   (Failure failure) async {
+    //     ref.hideLoading();
 
-        await onFailure(
-          failure.message,
-          DialogTypeEnum.error,
-        );
-      },
-      (DataState<Unit> dataState) {
-        ref.hideLoading();
+    //     await onFailure(
+    //       failure.message,
+    //       DialogTypeEnum.error,
+    //     );
+    //   },
+    //   (DataState<Unit> dataState) {
+    //     ref.hideLoading();
 
-        ref.toConfirmAccount(
-          phoneNumber: phoneNumber,
-          email: email,
-        );
-      },
-    );
+    //     ref.toConfirmAccount(
+    //       phoneNumber: phoneNumber,
+    //       email: email,
+    //     );
+    //   },
+    // );
   }
 
   ///endregion Private functions

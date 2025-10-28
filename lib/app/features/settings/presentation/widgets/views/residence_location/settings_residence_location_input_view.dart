@@ -41,14 +41,13 @@ class SettingsResidenceLocationInputView extends HookConsumerWidget {
       ),
     );
 
-    final isSavingUserResidenceLocation = ref.read(
+    final isSavingUserResidenceLocation = ref.watch(
       settingsControllerProvider.select(
         (value) => value.isSavingUserResidenceLocation,
       ),
     );
 
-      final isResidenceLocationEmpty = residenceLocationTextEditingController.text.isEmpty;
-
+    final isResidenceLocationEmpty = residenceLocationTextEditingController.text.isEmpty;
 
     return AppLabelValueWidget(
       label: context.localization.locationOfResidence,
@@ -56,7 +55,6 @@ class SettingsResidenceLocationInputView extends HookConsumerWidget {
         text: residenceLocation,
         textController: residenceLocationTextEditingController,
         isEnabled: !isSavingUserResidenceLocation,
-        // textColor: isResidenceLocationValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
         keyboardType: TextInputType.name,
         textAlign: TextAlign.start,
         prefixIconData: Icons.location_on_rounded,

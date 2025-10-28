@@ -55,17 +55,23 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
 
   ///region Events
 
-  void prepare({
+  Future<void> afterViewReady({
     required String email,
     required bool isMessageWithCheckSpam,
     required AuthOneTimePasswordPurposeEnum purpose,
     required int resendSeconds,
     required void Function()? onCodeSent,
     required void Function()? onCodeNotSent,
-    required void Function(String pinCode)? onVerified,
+    required void Function(
+      String pinCode,
+    )? onVerified,
     required void Function()? onNotVerified,
     required void Function()? onBack,
-  }) {
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
     state = state.copyWith(
       email: email,
       isMessageWithCheckSpam: isMessageWithCheckSpam,
@@ -77,11 +83,22 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
       onNotVerified: onNotVerified,
       onBack: onBack,
     );
+
+    final sent = await sendCode();
+
+    if (!sent) {
+      await onFailure(
+        '',
+        DialogTypeEnum.error,
+      );
+    }
   }
 
-  void sendCode() async {
+  Future<bool> sendCode() async {
+    bool sent = false;
+
     if (state.isCodeResendTimerActive) {
-      return;
+      return sent;
     }
 
     state = state.copyWith(
@@ -115,6 +132,8 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
             seconds: state.resendSeconds,
           );
 
+          sent = true;
+
           state.onCodeSent?.call();
         },
         onError: (
@@ -135,9 +154,11 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
         isSendingPinCode: false,
       );
     }
+
+    return sent;
   }
 
-  void verifyCode() async {
+  Future<void> verifyCode() async {
     final localizations = ref.read(
       appLocalizationsProvider,
     );

@@ -36,7 +36,7 @@ class SettingsAccountInformationLastNameView extends HookConsumerWidget {
       ),
     );
 
-    final isSavingUserAccountInformation = ref.read(
+    final isSavingUserAccountInformation = ref.watch(
       settingsControllerProvider.select(
         (value) => value.isSavingUserAccountInformation,
       ),

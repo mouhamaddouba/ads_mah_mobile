@@ -41,7 +41,7 @@ class SettingsAccountInformationBioView extends HookConsumerWidget {
       ),
     );
 
-    final isSavingUserAccountInformation = ref.read(
+    final isSavingUserAccountInformation = ref.watch(
       settingsControllerProvider.select(
         (value) => value.isSavingUserAccountInformation,
       ),
@@ -56,7 +56,6 @@ class SettingsAccountInformationBioView extends HookConsumerWidget {
         text: bio,
         textController: bioTextEditingController,
         isEnabled: !isSavingUserAccountInformation,
-        // textColor: isBioValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
         maxLength: AuthConstants.userBioMaxCharacters,
         minLines: 5,
         maxLines: 5,

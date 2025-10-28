@@ -1473,7 +1473,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidResidenceLocation => 'Invalid residence location';
 
   @override
-  String get invalidPasswordMustBe8CharactersAtLeast => 'Invalid password, it must contain 8 characters at least';
+  String invalidPasswordItMustContainXCharactersAtLeast(int characters) {
+    return 'Invalid password, it must contain $characters characters at least';
+  }
 
   @override
   String get invalidPassword => 'Invalid password';

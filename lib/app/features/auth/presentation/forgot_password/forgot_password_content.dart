@@ -48,7 +48,7 @@ class ForgotPasswordContent extends StatelessWidget {
             AppDimensions.marginOrPadding30,
           ),
 
-          // Container
+          // Steps container
           ForgotPasswordStepsContainerView(),
 
           // Space

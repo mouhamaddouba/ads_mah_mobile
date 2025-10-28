@@ -488,7 +488,14 @@
   "invalidUsername": "Invalid username",
   "invalidBio": "Invalid bio",
   "invalidResidenceLocation": "Invalid residence location",
-  "invalidPasswordMustBe8CharactersAtLeast": "Invalid password, it must contain 8 characters at least",
+  "invalidPasswordItMustContainXCharactersAtLeast": "Invalid password, it must contain {characters} characters at least",
+"@invalidPasswordItMustContainXCharactersAtLeast" : {
+  "placeholders": {
+"characters" : {
+  "type": "int"
+}
+  }
+},
   "invalidPassword": "Invalid password",
   "passwordDoesntMatch": "Password doesn't match",
   "invalidPhoneNumberOrEmail": "Invalid phone number or e-mail",

@@ -16,7 +16,9 @@ class VerificationUiState {
   final int resendSeconds;
   final void Function()? onCodeSent;
   final void Function()? onCodeNotSent;
-  final void Function(String pinCode)? onVerified;
+  final void Function(
+    String pinCode,
+  )? onVerified;
   final void Function()? onNotVerified;
   final void Function()? onBack;
 
@@ -70,7 +72,9 @@ class VerificationUiState {
     int? resendSeconds,
     void Function()? onCodeSent,
     void Function()? onCodeNotSent,
-    void Function(String pinCode)? onVerified,
+    void Function(
+      String pinCode,
+    )? onVerified,
     void Function()? onNotVerified,
     void Function()? onBack,
   }) =>

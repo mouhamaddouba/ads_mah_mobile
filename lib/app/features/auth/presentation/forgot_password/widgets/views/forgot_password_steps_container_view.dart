@@ -7,10 +7,10 @@ import '../../../../core/values/enums/auth_forgot_password_step_enum.dart';
 import '../../providers/forgot_password_controller_provider.dart';
 import 'package:flutter/material.dart';
 
-import 'forgot_password_step_01_view.dart';
-import 'forgot_password_step_02_view.dart';
-import 'forgot_password_step_03_view.dart';
-import 'forgot_password_step_04_view.dart';
+import 'step_01/forgot_password_step_01_view.dart';
+import 'step_02/forgot_password_step_02_view.dart';
+import 'step_03/forgot_password_step_03_view.dart';
+import 'step_04/forgot_password_step_04_view.dart';
 
 class ForgotPasswordStepsContainerView extends StatelessWidget {
   const ForgotPasswordStepsContainerView({
@@ -25,7 +25,11 @@ class ForgotPasswordStepsContainerView extends StatelessWidget {
       children: [
         // Step
         Consumer(
-          builder: (context, ref, child) {
+          builder: (
+            BuildContext context,
+            WidgetRef ref,
+            Widget? child,
+          ) {
             final step = ref.watch(
               forgotPasswordControllerProvider.select(
                 (value) => value.step,

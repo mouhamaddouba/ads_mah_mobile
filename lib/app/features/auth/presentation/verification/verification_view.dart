@@ -40,11 +40,15 @@ class VerificationView extends StatefulHookConsumerWidget {
   final int resendSeconds;
   final void Function()? onCodeSent;
   final void Function()? onCodeNotSent;
-  final void Function(String pinCode)? onVerified;
+  final void Function(
+    String pinCode,
+  )? onVerified;
   final void Function()? onNotVerified;
   final void Function()? onBack;
 
-  final void Function(bool isEmailVerified)? onEmailVerifiedChanged;
+  final void Function(
+    bool isEmailVerified,
+  )? onEmailVerifiedChanged;
 
   const VerificationView({
     super.key,
@@ -69,11 +73,11 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
   void initState() {
     super.initState();
     AppFunctionUtils.delay(
-      callback: () {
+      callback: () async {
         final controller = ref.read(
           verificationControllerProvider.notifier,
         );
-        controller.prepare(
+        await controller.afterViewReady(
           email: widget.email,
           isMessageWithCheckSpam: widget.isMessageWithCheckSpam,
           purpose: widget.purpose,
@@ -83,8 +87,16 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
           onVerified: widget.onVerified,
           onNotVerified: widget.onNotVerified,
           onBack: widget.onBack,
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+            );
+          },
         );
-        controller.sendCode();
       },
     );
   }

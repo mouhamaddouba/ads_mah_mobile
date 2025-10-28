@@ -1,0 +1,82 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_gender_picker_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../../../../providers/auth_password_strength_color_provider.dart';
+import '../../../../../providers/auth_password_strength_name_provider.dart';
+import '../../../providers/forgot_password_controller_provider.dart';
+
+class ForgotPasswordStep05PasswordStrengthView extends ConsumerWidget {
+  const ForgotPasswordStep05PasswordStrengthView({
+    super.key,
+  });
+
+  @override
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final password = ref.watch(
+      forgotPasswordControllerProvider.select(
+        (value) => value.password,
+      ),
+    );
+
+    final passwordStrengthName = ref.read(
+      authPasswordStrengthNameProvider(
+        password,
+      ),
+    );
+
+    final passwordStrengthColor = ref.read(
+      authPasswordStrengthColorProvider(
+        password,
+      ),
+    );
+
+    final isPasswordRepeatedCorrectly = ref.watch(
+      forgotPasswordControllerProvider.select(
+        (value) => value.isPasswordRepeatedCorrectly,
+      ),
+    );
+
+    final isPasswordValid = ref.read(
+      forgotPasswordControllerProvider.select(
+        (value) => value.isPasswordValid,
+      ),
+    );
+
+    final isPaswordValidAndRepeated = isPasswordRepeatedCorrectly && isPasswordValid;
+
+    if (!isPaswordValidAndRepeated) {
+      return SizedBox.shrink();
+    }
+
+    // Password strength title
+    return AppTextWidget(
+      '${context.localization.passwordStrength} ',
+      textAlign: TextAlign.center,
+      fontSize: AppDimensions.fontSize14,
+      fontWeight: FontWeight.w600,
+      textColor: context.theme.textTheme.bodySmall!.color,
+      children: [
+        // Password strength
+        AppTextWidget(
+          passwordStrengthName,
+          textAlign: TextAlign.center,
+          fontSize: AppDimensions.fontSize14,
+          fontWeight: FontWeight.w800,
+          textColor: passwordStrengthColor,
+        ),
+      ],
+    ).addMargin(
+      top: AppDimensions.marginOrPadding24,
+    );
+  }
+}

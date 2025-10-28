@@ -41,7 +41,7 @@ class SettingsEmailInputView extends HookConsumerWidget {
       ),
     );
 
-    final isSavingUserEmail = ref.read(
+    final isSavingUserEmail = ref.watch(
       settingsControllerProvider.select(
         (value) => value.isSavingUserEmail,
       ),
@@ -56,8 +56,6 @@ class SettingsEmailInputView extends HookConsumerWidget {
         text: email,
         textController: emailTextEditingController,
         isEnabled: !isSavingUserEmail,
-        // textColor: isEmailValid ? context.theme.textTheme.bodyLarge!.color : context.theme.colorScheme.error,
-        // textDirection: TextDirection.ltr,
         hintText: ' ',
         prefixIconData: MdiIcons.email,
         textAlign: TextAlign.start,

@@ -70,15 +70,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
 
   ///region Events
 
-  void afterViewReady({
-    required AuthUserData? user,
-  }) {
-    state = state.copyWith(
-      user: user,
-    );
-  }
-
-  void loadUser() async {
+  Future<void> afterViewReady() async {
     await Future.delayed(
       Duration(
         seconds: 3,

@@ -5,6 +5,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../core/values/constants/auth_constants.dart';
 import '../../../../../core/values/enums/auth_personal_title_enum.dart';
 import '../../../hooks/register_first_name_hook.dart';
 import '../../../hooks/register_last_name_hook.dart';
@@ -77,7 +78,9 @@ class RegisterStep05PasswordView extends HookConsumerWidget {
           ? null
           : isPasswordValid
               ? null
-              : context.localization.invalidPasswordMustBe8CharactersAtLeast,
+              : context.localization.invalidPasswordItMustContainXCharactersAtLeast(
+                  AuthConstants.weakPasswordLength,
+                ),
       descriptionColor: context.theme.colorScheme.error,
     );
   }

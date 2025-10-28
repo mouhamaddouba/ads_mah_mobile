@@ -365,7 +365,7 @@
   "privacyPolicy": "سياسة الخصوصية",
   "success": "نجاح",
   "continueWord": "متابعة",
-  "yourPasswordHasBeenResetSuccessfully": "تم إعادة تعيين كلمة المررو خاصتك بنجاح",
+  "yourPasswordHasBeenResetSuccessfully": "تم إعادة تعيين كلمة المرور خاصتك بنجاح",
   "badRequest": "طلب غير صالح",
   "unAuthorized": "غير مصرح",
   "forbidden": "ممنوع",
@@ -488,7 +488,14 @@
   "invalidUsername": "اسم المستخدم غير صالح",
   "invalidBio": "السيرة الذاتية غير صالحة",
   "invalidResidenceLocation": "عنوان السكن غير صالح",
-  "invalidPasswordMustBe8CharactersAtLeast": "كلمة المرور غير صالحة، يجب أن تحتوي الكلمة على 8 محارف على الأقل",
+  "invalidPasswordItMustContainXCharactersAtLeast": "كلمة المرور غير صالحة، يجب أن تحتوي الكلمة على {characters} محارف على الأقل",
+  "@invalidPasswordItMustContainXCharactersAtLeast" : {
+  "placeholders": {
+"characters" : {
+  "type": "int"
+}
+  }
+},
   "invalidPassword": "كلمة المرور غير صالحة",
   "passwordDoesntMatch": "كلمة المرور غير متطابقة",
   "invalidPhoneNumberOrEmail": "رقم الهاتف أو البريد الإلكتروني غير صالح",

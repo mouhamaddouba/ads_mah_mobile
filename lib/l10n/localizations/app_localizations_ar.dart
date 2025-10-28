@@ -1104,7 +1104,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get continueWord => 'متابعة';
 
   @override
-  String get yourPasswordHasBeenResetSuccessfully => 'تم إعادة تعيين كلمة المررو خاصتك بنجاح';
+  String get yourPasswordHasBeenResetSuccessfully => 'تم إعادة تعيين كلمة المرور خاصتك بنجاح';
 
   @override
   String get badRequest => 'طلب غير صالح';
@@ -1473,7 +1473,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidResidenceLocation => 'عنوان السكن غير صالح';
 
   @override
-  String get invalidPasswordMustBe8CharactersAtLeast => 'كلمة المرور غير صالحة، يجب أن تحتوي الكلمة على 8 محارف على الأقل';
+  String invalidPasswordItMustContainXCharactersAtLeast(int characters) {
+    return 'كلمة المرور غير صالحة، يجب أن تحتوي الكلمة على $characters محارف على الأقل';
+  }
 
   @override
   String get invalidPassword => 'كلمة المرور غير صالحة';

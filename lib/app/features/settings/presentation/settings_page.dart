@@ -25,11 +25,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     super.initState();
 
     AppFunctionUtils.delay(
-      callback: () {
+      callback: () async {
         final controller = ref.read(
           settingsControllerProvider.notifier,
         );
-        controller.loadUser();
+        await controller.afterViewReady();
       },
     );
   }

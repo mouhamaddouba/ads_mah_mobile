@@ -3023,11 +3023,11 @@ abstract class AppLocalizations {
   /// **'Invalid residence location'**
   String get invalidResidenceLocation;
 
-  /// No description provided for @invalidPasswordMustBe8CharactersAtLeast.
+  /// No description provided for @invalidPasswordItMustContainXCharactersAtLeast.
   ///
   /// In en, this message translates to:
-  /// **'Invalid password, it must contain 8 characters at least'**
-  String get invalidPasswordMustBe8CharactersAtLeast;
+  /// **'Invalid password, it must contain {characters} characters at least'**
+  String invalidPasswordItMustContainXCharactersAtLeast(int characters);
 
   /// No description provided for @invalidPassword.
   ///

@@ -7,10 +7,10 @@ import '../../../../core/values/enums/auth_register_step_enum.dart';
 import '../../providers/register_controller_provider.dart';
 import 'register_login_view.dart';
 import 'step_01/register_step_01_view.dart';
-import 'step02/register_step_02_view.dart';
-import 'step03/register_step_03_view.dart';
-import 'step04/register_step_04_view.dart';
-import 'step05/register_step_05_view.dart';
+import 'step_02/register_step_02_view.dart';
+import 'step_03/register_step_03_view.dart';
+import 'step_04/register_step_04_view.dart';
+import 'step_05/register_step_05_view.dart';
 import 'package:flutter/material.dart';
 
 class RegisterStepsContainerView extends StatelessWidget {
