@@ -96,16 +96,16 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     );
   }
 
-  Future<bool> saveUser({
+  Future<void> saveUser({
     required SettingsSaveTypeEnum saveType,
+    required Future<void> Function() onSuccess,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    var savedUser = false;
     if (state.isSavingUserAccountInformation || state.isSavingUserEmail || state.isSavingUserResidenceLocation) {
-      return savedUser;
+      return;
     }
 
     state = state.copyWith(
@@ -115,7 +115,11 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       isDeletingUser: false,
     );
 
-    await Future.delayed(Duration(seconds: 3));
+    await Future.delayed(
+      Duration(
+        seconds: 3,
+      ),
+    );
 
     state = state.copyWith(
       isSavingUserAccountInformation: false,
@@ -124,7 +128,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       isDeletingUser: false,
     );
 
-    return savedUser;
+    await onSuccess();
 
     // final apiCaller = ref.read(
     //   apiCallerProvider,

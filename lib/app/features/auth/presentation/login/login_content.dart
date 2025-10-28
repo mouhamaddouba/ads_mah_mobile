@@ -5,8 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 
-import 'widgets/views/login_as_guest_view.dart';
-import 'widgets/views/login_contact_us_view.dart';
 import 'widgets/views/login_container_view.dart';
 import 'widgets/views/login_logo_view.dart';
 import 'widgets/views/login_register_view.dart';

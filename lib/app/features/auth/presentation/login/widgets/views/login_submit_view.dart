@@ -18,15 +18,15 @@ class LoginSubmitView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isLoading = ref.watch(
+    final isLoggingIn = ref.watch(
       loginControllerProvider.select(
-        (value) => value.isLoading,
+        (value) => value.isLoggingIn,
       ),
     );
 
-    final isPhoneNumberOrEmailValid = ref.watch(
+    final isEmailValid = ref.watch(
       loginControllerProvider.select(
-        (value) => value.isPhoneNumberOrEmailValid,
+        (value) => value.user.isEmailValid,
       ),
     );
 
@@ -36,36 +36,38 @@ class LoginSubmitView extends ConsumerWidget {
       ),
     );
 
-    final isInputValid = isPhoneNumberOrEmailValid && isPasswordValid;
+    final isInputValid = isEmailValid && isPasswordValid;
 
-    return isLoading
-        ? const AppProgressWidget(
-            size: AppDimensions.circleSize44,
-          )
-        : AppButtonWidget(
-            text: context.localization.login,
-            isGradient: false,
-            disabled: !isInputValid,
-            onPressed: () {
-              final controller = ref.read(
-                loginControllerProvider.notifier,
-              );
+    if (isLoggingIn) {
+      return const AppProgressWidget(
+        size: AppDimensions.circleSize44,
+      );
+    }
 
-              controller.login(
-                onFailure: (
-                  String message,
-                  DialogTypeEnum dialogTypeEnum,
-                ) async {
-                  await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: dialogTypeEnum,
-                    onOk: () {
-                      context.pop();
-                    },
-                  );
-                },
-              );
-            },
-          );
+    return AppButtonWidget(
+      text: context.localization.login,
+      isGradient: false,
+      disabled: !isInputValid,
+      onPressed: () {
+        final controller = ref.read(
+          loginControllerProvider.notifier,
+        );
+
+        controller.login(
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                context.pop();
+              },
+            );
+          },
+        );
+      },
+    );
   }
 }

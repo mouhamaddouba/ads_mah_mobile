@@ -69,6 +69,9 @@ class SettingsResidenceLocationSaveView extends ConsumerWidget {
         );
         controller.saveUser(
           saveType: SettingsSaveTypeEnum.residenceLocation,
+          onSuccess: () async {
+
+          },
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

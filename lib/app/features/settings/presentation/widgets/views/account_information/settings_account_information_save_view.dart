@@ -141,6 +141,13 @@ class SettingsAccountInformationSaveView extends HookConsumerWidget {
         );
         controller.saveUser(
           saveType: SettingsSaveTypeEnum.accountInformation,
+          onSuccess: () async {
+            context.showToast(
+              'Saved account information successfully',
+              backgroundColor: context.theme.scaffoldBackgroundColor,
+              textColor: context.theme.textTheme.bodySmall!.color,
+            );
+          },
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

@@ -16,6 +16,7 @@ abstract class AppAlertUtils {
     bool isSuccess = false,
     bool isError = false,
     Color? backgroundColor,
+    Color? textColor,
     int durationSeconds = 4,
     toastGravity = ToastGravity.BOTTOM,
   }) {
@@ -39,7 +40,7 @@ abstract class AppAlertUtils {
 
     final appTextWidget = AppTextWidget(
       message,
-      textColor: context.theme.colorScheme.onPrimary,
+      textColor: textColor ?? context.theme.colorScheme.onPrimary,
       fontSize: AppDimensions.fontSize14,
       textAlign: TextAlign.center,
     );

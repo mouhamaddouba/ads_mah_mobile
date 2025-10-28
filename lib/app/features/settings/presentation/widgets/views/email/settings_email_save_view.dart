@@ -78,6 +78,7 @@ class SettingsEmailSaveView extends ConsumerWidget {
         );
         controller.saveUser(
           saveType: SettingsSaveTypeEnum.email,
+          onSuccess: () async {},
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

@@ -125,6 +125,7 @@ class AppBasePage extends ConsumerWidget {
           backgroundColor: backgroundColor ?? context.theme.scaffoldBackgroundColor,
           extendBodyBehindAppBar: overlapSystemBars,
           extendBody: overlapSystemBars,
+          // resizeToAvoidBottomInset: true,
           appBar: appBar == null
               ? null
               : PreferredSize(

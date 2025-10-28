@@ -1,48 +1,44 @@
 import 'package:flutter/foundation.dart' show immutable;
 
+import '../../../domain/entities/auth_user_data.dart';
+
 @immutable
 class LoginUiState {
-  final bool isLoading;
-
-  final bool isPasswordShown;
-  final bool isPhoneNumberOrEmailValid;
-  final bool isPasswordValid;
-  final String phoneNumberOrEmail;
+  final AuthUserData user;
   final String password;
+  final bool isPasswordShown;
+  final bool isPasswordValid;
+  final bool isLoggingIn;
 
   const LoginUiState({
-    required this.isLoading,
-    required this.isPasswordShown,
-    required this.isPhoneNumberOrEmailValid,
-    required this.isPasswordValid,
-    required this.phoneNumberOrEmail,
+    required this.user,
+    required this.isLoggingIn,
     required this.password,
+    required this.isPasswordShown,
+    required this.isPasswordValid,
   });
 
-  const LoginUiState.defaultObj()
+  LoginUiState.defaultObj()
       : this(
-          isLoading: false,
-          isPasswordShown: false,
-          isPhoneNumberOrEmailValid: false,
-          isPasswordValid: false,
-          phoneNumberOrEmail: '',
+          user: AuthUserData.defaultObject(),
+          isLoggingIn: false,
           password: '',
+          isPasswordShown: false,
+          isPasswordValid: false,
         );
 
   LoginUiState copyWith({
-    bool? isLoading,
-    bool? isPasswordShown,
-    bool? isPhoneNumberOrEmailValid,
-    bool? isPasswordValid,
-    String? phoneNumberOrEmail,
+    AuthUserData? user,
+    bool? isLoggingIn,
     String? password,
+    bool? isPasswordShown,
+    bool? isPasswordValid,
   }) =>
       LoginUiState(
-        isLoading: isLoading ?? this.isLoading,
-        isPasswordShown: isPasswordShown ?? this.isPasswordShown,
-        isPhoneNumberOrEmailValid: isPhoneNumberOrEmailValid ?? this.isPhoneNumberOrEmailValid,
-        isPasswordValid: isPasswordValid ?? this.isPasswordValid,
-        phoneNumberOrEmail: phoneNumberOrEmail ?? this.phoneNumberOrEmail,
+        user: user ?? this.user,
+        isLoggingIn: isLoggingIn ?? this.isLoggingIn,
         password: password ?? this.password,
+        isPasswordShown: isPasswordShown ?? this.isPasswordShown,
+        isPasswordValid: isPasswordValid ?? this.isPasswordValid,
       );
 }

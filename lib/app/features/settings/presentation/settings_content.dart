@@ -1,5 +1,4 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/settings/presentation/widgets/views/residence_location/settings_residence_location_view.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';

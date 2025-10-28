@@ -67,12 +67,11 @@ class _LoginPasswordHookState extends HookState<TextEditingController, _LoginPas
   }
 
   void listener() {
-    hook.ref
-        .read(
-          loginControllerProvider.notifier,
-        )
-        .updatePassword(
-          password: _loginPasswordTextEditingController.text,
-        );
+    final controller = hook.ref.read(
+      loginControllerProvider.notifier,
+    );
+    controller.updatePassword(
+      password: _loginPasswordTextEditingController.text,
+    );
   }
 }

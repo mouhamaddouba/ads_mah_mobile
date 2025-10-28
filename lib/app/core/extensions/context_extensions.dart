@@ -170,6 +170,7 @@ extension ContextExtensions on BuildContext {
     bool isSuccess = false,
     bool isError = false,
     Color? backgroundColor,
+    Color? textColor,
     int durationSeconds = 4,
     toastGravity = ToastGravity.BOTTOM,
   }) {
@@ -179,6 +180,7 @@ extension ContextExtensions on BuildContext {
       isSuccess: isSuccess,
       isError: isError,
       backgroundColor: backgroundColor,
+      textColor: textColor,
       durationSeconds: durationSeconds,
       toastGravity: toastGravity,
     );

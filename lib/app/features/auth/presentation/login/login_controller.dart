@@ -1,34 +1,12 @@
-import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
-import 'package:ads_mah_mobile/app/core/network/api_caller.dart';
 import 'package:ads_mah_mobile/app/core/network/api_caller_provider.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_network_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
-import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_tokens_data.dart';
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
-import 'package:dartz/dartz.dart';
-import 'package:ads_mah_mobile/app/core/data/data_state.dart';
-import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_package_utils.dart';
-import 'package:ads_mah_mobile/app/features/auth/core/values/constants/auth_errors.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/routing/login_routing.dart';
-import 'package:ads_mah_mobile/app/features/auth/providers/auth_device_id_service_provider.dart';
-import 'package:ads_mah_mobile/app/features/auth/providers/auth_login_use_case_provider.dart';
-import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../domain/entities/auth_data.dart';
-import '../../domain/use_cases/auth_login_use_case.dart' as login_use_case;
-import '../../domain/use_cases/auth_resend_confirm_code_use_case.dart' as resend_use_case;
-import '../../providers/auth_login_as_guest_use_case_provider.dart';
-import '../../domain/use_cases/auth_login_as_guest_use_case.dart' as login_as_guest;
-import '../../providers/auth_next_step_service_provider.dart';
-import '../../providers/auth_resend_confirm_code_use_case_provider.dart';
 import 'ui/login_ui_state.dart';
 
 class LoginController extends AutoDisposeNotifier<LoginUiState> {
@@ -63,7 +41,7 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
 
   ///region Lifecycle
 
-  LoginUiState _onInit() => const LoginUiState.defaultObj();
+  LoginUiState _onInit() => LoginUiState.defaultObj();
 
   void _onDispose() {}
 
@@ -84,16 +62,16 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) {
-    state = state.copyWith(
-      phoneNumberOrEmail: email,
-      password: password,
-    );
+    // state = state.copyWith(
+    //   phoneNumberOrEmail: email,
+    //   password: password,
+    // );
 
-    if (state.phoneNumberOrEmail.isNotEmpty && state.password.isNotEmpty) {
-      login(
-        onFailure: onFailure,
-      );
-    }
+    // if (state.phoneNumberOrEmail.isNotEmpty && state.password.isNotEmpty) {
+    //   login(
+    //     onFailure: onFailure,
+    //   );
+    // }
   }
 
   void login({
@@ -141,7 +119,7 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
     // final deviceId = await authDeviceIdService.read();
 
     state = state.copyWith(
-      isLoading: true,
+      isLoggingIn: true,
     );
 
     /// region Implementing direct api call here
@@ -154,7 +132,7 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
       token: '',
       data: FormData.fromMap(
         {
-          'email': state.phoneNumberOrEmail,
+          'email': state.user.email,
           'password': state.password,
           'pinCode': '',
         },
@@ -214,7 +192,7 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
         // result.log();
 
         state = state.copyWith(
-          isLoading: false,
+          isLoggingIn: false,
         );
 
         // if (failure.key == AuthErrors.emailNotConfirmedKey || failure.key == AuthErrors.phoneNumberNotConfirmedKey) {
@@ -319,87 +297,78 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    final authDeviceIdService = ref.read(
-      authDeviceIdServiceProvider,
-    );
+    // final authDeviceIdService = ref.read(
+    //   authDeviceIdServiceProvider,
+    // );
+    //
+    // final deviceId = await authDeviceIdService.read();
+    //
+    // state = state.copyWith(
+    //   isLoading: true,
+    // );
+    //
+    // final loginAsGuestUseCase = ref.read(
+    //   authLoginAsGuestUseCaseProvider,
+    // );
+    //
+    // final result = await loginAsGuestUseCase.call(
+    //   login_as_guest.Params(
+    //     deviceId: deviceId,
+    //   ),
+    // );
+    //
+    // result.fold(
+    //   (Failure failure) async {
+    //     state = state.copyWith(
+    //       isLoading: false,
+    //     );
+    //   },
+    //   (DataState<AuthData> dataState) async {
+    //     final authService = ref.read(
+    //       authServiceProvider,
+    //     );
+    //
+    //     await authService.afterLoggedIn(
+    //       authData: dataState.data,
+    //     );
+    //
+    //     final authNextStepService = ref.read(
+    //       authNextStepServiceProvider,
+    //     );
+    //     await authNextStepService.process(
+    //       onSuccess: () async {
+    //         ref.toDashboard();
+    //       },
+    //       onFailure: (Failure failure) async {
+    //         state = state.copyWith(
+    //           isLoading: false,
+    //         );
+    //
+    //         onFailure(
+    //           failure.message,
+    //           DialogTypeEnum.error,
+    //         );
+    //       },
+    //     );
+    //   },
+    // );
+  }
 
-    final deviceId = await authDeviceIdService.read();
+  Future<void> updateUser({
+    required AuthUserData? user,
+  }) async {
+    if (user == state.user) {
+      return;
+    }
 
     state = state.copyWith(
-      isLoading: true,
-    );
-
-    final loginAsGuestUseCase = ref.read(
-      authLoginAsGuestUseCaseProvider,
-    );
-
-    final result = await loginAsGuestUseCase.call(
-      login_as_guest.Params(
-        deviceId: deviceId,
-      ),
-    );
-
-    result.fold(
-      (Failure failure) async {
-        state = state.copyWith(
-          isLoading: false,
-        );
-      },
-      (DataState<AuthData> dataState) async {
-        final authService = ref.read(
-          authServiceProvider,
-        );
-
-        await authService.afterLoggedIn(
-          authData: dataState.data,
-        );
-
-        final authNextStepService = ref.read(
-          authNextStepServiceProvider,
-        );
-        await authNextStepService.process(
-          onSuccess: () async {
-            ref.toDashboard();
-          },
-          onFailure: (Failure failure) async {
-            state = state.copyWith(
-              isLoading: false,
-            );
-
-            onFailure(
-              failure.message,
-              DialogTypeEnum.error,
-            );
-          },
-        );
-      },
+      user: user,
     );
   }
 
   void isFullScreenEnabledPasswordVisibility() {
     state = state.copyWith(
       isPasswordShown: !state.isPasswordShown,
-    );
-  }
-
-  void updatePhoneNumberOrEmail({
-    required String phoneNumberOrEmail,
-  }) {
-    if (phoneNumberOrEmail == state.phoneNumberOrEmail) {
-      return;
-    }
-
-    final isPhoneNumberOrEmailValid =
-        // AppValidationUtils.isPhoneNumberValid(
-        //   phone: phoneNumberOrEmail,
-        // ) ||
-        AppValidationUtils.isEmailValid(
-      email: phoneNumberOrEmail,
-    );
-
-    state = state.copyWith(
-      phoneNumberOrEmail: phoneNumberOrEmail,
-      isPhoneNumberOrEmailValid: isPhoneNumberOrEmailValid,
     );
   }
 
