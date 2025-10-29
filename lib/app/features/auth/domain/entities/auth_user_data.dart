@@ -1,10 +1,12 @@
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/enums/date_time_type_enum.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 
 import '../../core/values/enums/auth_personal_title_enum.dart';
 
 class AuthUserData {
-  final String id;
+  final int id;
   final String email;
   final AuthPersonalTitleEnum personalTitle;
   final String firstName;
@@ -55,6 +57,10 @@ class AuthUserData {
         residenceLocation: residenceLocation,
       );
 
+  String get formattedDateOfBirth => dateOfBirth!.toUtc().toString().toDate(
+        formatType: DateTimeTypeEnum.dateFormat06,
+      );
+
   const AuthUserData({
     required this.id,
     required this.email,
@@ -80,7 +86,7 @@ class AuthUserData {
 
   AuthUserData.defaultObject()
       : this(
-          id: '',
+          id: 0,
           email: '',
           personalTitle: AuthPersonalTitleEnum.values.first,
           firstName: '',
@@ -152,7 +158,7 @@ class AuthUserData {
       };
 
   AuthUserData copyWith({
-    String? id,
+    int? id,
     String? email,
     AuthPersonalTitleEnum? personalTitle,
     String? firstName,

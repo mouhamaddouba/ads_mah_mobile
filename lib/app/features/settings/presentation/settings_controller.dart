@@ -1,4 +1,3 @@
-import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -7,7 +6,6 @@ import 'package:image_picker/image_picker.dart';
 import '../../../core/network/api_caller_provider.dart';
 import '../../../core/network/graph_ql_service_provider.dart';
 import '../../../core/values/constants/app_urls.dart';
-import '../../../core/values/constants/enums/date_time_type_enum.dart';
 import '../../auth/core/values/enums/auth_personal_title_enum.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
 import '../core/values/enums/settings_email_step_enum.dart';
@@ -66,7 +64,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     );
 
     final defaultUser = AuthUserData.defaultObject().copyWith(
-      id: '1',
+      id: 54,
       personalTitle: AuthPersonalTitleEnum.mister,
       firstName: 'initialFirstName',
       lastName: 'initialLastName',
@@ -74,7 +72,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       residenceLocation: 'initialResidenceLocation',
       email: 'muhammadazezy98@gmail.com',
       dateOfBirth: DateTime(1990, 1, 1),
-      bio: 'This is my bio',
+      bio: 'thisIsMyBioThatCantHaveSpacesVeryNice',
     );
 
     state = state.copyWith(
@@ -113,21 +111,8 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       graphQLServiceProvider,
     );
 
-    final formattedDateOfBirth = state.user.dateOfBirth!.toUtc().toString().toDate(
-          formatType: DateTimeTypeEnum.dateFormat06,
-        );
-
-    final variables = {
-      'id': state.user.id,
-      'username': state.user.username,
-      'personalTitle': state.user.personalTitle.key,
-      'firstName': state.user.firstName,
-      'lastName': state.user.lastName,
-      'dateOfBirth': formattedDateOfBirth,
-      'bio': state.user.bio,
-    };
-
-    final result = await graphQLService.mutate(
+    await graphQLService.mutate(
+      path: AppUrls.authorized,
       document: '''
       mutation updateUserSettings(
         \$id: Int!,
@@ -152,32 +137,53 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
         }
       }
     ''',
-      variables: variables,
-    );
+      variables: {
+        'id': state.user.id,
+        'username': state.user.username,
+        'personalTitle': state.user.personalTitle.key,
+        'firstName': state.user.firstName,
+        'lastName': state.user.lastName,
+        'dateOfBirth': state.user.formattedDateOfBirth,
+        'bio': state.user.bio,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        state = state.copyWith(
+          isSavingUserAccountInformation: false,
+          isSavingUserEmail: false,
+          isSavingUserResidenceLocation: false,
+          isDeletingUser: false,
+        );
 
-    if (result.hasException) {
-      throw result.exception!;
-    }
+        final updateUser = result['updateUser'];
+        final status = updateUser?['status'] as String?;
+        final message = updateUser?['message'] as String?;
 
-    if (result.data != null) {
-      final status = result.data?['status'] as String;
-      final message = result.data?['message'] as String;
+        if (status == 'success') {
+          await onSuccess();
+        } else {
+          await onFailure(
+            message ?? 'Data error',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        state = state.copyWith(
+          isSavingUserAccountInformation: false,
+          isSavingUserEmail: false,
+          isSavingUserResidenceLocation: false,
+          isDeletingUser: false,
+        );
 
-      if (status == 'Success') {
-        await onSuccess();
-      } else {
         await onFailure(
           message,
           DialogTypeEnum.error,
         );
-      }
-    }
-
-    state = state.copyWith(
-      isSavingUserAccountInformation: false,
-      isSavingUserEmail: settingsType == false,
-      isSavingUserResidenceLocation: false,
-      isDeletingUser: false,
+      },
     );
 
     // final apiCaller = ref.read(

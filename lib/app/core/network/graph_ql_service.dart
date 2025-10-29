@@ -1,46 +1,22 @@
+import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:graphql/client.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class GraphQLService {
-  late GraphQLClient _client;
   final Ref ref;
-  final String apiUrl = 'https://your-api.com/graphql';
+  final String apiUrl = AppUrls.apiUrl;
   final String webSocketUrl = 'wss://your-api.com/graphql';
+  final Map<String, String> headers = {};
 
   GraphQLService._({
     required this.ref,
   }) {
-    final httpLink = HttpLink(
-      apiUrl,
-      defaultHeaders: {},
-    );
+    // Initiate headers
+    final authToken = '16|J7s0LRLwCiQYKCti017UQlk74Slgm3Ib15yX2veR7e067efc';
 
-    final webSocketLink = WebSocketLink(
-      webSocketUrl,
-      config: SocketClientConfig(
-        autoReconnect: true,
-        inactivityTimeout: Duration(
-          seconds: 30,
-        ),
-      ),
-    );
-
-    // if you want hybrid (queries + subscriptions), you may use Link.split
-    final link = Link.split(
-      (
-        Request request,
-      ) =>
-          request.isSubscription,
-      webSocketLink,
-      httpLink,
-    );
-
-    _client = GraphQLClient(
-      link: link,
-      cache: GraphQLCache(
-        store: InMemoryStore(),
-      ),
-    );
+    if (authToken != null && authToken.isNotEmpty) {
+      headers['Authorization'] = 'Bearer $authToken';
+    }
   }
 
   static GraphQLService? _instance;
@@ -54,7 +30,41 @@ class GraphQLService {
     return _instance!;
   }
 
+  GraphQLClient _getClient({
+    final String? path,
+  }) {
+    final httpLink = HttpLink(
+      '${AppUrls.apiUrl}${path ?? ''}',
+      defaultHeaders: headers,
+    );
+
+    final webSocketLink = WebSocketLink(
+      webSocketUrl,
+      config: SocketClientConfig(
+        autoReconnect: true,
+        inactivityTimeout: Duration(
+          seconds: 30,
+        ),
+      ),
+    );
+
+    final link = Link.split(
+      (
+        Request request,
+      ) =>
+          request.isSubscription,
+      webSocketLink,
+      httpLink,
+    );
+
+    return GraphQLClient(
+      link: link,
+      cache: GraphQLCache(),
+    );
+  }
+
   Future<QueryResult> query({
+    String? path,
     required String document,
     Map<String, dynamic>? variables,
   }) {
@@ -64,24 +74,59 @@ class GraphQLService {
       ),
       variables: variables ?? {},
     );
-    return _client.query(
+    return _getClient(
+      path: path,
+    ).query(
       options,
     );
   }
 
-  Future<QueryResult> mutate({
+  Future<void> mutate({
+    String? path,
     required String document,
     Map<String, dynamic>? variables,
-  }) {
-    final options = MutationOptions(
-      document: gql(
-        document,
-      ),
-      variables: variables ?? {},
-    );
-    return _client.mutate(
-      options,
-    );
+    required Future<void> Function(
+      Map<String, dynamic> result,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+    ) onFailure,
+  }) async {
+    try {
+      final options = MutationOptions(
+        document: gql(
+          document,
+        ),
+        variables: variables ?? {},
+      );
+      final result = await _getClient(
+        path: path,
+      ).mutate(
+        options,
+      );
+
+      if (result.hasException) {
+        await onFailure(
+          'Result exception:\n${result.data}',
+        );
+        return;
+      }
+
+      if (result.data == null) {
+        await onFailure(
+          'Null data',
+        );
+        return;
+      }
+
+      await onSuccess(
+        result.data!,
+      );
+    } catch (e) {
+      await onFailure(
+        'Exception:\n$e',
+      );
+    }
   }
 
 // Stream<FetchResult> subscribe(String document, { Map<String, dynamic>? variables }) {

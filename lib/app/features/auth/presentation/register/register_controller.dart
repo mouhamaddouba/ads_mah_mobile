@@ -1,34 +1,14 @@
 import 'dart:async';
 
-import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/enums/date_time_type_enum.dart';
-import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_purpose_enum.dart';
 import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_register_step_enum.dart';
-import 'package:dartz/dartz.dart';
-import 'package:ads_mah_mobile/app/core/data/data_state.dart';
-import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_package_utils.dart';
-import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_roles_enum.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/register/routing/register_routing.dart';
-import 'package:ads_mah_mobile/app/features/auth/providers/auth_device_id_service_provider.dart';
-import 'package:ads_mah_mobile/app/features/settings/providers/settings_service_provider.dart';
-import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/phone_number_info.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../../../core/network/api_caller_provider.dart';
-import '../../../../core/utils/app_validation_utils.dart';
-import '../../core/values/enums/auth_personal_title_enum.dart';
 import '../../domain/entities/auth_user_data.dart';
-import '../../domain/use_cases/auth_register_use_case.dart';
-import '../../providers/auth_register_use_case_provider.dart';
 import 'ui/register_ui_state.dart';
 
 class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
@@ -208,10 +188,6 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
     //   deviceId: deviceId,
     // );
 
-    final formattedDateOfBirth = state.user.dateOfBirth!.toUtc().toString().toDate(
-          formatType: DateTimeTypeEnum.dateFormat06,
-        );
-
     state = state.copyWith(
       isRegistering: true,
     );
@@ -232,7 +208,7 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
             'personalTitle': state.user.personalTitle.key,
             'firstName': state.user.firstName,
             'lastName': state.user.lastName,
-            'dateOfBirth': formattedDateOfBirth,
+            'dateOfBirth': state.user.formattedDateOfBirth,
             'username': state.user.username,
             'bio': state.user.bio,
             'address': state.user.residenceLocation,
