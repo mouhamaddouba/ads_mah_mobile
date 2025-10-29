@@ -1,5 +1,3 @@
-import 'package:ads_mah_mobile/app/core/env/env_configs.dart';
-
 import 'app_constants.dart';
 
 abstract class AppUrls {
@@ -59,7 +57,7 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/notifications/get?'
-          'id=$id';
+      'id=$id';
 
   static String notificationsGetAll({
     required int pageSize,
@@ -71,13 +69,13 @@ abstract class AppUrls {
     required String type,
   }) =>
       'mob/notifications/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '&search=$search'
-          '&withDeleted=$withDeleted'
-          '&topic=$topic'
-          '&type=$type';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '&search=$search'
+      '&withDeleted=$withDeleted'
+      '&topic=$topic'
+      '&type=$type';
 
   ///endregion Notifications
 
@@ -89,9 +87,9 @@ abstract class AppUrls {
     required double? latitude,
   }) =>
       'mob/stores/get?'
-          'id=$id'
-          '${longitude != null ? '&longitude=$longitude' : '&longitude=0'}'
-          '${latitude != null ? '&latitude=$latitude' : '&latitude=0'}';
+      'id=$id'
+      '${longitude != null ? '&longitude=$longitude' : '&longitude=0'}'
+      '${latitude != null ? '&latitude=$latitude' : '&latitude=0'}';
 
   static String storesGetAll({
     required int pageSize,
@@ -107,17 +105,17 @@ abstract class AppUrls {
     required bool ignoreParentId,
   }) =>
       'mob/stores/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${search != null ? '&search=$search' : ''}'
-          '${parentId != null ? '&parentId=$parentId' : ''}'
-          '${categoriesTypesIds != null ? '&categoriesTypesIds=$categoriesTypesIds' : ''}'
-          '${categoriesIds != null ? '&categoriesIds=$categoriesIds' : ''}'
-          '${longitude != null ? '&longitude=$longitude' : '&longitude=0'}'
-          '${latitude != null ? '&latitude=$latitude' : '&latitude=0'}'
-          '${isFavorite != null ? '&isFavorite=$isFavorite' : ''}'
-          '&ignoreParentId=$ignoreParentId';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${search != null ? '&search=$search' : ''}'
+      '${parentId != null ? '&parentId=$parentId' : ''}'
+      '${categoriesTypesIds != null ? '&categoriesTypesIds=$categoriesTypesIds' : ''}'
+      '${categoriesIds != null ? '&categoriesIds=$categoriesIds' : ''}'
+      '${longitude != null ? '&longitude=$longitude' : '&longitude=0'}'
+      '${latitude != null ? '&latitude=$latitude' : '&latitude=0'}'
+      '${isFavorite != null ? '&isFavorite=$isFavorite' : ''}'
+      '&ignoreParentId=$ignoreParentId';
 
   ///endregion Stores
 
@@ -127,7 +125,7 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/storeMenus/get?'
-          'id=$id';
+      'id=$id';
 
   static String storeMenusGetAll({
     required int pageSize,
@@ -139,13 +137,13 @@ abstract class AppUrls {
     required String? search,
   }) =>
       'mob/storeMenus/getAll?'
-          '&pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${storeId != null ? '&storeId=$storeId' : ''}'
-          '${storeBranchId != null ? '&storeBranchId=$storeBranchId' : ''}'
-          '${parentId != null ? '&parentId=$parentId' : ''}'
-          '${search != null ? '&search=$search' : ''}';
+      '&pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${storeId != null ? '&storeId=$storeId' : ''}'
+      '${storeBranchId != null ? '&storeBranchId=$storeBranchId' : ''}'
+      '${parentId != null ? '&parentId=$parentId' : ''}'
+      '${search != null ? '&search=$search' : ''}';
 
   ///endregion Store Menus
 
@@ -155,16 +153,16 @@ abstract class AppUrls {
     required String? productVariationId,
   }) =>
       'mob/productBundles/get?'
-          'productId=$productId'
-          '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}';
+      'productId=$productId'
+      '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}';
 
   static String productBundlesGetAll({
     required String productId,
     required String? productVariationId,
   }) =>
       'mob/productBundles/getAll?'
-          '&productId=$productId'
-          '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}';
+      '&productId=$productId'
+      '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}';
 
   ///endregion Product bundles
 
@@ -181,14 +179,14 @@ abstract class AppUrls {
     required double? latitude,
   }) =>
       'mob/productSuggestions/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '&productsIds=$productsIds'
-          '${productVariationsIds != null ? '&productVariationsIds=$productVariationsIds' : ''}'
-          '${shouldCalcDeliveryInfo != null ? '&shouldCalcDeliveryInfo=$shouldCalcDeliveryInfo' : ''}'
-          '${longitude != null ? '&longitude=$longitude' : '&longitude=0'}'
-          '${latitude != null ? '&latitude=$latitude' : '&latitude=0'}';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '&productsIds=$productsIds'
+      '${productVariationsIds != null ? '&productVariationsIds=$productVariationsIds' : ''}'
+      '${shouldCalcDeliveryInfo != null ? '&shouldCalcDeliveryInfo=$shouldCalcDeliveryInfo' : ''}'
+      '${longitude != null ? '&longitude=$longitude' : '&longitude=0'}'
+      '${latitude != null ? '&latitude=$latitude' : '&latitude=0'}';
 
   ///endregion Product suggestions
 
@@ -203,10 +201,10 @@ abstract class AppUrls {
     required String? itemType,
   }) =>
       'mob/favorites/getAll?'
-          '&pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${itemType != null ? '&itemType=$itemType' : ''}';
+      '&pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${itemType != null ? '&itemType=$itemType' : ''}';
 
   ///endregion Favorites
 
@@ -215,7 +213,7 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/fields/get?'
-          'id=$id';
+      'id=$id';
 
   static String fieldsGetAll({
     required int pageSize,
@@ -224,10 +222,10 @@ abstract class AppUrls {
     required String? search,
   }) =>
       'mob/fields/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${search != null ? '&search=$search' : ''}';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${search != null ? '&search=$search' : ''}';
 
   ///endregion Fields
 
@@ -236,7 +234,7 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/categoryTypes/get?'
-          'id=$id';
+      'id=$id';
 
   static String categoryTypesGetAll({
     required int pageSize,
@@ -246,11 +244,11 @@ abstract class AppUrls {
     required bool? isPrimary,
   }) =>
       'mob/categoryTypes/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${search != null ? '&search=$search' : ''}'
-          '${isPrimary != null ? '&isPrimary=$isPrimary' : ''}';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${search != null ? '&search=$search' : ''}'
+      '${isPrimary != null ? '&isPrimary=$isPrimary' : ''}';
 
   ///endregion Category types
 
@@ -259,7 +257,7 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/categories/get?'
-          'id=$id';
+      'id=$id';
 
   static String categoriesGetAll({
     required int pageSize,
@@ -272,14 +270,14 @@ abstract class AppUrls {
     required bool? isFavorite,
   }) =>
       'mob/categories/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${categoryTypeId != null ? '&categoryTypeId=$categoryTypeId' : ''}'
-          '${parentId != null ? '&parentId=$parentId' : ''}'
-          '${storeId != null ? '&storeId=$storeId' : ''}'
-          '${search != null ? '&search=$search' : ''}'
-          '${isFavorite != null ? '&isFavorite=$isFavorite' : ''}';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${categoryTypeId != null ? '&categoryTypeId=$categoryTypeId' : ''}'
+      '${parentId != null ? '&parentId=$parentId' : ''}'
+      '${storeId != null ? '&storeId=$storeId' : ''}'
+      '${search != null ? '&search=$search' : ''}'
+      '${isFavorite != null ? '&isFavorite=$isFavorite' : ''}';
 
   ///endregion Categories
 
@@ -288,7 +286,7 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/brands/get?'
-          'id=$id';
+      'id=$id';
 
   static String brandsGetAll({
     required int pageSize,
@@ -297,10 +295,10 @@ abstract class AppUrls {
     required String? search,
   }) =>
       'mob/brands/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${search != null ? '&search=$search' : ''}';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${search != null ? '&search=$search' : ''}';
 
   ///endregion Brands
 
@@ -310,7 +308,7 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/addons/get?'
-          'id=$id';
+      'id=$id';
 
   static String addOnsGetAllGroup({
     required String productId,
@@ -321,12 +319,12 @@ abstract class AppUrls {
     required String? search,
   }) =>
       'mob/addons/getAll?'
-          'productId=$productId'
-          '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}'
-          '&pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${search != null ? '&search=$search' : ''}';
+      'productId=$productId'
+      '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}'
+      '&pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${search != null ? '&search=$search' : ''}';
 
   ///endregion Add on
 
@@ -336,16 +334,16 @@ abstract class AppUrls {
     required String? productVariationId,
   }) =>
       'mob/addOnCustomizations/get?'
-          'productId=$productId'
-          '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}';
+      'productId=$productId'
+      '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}';
 
   static String addOnCustomizationsGetAll({
     required String productId,
     required String? productVariationId,
   }) =>
       'mob/addOnCustomizations/getAll?'
-          '&productId=$productId'
-          '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}';
+      '&productId=$productId'
+      '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}';
 
   ///endregion Add on customizations
 
@@ -361,13 +359,13 @@ abstract class AppUrls {
     required double? latitude,
   }) =>
       'mob/products/get?'
-          'id=$id'
-          '${storeId != null ? '&storeId=$storeId' : ''}'
-          '${storeBranchId != null ? '&storeBranchId=$storeBranchId' : ''}'
-          '&includeStore=$includeStore'
-          '&shouldCalcDeliveryInfo=$shouldCalcDeliveryInfo'
-          '${longitude != null ? '&longitude=$longitude' : '&longitude=0'}'
-          '${latitude != null ? '&latitude=$latitude' : '&latitude=0'}';
+      'id=$id'
+      '${storeId != null ? '&storeId=$storeId' : ''}'
+      '${storeBranchId != null ? '&storeBranchId=$storeBranchId' : ''}'
+      '&includeStore=$includeStore'
+      '&shouldCalcDeliveryInfo=$shouldCalcDeliveryInfo'
+      '${longitude != null ? '&longitude=$longitude' : '&longitude=0'}'
+      '${latitude != null ? '&latitude=$latitude' : '&latitude=0'}';
 
   static String productsGetAll({
     required int pageSize,
@@ -385,19 +383,19 @@ abstract class AppUrls {
     required bool? isFavorite,
   }) =>
       'mob/products/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '&includeStore=$includeStore'
-          '&ShouldCalcDeliveryInfo=$shouldCalcDeliveryInfo'
-          '${storeId != null ? '&storeId=$storeId' : ''}'
-          '${storeBranchId != null ? '&storeBranchId=$storeBranchId' : ''}'
-          '&onlyWithoutStore=$onlyWithoutStore'
-          '${categoriesIds != null ? '&categoriesIds=$categoriesIds' : ''}'
-          '${search != null ? '&search=$search' : ''}'
-          '${longitude != null ? '&longitude=$longitude' : '&longitude=0'}'
-          '${latitude != null ? '&latitude=$latitude' : '&latitude=0'}'
-          '${isFavorite != null ? '&isFavorite=$isFavorite' : ''}';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '&includeStore=$includeStore'
+      '&ShouldCalcDeliveryInfo=$shouldCalcDeliveryInfo'
+      '${storeId != null ? '&storeId=$storeId' : ''}'
+      '${storeBranchId != null ? '&storeBranchId=$storeBranchId' : ''}'
+      '&onlyWithoutStore=$onlyWithoutStore'
+      '${categoriesIds != null ? '&categoriesIds=$categoriesIds' : ''}'
+      '${search != null ? '&search=$search' : ''}'
+      '${longitude != null ? '&longitude=$longitude' : '&longitude=0'}'
+      '${latitude != null ? '&latitude=$latitude' : '&latitude=0'}'
+      '${isFavorite != null ? '&isFavorite=$isFavorite' : ''}';
 
   ///endregion Products
 
@@ -409,13 +407,13 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/orders/delete?'
-          'id=$id';
+      'id=$id';
 
   static String ordersGet({
     required String id,
   }) =>
       'mob/orders/get?'
-          'id=$id';
+      'id=$id';
 
   static String ordersGetAll({
     required int pageSize,
@@ -430,16 +428,16 @@ abstract class AppUrls {
     required bool includeStores,
   }) =>
       'mob/orders/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${dateFilterType != null ? '&dateFilterType=$dateFilterType' : ''}'
-          '${startDate != null ? '&startDate=$startDate' : ''}'
-          '${endDate != null ? '&endDate=$endDate' : ''}'
-          '${statuses != null ? '&statuses=$statuses' : ''}'
-          '${orderBy != null ? '&orderBy=$orderBy' : ''}'
-          '&byDeliveryBoy=$byDeliveryBoy'
-          '&includeStores=$includeStores';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${dateFilterType != null ? '&dateFilterType=$dateFilterType' : ''}'
+      '${startDate != null ? '&startDate=$startDate' : ''}'
+      '${endDate != null ? '&endDate=$endDate' : ''}'
+      '${statuses != null ? '&statuses=$statuses' : ''}'
+      '${orderBy != null ? '&orderBy=$orderBy' : ''}'
+      '&byDeliveryBoy=$byDeliveryBoy'
+      '&includeStores=$includeStores';
 
   static String ordersChangeStatus() => 'mob/orders/changeStatus';
 
@@ -453,13 +451,13 @@ abstract class AppUrls {
     required String cartId,
   }) =>
       'mob/carts/delete?'
-          'cartId=$cartId';
+      'cartId=$cartId';
 
   static String cartsDeleteItem({
     required String cartItemId,
   }) =>
       'mob/carts/deleteItem?'
-          'cartItemId=$cartItemId';
+      'cartItemId=$cartItemId';
 
   static String cartsGetAll({
     required double longitude,
@@ -467,9 +465,9 @@ abstract class AppUrls {
     required bool shouldCalcDeliveryInfo,
   }) =>
       'mob/carts/getAll?'
-          '&longitude=$longitude'
-          '&latitude=$latitude'
-          '&shouldCalcDeliveryInfo=$shouldCalcDeliveryInfo';
+      '&longitude=$longitude'
+      '&latitude=$latitude'
+      '&shouldCalcDeliveryInfo=$shouldCalcDeliveryInfo';
 
   ///endregion carts
 
@@ -481,13 +479,13 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/reviews/delete?'
-          'id=$id';
+      'id=$id';
 
   static String reviewsGet({
     required String id,
   }) =>
       'mob/reviews/get?'
-          'id=$id';
+      'id=$id';
 
   static String reviewsGetAll({
     required int pageSize,
@@ -502,16 +500,16 @@ abstract class AppUrls {
     required bool onlyMine,
   }) =>
       'mob/reviews/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '&type=$type'
-          '${orderId != null ? '&orderId=$orderId' : ''}'
-          '${storeId != null ? '&storeId=$storeId' : ''}'
-          '${productId != null ? '&productId=$productId' : ''}'
-          '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}'
-          '${deliveryUserId != null ? '&deliveryUserId=$deliveryUserId' : ''}'
-          '&onlyMine=$onlyMine';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '&type=$type'
+      '${orderId != null ? '&orderId=$orderId' : ''}'
+      '${storeId != null ? '&storeId=$storeId' : ''}'
+      '${productId != null ? '&productId=$productId' : ''}'
+      '${productVariationId != null ? '&productVariationId=$productVariationId' : ''}'
+      '${deliveryUserId != null ? '&deliveryUserId=$deliveryUserId' : ''}'
+      '&onlyMine=$onlyMine';
 
   ///endregion Reviews
 
@@ -522,8 +520,8 @@ abstract class AppUrls {
     required double? cost,
   }) =>
       'mob/discounts/validate?'
-          'discountCode=$discountCode'
-          '${cost != null ? '&cost=$cost' : ''}';
+      'discountCode=$discountCode'
+      '${cost != null ? '&cost=$cost' : ''}';
 
   static String discountsGetAll({
     required int pageSize,
@@ -537,15 +535,15 @@ abstract class AppUrls {
     required String types,
   }) =>
       'mob/reviews/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${storesIds != null ? '&storesIds=$storesIds' : ''}'
-          '${categoryTypesIds != null ? '&categoryTypesIds=$categoryTypesIds' : ''}'
-          '${categoriesIds != null ? '&categoriesIds=$categoriesIds' : ''}'
-          '${productsIds != null ? '&productsIds=$productsIds' : ''}'
-          '${productVariationsIds != null ? '&productVariationsIds=$productVariationsIds' : ''}'
-          '&types=$types';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${storesIds != null ? '&storesIds=$storesIds' : ''}'
+      '${categoryTypesIds != null ? '&categoryTypesIds=$categoryTypesIds' : ''}'
+      '${categoriesIds != null ? '&categoriesIds=$categoriesIds' : ''}'
+      '${productsIds != null ? '&productsIds=$productsIds' : ''}'
+      '${productVariationsIds != null ? '&productVariationsIds=$productVariationsIds' : ''}'
+      '&types=$types';
 
   ///endregion Discount codes
 
@@ -555,7 +553,7 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/addresses/get?'
-          'id=$id';
+      'id=$id';
 
   static String addressesGetAll({
     required int pageSize,
@@ -563,15 +561,15 @@ abstract class AppUrls {
     required bool withPaging,
   }) =>
       'mob/addresses/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging';
 
   static String addressDelete({
     required String id,
   }) =>
       'mob/addresses/delete?'
-          'id=$id';
+      'id=$id';
 
   static String addressUpsert() => 'mob/addresses/upsert';
 
@@ -583,13 +581,13 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/attendances/get?'
-          'id=$id';
+      'id=$id';
 
   static String attendancesDelete({
     required String id,
   }) =>
       'mob/attendances/delete?'
-          'id=$id';
+      'id=$id';
 
   static String attendancesGetAll({
     required int pageSize,
@@ -600,12 +598,12 @@ abstract class AppUrls {
     required String? endDate,
   }) =>
       'mob/attendances/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${dateFilterType != null ? '&dateFilterType=$dateFilterType' : ''}'
-          '${startDate != null ? '&startDate=$startDate' : ''}'
-          '${endDate != null ? '&endDate=$endDate' : ''}';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${dateFilterType != null ? '&dateFilterType=$dateFilterType' : ''}'
+      '${startDate != null ? '&startDate=$startDate' : ''}'
+      '${endDate != null ? '&endDate=$endDate' : ''}';
 
   static String attendancesUpsert() => 'mob/attendances/upsert?';
 
@@ -617,7 +615,7 @@ abstract class AppUrls {
     required String id,
   }) =>
       'mob/maintenanceOrders/get?'
-          'id=$id';
+      'id=$id';
 
   static String maintenanceOrdersGetAll({
     required int pageSize,
@@ -632,16 +630,16 @@ abstract class AppUrls {
     required String? codeNumber,
   }) =>
       'mob/maintenanceOrders/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${dateFilterType != null ? '&dateFilterType=$dateFilterType' : ''}'
-          '${startDate != null ? '&startDate=$startDate' : ''}'
-          '${endDate != null ? '&endDate=$endDate' : ''}'
-          '${status != null ? '&status=$status' : ''}'
-          '&byEmployee=$byEmployee'
-          '${serialNumber != null ? '&serialNumber=$serialNumber' : ''}'
-          '${codeNumber != null ? '&codeNumber=$codeNumber' : ''}';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${dateFilterType != null ? '&dateFilterType=$dateFilterType' : ''}'
+      '${startDate != null ? '&startDate=$startDate' : ''}'
+      '${endDate != null ? '&endDate=$endDate' : ''}'
+      '${status != null ? '&status=$status' : ''}'
+      '&byEmployee=$byEmployee'
+      '${serialNumber != null ? '&serialNumber=$serialNumber' : ''}'
+      '${codeNumber != null ? '&codeNumber=$codeNumber' : ''}';
 
   static String maintenanceOrdersUpsert() => 'mob/maintenanceOrders/upsert';
 
@@ -664,24 +662,30 @@ abstract class AppUrls {
     required String? departmentsCodes,
   }) =>
       'mob/users/getAllItems?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '${search != null ? '&search=$search' : ''}'
-          '${roles != null ? '&roles=$roles' : ''}'
-          '${departmentsCodes != null ? '&departmentsCodes=$departmentsCodes' : ''}';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '${search != null ? '&search=$search' : ''}'
+      '${roles != null ? '&roles=$roles' : ''}'
+      '${departmentsCodes != null ? '&departmentsCodes=$departmentsCodes' : ''}';
 
   ///endregion Users
 
   ///region Upload
 
-  static String resourcesUploadsUrl(String url,) =>
+  static String resourcesUploadsUrl(
+    String url,
+  ) =>
       '$serverUrl/Resources/Uploads/$url';
 
-  static String publicUploadsUrl(String url,) =>
+  static String publicUploadsUrl(
+    String url,
+  ) =>
       '$serverUrl/wwwroot/$url';
 
-  static String serverUploadsUrl(String url,) =>
+  static String serverUploadsUrl(
+    String url,
+  ) =>
       '$serverUrl/$url';
 
   static String upload() => 'web/medias/upload';
@@ -709,38 +713,33 @@ abstract class AppUrls {
     required String search,
   }) =>
       'mob/knowledgeBases/getAll?'
-          'pageSize=$pageSize'
-          '&pageNumber=$pageNumber'
-          '&withPaging=$withPaging'
-          '&search=$search';
+      'pageSize=$pageSize'
+      '&pageNumber=$pageNumber'
+      '&withPaging=$withPaging'
+      '&search=$search';
 
-///endregion Knowledge bases
+  ///endregion Knowledge bases
 }
 
 extension AppUrlsStringsExtension on String {
-  String get toResourcesUploadsUrl =>
-      AppUrls.resourcesUploadsUrl(
+  String get toResourcesUploadsUrl => AppUrls.resourcesUploadsUrl(
         this,
       );
 
-  String get toPublicUploadsUrl =>
-      AppUrls.publicUploadsUrl(
+  String get toPublicUploadsUrl => AppUrls.publicUploadsUrl(
         this,
       );
 
-  String get toServerUploadsUrl =>
-      AppUrls.serverUploadsUrl(
+  String get toServerUploadsUrl => AppUrls.serverUploadsUrl(
         this,
       );
 
-  String get toDownloadablePathUrl =>
-      replaceAll(
+  String get toDownloadablePathUrl => replaceAll(
         '\\',
         '/',
       ).toLowerCase();
 
-  String get removeLearningDirectory =>
-      toDownloadablePathUrl.toLowerCase().replaceAll(
+  String get removeLearningDirectory => toDownloadablePathUrl.toLowerCase().replaceAll(
         '${AppConstants.learning}/',
         '',
       );

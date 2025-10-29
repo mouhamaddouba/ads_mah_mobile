@@ -63,22 +63,52 @@ class GraphQLService {
     );
   }
 
-  Future<QueryResult> query({
+  Future<void> query({
     String? path,
     required String document,
     Map<String, dynamic>? variables,
-  }) {
-    final options = QueryOptions(
-      document: gql(
-        document,
-      ),
-      variables: variables ?? {},
-    );
-    return _getClient(
-      path: path,
-    ).query(
-      options,
-    );
+    required Future<void> Function(
+      Map<String, dynamic> result,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+    ) onFailure,
+  }) async {
+    try {
+      final options = QueryOptions(
+        document: gql(
+          document,
+        ),
+        variables: variables ?? {},
+      );
+      final result = await _getClient(
+        path: path,
+      ).query(
+        options,
+      );
+
+      if (result.hasException) {
+        await onFailure(
+          'Result exception:\n${result.data}',
+        );
+        return;
+      }
+
+      if (result.data == null) {
+        await onFailure(
+          'Null data',
+        );
+        return;
+      }
+
+      await onSuccess(
+        result.data!,
+      );
+    } catch (e) {
+      await onFailure(
+        'Exception:\n$e',
+      );
+    }
   }
 
   Future<void> mutate({

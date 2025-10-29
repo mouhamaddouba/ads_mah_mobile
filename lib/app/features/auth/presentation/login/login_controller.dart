@@ -7,6 +7,10 @@ import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../domain/entities/auth_data.dart';
+import '../../domain/entities/auth_tokens_data.dart';
+import '../../providers/auth_device_id_service_provider.dart';
+import '../../providers/auth_service_provider.dart';
 import 'ui/login_ui_state.dart';
 
 class LoginController extends AutoDisposeNotifier<LoginUiState> {
@@ -112,11 +116,11 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
     // final email = byEmail ? state.phoneNumberOrEmail : '';
     // final phoneNumber = !byEmail ? '${state.phoneNumberOrEmail.countryCode}${state.phoneNumberOrEmail}' : '';
     //
-    // final authDeviceIdService = ref.read(
-    //   authDeviceIdServiceProvider,
-    // );
-    //
-    // final deviceId = await authDeviceIdService.read();
+    final authDeviceIdService = ref.read(
+      authDeviceIdServiceProvider,
+    );
+
+    final deviceId = await authDeviceIdService.read();
 
     state = state.copyWith(
       isLoggingIn: true,
@@ -134,30 +138,27 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
         {
           'email': state.user.email,
           'password': state.password,
-          'pinCode': '',
+          'device_name': deviceId,
         },
       ),
       onSuccess: (
         dynamic data,
       ) async {
-        // result = data as String;
-        // result.log();
-        //
-        // final authService = ref.read(
-        //   authServiceProvider,
-        // );
-        //
-        // await authService.afterLoggedIn(
-        //   authData: AuthData(
-        //     user: AuthUserData.defaultObject().copyWith(
-        //       email: email,
-        //     ),
-        //     tokens: AuthTokensData.defaultObject().copyWith(
-        //       token: result,
-        //     ),
-        //   ),
-        // );
-        //
+        final authService = ref.read(
+          authServiceProvider,
+        );
+
+        await authService.afterLoggedIn(
+          authData: AuthData(
+            user: AuthUserData.defaultObject().copyWith(
+              email: state.user.email,
+            ),
+            tokens: AuthTokensData.defaultObject().copyWith(
+              token: data as String,
+            ),
+          ),
+        );
+
         // final authNextStepService = ref.read(
         //   authNextStepServiceProvider,
         // );
@@ -170,7 +171,7 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
         //     Failure failure,
         //   ) async {
         //     state = state.copyWith(
-        //       isLoading: false,
+        //       isLoggingIn: false,
         //     );
         //
         //     onFailure(
@@ -181,16 +182,11 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
         // );
 
         ref.toDashboard();
-
-        return;
       },
       onError: (
         String? key,
         String message,
       ) async {
-        // result = 'Login failed for some reason key: $key, message: $message';
-        // result.log();
-
         state = state.copyWith(
           isLoggingIn: false,
         );
@@ -206,7 +202,6 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
           DialogTypeEnum.error,
         );
         // }
-        return;
       },
     );
 

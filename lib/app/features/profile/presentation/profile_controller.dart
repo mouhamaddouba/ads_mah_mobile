@@ -1,16 +1,15 @@
-import 'package:dio/dio.dart';
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/use_case/use_case.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/auth_info_profile_data.dart';
-import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/auth_info_user_data.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/providers/auth_info_profile_use_case_provider.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:ads_mah_mobile/app/features/medias/providers/medias_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
+import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -323,6 +322,101 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         );
 
         ref.hideLoading();
+      },
+    );
+  }
+
+  Future<void> getAuthUserData({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+
+    final localization = ref.read(
+      appLocalizationsProvider,
+    );
+
+    ref.showLoading(
+      title: localization.pleaseWait,
+      description: localization.loading,
+    );
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+
+    final authService = ref.read(
+      authServiceProvider,
+    );
+
+    final localUserData = await authService.getAuthUserData();
+
+    await apiCaller.get(
+      url: AppUrls.user,
+      token: '18|lf7qfbWJQxgY9EA6QYkukd9SHwxuMjDzBwOsMRYPcbd0d188',
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final user = AuthUserData.fromJson(
+          data as Map<String, dynamic>,
+        );
+
+        final updatedLocalUserData = localUserData?.copyWith(
+          id: user.id,
+          email: user.email,
+          personalTitle: user.personalTitle,
+          firstName: user.firstName,
+          lastName: user.lastName,
+          username: user.username,
+          dateOfBirth: user.dateOfBirth,
+          createdAt: user.createdAt,
+          deletedAt: user.deletedAt,
+          emailVerifiedAt: user.emailVerifiedAt,
+          lastSeenAt: user.lastSeenAt,
+          passwordUpdatedAt: user.passwordUpdatedAt,
+          updatedAt: user.updatedAt,
+          unreadMessagesCount: user.unreadMessagesCount,
+          bio: user.bio,
+          residenceLocation: user.residenceLocation,
+          isOnlineVisible: user.isOnlineVisible,
+          password: user.password,
+          isTwoFactorAuthEnabled: user.isTwoFactorAuthEnabled,
+          profilePicture: user.profilePicture,
+        );
+
+        if (updatedLocalUserData != null) {
+          authService.saveAuthUserData(
+            authUserData: updatedLocalUserData,
+          );
+        }
+
+        state = state.copyWith(
+          isLoading: false,
+          // user: updatedLocalUserData,
+          user: user,
+        );
+
+        ref.hideLoading();
+      },
+      onError: (
+        String? key,
+        String errorMessage,
+      ) async {
+        state = state.copyWith(
+          isLoading: false,
+          user: localUserData,
+        );
+
+        ref.hideLoading();
+
+        await onFailure(
+          errorMessage,
+          DialogTypeEnum.error,
+        );
       },
     );
   }

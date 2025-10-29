@@ -6,8 +6,8 @@ import 'package:image_picker/image_picker.dart';
 import '../../../core/network/api_caller_provider.dart';
 import '../../../core/network/graph_ql_service_provider.dart';
 import '../../../core/values/constants/app_urls.dart';
-import '../../auth/core/values/enums/auth_personal_title_enum.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
+import '../../profile/presentation/providers/profile_controller_provider.dart';
 import '../core/values/enums/settings_email_step_enum.dart';
 import '../core/values/enums/settings_save_type_enum.dart';
 import 'ui/settings_ui_state.dart';
@@ -57,27 +57,13 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
   ///region Events
 
   Future<void> afterViewReady() async {
-    await Future.delayed(
-      Duration(
-        seconds: 3,
-      ),
-    );
-
-    final defaultUser = AuthUserData.defaultObject().copyWith(
-      id: 54,
-      personalTitle: AuthPersonalTitleEnum.mister,
-      firstName: 'initialFirstName',
-      lastName: 'initialLastName',
-      username: 'initialUsername',
-      residenceLocation: 'initialResidenceLocation',
-      email: 'muhammadazezy98@gmail.com',
-      dateOfBirth: DateTime(1990, 1, 1),
-      bio: 'thisIsMyBioThatCantHaveSpacesVeryNice',
+    final profileState = ref.read(
+      profileControllerProvider,
     );
 
     state = state.copyWith(
-      user: defaultUser.copyWith(),
-      userBeforeUpdate: defaultUser.copyWith(),
+      user: profileState.user!.copyWith(),
+      userBeforeUpdate: profileState.user!.copyWith(),
       isLoading: false,
     );
   }
@@ -100,12 +86,6 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       isSavingUserResidenceLocation: settingsType == SettingsTypeEnum.residenceLocation,
       isDeletingUser: false,
     );
-
-    // await Future.delayed(
-    //   Duration(
-    //     seconds: 3,
-    //   ),
-    // );
 
     final graphQLService = ref.read(
       graphQLServiceProvider,
@@ -149,20 +129,28 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       onSuccess: (
         Map<String, dynamic> result,
       ) async {
-        state = state.copyWith(
-          isSavingUserAccountInformation: false,
-          isSavingUserEmail: false,
-          isSavingUserResidenceLocation: false,
-          isDeletingUser: false,
-        );
-
         final updateUser = result['updateUser'];
         final status = updateUser?['status'] as String?;
         final message = updateUser?['message'] as String?;
 
         if (status == 'success') {
+          state = state.copyWith(
+            userBeforeUpdate: state.user,
+            isSavingUserAccountInformation: false,
+            isSavingUserEmail: false,
+            isSavingUserResidenceLocation: false,
+            isDeletingUser: false,
+          );
+
           await onSuccess();
         } else {
+          state = state.copyWith(
+            isSavingUserAccountInformation: false,
+            isSavingUserEmail: false,
+            isSavingUserResidenceLocation: false,
+            isDeletingUser: false,
+          );
+
           await onFailure(
             message ?? 'Data error',
             DialogTypeEnum.error,
@@ -185,50 +173,6 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
         );
       },
     );
-
-    // final apiCaller = ref.read(
-    //   apiCallerProvider,
-    // );
-    //
-    // await apiCaller.postFormData(
-    //   url: AppUrls.register,
-    //   token: '',
-    //   data: FormData.fromMap(
-    //     {
-    //       'email': state.email,
-    //       'password': state.password,
-    //       'pinCode': state.pincode,
-    //       'personalTitle': state.personalTitle.key,
-    //       'firstName': state.firstName,
-    //       'lastName': state.lastName,
-    //       'dateOfBirth': formattedDateOfBirth,
-    //       'username': state.username,
-    //       'bio': state.bio,
-    //       'address': state.residenceLocation,
-    //     },
-    //   ),
-    //   onSuccess: (
-    //     dynamic data,
-    //   ) async {
-    //     state = state.copyWith(
-    //       isSavingUser: false,
-    //     );
-    //
-    //   },
-    //   onError: (
-    //     String? key,
-    //     String message,
-    //   ) async {
-    //     state = state.copyWith(
-    //       isRegistering: false,
-    //     );
-    //
-    //     await onFailure(
-    //       message,
-    //       DialogTypeEnum.error,
-    //     );
-    //   },
-    // );
   }
 
   void update({

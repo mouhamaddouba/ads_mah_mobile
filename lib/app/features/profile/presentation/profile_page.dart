@@ -36,28 +36,43 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
       user: user,
     );
 
-    // AppFunctionUtils.delay(
-    //   callback: () async {
-    //     final controller = ref.read(
-    //       profileControllerProvider.notifier,
-    //     );
-    //
-    //     await controller.getAuthInfoProfile(
-    //       onFailure: (
-    //         String message,
-    //         DialogTypeEnum dialogTypeEnum,
-    //       ) async {
-    //         await context.showAlertDialog(
-    //           message: message,
-    //           dialogTypeEnum: dialogTypeEnum,
-    //           onOk: () {
-    //             context.pop();
-    //           },
-    //         );
-    //       },
-    //     );
-    //   },
-    // );
+    AppFunctionUtils.delay(
+      callback: () async {
+        final controller = ref.read(
+          profileControllerProvider.notifier,
+        );
+
+        // await controller.getAuthInfoProfile(
+        //   onFailure: (
+        //     String message,
+        //     DialogTypeEnum dialogTypeEnum,
+        //   ) async {
+        //     await context.showAlertDialog(
+        //       message: message,
+        //       dialogTypeEnum: dialogTypeEnum,
+        //       onOk: () {
+        //         context.pop();
+        //       },
+        //     );
+        //   },
+        // );
+
+        await controller.getAuthUserData(
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                context.pop();
+              },
+            );
+          },
+        );
+      },
+    );
   }
 
   @override

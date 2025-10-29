@@ -2,8 +2,25 @@ import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/enums/date_time_type_enum.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/values/enums/auth_personal_title_enum.dart';
+
+DateTime? _parseStupidDate(
+  String? date,
+) {
+  if (date == null) {
+    return null;
+  }
+
+  final parsed = DateFormat(
+    'dd/MM/yyyy',
+  ).parseStrict(
+    date,
+  );
+
+  return parsed;
+}
 
 class AuthUserData {
   final int id;
@@ -13,12 +30,12 @@ class AuthUserData {
   final String lastName;
   final String username;
   final DateTime? dateOfBirth;
-  final DateTime createdAt;
-  final DateTime? deletedAt;
-  final DateTime? emailVerifiedAt;
-  final DateTime lastSeenAt;
-  final DateTime passwordUpdatedAt;
-  final DateTime updatedAt;
+  final String createdAt;
+  final String? deletedAt;
+  final String? emailVerifiedAt;
+  final String lastSeenAt;
+  final String passwordUpdatedAt;
+  final String updatedAt;
   final int unreadMessagesCount;
   final String bio;
   final String residenceLocation;
@@ -93,12 +110,12 @@ class AuthUserData {
           lastName: '',
           username: '',
           dateOfBirth: DateTime.now(),
-          createdAt: DateTime.now(),
+          createdAt: '',
           deletedAt: null,
           emailVerifiedAt: null,
-          lastSeenAt: DateTime.now(),
-          passwordUpdatedAt: DateTime.now(),
-          updatedAt: DateTime.now(),
+          lastSeenAt: '',
+          passwordUpdatedAt: '',
+          updatedAt: '',
           unreadMessagesCount: 0,
           bio: '',
           residenceLocation: '',
@@ -114,47 +131,51 @@ class AuthUserData {
       AuthUserData(
         id: json['id'],
         email: json['email'],
-        personalTitle: json['personalTitle'],
-        firstName: json['firstName'],
-        lastName: json['lastName'],
+        personalTitle: AuthPersonalTitleEnum.values.firstWhere(
+          (element) => element.key == json['personal_title'],
+        ),
+        firstName: json['first_name'],
+        lastName: json['last_name'],
         username: json['username'],
-        dateOfBirth: json['dateOfBirth'],
-        createdAt: json['createdAt'],
-        deletedAt: json['deletedAt'],
-        emailVerifiedAt: json['emailVerifiedAt'],
-        lastSeenAt: json['lastSeenAt'],
-        passwordUpdatedAt: json['passwordUpdatedAt'],
-        updatedAt: json['updatedAt'],
-        unreadMessagesCount: json['unreadMessagesCount'],
+        dateOfBirth: _parseStupidDate(
+          json['date_of_birth'] as String?,
+        ),
+        createdAt: json['created_at'],
+        deletedAt: json['deleted_at'],
+        emailVerifiedAt: json['email_verified_at'],
+        lastSeenAt: json['last_seen_at'],
+        passwordUpdatedAt: json['pwd_updated_at'],
+        updatedAt: json['updated_at'],
+        unreadMessagesCount: json['unread_messages_count'],
         bio: json['bio'],
-        residenceLocation: json['residenceLocation'],
-        isOnlineVisible: json['isOnlineVisible'],
-        password: json['password'],
-        isTwoFactorAuthEnabled: json['isTwoFactorAuthEnabled'],
-        profilePicture: json['profilePicture'],
+        residenceLocation: json['address'],
+        isOnlineVisible: json['is_online'],
+        password: '',
+        isTwoFactorAuthEnabled: json['mfa_required'],
+        profilePicture: json['profile_pic'],
       );
 
   Map<String, dynamic> toJson() => {
         'id': id,
         'email': email,
-        'personalTitle': personalTitle,
-        'firstName': firstName,
-        'lastName': lastName,
+        'personal_title': personalTitle,
+        'first_name': firstName,
+        'last_name': lastName,
         'username': username,
-        'dateOfBirth': dateOfBirth,
-        'createdAt': createdAt,
-        'deletedAt': deletedAt,
-        'emailVerifiedAt': emailVerifiedAt,
-        'lastSeenAt': lastSeenAt,
-        'passwordUpdatedAt': passwordUpdatedAt,
-        'updatedAt': updatedAt,
-        'unreadMessagesCount': unreadMessagesCount,
+        'date_of_birth': dateOfBirth,
+        'created_at': createdAt,
+        'deleted_at': deletedAt,
+        'email_verified_at': emailVerifiedAt,
+        'last_seen_at': lastSeenAt,
+        'pwd_updated_at': passwordUpdatedAt,
+        'updated_at': updatedAt,
+        'unread_messages_count': unreadMessagesCount,
         'bio': bio,
-        'residenceLocation': residenceLocation,
-        'isOnlineVisible': isOnlineVisible,
+        'address': residenceLocation,
+        'is_online': isOnlineVisible,
         'password': password,
-        'isTwoFactorAuthEnabled': isTwoFactorAuthEnabled,
-        'profilePicture': profilePicture,
+        'mfa_required': isTwoFactorAuthEnabled,
+        'profile_pic': profilePicture,
       };
 
   AuthUserData copyWith({
@@ -165,12 +186,12 @@ class AuthUserData {
     String? lastName,
     String? username,
     DateTime? dateOfBirth,
-    DateTime? createdAt,
-    DateTime? deletedAt,
-    DateTime? emailVerifiedAt,
-    DateTime? lastSeenAt,
-    DateTime? passwordUpdatedAt,
-    DateTime? updatedAt,
+    String? createdAt,
+    String? deletedAt,
+    String? emailVerifiedAt,
+    String? lastSeenAt,
+    String? passwordUpdatedAt,
+    String? updatedAt,
     int? unreadMessagesCount,
     String? bio,
     String? residenceLocation,
