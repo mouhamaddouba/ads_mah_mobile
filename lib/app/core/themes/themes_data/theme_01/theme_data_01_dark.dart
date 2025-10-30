@@ -40,14 +40,16 @@ final themeData01Dark = ThemeData(
   bottomNavigationBarTheme: BottomNavigationBarThemeData(
     backgroundColor: theme01SchemeDark.surface,
     unselectedItemColor: AppColors.transparent,
-    selectedItemColor: theme01SchemeDark.primary.applyOpacity(),
+    // selectedItemColor: theme01SchemeDark.primary.applyOpacity(),
+    selectedItemColor: theme01SchemeDark.primary,
     selectedIconTheme: IconThemeData(
       size: AppDimensions.iconSize24,
       color: theme01SchemeDark.primary,
     ),
     unselectedIconTheme: IconThemeData(
       size: AppDimensions.iconSize24,
-      color: theme01SchemeDark.secondary,
+      // color: theme01SchemeDark.secondary,
+      color: theme01SchemeDark.primary,
     ),
     elevation: AppDimensions.zero,
   ),

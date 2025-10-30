@@ -66,13 +66,17 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
   ///region Events
 
-  // void afterViewReady({
-  //   required AuthUserData? user,
-  // }) {
-  //   state = state.copyWith(
-  //     user: user,
-  //   );
-  // }
+  Future<void> afterViewReady({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+  }) async {
+    await getAuthUserData();
+  }
 
   void update({
     required Future<void> Function(
@@ -326,12 +330,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
     );
   }
 
-  Future<void> getAuthUserData({
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) async {
+  Future<void> getAuthUserData() async {
     state = state.copyWith(
       isLoading: true,
     );
@@ -345,80 +344,18 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       description: localization.loading,
     );
 
-    final apiCaller = ref.read(
-      apiCallerProvider,
-    );
-
     final authService = ref.read(
       authServiceProvider,
     );
 
-    final localUserData = await authService.getAuthUserData();
+    final user = await authService.getAuthUserData();
 
-    await apiCaller.get(
-      url: AppUrls.user,
-      token: '18|lf7qfbWJQxgY9EA6QYkukd9SHwxuMjDzBwOsMRYPcbd0d188',
-      onSuccess: (
-        dynamic data,
-      ) async {
-        final user = AuthUserData.fromJson(
-          data as Map<String, dynamic>,
-        );
-
-        final updatedLocalUserData = localUserData?.copyWith(
-          id: user.id,
-          email: user.email,
-          personalTitle: user.personalTitle,
-          firstName: user.firstName,
-          lastName: user.lastName,
-          username: user.username,
-          dateOfBirth: user.dateOfBirth,
-          createdAt: user.createdAt,
-          deletedAt: user.deletedAt,
-          emailVerifiedAt: user.emailVerifiedAt,
-          lastSeenAt: user.lastSeenAt,
-          passwordUpdatedAt: user.passwordUpdatedAt,
-          updatedAt: user.updatedAt,
-          unreadMessagesCount: user.unreadMessagesCount,
-          bio: user.bio,
-          residenceLocation: user.residenceLocation,
-          isOnlineVisible: user.isOnlineVisible,
-          password: user.password,
-          isTwoFactorAuthEnabled: user.isTwoFactorAuthEnabled,
-          profilePicture: user.profilePicture,
-        );
-
-        if (updatedLocalUserData != null) {
-          authService.saveAuthUserData(
-            authUserData: updatedLocalUserData,
-          );
-        }
-
-        state = state.copyWith(
-          isLoading: false,
-          // user: updatedLocalUserData,
-          user: user,
-        );
-
-        ref.hideLoading();
-      },
-      onError: (
-        String? key,
-        String errorMessage,
-      ) async {
-        state = state.copyWith(
-          isLoading: false,
-          user: localUserData,
-        );
-
-        ref.hideLoading();
-
-        await onFailure(
-          errorMessage,
-          DialogTypeEnum.error,
-        );
-      },
+    state = state.copyWith(
+      isLoading: false,
+      user: user,
     );
+
+    ref.hideLoading();
   }
 
   void deleteImage() {

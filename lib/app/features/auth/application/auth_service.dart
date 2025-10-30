@@ -1,22 +1,18 @@
-import 'package:dartz/dartz.dart';
-import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/app_hive_adapter_enum.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/utils/app_hive_utils.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/values/constants/app_hive_constants.dart';
+import 'package:ads_mah_mobile/app/core/network/api_caller_provider.dart';
 import 'package:ads_mah_mobile/app/core/notifications/fcm/fcm_topics_utils.dart';
 import 'package:ads_mah_mobile/app/core/storage/app_storage.dart';
 import 'package:ads_mah_mobile/app/core/storage/app_storage_provider.dart';
-import 'package:ads_mah_mobile/app/core/use_case/use_case.dart';
 import 'package:ads_mah_mobile/app/core/utils/media/app_file_utils.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/core/enum/dashboard_page_enum.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/presentation/providers/dashboard_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../l10n/providers/app_localization_provider.dart';
-import '../../auth_info/providers/auth_info_logout_use_case_provider.dart';
-import '../core/values/enums/auth_roles_enum.dart';
+import '../../../core/values/constants/app_urls.dart';
 import '../domain/entities/auth_data.dart';
 import '../domain/entities/auth_tokens_data.dart';
 import '../domain/entities/auth_user_data.dart';
@@ -100,18 +96,22 @@ class AuthService {
   }
 
   Future<AuthUserData?> get _authData async {
-    final encodedData = await appStorage.readSecure<Map<String, dynamic>?>(
-      key: AppStorageKeys.authUserData,
-      defaultValue: null,
-    );
+    // final encodedData = await appStorage.readSecure<Map<String, dynamic>?>(
+    //   key: AppStorageKeys.authUserData,
+    //   defaultValue: null,
+    // );
+    //
+    // if (encodedData == null) {
+    //   return null;
+    // }
+    //
+    // return AuthUserData.fromJson(
+    //   encodedData,
+    // );
 
-    if (encodedData == null) {
-      return null;
-    }
+    final user = await _getUserFromApi();
 
-    return AuthUserData.fromJson(
-      encodedData,
-    );
+    return user;
   }
 
   Future<AuthUserData?> get user async {
@@ -176,53 +176,107 @@ class AuthService {
       String message,
     ) onFailure,
   }) async {
-    final authInfoLogoutUseCase = ref.read(
-      authInfoLogoutUseCaseProvider,
+    // final apiCaller = ref.read(
+    //   apiCallerProvider,
+    // );
+    //
+    // apiCaller.post(
+    //   token: await token,
+    //   url: '${AppUrls.serverUrl}/${AppUrls.logout}',
+    //   data: {},
+    //   onSuccess: (
+    //     dynamic data,
+    //   ) async {
+    // Code temporarily cancelled until fix of logout api
+    final subscribedTopics = await FcmTopicsUtils.getAll();
+
+    await FcmTopicsUtils.unSubscribeTopics(
+      topics: subscribedTopics,
     );
 
-    final logoutResult = await authInfoLogoutUseCase.call(
-      NoParams(),
+    await appStorage.removeAll();
+    await appStorage.removeAllSecure();
+
+    final path = AppFileUtils.getLearningDirectoryPath();
+    await AppFileUtils.deleteDirectory(
+      path,
     );
 
-    await logoutResult.fold(
-      (Failure failure) async {
-        onFailure(
-          failure.message,
-        );
-      },
-      (DataState<Unit> dataState) async {
-        final subscribedTopics = await FcmTopicsUtils.getAll();
-
-        await FcmTopicsUtils.unSubscribeTopics(
-          topics: subscribedTopics,
-        );
-
-        await appStorage.removeAll();
-        await appStorage.removeAllSecure();
-
-        final path = AppFileUtils.getLearningDirectoryPath();
-        await AppFileUtils.deleteDirectory(
-          path,
-        );
-
-        await AppHiveUtils.clearBoxes(
-          appHiveAdapters: AppHiveAdapterEnum.all,
-          encryptionCipher: AppHiveConstants.encryptionCipher,
-          path: AppHiveConstants.path,
-          prefix: AppHiveConstants.prefix,
-          suffix: AppHiveConstants.suffix,
-        );
-
-        final dashboardController = ref.read(
-          dashboardControllerProvider.notifier,
-        );
-        dashboardController.updateSelectedPageKey(
-          value: DashboardPageEnum.home.key,
-        );
-
-        onSuccess();
-      },
+    await AppHiveUtils.clearBoxes(
+      appHiveAdapters: AppHiveAdapterEnum.all,
+      encryptionCipher: AppHiveConstants.encryptionCipher,
+      path: AppHiveConstants.path,
+      prefix: AppHiveConstants.prefix,
+      suffix: AppHiveConstants.suffix,
     );
+
+    final dashboardController = ref.read(
+      dashboardControllerProvider.notifier,
+    );
+    dashboardController.updateSelectedPageKey(
+      value: DashboardPageEnum.home.key,
+    );
+
+    onSuccess();
+    // },
+    // onError: (
+    //   String? key,
+    //   String errorMessage,
+    // ) async {
+    //   onFailure(
+    //     errorMessage,
+    //   );
+    // },
+    // );
+
+    // Old logout via use case
+    // final authInfoLogoutUseCase = ref.read(
+    //   authInfoLogoutUseCaseProvider,
+    // );
+    //
+    // final logoutResult = await authInfoLogoutUseCase.call(
+    //   NoParams(),
+    // );
+    //
+    // await logoutResult.fold(
+    //   (Failure failure) async {
+    //     onFailure(
+    //       failure.message,
+    //     );
+    //   },
+    //   (DataState<Unit> dataState) async {
+    //     final subscribedTopics = await FcmTopicsUtils.getAll();
+    //
+    //     await FcmTopicsUtils.unSubscribeTopics(
+    //       topics: subscribedTopics,
+    //     );
+    //
+    //     await appStorage.removeAll();
+    //     await appStorage.removeAllSecure();
+    //
+    //     final path = AppFileUtils.getLearningDirectoryPath();
+    //     await AppFileUtils.deleteDirectory(
+    //       path,
+    //     );
+    //
+    //     await AppHiveUtils.clearBoxes(
+    //       appHiveAdapters: AppHiveAdapterEnum.all,
+    //       encryptionCipher: AppHiveConstants.encryptionCipher,
+    //       path: AppHiveConstants.path,
+    //       prefix: AppHiveConstants.prefix,
+    //       suffix: AppHiveConstants.suffix,
+    //     );
+    //
+    //     final dashboardController = ref.read(
+    //       dashboardControllerProvider.notifier,
+    //     );
+    //     dashboardController.updateSelectedPageKey(
+    //       value: DashboardPageEnum.home.key,
+    //     );
+    //
+    //     onSuccess();
+    //   },
+    // );
   }
 
 // Future<bool> get canRegister async => (await roles).any(
@@ -230,4 +284,60 @@ class AuthService {
 //         element,
 //       ),
 //     );
+
+  Future<AuthUserData?> _getUserFromApi() async {
+    // final localUserData = await authService.getAuthUserData();
+    late final AuthUserData? result;
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+
+    await apiCaller.get(
+      url: AppUrls.user,
+      token: await token,
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final user = AuthUserData.fromJson(
+          data as Map<String, dynamic>,
+        );
+
+        // final updatedLocalUserData = localUserData?.copyWith(
+        //   id: user.id,
+        //   email: user.email,
+        //   personalTitle: user.personalTitle,
+        //   firstName: user.firstName,
+        //   lastName: user.lastName,
+        //   username: user.username,
+        //   dateOfBirth: user.dateOfBirth,
+        //   createdAt: user.createdAt,
+        //   deletedAt: user.deletedAt,
+        //   emailVerifiedAt: user.emailVerifiedAt,
+        //   lastSeenAt: user.lastSeenAt,
+        //   passwordUpdatedAt: user.passwordUpdatedAt,
+        //   updatedAt: user.updatedAt,
+        //   unreadMessagesCount: user.unreadMessagesCount,
+        //   bio: user.bio,
+        //   residenceLocation: user.residenceLocation,
+        //   isOnlineVisible: user.isOnlineVisible,
+        //   isTwoFactorAuthEnabled: user.isTwoFactorAuthEnabled,
+        //   profilePicture: user.profilePicture,
+        // );
+
+        // if (updatedLocalUserData != null) {
+        //   authService.saveAuthUserData(
+        //     authUserData: updatedLocalUserData,
+        //   );
+        // }
+        result = user;
+      },
+      onError: (
+        String? key,
+        String errorMessage,
+      ) async {},
+    );
+
+    return result;
+  }
 }

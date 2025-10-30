@@ -9,8 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../auth/domain/entities/auth_user_data.dart';
-
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({
     super.key,
@@ -25,21 +23,27 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
   void initState() {
     super.initState();
 
-    final user = AuthUserData.defaultObject().copyWith(
-      username: 'muhammadAzezy',
-    );
-
-    final controller = ref.read(
-      profileControllerProvider.notifier,
-    );
-    controller.updateUser(
-      user: user,
-    );
-
     AppFunctionUtils.delay(
       callback: () async {
         final controller = ref.read(
           profileControllerProvider.notifier,
+        );
+        await controller.afterViewReady(
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                context.pop();
+              },
+            );
+          },
+          onSuccess: (
+            String message,
+          ) async {},
         );
 
         // await controller.getAuthInfoProfile(
@@ -56,21 +60,6 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
         //     );
         //   },
         // );
-
-        await controller.getAuthUserData(
-          onFailure: (
-            String message,
-            DialogTypeEnum dialogTypeEnum,
-          ) async {
-            await context.showAlertDialog(
-              message: message,
-              dialogTypeEnum: dialogTypeEnum,
-              onOk: () {
-                context.pop();
-              },
-            );
-          },
-        );
       },
     );
   }

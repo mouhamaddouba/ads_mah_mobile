@@ -1,13 +1,13 @@
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/network/api_caller_provider.dart';
-import '../../../core/network/graph_ql_service_provider.dart';
 import '../../../core/values/constants/app_urls.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
-import '../../profile/presentation/providers/profile_controller_provider.dart';
 import '../core/values/enums/settings_email_step_enum.dart';
 import '../core/values/enums/settings_save_type_enum.dart';
 import 'ui/settings_ui_state.dart';
@@ -56,14 +56,24 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
 
   ///region Events
 
-  Future<void> afterViewReady() async {
-    final profileState = ref.read(
-      profileControllerProvider,
+  Future<void> afterViewReady({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+  }) async {
+    final authService = ref.read(
+      authServiceProvider,
     );
 
+    final user = await authService.getAuthUserData();
+
     state = state.copyWith(
-      user: profileState.user!.copyWith(),
-      userBeforeUpdate: profileState.user!.copyWith(),
+      user: user!.copyWith(),
+      userBeforeUpdate: user.copyWith(),
       isLoading: false,
     );
   }

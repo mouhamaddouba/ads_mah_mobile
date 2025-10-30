@@ -2,20 +2,19 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:ads_mah_mobile/app/core/env/env_configs.dart';
-import 'package:ads_mah_mobile/app/core/error/exceptions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import 'package:ads_mah_mobile/app/core/log/app_log_utils.dart';
 import 'package:ads_mah_mobile/app/core/network/error_data.dart';
 import 'package:ads_mah_mobile/app/providers/app_global_words_translation_provider.dart';
+import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../error/exceptions.dart';
 import '../values/constants/app_constants.dart';
 import '../values/constants/app_urls.dart';
 import 'app_dio_utils.dart';
 import 'enums/app_status_code_enums.dart';
-import 'interceptors/app_dio_auth_interceptor.dart';
 import 'interceptors/app_dio_error_interceptor.dart';
 import 'interceptors/app_dio_logger_interceptor.dart';
 

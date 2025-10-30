@@ -1,4 +1,4 @@
-import 'package:ads_mah_mobile/app/core/network/graph_ql_service.dart';
+import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 final graphQLServiceProvider = Provider<GraphQLService>(

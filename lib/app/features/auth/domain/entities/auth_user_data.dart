@@ -40,7 +40,6 @@ class AuthUserData {
   final String bio;
   final String residenceLocation;
   final bool isOnlineVisible;
-  final String password;
   final bool isTwoFactorAuthEnabled;
   final Media? profilePicture;
 
@@ -96,7 +95,6 @@ class AuthUserData {
     required this.bio,
     required this.residenceLocation,
     required this.isOnlineVisible,
-    required this.password,
     required this.isTwoFactorAuthEnabled,
     required this.profilePicture,
   });
@@ -120,7 +118,6 @@ class AuthUserData {
           bio: '',
           residenceLocation: '',
           isOnlineVisible: false,
-          password: '',
           isTwoFactorAuthEnabled: false,
           profilePicture: null,
         );
@@ -150,7 +147,6 @@ class AuthUserData {
         bio: json['bio'],
         residenceLocation: json['address'],
         isOnlineVisible: json['is_online'],
-        password: '',
         isTwoFactorAuthEnabled: json['mfa_required'],
         profilePicture: json['profile_pic'],
       );
@@ -158,11 +154,11 @@ class AuthUserData {
   Map<String, dynamic> toJson() => {
         'id': id,
         'email': email,
-        'personal_title': personalTitle,
+        'personal_title': personalTitle.key,
         'first_name': firstName,
         'last_name': lastName,
         'username': username,
-        'date_of_birth': dateOfBirth,
+        'date_of_birth': dateOfBirth.toString(),
         'created_at': createdAt,
         'deleted_at': deletedAt,
         'email_verified_at': emailVerifiedAt,
@@ -173,7 +169,6 @@ class AuthUserData {
         'bio': bio,
         'address': residenceLocation,
         'is_online': isOnlineVisible,
-        'password': password,
         'mfa_required': isTwoFactorAuthEnabled,
         'profile_pic': profilePicture,
       };
@@ -196,7 +191,6 @@ class AuthUserData {
     String? bio,
     String? residenceLocation,
     bool? isOnlineVisible,
-    String? password,
     bool? isTwoFactorAuthEnabled,
     Media? profilePicture,
   }) =>
@@ -218,7 +212,6 @@ class AuthUserData {
         bio: bio ?? this.bio,
         residenceLocation: residenceLocation ?? this.residenceLocation,
         isOnlineVisible: isOnlineVisible ?? this.isOnlineVisible,
-        password: password ?? this.password,
         isTwoFactorAuthEnabled: isTwoFactorAuthEnabled ?? this.isTwoFactorAuthEnabled,
         profilePicture: profilePicture ?? this.profilePicture,
       );

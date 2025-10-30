@@ -12,6 +12,7 @@ class GraphQLService {
     required this.ref,
   }) {
     // Initiate headers
+
     final authToken = '16|J7s0LRLwCiQYKCti017UQlk74Slgm3Ib15yX2veR7e067efc';
 
     if (authToken != null && authToken.isNotEmpty) {
