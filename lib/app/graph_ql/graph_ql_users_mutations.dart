@@ -1,55 +1,126 @@
-// class GraphQLUsersMutations {
-//   static String buildUpdateUserMutation({
-//     bool withId = true,
-//     bool withUsername = true,
-//     bool withPersonalTitle = true,
-//     bool withFirstName = true,
-//     bool withLastName = true,
-//     bool withDateOfBirth = true,
-//     bool withBio = true,
-//   }) {
-//     final variableList = <String>[];
-//     final argumentList = <String>[];
-//
-//     if (withId) {
-//       variableList.add(r'$id: Int!');
-//       argumentList.add('id: $id');
-//     }
-//     if (withUsername) {
-//       variableList.add(r'$username: String!');
-//       argumentList.add('username: $username');
-//     }
-//     if (withPersonalTitle) {
-//       variableList.add(r'$personalTitle: String!');
-//       argumentList.add('personalTitle: $personalTitle');
-//     }
-//     if (withFirstName) {
-//       variableList.add(r'$firstName: String!');
-//       argumentList.add('firstName: $firstName');
-//     }
-//     if (withLastName) {
-//       variableList.add(r'$lastName: String!');
-//       argumentList.add('lastName: $lastName');
-//     }
-//     if (withDateOfBirth) {
-//       variableList.add(r'$dateOfBirth: String!');
-//       argumentList.add('dateOfBirth: $dateOfBirth');
-//     }
-//     if (withBio) {
-//       variableList.add(r'$bio: String!');
-//       argumentList.add('bio: $bio');
-//     }
-//
-//     final variableString = variableList.join(', ');
-//     final argumentString = argumentList.join(', ');
-//
-//     return '''
-//       mutation updateUserSettings($variableString) {
-//         updateUser($argumentString) {
-//           status
-//           message
-//         }
-//       }
-//     ''';
-//   }
-// }
+class GraphQLUsersMutations {
+  static String updateUser({
+    bool all = false,
+    bool? id,
+    bool? username,
+    bool? personalTitle,
+    bool? firstName,
+    bool? lastName,
+    bool? dateOfBirth,
+    bool? bio,
+    bool? address,
+    bool? isOnline,
+  }) {
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    if ((id == true) || (all == true && id != false)) {
+      variables.add('\$id: Int!');
+      arguments.add('id: \$id');
+    }
+    if ((username == true) || (all == true && username != false)) {
+      variables.add('\$username: String!');
+      arguments.add('username: \$username');
+    }
+    if ((personalTitle == true) || (all == true && personalTitle != false)) {
+      variables.add('\$personalTitle: String!');
+      arguments.add('personalTitle: \$personalTitle');
+    }
+    if ((firstName == true) || (all == true && firstName != false)) {
+      variables.add('\$firstName: String!');
+      arguments.add('firstName: \$firstName');
+    }
+    if ((lastName == true) || (all == true && lastName != false)) {
+      variables.add('\$lastName: String!');
+      arguments.add('lastName: \$lastName');
+    }
+    if ((dateOfBirth == true) || (all == true && dateOfBirth != false)) {
+      variables.add('\$dateOfBirth: String!');
+      arguments.add('dateOfBirth: \$dateOfBirth');
+    }
+    if ((bio == true) || (all == true && bio != false)) {
+      variables.add('\$bio: String!');
+      arguments.add('bio: \$bio');
+    }
+    if ((address == true) || (all == true && address != false)) {
+      variables.add('\$address: String!');
+      arguments.add('address: \$address');
+    }
+    if ((isOnline == true) || (all == true && isOnline != false)) {
+      variables.add('\$isOnline: Boolean!');
+      arguments.add('isOnline: \$isOnline');
+    }
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation updateUser($variableString) {
+        updateUser($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
+
+  static String updateUserEmail({
+    bool all = false,
+    bool? id,
+    bool? email,
+    bool? newEmail,
+  }) {
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    if ((id == true) || (all == true && id != false)) {
+      variables.add('\$id: Int!');
+      arguments.add('id: \$id');
+    }
+    if ((email == true) || (all == true && email != false)) {
+      variables.add('\$email: String!');
+      arguments.add('email: \$email');
+    }
+    if ((newEmail == true) || (all == true && newEmail != false)) {
+      variables.add('\$newEmail: String!');
+      arguments.add('newEmail: \$newEmail');
+    }
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation updateUserEmail($variableString) {
+        updateUserEmail($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
+
+  static String deleteUser({
+    bool all = false,
+    bool? id,
+  }) {
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    if ((id == true) || (all == true && id != false)) {
+      variables.add('\$id: Int!');
+      arguments.add('id: \$id');
+    }
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation deleteUser($variableString) {
+        deleteUser($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
+}

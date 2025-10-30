@@ -30,7 +30,7 @@ class SettingsAccountInformationDateOfBirthView extends HookConsumerWidget {
 
     final isSavingUserAccountInformation = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.isSavingUserAccountInformation,
+        (value) => value.isEditingAccountInformation,
       ),
     );
 

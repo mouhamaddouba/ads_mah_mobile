@@ -43,12 +43,11 @@ class SettingsEmailInputView extends HookConsumerWidget {
 
     final isSavingUserEmail = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.isSavingUserEmail,
+        (value) => value.isEditingEmail,
       ),
     );
 
     final isEmailEmpty = emailTextEditingController.text.isEmpty;
-
 
     return AppLabelValueWidget(
       label: context.localization.newEmail,

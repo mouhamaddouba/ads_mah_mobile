@@ -14,9 +14,10 @@ class SettingsUiState {
   final SettingsEmailStepEnum emailEditStep;
   final String pinCode;
   final bool isEditingMode;
-  final bool isSavingUserAccountInformation;
-  final bool isSavingUserEmail;
-  final bool isSavingUserResidenceLocation;
+  final bool isEditingAccountInformation;
+  final bool isEditingEmail;
+  final bool isEditingResidenceLocation;
+  final bool isEditingOnlineStatusVisibility;
   final bool isDeletingUser;
 
   final int sentFromUploadingImage;
@@ -32,9 +33,10 @@ class SettingsUiState {
     required this.emailEditStep,
     required this.pinCode,
     required this.isEditingMode,
-    required this.isSavingUserAccountInformation,
-    required this.isSavingUserEmail,
-    required this.isSavingUserResidenceLocation,
+    required this.isEditingAccountInformation,
+    required this.isEditingEmail,
+    required this.isEditingResidenceLocation,
+    required this.isEditingOnlineStatusVisibility,
     required this.isDeletingUser,
     required this.sentFromUploadingImage,
     required this.totalFromUploadingImage,
@@ -50,9 +52,10 @@ class SettingsUiState {
           emailEditStep: SettingsEmailStepEnum.values.first,
           pinCode: '',
           isEditingMode: false,
-          isSavingUserAccountInformation: false,
-          isSavingUserEmail: false,
-          isSavingUserResidenceLocation: false,
+          isEditingAccountInformation: false,
+          isEditingEmail: false,
+          isEditingResidenceLocation: false,
+          isEditingOnlineStatusVisibility: false,
           isDeletingUser: false,
           sentFromUploadingImage: 0,
           totalFromUploadingImage: 0,
@@ -67,9 +70,10 @@ class SettingsUiState {
     SettingsEmailStepEnum? emailEditStep,
     String? pinCode,
     bool? isEditingMode,
-    bool? isSavingUserAccountInformation,
-    bool? isSavingUserEmail,
-    bool? isSavingUserResidenceLocation,
+    bool? isEditingAccountInformation,
+    bool? isEditingEmail,
+    bool? isEditingResidenceLocation,
+    bool? isEditingOnlineStatusVisibility,
     bool? isDeletingUser,
     int? sentFromUploadingImage,
     int? totalFromUploadingImage,
@@ -83,9 +87,10 @@ class SettingsUiState {
         emailEditStep: emailEditStep ?? this.emailEditStep,
         pinCode: pinCode ?? this.pinCode,
         isEditingMode: isEditingMode ?? this.isEditingMode,
-        isSavingUserAccountInformation: isSavingUserAccountInformation ?? this.isSavingUserAccountInformation,
-        isSavingUserEmail: isSavingUserEmail ?? this.isSavingUserEmail,
-        isSavingUserResidenceLocation: isSavingUserResidenceLocation ?? this.isSavingUserResidenceLocation,
+        isEditingAccountInformation: isEditingAccountInformation ?? this.isEditingAccountInformation,
+        isEditingEmail: isEditingEmail ?? this.isEditingEmail,
+        isEditingResidenceLocation: isEditingResidenceLocation ?? this.isEditingResidenceLocation,
+        isEditingOnlineStatusVisibility: isEditingOnlineStatusVisibility ?? this.isEditingOnlineStatusVisibility,
         isDeletingUser: isDeletingUser ?? this.isDeletingUser,
         sentFromUploadingImage: sentFromUploadingImage ?? this.sentFromUploadingImage,
         totalFromUploadingImage: totalFromUploadingImage ?? this.totalFromUploadingImage,

@@ -43,7 +43,7 @@ class SettingsResidenceLocationInputView extends HookConsumerWidget {
 
     final isSavingUserResidenceLocation = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.isSavingUserResidenceLocation,
+        (value) => value.isEditingResidenceLocation,
       ),
     );
 

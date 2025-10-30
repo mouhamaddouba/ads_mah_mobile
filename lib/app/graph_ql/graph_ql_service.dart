@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:graphql/client.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -13,7 +14,12 @@ class GraphQLService {
   }) {
     // Initiate headers
 
-    final authToken = '16|J7s0LRLwCiQYKCti017UQlk74Slgm3Ib15yX2veR7e067efc';
+    final authService = ref.read(
+      authServiceProvider,
+    );
+
+    // final authToken = await authService.token;
+    final authToken = '31|qhc4yXcnE1q0FxdrfShrid7x7NGtMJYeE6WyVurh81de2627';
 
     if (authToken != null && authToken.isNotEmpty) {
       headers['Authorization'] = 'Bearer $authToken';

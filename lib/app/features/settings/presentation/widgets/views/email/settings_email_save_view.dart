@@ -6,7 +6,6 @@ import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../core/values/enums/settings_save_type_enum.dart';
 import '../../../providers/settings_controller_provider.dart';
 
 class SettingsEmailSaveView extends ConsumerWidget {
@@ -37,13 +36,13 @@ class SettingsEmailSaveView extends ConsumerWidget {
       ),
     );
 
-    final isSavingUserEmail = ref.watch(
+    final isEditingEmail = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.isSavingUserEmail,
+        (value) => value.isEditingEmail,
       ),
     );
 
-    final isLoading = isSavingUserEmail;
+    final isLoading = isEditingEmail;
 
     final emailChanged = userBeforeUpdate.email != email;
 
@@ -67,13 +66,25 @@ class SettingsEmailSaveView extends ConsumerWidget {
         final controller = ref.read(
           settingsControllerProvider.notifier,
         );
-        controller.updateUserSettings(
-          settingsType: SettingsTypeEnum.email,
-          onSuccess: () async {},
+        controller.editEmail(
+          onSuccess: (
+            String message,
+          ) async {
+            context.showToast(
+              message,
+              backgroundColor: context.theme.scaffoldBackgroundColor,
+              textColor: context.theme.textTheme.bodySmall!.color,
+            );
+          },
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,
-          ) async {},
+          ) async {
+            context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+            );
+          },
         );
       },
     );

@@ -283,6 +283,10 @@
   "noMoreData": "لا يوجد مزيد من بيانات",
   "subjectIsRequired": "المادة مطلوبة",
   "subjectUpdatedSuccessfully": "تم تحديث المادة بنجاح",
+  "accountInformationEdittedSuccessfully": "تم تعديل معلومات الحساب بنجاح",
+  "emailEdittedSuccessfully": "تم تعديل البريد الإلكتروني بنجاح",
+  "residenceLocationEdittedSuccessfully": "تم تعديل عنوان السكن بنجاح",
+  "onlineStatusVisibilityEdittedSuccessfully": "تم تعديل ظهور حالة الاتصال الآن بنجاج",
   "thereIsNoBanks": "لا يوجد بنوك",
   "thereIsNoExams": "لا يوجد دورات",
   "correctedQuestions": "الأسئلة المصححة",
@@ -489,13 +493,13 @@
   "invalidBio": "السيرة الذاتية غير صالحة",
   "invalidResidenceLocation": "عنوان السكن غير صالح",
   "invalidPasswordItMustContainXCharactersAtLeast": "كلمة المرور غير صالحة، يجب أن تحتوي الكلمة على {characters} محارف على الأقل",
-  "@invalidPasswordItMustContainXCharactersAtLeast" : {
-  "placeholders": {
-"characters" : {
-  "type": "int"
-}
-  }
-},
+  "@invalidPasswordItMustContainXCharactersAtLeast": {
+    "placeholders": {
+      "characters": {
+        "type": "int"
+      }
+    }
+  },
   "invalidPassword": "كلمة المرور غير صالحة",
   "passwordDoesntMatch": "كلمة المرور غير متطابقة",
   "invalidPhoneNumberOrEmail": "رقم الهاتف أو البريد الإلكتروني غير صالح",

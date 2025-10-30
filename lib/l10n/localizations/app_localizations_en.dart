@@ -852,10 +852,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noMoreData => 'No more data';
 
   @override
-  String get subjectIsRequired => 'Subject updated successfully';
+  String get subjectIsRequired => 'Subject is required';
 
   @override
-  String get subjectUpdatedSuccessfully => 'Subject is required';
+  String get subjectEdittedSuccessfully => 'Subject updated successfully';
+
+  @override
+  String get accountInformationEdittedSuccessfully => 'Account information edited successfully';
+
+  @override
+  String get emailEdittedSuccessfully => 'E-mail edited successfully';
+
+  @override
+  String get residenceLocationEdittedSuccessfully => 'Residence location edited successfully';
+
+  @override
+  String get onlineStatusVisibilityEdittedSuccessfully => 'Online status visibility edited successfully';
 
   @override
   String get thereIsNoBanks => 'There is no banks';

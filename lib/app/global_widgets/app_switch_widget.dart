@@ -21,6 +21,7 @@ class AppSwitchWidget extends HookConsumerWidget {
 
   final bool isTextFirst;
   final bool isExpandedText;
+  final bool isEnabled;
 
   const AppSwitchWidget({
     super.key,
@@ -31,6 +32,7 @@ class AppSwitchWidget extends HookConsumerWidget {
     this.onChanged,
     this.isTextFirst = false,
     this.isExpandedText = false,
+    this.isEnabled = true,
   });
 
   @override
@@ -81,7 +83,7 @@ class AppSwitchWidget extends HookConsumerWidget {
             inactiveChild: inactiveChild,
             width: 46.0,
             height: 26.0,
-            enabled: true,
+            enabled: isEnabled,
             disabledOpacity: 0.5,
             activeColor: context.theme.colorScheme.primary,
             inactiveColor: AppColors.gray05,

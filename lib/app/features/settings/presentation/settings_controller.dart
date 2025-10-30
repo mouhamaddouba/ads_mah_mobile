@@ -2,6 +2,8 @@ import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
+import 'package:ads_mah_mobile/app/graph_ql/graph_ql_users_mutations.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -9,7 +11,6 @@ import '../../../core/network/api_caller_provider.dart';
 import '../../../core/values/constants/app_urls.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
 import '../core/values/enums/settings_email_step_enum.dart';
-import '../core/values/enums/settings_save_type_enum.dart';
 import 'ui/settings_ui_state.dart';
 
 class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
@@ -78,23 +79,27 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     );
   }
 
-  Future<void> updateUserSettings({
-    required SettingsTypeEnum settingsType,
-    required Future<void> Function() onSuccess,
+  Future<void> editAccountInformation({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    if (state.isSavingUserAccountInformation || state.isSavingUserEmail || state.isSavingUserResidenceLocation) {
+    final isDoingOperation = state.isEditingAccountInformation ||
+        state.isEditingEmail ||
+        state.isEditingResidenceLocation ||
+        state.isEditingOnlineStatusVisibility ||
+        state.isDeletingUser;
+
+    if (isDoingOperation) {
       return;
     }
 
     state = state.copyWith(
-      isSavingUserAccountInformation: settingsType == SettingsTypeEnum.accountInformation,
-      isSavingUserEmail: settingsType == SettingsTypeEnum.email,
-      isSavingUserResidenceLocation: settingsType == SettingsTypeEnum.residenceLocation,
-      isDeletingUser: false,
+      isEditingAccountInformation: true,
     );
 
     final graphQLService = ref.read(
@@ -103,30 +108,11 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
 
     await graphQLService.mutate(
       path: AppUrls.authorized,
-      document: '''
-      mutation updateUserSettings(
-        \$id: Int!,
-        \$username: String!,
-        \$personalTitle: String!,
-        \$firstName: String!,
-        \$lastName: String!,
-        \$dateOfBirth: String!,
-        \$bio: String!
-      ) {
-        updateUser(
-          id: \$id,
-          username: \$username,
-          personalTitle: \$personalTitle,
-          firstName: \$firstName,
-          lastName: \$lastName,
-          dateOfBirth: \$dateOfBirth,
-          bio: \$bio
-        ) {
-          status
-          message
-        }
-      }
-    ''',
+      document: GraphQLUsersMutations.updateUser(
+        all: true,
+        address: false,
+        isOnline: false,
+      ),
       variables: {
         'id': state.user.id,
         'username': state.user.username,
@@ -146,18 +132,349 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
         if (status == 'success') {
           state = state.copyWith(
             userBeforeUpdate: state.user,
-            isSavingUserAccountInformation: false,
-            isSavingUserEmail: false,
-            isSavingUserResidenceLocation: false,
+            isEditingAccountInformation: false,
+          );
+
+          final localizations = ref.read(
+            appLocalizationsProvider,
+          );
+
+          await onSuccess(
+            localizations.accountInformationEdittedSuccessfully,
+          );
+        } else {
+          state = state.copyWith(
+            isEditingAccountInformation: false,
+          );
+
+          await onFailure(
+            message ?? 'Data error',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        state = state.copyWith(
+          isEditingAccountInformation: false,
+        );
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
+  Future<void> editEmail({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final isDoingOperation = state.isEditingAccountInformation ||
+        state.isEditingEmail ||
+        state.isEditingResidenceLocation ||
+        state.isEditingOnlineStatusVisibility ||
+        state.isDeletingUser;
+
+    if (isDoingOperation) {
+      return;
+    }
+
+    state = state.copyWith(
+      isEditingEmail: true,
+    );
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+
+    await graphQLService.mutate(
+      path: AppUrls.authorized,
+      document: GraphQLUsersMutations.updateUserEmail(
+        all: true,
+      ),
+      variables: {
+        'id': state.user.id,
+        'email': state.userBeforeUpdate.email,
+        'newEmail': state.user.email,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final updateUserEmail = result['updateUserEmail'];
+        final status = updateUserEmail?['status'] as String?;
+        final message = updateUserEmail?['message'] as String?;
+
+        if (status == 'success') {
+          state = state.copyWith(
+            userBeforeUpdate: state.user,
+            isEditingEmail: false,
+          );
+
+          final localizations = ref.read(
+            appLocalizationsProvider,
+          );
+
+          await onSuccess(
+            localizations.emailEdittedSuccessfully,
+          );
+        } else {
+          state = state.copyWith(
+            isEditingEmail: false,
+          );
+
+          await onFailure(
+            message ?? 'Data error',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        state = state.copyWith(
+          isEditingEmail: false,
+        );
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
+  Future<void> editResidenceLocation({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final isDoingOperation = state.isEditingAccountInformation ||
+        state.isEditingEmail ||
+        state.isEditingResidenceLocation ||
+        state.isEditingOnlineStatusVisibility ||
+        state.isDeletingUser;
+
+    if (isDoingOperation) {
+      return;
+    }
+
+    state = state.copyWith(
+      isEditingResidenceLocation: true,
+    );
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+
+    await graphQLService.mutate(
+      path: AppUrls.authorized,
+      document: GraphQLUsersMutations.updateUser(
+        id: true,
+        address: true,
+      ),
+      variables: {
+        'id': state.user.id,
+        'address': state.user.residenceLocation,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final updateUser = result['updateUser'];
+        final status = updateUser?['status'] as String?;
+        final message = updateUser?['message'] as String?;
+
+        if (status == 'success') {
+          state = state.copyWith(
+            userBeforeUpdate: state.user,
+            isEditingResidenceLocation: false,
+          );
+
+          final localizations = ref.read(
+            appLocalizationsProvider,
+          );
+
+          await onSuccess(
+            localizations.residenceLocationEdittedSuccessfully,
+          );
+        } else {
+          state = state.copyWith(
+            isEditingResidenceLocation: false,
+          );
+
+          await onFailure(
+            message ?? 'Data error',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        state = state.copyWith(
+          isEditingResidenceLocation: false,
+        );
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
+  Future<void> editOnlineStatusVisibility({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final isDoingOperation = state.isEditingAccountInformation ||
+        state.isEditingEmail ||
+        state.isEditingResidenceLocation ||
+        state.isEditingOnlineStatusVisibility ||
+        state.isDeletingUser;
+
+    if (isDoingOperation) {
+      return;
+    }
+
+    state = state.copyWith(
+      isEditingOnlineStatusVisibility: true,
+    );
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+
+    await graphQLService.mutate(
+      path: AppUrls.authorized,
+      document: GraphQLUsersMutations.updateUser(
+        id: true,
+        isOnline: true,
+      ),
+      variables: {
+        'id': state.user.id,
+        'isOnline': state.user.isOnlineVisible,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final updateUser = result['updateUser'];
+        final status = updateUser?['status'] as String?;
+        final message = updateUser?['message'] as String?;
+
+        if (status == 'success') {
+          state = state.copyWith(
+            userBeforeUpdate: state.user,
+            isEditingOnlineStatusVisibility: false,
+          );
+
+          final localizations = ref.read(
+            appLocalizationsProvider,
+          );
+
+          await onSuccess(
+            localizations.onlineStatusVisibilityEdittedSuccessfully,
+          );
+        } else {
+          state = state.copyWith(
+            isEditingOnlineStatusVisibility: false,
+          );
+
+          await onFailure(
+            message ?? 'Data error',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        state = state.copyWith(
+          isEditingOnlineStatusVisibility: false,
+        );
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
+  Future<void> deleteUser({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final isDoingOperation = state.isEditingAccountInformation ||
+        state.isEditingEmail ||
+        state.isEditingResidenceLocation ||
+        state.isEditingOnlineStatusVisibility ||
+        state.isDeletingUser;
+
+    if (isDoingOperation) {
+      return;
+    }
+
+    state = state.copyWith(
+      isDeletingUser: true,
+    );
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+
+    await graphQLService.mutate(
+      path: AppUrls.authorized,
+      document: GraphQLUsersMutations.deleteUser(
+        id: true,
+      ),
+      variables: {
+        'id': state.user.id,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final deleteUser = result['deleteUser'];
+        final status = deleteUser?['status'] as String?;
+        final message = deleteUser?['message'] as String?;
+
+        if (status == 'success') {
+          // Change logic here (going to log in and showing success message)
+          state = state.copyWith(
+            userBeforeUpdate: state.user,
             isDeletingUser: false,
           );
 
-          await onSuccess();
+          final localizations = ref.read(
+            appLocalizationsProvider,
+          );
+
+          await onSuccess(
+            localizations.onlineStatusVisibilityEdittedSuccessfully,
+          );
         } else {
           state = state.copyWith(
-            isSavingUserAccountInformation: false,
-            isSavingUserEmail: false,
-            isSavingUserResidenceLocation: false,
             isDeletingUser: false,
           );
 
@@ -171,9 +488,6 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
         String message,
       ) async {
         state = state.copyWith(
-          isSavingUserAccountInformation: false,
-          isSavingUserEmail: false,
-          isSavingUserResidenceLocation: false,
           isDeletingUser: false,
         );
 

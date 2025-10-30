@@ -855,7 +855,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subjectIsRequired => 'المادة مطلوبة';
 
   @override
-  String get subjectUpdatedSuccessfully => 'تم تحديث المادة بنجاح';
+  String get subjectEdittedSuccessfully => 'Subject updated successfully';
+
+  @override
+  String get accountInformationEdittedSuccessfully => 'تم تعديل معلومات الحساب بنجاح';
+
+  @override
+  String get emailEdittedSuccessfully => 'تم تعديل البريد الإلكتروني بنجاح';
+
+  @override
+  String get residenceLocationEdittedSuccessfully => 'تم تعديل عنوان السكن بنجاح';
+
+  @override
+  String get onlineStatusVisibilityEdittedSuccessfully => 'تم تعديل ظهور حالة الاتصال الآن بنجاج';
 
   @override
   String get thereIsNoBanks => 'لا يوجد بنوك';

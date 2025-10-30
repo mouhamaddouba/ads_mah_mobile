@@ -6,7 +6,6 @@ import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../core/values/enums/settings_save_type_enum.dart';
 import '../../../providers/settings_controller_provider.dart';
 
 class SettingsResidenceLocationSaveView extends ConsumerWidget {
@@ -37,13 +36,13 @@ class SettingsResidenceLocationSaveView extends ConsumerWidget {
       ),
     );
 
-    final isSavingUserResidenceLocation = ref.watch(
+    final isEditingResidenceLocation = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.isSavingUserResidenceLocation,
+        (value) => value.isEditingResidenceLocation,
       ),
     );
 
-    final isLoading = isSavingUserResidenceLocation;
+    final isLoading = isEditingResidenceLocation;
 
     final residenceLocationChanged = userBeforeUpdate.residenceLocation != residenceLocation;
 
@@ -67,13 +66,25 @@ class SettingsResidenceLocationSaveView extends ConsumerWidget {
         final controller = ref.read(
           settingsControllerProvider.notifier,
         );
-        controller.updateUserSettings(
-          settingsType: SettingsTypeEnum.residenceLocation,
-          onSuccess: () async {},
+        controller.editResidenceLocation(
+          onSuccess: (
+            String message,
+          ) async {
+            context.showToast(
+              message,
+              backgroundColor: context.theme.scaffoldBackgroundColor,
+              textColor: context.theme.textTheme.bodySmall!.color,
+            );
+          },
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,
-          ) async {},
+          ) async {
+            context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+            );
+          },
         );
       },
     );

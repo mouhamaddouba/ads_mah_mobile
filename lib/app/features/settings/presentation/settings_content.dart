@@ -133,9 +133,12 @@ class SettingsContent extends ConsumerWidget {
         // Online status visibility settings
         const SettingsOnlineStatusVisibilityView(),
 
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
+        // Divider
+        AppDividerWidget(
+          color: context.theme.colorScheme.onSurface,
+          top: AppDimensions.marginOrPadding24,
+          bottom: AppDimensions.marginOrPadding24,
+          height: AppDimensions.marginOrPadding24,
         ),
 
         // Delete account title

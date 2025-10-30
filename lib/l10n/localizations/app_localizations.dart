@@ -1784,14 +1784,38 @@ abstract class AppLocalizations {
   /// No description provided for @subjectIsRequired.
   ///
   /// In en, this message translates to:
-  /// **'Subject updated successfully'**
+  /// **'Subject is required'**
   String get subjectIsRequired;
 
-  /// No description provided for @subjectUpdatedSuccessfully.
+  /// No description provided for @subjectEdittedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Subject is required'**
-  String get subjectUpdatedSuccessfully;
+  /// **'Subject updated successfully'**
+  String get subjectEdittedSuccessfully;
+
+  /// No description provided for @accountInformationEdittedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Account information edited successfully'**
+  String get accountInformationEdittedSuccessfully;
+
+  /// No description provided for @emailEdittedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail edited successfully'**
+  String get emailEdittedSuccessfully;
+
+  /// No description provided for @residenceLocationEdittedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Residence location edited successfully'**
+  String get residenceLocationEdittedSuccessfully;
+
+  /// No description provided for @onlineStatusVisibilityEdittedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Online status visibility edited successfully'**
+  String get onlineStatusVisibilityEdittedSuccessfully;
 
   /// No description provided for @thereIsNoBanks.
   ///

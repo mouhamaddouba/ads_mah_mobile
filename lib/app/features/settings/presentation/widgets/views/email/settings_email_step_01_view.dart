@@ -24,6 +24,12 @@ class SettingsEmailStep01View extends ConsumerWidget {
       appAssetsProvider,
     );
 
+    final email = ref.read(
+      settingsControllerProvider.select(
+        (value) => value.user.email,
+      ),
+    );
+
     return Column(
       children: [
         // Image
@@ -42,7 +48,7 @@ class SettingsEmailStep01View extends ConsumerWidget {
         VerificationView(
           isMessageWithCheckSpam: false,
           // email: user?.email ?? '',
-          email: 'muhammadazezy98@gmail.com',
+          email: email,
           purpose: AuthOneTimePasswordPurposeEnum.resetPassword,
           onVerified: (
             String pincode,

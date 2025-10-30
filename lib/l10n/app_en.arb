@@ -281,8 +281,12 @@
   "subscribing": "Subscribing",
   "pleaseChooseOneSubjectAtLeast": "Please choose one subject at least",
   "noMoreData": "No more data",
-  "subjectIsRequired": "Subject updated successfully",
-  "subjectUpdatedSuccessfully": "Subject is required",
+  "subjectIsRequired": "Subject is required",
+  "subjectEdittedSuccessfully": "Subject updated successfully",
+  "accountInformationEdittedSuccessfully": "Account information edited successfully",
+  "emailEdittedSuccessfully": "E-mail edited successfully",
+  "residenceLocationEdittedSuccessfully": "Residence location edited successfully",
+  "onlineStatusVisibilityEdittedSuccessfully": "Online status visibility edited successfully",
   "thereIsNoBanks": "There is no banks",
   "thereIsNoExams": "There is no exams",
   "correctedQuestions": "Corrected questions",
@@ -489,13 +493,13 @@
   "invalidBio": "Invalid bio",
   "invalidResidenceLocation": "Invalid residence location",
   "invalidPasswordItMustContainXCharactersAtLeast": "Invalid password, it must contain {characters} characters at least",
-"@invalidPasswordItMustContainXCharactersAtLeast" : {
-  "placeholders": {
-"characters" : {
-  "type": "int"
-}
-  }
-},
+  "@invalidPasswordItMustContainXCharactersAtLeast": {
+    "placeholders": {
+      "characters": {
+        "type": "int"
+      }
+    }
+  },
   "invalidPassword": "Invalid password",
   "passwordDoesntMatch": "Password doesn't match",
   "invalidPhoneNumberOrEmail": "Invalid phone number or e-mail",
