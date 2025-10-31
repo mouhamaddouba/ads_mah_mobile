@@ -1,8 +1,6 @@
 import 'dart:io';
 
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/@application/favorites/presentation/favorites/favorites_page.dart';
-import 'package:ads_mah_mobile/app/features/@application/products/domain/entities/product.dart';
 import 'package:ads_mah_mobile/app/features/@application/products/presentation/products/products_page.dart';
 import 'package:ads_mah_mobile/app/features/@application/products/presentation/products_details/product_details_controller.dart';
 import 'package:ads_mah_mobile/app/features/@application/products/presentation/products_details/providers/product_details_controller_provider.dart';
@@ -25,7 +23,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../features/@application/category_types/domain/entities/category_type.dart';
 import '../features/@application/products/presentation/products_details/product_details_page.dart';
 import '../features/auth/presentation/confirm_account/confirm_account_page.dart';
 import '../features/auth/presentation/reset_password/reset_password_page.dart';
@@ -33,6 +30,7 @@ import '../features/dashboard/presentation/dashboard_page.dart';
 import '../features/generic/image_editor/image_editor_page.dart';
 import '../features/knowledge_bases/presentation/knowledge_bases/knowledge_bases_page.dart';
 import '../features/notifications/presentation/notification_upsert/notification_upsert_page.dart';
+import '../features/security/presentation/security_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import '../global_pages/app_image_preview_page.dart';
 import '../global_pages/app_video_preview_page.dart';
@@ -220,6 +218,18 @@ abstract class AppRouterRoutes {
         GoRouterState state,
       ) {
         return const SettingsPage();
+      },
+    ),
+
+    // Security
+    GoRoute(
+      path: AppRouterEnum.security.path,
+      name: AppRouterEnum.security.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const SecurityPage();
       },
     ),
 

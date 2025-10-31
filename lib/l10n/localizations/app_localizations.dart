@@ -215,6 +215,30 @@ abstract class AppLocalizations {
   /// **'Forgot password?'**
   String get forgotPassword;
 
+  /// No description provided for @lastUpdatedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated since'**
+  String get lastUpdatedSince;
+
+  /// No description provided for @twoFactorAuthentication.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor authentication'**
+  String get twoFactorAuthentication;
+
+  /// No description provided for @yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account protection is weak because this feature is disabled'**
+  String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled;
+
+  /// No description provided for @connectedDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected devices'**
+  String get connectedDevices;
+
   /// No description provided for @login.
   ///
   /// In en, this message translates to:
@@ -460,6 +484,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Protect your account and review security level'**
   String get protectYourAccountAndReviewSecurityLevel;
+
+  /// No description provided for @accountProtectionLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account protection level'**
+  String get accountProtectionLevel;
 
   /// No description provided for @share.
   ///

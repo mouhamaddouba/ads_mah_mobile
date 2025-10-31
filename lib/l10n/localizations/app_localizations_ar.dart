@@ -69,6 +69,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get forgotPassword => 'نسيت كلمة المرور؟';
 
   @override
+  String get lastUpdatedSince => 'آخر تحديث منذ';
+
+  @override
+  String get twoFactorAuthentication => 'التحقق بخطوتين';
+
+  @override
+  String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled => 'حسابك غير محمي بالقدر الكافي نتيجة لعدم تفعيل هذه الميزة';
+
+  @override
+  String get connectedDevices => 'الأجهزة المتصلة';
+
+  @override
   String get login => 'تسجيل الدخول';
 
   @override
@@ -190,6 +202,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get protectYourAccountAndReviewSecurityLevel => 'حماية الحساب ومراجعة حالته الأمنية';
+
+  @override
+  String get accountProtectionLevel => 'مستوى حماية الحساب';
 
   @override
   String get share => 'مشاركة';
@@ -678,13 +693,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get passwordStrength => 'مستوى صعوبة كلمة المرور';
 
   @override
-  String get weak => 'ضعيفة';
+  String get weak => 'ضعيف';
 
   @override
-  String get medium => 'متوسطة';
+  String get medium => 'متوسط';
 
   @override
-  String get strong => 'قوية';
+  String get strong => 'قوي';
 
   @override
   String get alertWarning => 'تحذير';

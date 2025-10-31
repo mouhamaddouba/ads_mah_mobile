@@ -158,6 +158,10 @@ enum AppRouterEnum {
     path: '/profile/settings',
     name: 'settings',
   ),
+  security(
+    path: '/profile/security',
+    name: 'security',
+  ),
 
   // Home
   home(

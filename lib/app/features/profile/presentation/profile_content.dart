@@ -1,7 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_assets.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/features/profile/presentation/routing/profile_routing.dart';
 import 'package:ads_mah_mobile/app/features/profile/presentation/widgets/profile_section_card_widget.dart';
@@ -9,13 +7,6 @@ import 'package:ads_mah_mobile/app/features/profile/presentation/widgets/views/p
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-
-import 'providers/profile_controller_provider.dart';
-import 'widgets/views/info/general/profile_general_info_image_view.dart';
-import 'widgets/views/info/general/profile_general_info_view.dart';
-import 'widgets/views/profile_settings_view.dart';
-import 'widgets/views/profile_submit_view.dart';
 
 class ProfileContent extends ConsumerWidget {
   const ProfileContent({
@@ -27,12 +18,6 @@ class ProfileContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final user = ref.watch(
-      profileControllerProvider.select(
-        (value) => value.user,
-      ),
-    );
-
     final appAssets = ref.read(
       appAssetsProvider,
     );
@@ -80,12 +65,14 @@ class ProfileContent extends ConsumerWidget {
             AppDimensions.marginOrPadding24,
           ),
 
-          // Connection and security
+          // Security
           ProfileSectionCardWidget(
             imagePath: appAssets.connectionAndSecurity,
             title: context.localization.connectionAndSecurity,
             subTitle: context.localization.protectYourAccountAndReviewSecurityLevel,
-            onTap: () {},
+            onTap: () {
+              context.profileToSecurity();
+            },
           ),
         ],
 

@@ -69,6 +69,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgotPassword => 'Forgot password?';
 
   @override
+  String get lastUpdatedSince => 'Last updated since';
+
+  @override
+  String get twoFactorAuthentication => 'Two-factor authentication';
+
+  @override
+  String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled => 'Your account protection is weak because this feature is disabled';
+
+  @override
+  String get connectedDevices => 'Connected devices';
+
+  @override
   String get login => 'Login';
 
   @override
@@ -190,6 +202,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get protectYourAccountAndReviewSecurityLevel => 'Protect your account and review security level';
+
+  @override
+  String get accountProtectionLevel => 'Account protection level';
 
   @override
   String get share => 'Share';

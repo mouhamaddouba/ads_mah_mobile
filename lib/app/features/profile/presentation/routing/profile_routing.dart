@@ -10,12 +10,24 @@ extension ProfileRouting on BuildContext {
       AppRouterEnum.settings.name,
     );
   }
+
+  void profileToSecurity() {
+    pushNamed(
+      AppRouterEnum.security.name,
+    );
+  }
 }
 
 extension ProfileRoutingRef on Ref {
   void profileToSettings() {
     router.pushNamed(
       AppRouterEnum.settings.name,
+    );
+  }
+
+  void profileToSecurity() {
+    router.pushNamed(
+      AppRouterEnum.security.name,
     );
   }
 }
