@@ -157,6 +157,11 @@ class SettingsContent extends ConsumerWidget {
 
         // Delete account
         const SettingsDeleteAccountView(),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
+        ),
       ],
     );
   }

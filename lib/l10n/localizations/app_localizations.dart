@@ -1817,6 +1817,12 @@ abstract class AppLocalizations {
   /// **'Online status visibility edited successfully'**
   String get onlineStatusVisibilityEdittedSuccessfully;
 
+  /// No description provided for @accountDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted successfully'**
+  String get accountDeletedSuccessfully;
+
   /// No description provided for @thereIsNoBanks.
   ///
   /// In en, this message translates to:
@@ -1870,6 +1876,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure to delete this item? This action cannot be undone.'**
   String get areYouSureToDelete;
+
+  /// No description provided for @areYouSureYouWantToDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete your account? this action can\'t be undone'**
+  String get areYouSureYouWantToDeleteAccount;
 
   /// No description provided for @didNotGetTheCodeResend.
   ///

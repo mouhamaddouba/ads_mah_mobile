@@ -179,8 +179,8 @@ extension ContextExtensions on BuildContext {
       this,
       isSuccess: isSuccess,
       isError: isError,
-      backgroundColor: backgroundColor,
-      textColor: textColor,
+      backgroundColor: backgroundColor ?? theme.scaffoldBackgroundColor,
+      textColor: textColor ?? theme.textTheme.bodySmall!.color,
       durationSeconds: durationSeconds,
       toastGravity: toastGravity,
     );

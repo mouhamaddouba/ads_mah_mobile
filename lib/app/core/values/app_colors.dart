@@ -66,8 +66,8 @@ abstract class AppColors {
   static const iconBackgroundLight = Color(0xFFD9D9D9);
   static const onLight200 = Color(0xFF5B5B5B);
   static const onLight300 = Color(0xFF939393);
-  static const errorLight = red01;
-  static const successLight = Color(0xFF138A81);
+  static const errorLight = red04;
+  static const successLight = Color(0xFF138A27);
   static const warningLight = Color(0xFFEA972B);
 
   static const label = black02;

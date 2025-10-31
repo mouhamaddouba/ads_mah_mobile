@@ -870,6 +870,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onlineStatusVisibilityEdittedSuccessfully => 'Online status visibility edited successfully';
 
   @override
+  String get accountDeletedSuccessfully => 'Account deleted successfully';
+
+  @override
   String get thereIsNoBanks => 'There is no banks';
 
   @override
@@ -895,6 +898,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get areYouSureToDelete => 'Are you sure to delete this item? This action cannot be undone.';
+
+  @override
+  String get areYouSureYouWantToDeleteAccount => 'Are you sure you want to delete your account? this action can\'t be undone';
 
   @override
   String get didNotGetTheCodeResend => 'Did not get the code?';

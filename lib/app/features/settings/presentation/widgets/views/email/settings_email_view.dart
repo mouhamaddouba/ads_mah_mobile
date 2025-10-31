@@ -57,16 +57,32 @@ class SettingsEmailView extends ConsumerWidget {
           AppDimensions.marginOrPadding24,
         ),
 
-        // Steps container
-        AppButtonWidget(
-          text: context.localization.edit,
-          // disabled: !inputIsValid,
-          isGradient: false,
-          onPressed: () {
-            context.showAlertDialog(
-              dialogTypeEnum: DialogTypeEnum.neutral,
-              onClose: () {},
-              content: SettingsEmailStepsContainer(),
+        // Edit steps start
+        Consumer(
+          builder: (
+            BuildContext context,
+            WidgetRef ref,
+            Widget? child,
+          ) {
+            final isDoingOperation = ref.watch(
+              settingsControllerProvider.select(
+                (value) => value.isDoingOperation,
+              ),
+            );
+
+            final isAllowedToEdit = !isDoingOperation;
+
+            return AppButtonWidget(
+              text: context.localization.edit,
+              disabled: !isAllowedToEdit,
+              isGradient: false,
+              onPressed: () async {
+                await context.showAlertDialog(
+                  dialogTypeEnum: DialogTypeEnum.neutral,
+                  onClose: () {},
+                  content: SettingsEmailStepsContainer(),
+                );
+              },
             );
           },
         ),

@@ -870,6 +870,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onlineStatusVisibilityEdittedSuccessfully => 'تم تعديل ظهور حالة الاتصال الآن بنجاج';
 
   @override
+  String get accountDeletedSuccessfully => 'تم حذف الحساب بنجاح';
+
+  @override
   String get thereIsNoBanks => 'لا يوجد بنوك';
 
   @override
@@ -895,6 +898,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get areYouSureToDelete => 'هل أنت متأكد من حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get areYouSureYouWantToDeleteAccount => 'هل أنت متأكد من حذف حسابك؟ لا يمكن التراجع عن هذه العملية لاحقا';
 
   @override
   String get didNotGetTheCodeResend => 'لم يصلك الكود؟';

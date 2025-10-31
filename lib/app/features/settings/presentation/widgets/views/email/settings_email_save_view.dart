@@ -6,6 +6,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../core/values/enums/settings_type_enum.dart';
 import '../../../providers/settings_controller_provider.dart';
 
 class SettingsEmailSaveView extends ConsumerWidget {
@@ -42,11 +43,19 @@ class SettingsEmailSaveView extends ConsumerWidget {
       ),
     );
 
+    final isDoingOperation = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.isDoingOperation,
+      ),
+    );
+
     final isLoading = isEditingEmail;
 
     final emailChanged = userBeforeUpdate.email != email;
 
-    final isInputValid = emailChanged && isEmailValid;
+    final isInputValid = !isLoading && emailChanged && isEmailValid;
+
+    final isAllowedToEdit = isInputValid && !isDoingOperation;
 
     // Loading circle
     if (isLoading) {
@@ -60,27 +69,26 @@ class SettingsEmailSaveView extends ConsumerWidget {
     // Save button
     return AppButtonWidget(
       text: context.localization.edit,
-      disabled: !isInputValid,
+      disabled: !isAllowedToEdit,
       isGradient: false,
       onPressed: () {
         final controller = ref.read(
           settingsControllerProvider.notifier,
         );
-        controller.editEmail(
+        controller.editSettings(
+          settingsType: SettingsTypeEnum.email,
           onSuccess: (
             String message,
           ) async {
             context.showToast(
               message,
-              backgroundColor: context.theme.scaffoldBackgroundColor,
-              textColor: context.theme.textTheme.bodySmall!.color,
             );
           },
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,
           ) async {
-            context.showAlertDialog(
+            await context.showAlertDialog(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
             );

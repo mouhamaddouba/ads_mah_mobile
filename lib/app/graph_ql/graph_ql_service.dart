@@ -7,24 +7,10 @@ class GraphQLService {
   final Ref ref;
   final String apiUrl = AppUrls.apiUrl;
   final String webSocketUrl = 'wss://your-api.com/graphql';
-  final Map<String, String> headers = {};
 
   GraphQLService._({
     required this.ref,
-  }) {
-    // Initiate headers
-
-    final authService = ref.read(
-      authServiceProvider,
-    );
-
-    // final authToken = await authService.token;
-    final authToken = '31|qhc4yXcnE1q0FxdrfShrid7x7NGtMJYeE6WyVurh81de2627';
-
-    if (authToken != null && authToken.isNotEmpty) {
-      headers['Authorization'] = 'Bearer $authToken';
-    }
-  }
+  });
 
   static GraphQLService? _instance;
 
@@ -37,9 +23,20 @@ class GraphQLService {
     return _instance!;
   }
 
-  GraphQLClient _getClient({
+  Future<GraphQLClient> _getClient({
     final String? path,
-  }) {
+  }) async {
+    final Map<String, String> headers = {};
+
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final authToken = await authService.token;
+
+    if (authToken != null && authToken.isNotEmpty) {
+      headers['Authorization'] = 'Bearer $authToken';
+    }
+
     final httpLink = HttpLink(
       '${AppUrls.apiUrl}${path ?? ''}',
       defaultHeaders: headers,
@@ -88,9 +85,11 @@ class GraphQLService {
         ),
         variables: variables ?? {},
       );
-      final result = await _getClient(
+      final client = await _getClient(
         path: path,
-      ).query(
+      );
+
+      final result = await client.query(
         options,
       );
 
@@ -136,9 +135,11 @@ class GraphQLService {
         ),
         variables: variables ?? {},
       );
-      final result = await _getClient(
+      final client = await _getClient(
         path: path,
-      ).mutate(
+      );
+
+      final result = await client.mutate(
         options,
       );
 

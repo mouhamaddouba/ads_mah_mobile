@@ -1,9 +1,6 @@
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
-import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 
 import 'widgets/views/login_container_view.dart';
 import 'widgets/views/login_logo_view.dart';
@@ -58,20 +55,9 @@ class LoginContent extends StatelessWidget {
           const LoginRegisterView(),
 
           // Space
-          const Gap(
-            AppDimensions.marginOrPadding16,
-          ),
-
-          // TEMPORARY FOR TESTING to profile button
-          AppButtonWidget(
-            text: 'To profile for testing',
-            isGradient: false,
-            onPressed: () {
-              context.goNamed(
-                AppRouterEnum.profile.name,
-              );
-            },
-          ),
+          // const Gap(
+          //   AppDimensions.marginOrPadding16,
+          // ),
 
           // Contact us
           // LoginContactUsView(),
@@ -85,9 +71,9 @@ class LoginContent extends StatelessWidget {
           // LoginAsGuestView(),
 
           // Space
-          const Gap(
-            AppDimensions.marginOrPadding16,
-          ),
+          // const Gap(
+          //   AppDimensions.marginOrPadding16,
+          // ),
         ],
       ),
     );

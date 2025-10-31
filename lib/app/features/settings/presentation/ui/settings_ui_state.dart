@@ -1,4 +1,3 @@
-import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_personal_title_enum.dart';
 import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_user_info_enum.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -19,6 +18,9 @@ class SettingsUiState {
   final bool isEditingResidenceLocation;
   final bool isEditingOnlineStatusVisibility;
   final bool isDeletingUser;
+
+  bool get isDoingOperation =>
+      isEditingAccountInformation || isEditingEmail || isEditingResidenceLocation || isEditingOnlineStatusVisibility || isDeletingUser;
 
   final int sentFromUploadingImage;
   final int totalFromUploadingImage;

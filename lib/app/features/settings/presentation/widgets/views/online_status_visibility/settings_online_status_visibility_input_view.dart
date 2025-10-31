@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../core/values/enums/settings_type_enum.dart';
 import '../../../providers/settings_controller_provider.dart';
 
 class SettingsOnlineStatusVisibilityInputView extends ConsumerWidget {
@@ -31,11 +32,19 @@ class SettingsOnlineStatusVisibilityInputView extends ConsumerWidget {
       ),
     );
 
+    final isDoingOperation = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.isDoingOperation,
+      ),
+    );
+
+    final isAllowedToEdit = !isDoingOperation;
+
     return Row(
       children: [
         // Switch
         AppSwitchWidget(
-          isEnabled: !isEditingOnlineStatusVisibility,
+          isEnabled: isAllowedToEdit,
           initialValue: isOnlineVisible,
           text: context.localization.onlineStatusVisibility,
           onChanged: (
@@ -55,21 +64,32 @@ class SettingsOnlineStatusVisibilityInputView extends ConsumerWidget {
               ),
             );
 
-            controller.editOnlineStatusVisibility(
+            controller.editSettings(
+              settingsType: SettingsTypeEnum.onlineStatusVisibility,
               onSuccess: (
                 String message,
               ) async {
                 context.showToast(
                   message,
-                  backgroundColor: context.theme.scaffoldBackgroundColor,
-                  textColor: context.theme.textTheme.bodySmall!.color,
                 );
               },
               onFailure: (
                 String message,
                 DialogTypeEnum dialogTypeEnum,
               ) async {
-                context.showAlertDialog(
+                // Revert switch visually back to original
+                final userBeforeUpdate = ref
+                    .read(
+                      settingsControllerProvider,
+                    )
+                    .userBeforeUpdate;
+                controller.updateUser(
+                  user: user.copyWith(
+                    isOnlineVisible: userBeforeUpdate.isOnlineVisible,
+                  ),
+                );
+
+                await context.showAlertDialog(
                   message: message,
                   dialogTypeEnum: dialogTypeEnum,
                 );
