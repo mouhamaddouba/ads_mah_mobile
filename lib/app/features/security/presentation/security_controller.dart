@@ -1,7 +1,12 @@
+import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/graph_ql/graph_ql_users_mutations.dart';
+import 'package:ads_mah_mobile/app/graph_ql/graph_ql_users_queries.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../graph_ql/graph_ql_service_provider.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
 import 'ui/security_ui_state.dart';
 
@@ -58,6 +63,10 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       String message,
     ) onSuccess,
   }) async {
+    await refreshAuthUser();
+  }
+
+  Future<void> refreshAuthUser() async {
     final authService = ref.read(
       authServiceProvider,
     );
@@ -71,142 +80,143 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
     );
   }
 
-  // Future<void> editSettings({
-  //   required SettingsTypeEnum settingsType,
-  //   required Future<void> Function(
-  //     String message,
-  //   ) onSuccess,
-  //   required Future<void> Function(
-  //     String message,
-  //     DialogTypeEnum dialogTypeEnum,
-  //   ) onFailure,
-  // }) async {
-  //   final isDoingOperation = state.isDoingOperation;
-  //   if (isDoingOperation) {
-  //     return;
-  //   }
-  //
-  //   state = state.copyWith(
-  //     isEditingAccountInformation: settingsType == SettingsTypeEnum.accountInformation,
-  //     isEditingEmail: settingsType == SettingsTypeEnum.email,
-  //     isEditingResidenceLocation: settingsType == SettingsTypeEnum.residenceLocation,
-  //     isEditingOnlineStatusVisibility: settingsType == SettingsTypeEnum.onlineStatusVisibility,
-  //   );
-  //
-  //   final mutationDocument = switch (settingsType) {
-  //     SettingsTypeEnum.accountInformation => GraphQLUsersMutations.updateUser(
-  //         all: true,
-  //         address: false,
-  //         isOnline: false,
-  //       ),
-  //     SettingsTypeEnum.email => GraphQLUsersMutations.updateUserEmail(
-  //         all: true,
-  //       ),
-  //     SettingsTypeEnum.residenceLocation => GraphQLUsersMutations.updateUser(
-  //         id: true,
-  //         address: true,
-  //       ),
-  //     SettingsTypeEnum.onlineStatusVisibility => GraphQLUsersMutations.updateUser(
-  //         id: true,
-  //         isOnline: true,
-  //       ),
-  //   };
-  //   final mutationVariables = switch (settingsType) {
-  //     SettingsTypeEnum.accountInformation => {
-  //         'id': state.user.id,
-  //         'username': state.user.username,
-  //         'personalTitle': state.user.personalTitle.key,
-  //         'firstName': state.user.firstName,
-  //         'lastName': state.user.lastName,
-  //         'dateOfBirth': state.user.formattedDateOfBirth,
-  //         'bio': state.user.bio,
-  //       },
-  //     SettingsTypeEnum.email => {
-  //         'id': state.user.id,
-  //         'email': state.userBeforeUpdate.email,
-  //         'newEmail': state.user.email,
-  //       },
-  //     SettingsTypeEnum.residenceLocation => {
-  //         'id': state.user.id,
-  //         'address': state.user.residenceLocation,
-  //       },
-  //     SettingsTypeEnum.onlineStatusVisibility => {
-  //         'id': state.user.id,
-  //         'isOnline': state.user.isOnlineVisible,
-  //       },
-  //   };
-  //
-  //   final graphQLService = ref.read(
-  //     graphQLServiceProvider,
-  //   );
-  //   await graphQLService.mutate(
-  //     path: AppUrls.authorized,
-  //     document: mutationDocument,
-  //     variables: mutationVariables,
-  //     onSuccess: (
-  //       Map<String, dynamic> result,
-  //     ) async {
-  //       final update = switch (settingsType) {
-  //         SettingsTypeEnum.accountInformation => result['updateUser'],
-  //         SettingsTypeEnum.email => result['updateUserEmail'],
-  //         SettingsTypeEnum.residenceLocation => result['updateUser'],
-  //         SettingsTypeEnum.onlineStatusVisibility => result['updateUser'],
-  //       };
-  //
-  //       final status = update?['status'] as String?;
-  //       final message = update?['message'] as String?;
-  //
-  //       if (status == 'success') {
-  //         state = state.copyWith(
-  //           userBeforeUpdate: state.user,
-  //           isEditingAccountInformation: false,
-  //           isEditingEmail: false,
-  //           isEditingResidenceLocation: false,
-  //           isEditingOnlineStatusVisibility: false,
-  //         );
-  //
-  //         final localizations = ref.read(
-  //           appLocalizationsProvider,
-  //         );
-  //         final successMessage = switch (settingsType) {
-  //           SettingsTypeEnum.accountInformation => localizations.accountInformationEdittedSuccessfully,
-  //           SettingsTypeEnum.email => localizations.emailEdittedSuccessfully,
-  //           SettingsTypeEnum.residenceLocation => localizations.residenceLocationEdittedSuccessfully,
-  //           SettingsTypeEnum.onlineStatusVisibility => localizations.onlineStatusVisibilityEdittedSuccessfully,
-  //         };
-  //
-  //         await onSuccess(
-  //           successMessage,
-  //         );
-  //       } else {
-  //         state = state.copyWith(
-  //           isEditingAccountInformation: false,
-  //         );
-  //
-  //         await onFailure(
-  //           message ?? 'Data error',
-  //           DialogTypeEnum.error,
-  //         );
-  //       }
-  //     },
-  //     onFailure: (
-  //       String message,
-  //     ) async {
-  //       state = state.copyWith(
-  //         isEditingAccountInformation: false,
-  //         isEditingEmail: false,
-  //         isEditingResidenceLocation: false,
-  //         isEditingOnlineStatusVisibility: false,
-  //       );
-  //
-  //       await onFailure(
-  //         message,
-  //         DialogTypeEnum.error,
-  //       );
-  //     },
-  //   );
-  // }
-  //
+  Future<void> changePassword({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final isDoingOperation = state.isDoingOperation;
+    if (isDoingOperation) {
+      return;
+    }
+
+    state = state.copyWith(
+      isChangingPassword: true,
+      isCurrentPasswordWrong: false,
+    );
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+
+    await graphQLService.query(
+      path: AppUrls.authorized,
+      document: GraphQLUserQueries.checkUserPassword(
+        all: true,
+      ),
+      variables: {
+        'id': state.user.id,
+        'password': state.currentPassword,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final checkUserPassword = result['checkUserPassword'];
+
+        final status = checkUserPassword?['status'] as String?;
+        final message = checkUserPassword?['message'] as String?;
+
+        if (status == 'resultsPositive') {
+          if (message == 'passwordMatches') {
+            await graphQLService.mutate(
+              path: AppUrls.authorized,
+              document: GraphQLUsersMutations.updateUserPassword(
+                all: true,
+              ),
+              variables: {
+                'id': state.user.id,
+                'password': state.newPassword,
+              },
+              onSuccess: (
+                dynamic result,
+              ) async {
+                final updateUserPassword = result['updateUserPassword'];
+
+                final status = updateUserPassword?['status'] as String?;
+                final message = updateUserPassword?['message'] as String?;
+
+                if (status == 'success') {
+                  refreshAuthUser();
+
+                  state = state.copyWith(
+                    isChangingPassword: false,
+                  );
+
+                  final localizations = ref.read(
+                    appLocalizationsProvider,
+                  );
+                  await onSuccess(
+                    localizations.passwordChangedSuccessfully,
+                  );
+                }
+
+                if (status != 'success') {
+                  state = state.copyWith(
+                    isChangingPassword: false,
+                  );
+
+                  await onFailure(
+                    message ?? 'Data error',
+                    DialogTypeEnum.error,
+                  );
+                }
+              },
+              onFailure: (
+                String message,
+              ) async {
+                state = state.copyWith(
+                  isChangingPassword: false,
+                );
+
+                await onFailure(
+                  message,
+                  DialogTypeEnum.error,
+                );
+              },
+            );
+          }
+
+          if (message == 'passwordDoesNotMatch') {
+            state = state.copyWith(
+              isCurrentPasswordWrong: true,
+              isChangingPassword: false,
+            );
+
+            await onFailure(
+              message ?? 'Data error',
+              DialogTypeEnum.error,
+            );
+          }
+        } else {
+          state = state.copyWith(
+            isChangingPassword: false,
+          );
+
+          await onFailure(
+            message ?? 'Data error',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        state = state.copyWith(
+          isChangingPassword: false,
+        );
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
   // Future<void> deleteUser({
   //   required Future<void> Function(
   //     String message,
@@ -307,6 +317,42 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
 
     state = state.copyWith(
       user: user,
+    );
+  }
+
+  void updateCurrentPassword({
+    required String currentPassword,
+  }) {
+    if (currentPassword == state.currentPassword) {
+      return;
+    }
+
+    state = state.copyWith(
+      currentPassword: currentPassword,
+    );
+  }
+
+  void updateNewPassword({
+    required String newPassword,
+  }) {
+    if (newPassword == state.newPassword) {
+      return;
+    }
+
+    state = state.copyWith(
+      newPassword: newPassword,
+    );
+  }
+
+  void isFullScreenEnabledCurrentPasswordVisibility() {
+    state = state.copyWith(
+      isCurrentPasswordShown: !state.isCurrentPasswordShown,
+    );
+  }
+
+  void isFullScreenEnabledNewPasswordVisibility() {
+    state = state.copyWith(
+      isNewPasswordShown: !state.isNewPasswordShown,
     );
   }
 

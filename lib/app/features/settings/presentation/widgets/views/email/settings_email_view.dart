@@ -80,7 +80,7 @@ class SettingsEmailView extends ConsumerWidget {
                 await context.showAlertDialog(
                   dialogTypeEnum: DialogTypeEnum.neutral,
                   onClose: () {},
-                  content: SettingsEmailStepsContainer(),
+                  content: const SettingsEmailStepsContainer(),
                 );
               },
             );

@@ -37,6 +37,10 @@ class GraphQLService {
       headers['Authorization'] = 'Bearer $authToken';
     }
 
+    print(
+      authToken,
+    );
+
     final httpLink = HttpLink(
       '${AppUrls.apiUrl}${path ?? ''}',
       defaultHeaders: headers,

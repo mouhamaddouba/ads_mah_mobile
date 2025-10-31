@@ -215,6 +215,12 @@ abstract class AppLocalizations {
   /// **'Forgot password?'**
   String get forgotPassword;
 
+  /// No description provided for @enterANewAndSecurePasswordMakeSureItsNotUsedOnAnotherPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a new and secure password, make sure it\'s not used on another platform'**
+  String get enterANewAndSecurePasswordMakeSureItsNotUsedOnAnotherPlatform;
+
   /// No description provided for @lastUpdatedSince.
   ///
   /// In en, this message translates to:
@@ -341,11 +347,35 @@ abstract class AppLocalizations {
   /// **'New password'**
   String get newPassword;
 
+  /// No description provided for @currentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get currentPassword;
+
   /// No description provided for @confirmPassword.
   ///
   /// In en, this message translates to:
   /// **'Confirm password'**
   String get confirmPassword;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get changePassword;
+
+  /// No description provided for @currentPasswordIsWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password is wrong'**
+  String get currentPasswordIsWrong;
+
+  /// No description provided for @passwordChangedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed successfully'**
+  String get passwordChangedSuccessfully;
 
   /// No description provided for @profile.
   ///

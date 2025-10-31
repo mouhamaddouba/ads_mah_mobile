@@ -10,6 +10,6 @@ final securityProtectionLevelColorProvider = Provider.family<Color, String>((
     'a' => AppColors.red02,
     'b' => AppColors.yellow01,
     'c' => AppColors.green02,
-    String() => throw UnimplementedError(),
+    String() => AppColors.orange01,
   };
 });

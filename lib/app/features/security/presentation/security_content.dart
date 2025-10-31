@@ -36,26 +36,32 @@ class SecurityContent extends ConsumerWidget {
       padding: EdgeInsetsDirectional.all(
         AppDimensions.marginOrPadding24,
       ),
-      children: [
+      children: const [
         // Account security level
-        const SecurityAccountProtectionLevelView(),
+        SecurityAccountProtectionLevelView(),
 
-        const Gap(
-          AppDimensions.marginOrPadding24,
+        // Space
+        Gap(
+          AppDimensions.marginOrPadding50,
         ),
 
+        // Password
         SecurityPasswordSectionView(),
 
-        const Gap(
+        // Space
+        Gap(
           AppDimensions.marginOrPadding24,
         ),
 
+        // Two factor authentication
         Security2FASectionView(),
 
-        const Gap(
+        // Space
+        Gap(
           AppDimensions.marginOrPadding24,
         ),
 
+        // Connected devices
         SecurityConnectedDevicesSectionView(),
       ],
     );

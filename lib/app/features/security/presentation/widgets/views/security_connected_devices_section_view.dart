@@ -16,10 +16,16 @@ class SecurityConnectedDevicesSectionView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final protectionLevelColor = ref.read(securityProtectionLevelColorProvider('c'));
-    final passwordUpdatedAt = ref.read(securityControllerProvider.select(
-      (value) => value.user.passwordUpdatedAt,
-    ));
+    final protectionLevelColor = ref.read(
+      securityProtectionLevelColorProvider(
+        'c',
+      ),
+    );
+    final passwordUpdatedAt = ref.read(
+      securityControllerProvider.select(
+        (value) => value.user.passwordUpdatedAt,
+      ),
+    );
 
     return SecuritySectionCardWidget(
       icon: Icons.devices,

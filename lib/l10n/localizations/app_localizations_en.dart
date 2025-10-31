@@ -69,6 +69,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgotPassword => 'Forgot password?';
 
   @override
+  String get enterANewAndSecurePasswordMakeSureItsNotUsedOnAnotherPlatform => 'Enter a new and secure password, make sure it\'s not used on another platform';
+
+  @override
   String get lastUpdatedSince => 'Last updated since';
 
   @override
@@ -132,7 +135,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newPassword => 'New password';
 
   @override
+  String get currentPassword => 'Current password';
+
+  @override
   String get confirmPassword => 'Confirm password';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get currentPasswordIsWrong => 'Current password is wrong';
+
+  @override
+  String get passwordChangedSuccessfully => 'Password changed successfully';
 
   @override
   String get profile => 'Profile';

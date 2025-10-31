@@ -20,8 +20,16 @@ class SecurityAccountProtectionLevelView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final protectionLevelName = ref.read(securityProtectionLevelNameProvider(''));
-    final protectionLevelColor = ref.read(securityProtectionLevelColorProvider(''));
+    final protectionLevelName = ref.read(
+      securityProtectionLevelNameProvider(
+        'a',
+      ),
+    );
+    final protectionLevelColor = ref.read(
+      securityProtectionLevelColorProvider(
+        'a',
+      ),
+    );
 
     return Column(
       children: [

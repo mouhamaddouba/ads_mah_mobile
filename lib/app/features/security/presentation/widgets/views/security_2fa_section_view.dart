@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../providers/security_protection_level_color_provider.dart';
-import '../../providers/security_controller_provider.dart';
 import '../security_section_card_widget.dart';
 
 class Security2FASectionView extends ConsumerWidget {
@@ -17,10 +16,11 @@ class Security2FASectionView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final protectionLevelColor = ref.read(securityProtectionLevelColorProvider('a'));
-    final passwordUpdatedAt = ref.read(securityControllerProvider.select(
-      (value) => value.user.passwordUpdatedAt,
-    ));
+    final protectionLevelColor = ref.read(
+      securityProtectionLevelColorProvider(
+        'a',
+      ),
+    );
 
     return SecuritySectionCardWidget(
       icon: Icons.verified_user,
@@ -29,7 +29,7 @@ class Security2FASectionView extends ConsumerWidget {
         value: 0.25,
       ),
       title: context.localization.twoFactorAuthentication,
-      subTitle: '${context.localization.yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled} $passwordUpdatedAt',
+      subTitle: context.localization.yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled,
       onTap: () {},
     );
   }

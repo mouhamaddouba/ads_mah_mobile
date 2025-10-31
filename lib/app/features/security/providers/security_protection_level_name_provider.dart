@@ -11,9 +11,9 @@ final securityProtectionLevelNameProvider = Provider.family<String, String>((
   );
 
   return switch (password) {
-    '' => localizations.weak,
-    'a' => localizations.medium,
-    'b' => localizations.strong,
-    String() => throw UnimplementedError(),
+    'a' => localizations.weak,
+    'b' => localizations.medium,
+    'c' => localizations.strong,
+    String() => 'Error',
   };
 });

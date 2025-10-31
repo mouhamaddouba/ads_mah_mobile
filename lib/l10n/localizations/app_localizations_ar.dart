@@ -69,6 +69,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get forgotPassword => 'نسيت كلمة المرور؟';
 
   @override
+  String get enterANewAndSecurePasswordMakeSureItsNotUsedOnAnotherPlatform => 'أدخل كلمة مرور جديدة وآمنة، تأكد من عدم استخدامها على أي منصة أخرى';
+
+  @override
   String get lastUpdatedSince => 'آخر تحديث منذ';
 
   @override
@@ -132,7 +135,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get newPassword => 'كلمة المرور الجديدة';
 
   @override
+  String get currentPassword => 'كلمة المرور الحالية';
+
+  @override
   String get confirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get changePassword => 'تعديل كلمة المرور';
+
+  @override
+  String get currentPasswordIsWrong => 'كلمة المرور الحالية خاطئة';
+
+  @override
+  String get passwordChangedSuccessfully => 'تم تعديل كلمة المرور بنجاح';
 
   @override
   String get profile => 'الحساب';
