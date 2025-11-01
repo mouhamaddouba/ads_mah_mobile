@@ -929,6 +929,30 @@ abstract class AppLocalizations {
   /// **'Exams'**
   String get exams;
 
+  /// No description provided for @thereAre.
+  ///
+  /// In en, this message translates to:
+  /// **'There are'**
+  String get thereAre;
+
+  /// No description provided for @devicesConnectedToYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'device(s) connected to your account'**
+  String get devicesConnectedToYourAccount;
+
+  /// No description provided for @thisIsAListOfYourDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a list of devices logged into your account, if there\'s any unknown device, we strongly recommend to disconnect it and change your password immediately to ensure your account security'**
+  String get thisIsAListOfYourDevices;
+
+  /// No description provided for @disconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get disconnect;
+
   /// No description provided for @questionsWithTags.
   ///
   /// In en, this message translates to:

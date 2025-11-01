@@ -426,6 +426,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get exams => 'الدورات';
 
   @override
+  String get thereAre => 'هنالك';
+
+  @override
+  String get devicesConnectedToYourAccount => 'جهاز/أجهزة متصلة بحسابك';
+
+  @override
+  String get thisIsAListOfYourDevices => 'هذه قائمة بالأجهزة التي تم تسجيل الدخول بها إلى حسابك، في حال وجود أي جهاز مجهول، ننصحك بقطع الاتصال عن الجهاز على الفور وتعديل كلمة المرور لضمان أمان حسابك';
+
+  @override
+  String get disconnect => 'قطع الاتصال';
+
+  @override
   String get questionsWithTags => 'الأسئلة المصنفة';
 
   @override

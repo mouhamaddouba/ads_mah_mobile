@@ -1,7 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/security/providers/security_protection_level_color_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +8,7 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../providers/security_protection_level_name_provider.dart';
+import '../../providers/security_controller_provider.dart';
 
 class SecurityAccountProtectionLevelView extends ConsumerWidget {
   const SecurityAccountProtectionLevelView({
@@ -20,14 +20,27 @@ class SecurityAccountProtectionLevelView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final protectionLevelName = ref.read(
-      securityProtectionLevelNameProvider(
-        'a',
+    final accountProtectionLevel = ref.watch(
+      securityControllerProvider.select(
+        (value) => value.accountProtectionLevel,
       ),
     );
-    final protectionLevelColor = ref.read(
-      securityProtectionLevelColorProvider(
-        'a',
+
+    final protectionLevelName = ref.read(
+      securityProtectionLevelNameProvider(
+        accountProtectionLevel,
+      ),
+    );
+
+    final accountProtectionLevelIcon = ref.read(
+      securityControllerProvider.select(
+        (value) => value.accountProtectionLevelIcon,
+      ),
+    );
+
+    final accountProtectionLevelColor = ref.read(
+      securityControllerProvider.select(
+        (value) => value.accountProtectionLevelColor,
       ),
     );
 
@@ -35,15 +48,16 @@ class SecurityAccountProtectionLevelView extends ConsumerWidget {
       children: [
         // Icon
         AppIconWidget(
-          iconData: Icons.verified_user,
+          iconData: accountProtectionLevelIcon,
           size: AppDimensions.iconSize50,
-          color: protectionLevelColor,
+          color: accountProtectionLevelColor,
           withBackground: true,
           backgroundRadius: AppDimensions.radius100,
           backgroundSize: AppDimensions.radius100,
           backgroundColor: AppColors.fillingSecondary,
         ),
 
+        // Space
         const Gap(
           AppDimensions.marginOrPadding24,
         ),
@@ -57,7 +71,8 @@ class SecurityAccountProtectionLevelView extends ConsumerWidget {
             AppTextWidget(
               protectionLevelName,
               fontSize: AppDimensions.fontSize20,
-              textColor: protectionLevelColor,
+              fontWeight: FontWeight.w800,
+              textColor: accountProtectionLevelColor,
             ),
           ],
         ),

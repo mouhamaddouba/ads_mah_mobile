@@ -10,8 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../core/values/enums/security_two_factor_authentication_step_enum.dart';
-import '../../../providers/security_controller_provider.dart';
+import '../../../../../core/values/enums/security_two_factor_authentication_step_enum.dart';
+import '../../../../providers/security_controller_provider.dart';
 
 class SecurityTwoFactorAuthenticationStep01View extends StatelessWidget {
   const SecurityTwoFactorAuthenticationStep01View({

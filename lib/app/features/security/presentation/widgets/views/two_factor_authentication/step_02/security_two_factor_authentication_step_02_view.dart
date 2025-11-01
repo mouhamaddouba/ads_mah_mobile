@@ -8,9 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../auth/core/values/enums/auth_one_time_password_purpose_enum.dart';
-import '../../../../core/values/enums/security_two_factor_authentication_step_enum.dart';
-import '../../../providers/security_controller_provider.dart';
+import '../../../../../../auth/core/values/enums/auth_one_time_password_purpose_enum.dart';
+import '../../../../../core/values/enums/security_two_factor_authentication_step_enum.dart';
+import '../../../../providers/security_controller_provider.dart';
 
 class SecurityTwoFactorAuthenticationStep02View extends StatelessWidget {
   const SecurityTwoFactorAuthenticationStep02View({
@@ -26,10 +26,10 @@ class SecurityTwoFactorAuthenticationStep02View extends StatelessWidget {
         // Image
         Consumer(
           builder: (
-              BuildContext context,
-              WidgetRef ref,
-              Widget? child,
-              ) {
+            BuildContext context,
+            WidgetRef ref,
+            Widget? child,
+          ) {
             final appAssets = ref.read(
               appAssetsProvider,
             );
@@ -49,12 +49,14 @@ class SecurityTwoFactorAuthenticationStep02View extends StatelessWidget {
 
         // Pincode verification
         Consumer(
-          builder: (BuildContext context,
-              WidgetRef ref,
-              Widget? child,) {
+          builder: (
+            BuildContext context,
+            WidgetRef ref,
+            Widget? child,
+          ) {
             final email = ref.read(
               securityControllerProvider.select(
-                    (value) => value.user.email,
+                (value) => value.user.email,
               ),
             );
 
@@ -63,7 +65,9 @@ class SecurityTwoFactorAuthenticationStep02View extends StatelessWidget {
               // email: user?.email ?? '',
               email: email,
               purpose: AuthOneTimePasswordPurposeEnum.twoFactorAuthentication,
-              onVerified: (String pincode,) {
+              onVerified: (
+                String pincode,
+              ) {
                 final controller = ref.read(
                   securityControllerProvider.notifier,
                 );

@@ -88,6 +88,8 @@ class AppAssets {
 
   String get twoFactorAuthentication => '$_imagesFlavors/img_two_factor_authentication.png';
 
+  String get devices => '$_imagesFlavors/img_devices.png';
+
   String get logoWhite => '$_imagesFlavors/logo/img_logo_white.png';
 
   String get logoColored => '$_imagesFlavors/logo/img_logo_colored.png';

@@ -3,9 +3,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/values/enums/security_two_factor_authentication_step_enum.dart';
 import '../../../providers/security_controller_provider.dart';
-import 'security_two_factor_authentication_step_01_view.dart';
-import 'security_two_factor_authentication_step_02_view.dart';
-import 'security_two_factor_authentication_step_03_view.dart';
+import 'step_01/security_two_factor_authentication_step_01_view.dart';
+import 'step_02/security_two_factor_authentication_step_02_view.dart';
+import 'step_03/security_two_factor_authentication_step_03_view.dart';
 
 class SecurityTwoFactorAuthenticationStepsContainerView extends ConsumerWidget {
   const SecurityTwoFactorAuthenticationStepsContainerView({

@@ -13,7 +13,7 @@ class SecuritySectionCardWidget extends StatelessWidget {
   final Color? iconColor;
   final Color? iconBackground;
   final String title;
-  final String subTitle;
+  final Widget content;
   final void Function()? onTap;
 
   const SecuritySectionCardWidget({
@@ -22,7 +22,7 @@ class SecuritySectionCardWidget extends StatelessWidget {
     this.iconColor,
     this.iconBackground,
     required this.title,
-    required this.subTitle,
+    required this.content,
     this.onTap,
   });
 
@@ -84,13 +84,8 @@ class SecuritySectionCardWidget extends StatelessWidget {
                   AppDimensions.marginOrPadding10,
                 ),
 
-                // Sub title
-                AppTextWidget(
-                  subTitle,
-                  // textColor: context.theme.colorScheme.primary,
-                  fontWeight: FontWeight.w400,
-                  fontSize: AppDimensions.fontSize16,
-                ),
+                // Content
+                content,
               ],
             ),
           ),

@@ -26,6 +26,7 @@ class GraphQLService {
 
   Future<GraphQLClient> _getClient({
     final String? path,
+    final String? customPath,
   }) async {
     final Map<String, String> headers = {};
 
@@ -37,8 +38,11 @@ class GraphQLService {
       headers['Authorization'] = 'Bearer $authToken';
     }
 
+    final finalPath = customPath ?? '${AppUrls.apiUrl}${path ?? ''}';
+    finalPath.log();
+
     final httpLink = HttpLink(
-      '${AppUrls.apiUrl}${path ?? ''}',
+      finalPath,
       defaultHeaders: headers,
     );
 
@@ -69,6 +73,7 @@ class GraphQLService {
 
   Future<void> query({
     String? path,
+    String? customPath,
     required String document,
     Map<String, dynamic>? variables,
     required Future<void> Function(
@@ -87,6 +92,7 @@ class GraphQLService {
       );
       final client = await _getClient(
         path: path,
+        customPath: customPath,
       );
 
       final result = await client.query(
@@ -121,6 +127,7 @@ class GraphQLService {
 
   Future<void> mutate({
     String? path,
+    String? customPath,
     required String document,
     Map<String, dynamic>? variables,
     required Future<void> Function(
@@ -139,6 +146,7 @@ class GraphQLService {
       );
       final client = await _getClient(
         path: path,
+        customPath: customPath,
       );
 
       final result = await client.mutate(

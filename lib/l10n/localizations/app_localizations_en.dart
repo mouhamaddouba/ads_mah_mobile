@@ -426,6 +426,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exams => 'Exams';
 
   @override
+  String get thereAre => 'There are';
+
+  @override
+  String get devicesConnectedToYourAccount => 'device(s) connected to your account';
+
+  @override
+  String get thisIsAListOfYourDevices => 'This is a list of devices logged into your account, if there\'s any unknown device, we strongly recommend to disconnect it and change your password immediately to ensure your account security';
+
+  @override
+  String get disconnect => 'Disconnect';
+
+  @override
   String get questionsWithTags => 'Questions with tags';
 
   @override

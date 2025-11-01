@@ -153,4 +153,29 @@ class GraphQLUsersMutations {
       }
     ''';
   }
+
+  static String deleteConnectedDevice({
+    bool all = false,
+    bool? id,
+  }) {
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    if ((id == true) || (all == true && id != false)) {
+      variables.add('\$id: Int!');
+      arguments.add('id: \$id');
+    }
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation deleteConnectedDevice($variableString) {
+        deleteConnectedDevice($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
 }

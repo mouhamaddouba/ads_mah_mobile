@@ -1,10 +1,11 @@
 import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../providers/security_protection_level_color_provider.dart';
 import '../../providers/security_controller_provider.dart';
 import '../security_section_card_widget.dart';
 import 'password_change/security_password_change_view.dart';
@@ -19,14 +20,21 @@ class SecurityPasswordSectionView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final protectionLevelColor = ref.read(
-      securityProtectionLevelColorProvider(
-        'c',
-      ),
-    );
     final passwordUpdatedAt = ref.watch(
       securityControllerProvider.select(
         (value) => value.user.passwordUpdatedAt,
+      ),
+    );
+
+    final passwordLastUpdatedSinceColor = ref.read(
+      securityControllerProvider.select(
+        (value) => value.passwordLastUpdatedSinceColor,
+      ),
+    );
+
+    final passwordLastUpdatedSinceIcon = ref.read(
+      securityControllerProvider.select(
+        (value) => value.passwordLastUpdatedSinceIcon,
       ),
     );
 
@@ -37,13 +45,26 @@ class SecurityPasswordSectionView extends ConsumerWidget {
     );
 
     return SecuritySectionCardWidget(
-      icon: Icons.verified_user,
-      iconColor: protectionLevelColor,
-      iconBackground: protectionLevelColor.applyOpacity(
+      icon: passwordLastUpdatedSinceIcon,
+      iconColor: passwordLastUpdatedSinceColor,
+      iconBackground: passwordLastUpdatedSinceColor.applyOpacity(
         value: 0.25,
       ),
       title: context.localization.password,
-      subTitle: '${context.localization.lastUpdatedSince} $passwordUpdatedAt',
+      content: AppTextWidget(
+        context.localization.lastUpdatedSince,
+        // textColor: context.theme.colorScheme.primary,
+        fontWeight: FontWeight.w400,
+        fontSize: AppDimensions.fontSize16,
+        children: [
+          AppTextWidget(
+            '  $passwordUpdatedAt',
+            // textColor: context.theme.colorScheme.primary,
+            fontWeight: FontWeight.w800,
+            fontSize: AppDimensions.fontSize16,
+          )
+        ],
+      ),
       onTap: isDoingOperation
           ? null
           : () async {

@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
+import 'package:ads_mah_mobile/app/features/devices/domain/entities/device.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_users_mutations.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_users_queries.dart';
@@ -65,6 +66,15 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
     ) onSuccess,
   }) async {
     await refreshAuthUser();
+    await getConnectedDevices(
+      onSuccess: (
+        String message,
+      ) async {},
+      onFailure: (
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+      ) async {},
+    );
   }
 
   Future<void> refreshAuthUser() async {
@@ -229,6 +239,154 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
     );
   }
 
+  Future<void> getConnectedDevices({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final isDoingOperation = state.isDoingOperation;
+    if (isDoingOperation) {
+      return;
+    }
+
+    state = state.copyWith(
+      isLoadingConnectedDevices: true,
+    );
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.query(
+      customPath: '${AppUrls.serverUrl}/api',
+      document: GraphQLUserQueries.user(
+        all: true,
+      ),
+      variables: {
+        'id': state.user.id,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        // needs error handling, maybe a try catch or nullability checking
+        final userResponse = result['user'];
+        final connectedDevicesResponse = (userResponse['connectedDevices'] as List<dynamic>).cast<Map<String, dynamic>>();
+
+        List<Device> connectedDevices = connectedDevicesResponse.map(
+          (
+            Map<String, dynamic> element,
+          ) {
+            return Device.fromJson(
+              element,
+            );
+          },
+        ).toList();
+
+        state = state.copyWith(
+          connectedDevices: connectedDevices,
+          isLoadingConnectedDevices: false,
+        );
+
+        await onSuccess('');
+      },
+      onFailure: (
+        String message,
+      ) async {
+        state = state.copyWith(
+          isLoadingConnectedDevices: false,
+        );
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
+  Future<void> deleteConnectedDevice({
+    required int deviceId,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final isDoingOperation = state.isDoingOperation;
+    if (isDoingOperation) {
+      return;
+    }
+
+    state = state.copyWith(
+      isLoadingConnectedDevices: true,
+      connectedDeviceIdBeingDeleted: deviceId,
+    );
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.mutate(
+      path: AppUrls.authorized,
+      document: GraphQLUsersMutations.deleteConnectedDevice(
+        all: true,
+      ),
+      variables: {
+        'id': deviceId,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        // needs error handling, maybe a try catch or nullability checking
+        final deleteConnectedDevice = result['deleteConnectedDevice'];
+        final status = deleteConnectedDevice?['status'] as String?;
+        final message = deleteConnectedDevice?['message'] as String?;
+
+        if (status == 'success') {
+          state = state.copyWith(
+            isLoadingConnectedDevices: false,
+            connectedDeviceIdBeingDeleted: null,
+          );
+
+          final localizations = ref.read(
+            appLocalizationsProvider,
+          );
+          await onSuccess(
+            '',
+          );
+        }
+        if (status != 'success') {
+          state = state.copyWith(
+            isLoadingConnectedDevices: false,
+            connectedDeviceIdBeingDeleted: null,
+          );
+
+          await onFailure(
+            message ?? 'Data error',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        state = state.copyWith(
+          isLoadingConnectedDevices: false,
+          connectedDeviceIdBeingDeleted: null,
+        );
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
   // Future<void> deleteUser({
   //   required Future<void> Function(
   //     String message,
@@ -353,6 +511,18 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
 
     state = state.copyWith(
       pinCode: pinCode,
+    );
+  }
+
+  void updateConnectedDevices({
+    required List<Device> connectedDevices,
+  }) {
+    if (connectedDevices == state.connectedDevices) {
+      return;
+    }
+
+    state = state.copyWith(
+      connectedDevices: connectedDevices,
     );
   }
 

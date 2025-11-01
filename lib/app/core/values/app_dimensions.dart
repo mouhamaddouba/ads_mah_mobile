@@ -261,6 +261,7 @@ abstract class AppDimensions {
   static const height20 = 20.0;
   static const height22 = 22.0;
   static const height24 = 24.0;
+  static const height26 = 26.0;
   static const height28 = 28.0;
   static const height30 = 30.0;
   static const height32 = 32.0;

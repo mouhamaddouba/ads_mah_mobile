@@ -5,7 +5,6 @@ import 'package:gap/gap.dart';
 
 import '../../../../../core/values/app_dimensions.dart';
 import '../../../../../global_widgets/app_text_widget.dart';
-import 'profile_edit_view.dart';
 
 class ProfileAppBarView extends StatelessWidget {
   const ProfileAppBarView({
@@ -19,7 +18,7 @@ class ProfileAppBarView extends StatelessWidget {
     return Row(
       children: [
         // Back
-        // const AppBackWidget(),
+        const AppBackWidget(),
 
         // Space
         const Gap(

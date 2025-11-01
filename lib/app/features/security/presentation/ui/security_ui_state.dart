@@ -1,7 +1,8 @@
 import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
+import 'package:ads_mah_mobile/app/features/devices/domain/entities/device.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 import '../../core/values/enums/security_two_factor_authentication_step_enum.dart';
 
@@ -11,7 +12,7 @@ class SecurityUiState {
   final AuthUserData user;
   final bool isLoadingUser;
   final bool isChangingPassword;
-  final bool isChanging2FA;
+  final bool isChangingTwoFactorAuthentication;
   final String currentPassword;
   final bool isCurrentPasswordWrong;
   final bool isCurrentPasswordShown;
@@ -19,6 +20,23 @@ class SecurityUiState {
   final bool isNewPasswordShown;
   final SecurityTwoFactorAuthenticationStepEnum twoFactorAuthStep;
   final String pinCode;
+  final bool isLoadingConnectedDevices;
+  final int? connectedDeviceIdBeingDeleted;
+  final List<Device> connectedDevices;
+
+  Color get passwordLastUpdatedSinceColor => AppColors.green02;
+
+  IconData get passwordLastUpdatedSinceIcon => Icons.verified_user;
+
+  Color get twoFactorAuthenticationEnabledColor => user.isTwoFactorAuthEnabled ? AppColors.green02 : AppColors.red02;
+
+  IconData get twoFactorAuthenticationEnabledIcon => user.isTwoFactorAuthEnabled ? Icons.verified_user : Icons.gpp_bad;
+
+  int get accountProtectionLevel => 2;
+
+  Color get accountProtectionLevelColor => AppColors.yellow01;
+
+  IconData get accountProtectionLevelIcon => Icons.verified_user;
 
   bool get isCurrentPasswordValid => AppValidationUtils.isPasswordValid(
         password: currentPassword,
@@ -28,14 +46,14 @@ class SecurityUiState {
         password: newPassword,
       );
 
-  bool get isDoingOperation => isChangingPassword || isChanging2FA;
+  bool get isDoingOperation => isChangingPassword || isChangingTwoFactorAuthentication || isLoadingConnectedDevices;
 
   const SecurityUiState({
     required this.userBeforeUpdate,
     required this.user,
     required this.isLoadingUser,
     required this.isChangingPassword,
-    required this.isChanging2FA,
+    required this.isChangingTwoFactorAuthentication,
     required this.currentPassword,
     required this.isCurrentPasswordWrong,
     required this.isCurrentPasswordShown,
@@ -43,6 +61,9 @@ class SecurityUiState {
     required this.isNewPasswordShown,
     required this.twoFactorAuthStep,
     required this.pinCode,
+    required this.isLoadingConnectedDevices,
+    required this.connectedDeviceIdBeingDeleted,
+    required this.connectedDevices,
   });
 
   SecurityUiState.defaultObj()
@@ -51,7 +72,7 @@ class SecurityUiState {
           user: AuthUserData.defaultObject(),
           isLoadingUser: true,
           isChangingPassword: false,
-          isChanging2FA: false,
+          isChangingTwoFactorAuthentication: false,
           currentPassword: '',
           isCurrentPasswordWrong: false,
           isCurrentPasswordShown: false,
@@ -59,6 +80,9 @@ class SecurityUiState {
           isNewPasswordShown: false,
           twoFactorAuthStep: SecurityTwoFactorAuthenticationStepEnum.values.first,
           pinCode: '',
+          isLoadingConnectedDevices: false,
+          connectedDeviceIdBeingDeleted: null,
+          connectedDevices: [],
         );
 
   SecurityUiState copyWith({
@@ -66,7 +90,7 @@ class SecurityUiState {
     AuthUserData? user,
     bool? isLoadingUser,
     bool? isChangingPassword,
-    bool? isChanging2FA,
+    bool? isChangingTwoFactorAuthentication,
     String? currentPassword,
     bool? isCurrentPasswordWrong,
     bool? isCurrentPasswordShown,
@@ -74,13 +98,16 @@ class SecurityUiState {
     bool? isNewPasswordShown,
     SecurityTwoFactorAuthenticationStepEnum? twoFactorAuthStep,
     String? pinCode,
+    bool? isLoadingConnectedDevices,
+    int? connectedDeviceIdBeingDeleted,
+    List<Device>? connectedDevices,
   }) =>
       SecurityUiState(
         userBeforeUpdate: userBeforeUpdate ?? this.userBeforeUpdate,
         user: user ?? this.user,
         isLoadingUser: isLoadingUser ?? this.isLoadingUser,
         isChangingPassword: isChangingPassword ?? this.isChangingPassword,
-        isChanging2FA: isChanging2FA ?? this.isChanging2FA,
+        isChangingTwoFactorAuthentication: isChangingTwoFactorAuthentication ?? this.isChangingTwoFactorAuthentication,
         currentPassword: currentPassword ?? this.currentPassword,
         isCurrentPasswordWrong: isCurrentPasswordWrong ?? this.isCurrentPasswordWrong,
         isCurrentPasswordShown: isCurrentPasswordShown ?? this.isCurrentPasswordShown,
@@ -88,5 +115,8 @@ class SecurityUiState {
         isNewPasswordShown: isNewPasswordShown ?? this.isNewPasswordShown,
         twoFactorAuthStep: twoFactorAuthStep ?? this.twoFactorAuthStep,
         pinCode: pinCode ?? this.pinCode,
+        isLoadingConnectedDevices: isLoadingConnectedDevices ?? this.isLoadingConnectedDevices,
+        connectedDeviceIdBeingDeleted: connectedDeviceIdBeingDeleted ?? this.connectedDeviceIdBeingDeleted,
+        connectedDevices: connectedDevices ?? this.connectedDevices,
       );
 }
