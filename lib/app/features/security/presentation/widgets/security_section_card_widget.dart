@@ -5,9 +5,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../l10n/providers/is_rtl_provider.dart';
 import '../../../../core/values/app_dimensions.dart';
 
 class SecuritySectionCardWidget extends StatelessWidget {
@@ -98,21 +96,9 @@ class SecuritySectionCardWidget extends StatelessWidget {
           ),
 
           // Arrow icon
-          Consumer(
-            builder: (
-              BuildContext context,
-              WidgetRef ref,
-              Widget? child,
-            ) {
-              final isRtl = ref.watch(
-                isRtlProvider,
-              );
-
-              return AppIconWidget(
-                iconData: isRtl ? Icons.arrow_forward_ios : Icons.arrow_back_ios,
-                size: AppDimensions.iconSize20,
-              );
-            },
+          AppIconWidget(
+            iconData: Icons.arrow_forward_ios,
+            size: AppDimensions.iconSize20,
           ),
         ],
       ),

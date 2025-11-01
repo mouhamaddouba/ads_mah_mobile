@@ -19,7 +19,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../../core/network/api_caller_provider.dart';
 import '../../core/values/constants/auth_errors.dart';
 import '../../core/values/enums/auth_forgot_password_step_enum.dart';
-import '../../core/values/enums/auth_purpose_enum.dart';
+import '../../core/values/enums/auth_one_time_password_purpose_enum.dart';
 import '../../domain/entities/auth_user_data.dart';
 import '../../domain/use_cases/auth_forgot_password_use_case.dart';
 import '../../domain/use_cases/auth_resend_confirm_code_use_case.dart' as resend_use_case;
@@ -34,19 +34,19 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
     final state = _onInit();
 
     ref.onResume(
-      () {
+          () {
         _onResume();
       },
     );
 
     ref.onCancel(
-      () {
+          () {
         _onCancel();
       },
     );
 
     ref.onDispose(
-      () {
+          () {
         _onDispose();
       },
     );
@@ -89,10 +89,8 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
 
   void step03Next() async {
     final hasResetPassword = await resetPassword(
-      onFailure: (
-        message,
-        dialogTypeEnum,
-      ) async {},
+      onFailure: (message,
+          dialogTypeEnum,) async {},
     );
 
     if (hasResetPassword) {
@@ -125,8 +123,8 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
 
   void goToNextStep() {
     final currentStepOrder = AuthForgotPasswordStepEnum.values.indexOf(
-          state.step,
-        ) +
+      state.step,
+    ) +
         1;
 
     if (currentStepOrder < AuthForgotPasswordStepEnum.values.length) {
@@ -138,8 +136,8 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
 
   void goToPreviousStep() {
     final currentStepOrder = AuthForgotPasswordStepEnum.values.indexOf(
-          state.step,
-        ) +
+      state.step,
+    ) +
         1;
 
     if (currentStepOrder > 1) {
@@ -149,7 +147,7 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
     }
   }
 
-  void forgotPassword(// {
+  void forgotPassword( // {
       // required Future<void> Function(
       //   String message,
       //   DialogTypeEnum dialogTypeEnum,
@@ -232,9 +230,9 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
 
   Future<bool> resetPassword({
     required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+        ) onFailure,
   }) async {
     bool hasResetPassword = false;
 
@@ -256,19 +254,15 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
           'pincode': state.pinCode,
         },
       ),
-      onSuccess: (
-        dynamic data,
-      ) async {
+      onSuccess: (dynamic data,) async {
         state = state.copyWith(
           isResettingPassword: false,
         );
 
         hasResetPassword = true;
       },
-      onError: (
-        String? key,
-        String message,
-      ) async {
+      onError: (String? key,
+          String message,) async {
         state = state.copyWith(
           isResettingPassword: false,
         );
@@ -350,9 +344,9 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
   Future<void> _resendCode({
     required bool byEmail,
     required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+        ) onFailure,
   }) async {
     // final useCase = ref.read(
     //   authResendConfirmCodeUseCaseProvider,
@@ -398,5 +392,5 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
     // );
   }
 
-  ///endregion Private functions
+///endregion Private functions
 }

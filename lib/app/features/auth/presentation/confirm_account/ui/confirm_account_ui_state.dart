@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
-import '../../../core/values/enums/auth_purpose_enum.dart';
+import '../../../core/values/enums/auth_one_time_password_purpose_enum.dart';
 
 @immutable
 class ConfirmAccountUiState {
@@ -48,23 +48,23 @@ class ConfirmAccountUiState {
 
   ConfirmAccountUiState.defaultObj()
       : this(
-          purpose: AuthOneTimePasswordPurposeEnum.values.first,
-          isConfirmingEmail: false,
-          isConfirmingPhoneNumber: false,
-          isResendingEmailCode: false,
-          isResendingPhoneNumberCode: false,
-          isEmailConfirmed: false,
-          isPhoneNumberConfirmed: false,
-          emailConfirmationRequired: true,
-          phoneNumberConfirmationRequired: false,
-          emailConfirmationCode: '',
-          phoneNumberConfirmationCode: '',
-          phoneNumber: '',
-          email: '',
-          password: '',
-          remainingEmailTimerSeconds: 120,
-          remainingPhoneNumberTimerSeconds: 120,
-        );
+    purpose: AuthOneTimePasswordPurposeEnum.values.first,
+    isConfirmingEmail: false,
+    isConfirmingPhoneNumber: false,
+    isResendingEmailCode: false,
+    isResendingPhoneNumberCode: false,
+    isEmailConfirmed: false,
+    isPhoneNumberConfirmed: false,
+    emailConfirmationRequired: true,
+    phoneNumberConfirmationRequired: false,
+    emailConfirmationCode: '',
+    phoneNumberConfirmationCode: '',
+    phoneNumber: '',
+    email: '',
+    password: '',
+    remainingEmailTimerSeconds: 120,
+    remainingPhoneNumberTimerSeconds: 120,
+  );
 
   ConfirmAccountUiState copyWith({
     AuthOneTimePasswordPurposeEnum? purpose,

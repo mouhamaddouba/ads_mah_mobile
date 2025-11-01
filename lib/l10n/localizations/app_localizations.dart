@@ -233,6 +233,24 @@ abstract class AppLocalizations {
   /// **'Two-factor authentication'**
   String get twoFactorAuthentication;
 
+  /// No description provided for @logInByTwoFactorAuthentication.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in using two-factor authentication'**
+  String get logInByTwoFactorAuthentication;
+
+  /// No description provided for @verificationCodeWillBeSentViaSmsOrEmailEachTimeYouTryToLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'A verification code will be sent to you via SMS or e-mail each time you try to log in to your account from a new device, which enhances your account protection'**
+  String get verificationCodeWillBeSentViaSmsOrEmailEachTimeYouTryToLogIn;
+
+  /// No description provided for @sendVerificationCodeViaEmailToEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Send verification code via e-mail to enable'**
+  String get sendVerificationCodeViaEmailToEnable;
+
   /// No description provided for @yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled.
   ///
   /// In en, this message translates to:
@@ -284,8 +302,14 @@ abstract class AppLocalizations {
   /// No description provided for @username.
   ///
   /// In en, this message translates to:
-  /// **'User name'**
+  /// **'Username'**
   String get username;
+
+  /// No description provided for @youWillBeLoggedOutOfAllOtherLoggedInDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be logged out of all previously logged in devices that used the old password'**
+  String get youWillBeLoggedOutOfAllOtherLoggedInDevices;
 
   /// No description provided for @phoneNumber.
   ///

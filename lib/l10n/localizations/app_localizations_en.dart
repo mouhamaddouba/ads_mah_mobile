@@ -78,6 +78,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get twoFactorAuthentication => 'Two-factor authentication';
 
   @override
+  String get logInByTwoFactorAuthentication => 'Log in using two-factor authentication';
+
+  @override
+  String get verificationCodeWillBeSentViaSmsOrEmailEachTimeYouTryToLogIn => 'A verification code will be sent to you via SMS or e-mail each time you try to log in to your account from a new device, which enhances your account protection';
+
+  @override
+  String get sendVerificationCodeViaEmailToEnable => 'Send verification code via e-mail to enable';
+
+  @override
   String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled => 'Your account protection is weak because this feature is disabled';
 
   @override
@@ -102,7 +111,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createANewAccount => 'Create a new account';
 
   @override
-  String get username => 'User name';
+  String get username => 'Username';
+
+  @override
+  String get youWillBeLoggedOutOfAllOtherLoggedInDevices => 'You will be logged out of all previously logged in devices that used the old password';
 
   @override
   String get phoneNumber => 'Phone number';

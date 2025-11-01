@@ -2,7 +2,7 @@ import 'package:ads_mah_mobile/app/features/auth/presentation/verification/verif
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../core/values/enums/auth_purpose_enum.dart';
+import '../../../../../core/values/enums/auth_one_time_password_purpose_enum.dart';
 import '../../../providers/register_controller_provider.dart';
 
 class RegisterStep02VerificationView extends ConsumerWidget {
@@ -11,22 +11,18 @@ class RegisterStep02VerificationView extends ConsumerWidget {
   });
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
+  Widget build(BuildContext context,
+      WidgetRef ref,) {
     final email = ref.read(
       registerControllerProvider.select(
-        (value) => value.user.email,
+            (value) => value.user.email,
       ),
     );
 
     return VerificationView(
       email: email,
       purpose: AuthOneTimePasswordPurposeEnum.register,
-      onVerified: (
-        String pincode,
-      ) {
+      onVerified: (String pincode,) {
         final controller = ref.read(
           registerControllerProvider.notifier,
         );

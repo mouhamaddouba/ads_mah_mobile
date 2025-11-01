@@ -3,6 +3,8 @@ import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../core/values/enums/security_two_factor_authentication_step_enum.dart';
+
 @immutable
 class SecurityUiState {
   final AuthUserData userBeforeUpdate;
@@ -15,6 +17,8 @@ class SecurityUiState {
   final bool isCurrentPasswordShown;
   final String newPassword;
   final bool isNewPasswordShown;
+  final SecurityTwoFactorAuthenticationStepEnum twoFactorAuthStep;
+  final String pinCode;
 
   bool get isCurrentPasswordValid => AppValidationUtils.isPasswordValid(
         password: currentPassword,
@@ -37,6 +41,8 @@ class SecurityUiState {
     required this.isCurrentPasswordShown,
     required this.newPassword,
     required this.isNewPasswordShown,
+    required this.twoFactorAuthStep,
+    required this.pinCode,
   });
 
   SecurityUiState.defaultObj()
@@ -51,6 +57,8 @@ class SecurityUiState {
           isCurrentPasswordShown: false,
           newPassword: '',
           isNewPasswordShown: false,
+          twoFactorAuthStep: SecurityTwoFactorAuthenticationStepEnum.values.first,
+          pinCode: '',
         );
 
   SecurityUiState copyWith({
@@ -64,6 +72,8 @@ class SecurityUiState {
     bool? isCurrentPasswordShown,
     String? newPassword,
     bool? isNewPasswordShown,
+    SecurityTwoFactorAuthenticationStepEnum? twoFactorAuthStep,
+    String? pinCode,
   }) =>
       SecurityUiState(
         userBeforeUpdate: userBeforeUpdate ?? this.userBeforeUpdate,
@@ -76,5 +86,7 @@ class SecurityUiState {
         isCurrentPasswordShown: isCurrentPasswordShown ?? this.isCurrentPasswordShown,
         newPassword: newPassword ?? this.newPassword,
         isNewPasswordShown: isNewPasswordShown ?? this.isNewPasswordShown,
+        twoFactorAuthStep: twoFactorAuthStep ?? this.twoFactorAuthStep,
+        pinCode: pinCode ?? this.pinCode,
       );
 }

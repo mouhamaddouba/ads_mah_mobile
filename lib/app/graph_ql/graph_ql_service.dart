@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:graphql/client.dart';
@@ -32,14 +33,9 @@ class GraphQLService {
       authServiceProvider,
     );
     final authToken = await authService.token;
-
     if (authToken != null && authToken.isNotEmpty) {
       headers['Authorization'] = 'Bearer $authToken';
     }
-
-    print(
-      authToken,
-    );
 
     final httpLink = HttpLink(
       '${AppUrls.apiUrl}${path ?? ''}',
@@ -98,15 +94,17 @@ class GraphQLService {
       );
 
       if (result.hasException) {
+        result.exception.toString().log();
+
         await onFailure(
-          'Result exception:\n${result.data}',
+          'Query result exception: Data: ${result.data}',
         );
         return;
       }
 
       if (result.data == null) {
         await onFailure(
-          'Null data',
+          'Query null data',
         );
         return;
       }
@@ -114,9 +112,9 @@ class GraphQLService {
       await onSuccess(
         result.data!,
       );
-    } catch (e) {
+    } catch (exception) {
       await onFailure(
-        'Exception:\n$e',
+        'Query exception: $exception',
       );
     }
   }
@@ -148,15 +146,17 @@ class GraphQLService {
       );
 
       if (result.hasException) {
+        result.exception.toString().log();
+
         await onFailure(
-          'Result exception:\n${result.data}',
+          'Mutation result exception: Data: ${result.data}',
         );
         return;
       }
 
       if (result.data == null) {
         await onFailure(
-          'Null data',
+          'Mutation null data',
         );
         return;
       }
@@ -164,9 +164,9 @@ class GraphQLService {
       await onSuccess(
         result.data!,
       );
-    } catch (e) {
+    } catch (exception) {
       await onFailure(
-        'Exception:\n$e',
+        'Mutation exception: $exception',
       );
     }
   }

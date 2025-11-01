@@ -1,4 +1,4 @@
-import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_purpose_enum.dart';
+import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_one_time_password_purpose_enum.dart';
 import 'package:flutter/widgets.dart';
 
 @immutable
@@ -17,8 +17,8 @@ class VerificationUiState {
   final void Function()? onCodeSent;
   final void Function()? onCodeNotSent;
   final void Function(
-    String pinCode,
-  )? onVerified;
+      String pinCode,
+      )? onVerified;
   final void Function()? onNotVerified;
   final void Function()? onBack;
 
@@ -42,22 +42,22 @@ class VerificationUiState {
 
   VerificationUiState.defaultObj()
       : this(
-          isSendingPinCode: false,
-          isVerifyingEmail: false,
-          isEmailVerified: false,
-          isCodeResendTimerActive: false,
-          remainingCodeResendTimerSeconds: 0,
-          pinCode: '',
-          email: '',
-          isMessageWithCheckSpam: true,
-          purpose: AuthOneTimePasswordPurposeEnum.values.first,
-          resendSeconds: 0,
-          onCodeSent: null,
-          onCodeNotSent: null,
-          onVerified: null,
-          onNotVerified: null,
-          onBack: null,
-        );
+    isSendingPinCode: false,
+    isVerifyingEmail: false,
+    isEmailVerified: false,
+    isCodeResendTimerActive: false,
+    remainingCodeResendTimerSeconds: 0,
+    pinCode: '',
+    email: '',
+    isMessageWithCheckSpam: true,
+    purpose: AuthOneTimePasswordPurposeEnum.values.first,
+    resendSeconds: 0,
+    onCodeSent: null,
+    onCodeNotSent: null,
+    onVerified: null,
+    onNotVerified: null,
+    onBack: null,
+  );
 
   VerificationUiState copyWith({
     bool? isSendingPinCode,
@@ -73,8 +73,8 @@ class VerificationUiState {
     void Function()? onCodeSent,
     void Function()? onCodeNotSent,
     void Function(
-      String pinCode,
-    )? onVerified,
+        String pinCode,
+        )? onVerified,
     void Function()? onNotVerified,
     void Function()? onBack,
   }) =>

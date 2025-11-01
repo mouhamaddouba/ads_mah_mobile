@@ -16,9 +16,11 @@ class SettingsEmailStepsContainer extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final emailEditStep = ref.watch(settingsControllerProvider.select(
-      (value) => value.emailEditStep,
-    ));
+    final emailEditStep = ref.watch(
+      settingsControllerProvider.select(
+        (value) => value.emailEditStep,
+      ),
+    );
 
     return switch (emailEditStep) {
       SettingsEmailStepEnum.step01 => const SettingsEmailStep01View(),

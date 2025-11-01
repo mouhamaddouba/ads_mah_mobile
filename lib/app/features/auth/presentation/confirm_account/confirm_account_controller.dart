@@ -20,7 +20,7 @@ import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 
 import '../../../../core/network/api_caller_provider.dart';
 import '../../core/values/constants/auth_constants.dart';
-import '../../core/values/enums/auth_purpose_enum.dart';
+import '../../core/values/enums/auth_one_time_password_purpose_enum.dart';
 import '../../domain/use_cases/auth_confirm_use_case.dart' as confirm_account;
 import '../../domain/use_cases/auth_resend_confirm_code_use_case.dart' as resend;
 import 'ui/confirm_account_ui_state.dart';
@@ -40,19 +40,19 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
     );
 
     ref.onResume(
-      () {
+          () {
         _onResume();
       },
     );
 
     ref.onCancel(
-      () {
+          () {
         _onCancel();
       },
     );
 
     ref.onDispose(
-      () {
+          () {
         _onDispose();
       },
     );
@@ -94,10 +94,8 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
     if (state.purpose == AuthOneTimePasswordPurposeEnum.register) {
       sendCode(
         byEmail: true,
-        onFailure: (
-          message,
-          dialogTypeEnum,
-        ) async {},
+        onFailure: (message,
+            dialogTypeEnum,) async {},
         seconds: 2 * 60,
       );
     }
@@ -124,9 +122,9 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
   void confirm({
     required bool byEmail,
     required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+        ) onFailure,
   }) async {
     final localizations = ref.read(
       appLocalizationsProvider,
@@ -184,9 +182,7 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
           'token': state.emailConfirmationCode,
         },
       ),
-      onSuccess: (
-        dynamic data,
-      ) async {
+      onSuccess: (dynamic data,) async {
         result.log();
 
         if (data is Map<String, dynamic> && data[AppConstants.status] == true) {
@@ -216,10 +212,8 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
           isConfirmingEmail: false,
         );
       },
-      onError: (
-        String? key,
-        String message,
-      ) async {
+      onError: (String? key,
+          String message,) async {
         result = 'Verify failed for some reason key: $key, message: $message';
         result.log();
 
@@ -306,9 +300,9 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
     required bool byEmail,
     required int seconds,
     required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+        ) onFailure,
   }) async {
     final email = state.email;
     final phoneNumber = state.phoneNumber;
@@ -334,9 +328,7 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
           'purpose': state.purpose.key,
         },
       ),
-      onSuccess: (
-        dynamic data,
-      ) async {
+      onSuccess: (dynamic data,) async {
         result = data as String;
         result.log();
 
@@ -361,10 +353,8 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
 
         return;
       },
-      onError: (
-        String? key,
-        String message,
-      ) async {
+      onError: (String? key,
+          String message,) async {
         result = 'OTP failed for some reason key: $key, message: $message';
         result.log();
 
@@ -497,7 +487,7 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
       const Duration(
         seconds: 1,
       ),
-      (timer) {
+          (timer) {
         final remainingSeconds = seconds - timer.tick;
 
         if (remainingSeconds >= 0) {
@@ -518,7 +508,7 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
       const Duration(
         seconds: 1,
       ),
-      (timer) {
+          (timer) {
         final remainingSeconds = seconds - timer.tick;
 
         if (remainingSeconds >= 0) {
@@ -569,5 +559,5 @@ class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState
     );
   }
 
-  ///endregion Private functions
+///endregion Private functions
 }

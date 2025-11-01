@@ -1,6 +1,6 @@
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
-import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_purpose_enum.dart';
+import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_one_time_password_purpose_enum.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/verification/verification_view.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:flutter/material.dart';
@@ -16,17 +16,15 @@ class SettingsEmailStep01View extends ConsumerWidget {
   });
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
+  Widget build(BuildContext context,
+      WidgetRef ref,) {
     final appAssets = ref.read(
       appAssetsProvider,
     );
 
     final email = ref.read(
       settingsControllerProvider.select(
-        (value) => value.user.email,
+            (value) => value.user.email,
       ),
     );
 
@@ -50,9 +48,7 @@ class SettingsEmailStep01View extends ConsumerWidget {
           // email: user?.email ?? '',
           email: email,
           purpose: AuthOneTimePasswordPurposeEnum.resetPassword,
-          onVerified: (
-            String pincode,
-          ) {
+          onVerified: (String pincode,) {
             final controller = ref.read(
               settingsControllerProvider.notifier,
             );

@@ -5,6 +5,9 @@ enum AuthOneTimePasswordPurposeEnum {
   resetPassword(
     key: 'resetPwd',
   ),
+  twoFactorAuthentication(
+    key: 'enableTwoFactorAuth',
+  ),
   ;
 
   final String key;

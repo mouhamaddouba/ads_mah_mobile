@@ -8,6 +8,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../graph_ql/graph_ql_service_provider.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
+import '../core/values/enums/security_two_factor_authentication_step_enum.dart';
 import 'ui/security_ui_state.dart';
 
 class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
@@ -102,7 +103,6 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
-
     await graphQLService.query(
       path: AppUrls.authorized,
       document: GraphQLUserQueries.checkUserPassword(
@@ -122,76 +122,88 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
 
         if (status == 'resultsPositive') {
           if (message == 'passwordMatches') {
-            await graphQLService.mutate(
-              path: AppUrls.authorized,
-              document: GraphQLUsersMutations.updateUserPassword(
-                all: true,
-              ),
-              variables: {
-                'id': state.user.id,
-                'password': state.newPassword,
-              },
-              onSuccess: (
-                dynamic result,
-              ) async {
-                final updateUserPassword = result['updateUserPassword'];
-
-                final status = updateUserPassword?['status'] as String?;
-                final message = updateUserPassword?['message'] as String?;
-
-                if (status == 'success') {
-                  refreshAuthUser();
-
-                  state = state.copyWith(
-                    isChangingPassword: false,
-                  );
-
-                  final localizations = ref.read(
-                    appLocalizationsProvider,
-                  );
-                  await onSuccess(
-                    localizations.passwordChangedSuccessfully,
-                  );
-                }
-
-                if (status != 'success') {
-                  state = state.copyWith(
-                    isChangingPassword: false,
-                  );
-
-                  await onFailure(
-                    message ?? 'Data error',
-                    DialogTypeEnum.error,
-                  );
-                }
-              },
-              onFailure: (
-                String message,
-              ) async {
-                state = state.copyWith(
-                  isChangingPassword: false,
-                );
-
-                await onFailure(
-                  message,
-                  DialogTypeEnum.error,
-                );
-              },
+            await _changePasswordHelper(
+              onSuccess: onSuccess,
+              onFailure: onFailure,
             );
           }
-
-          if (message == 'passwordDoesNotMatch') {
+          if (message != 'passwordMatches') {
             state = state.copyWith(
               isCurrentPasswordWrong: true,
               isChangingPassword: false,
             );
-
-            await onFailure(
-              message ?? 'Data error',
-              DialogTypeEnum.error,
-            );
           }
-        } else {
+        }
+        if (status != 'resultsPositive') {
+          state = state.copyWith(
+            isChangingPassword: false,
+          );
+
+          await onFailure(
+            message ?? 'Data error',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        state = state.copyWith(
+          isChangingPassword: false,
+        );
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
+  Future<void> _changePasswordHelper({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.mutate(
+      path: AppUrls.authorized,
+      document: GraphQLUsersMutations.updateUserPassword(
+        all: true,
+      ),
+      variables: {
+        'id': state.user.id,
+        'password': state.newPassword,
+      },
+      onSuccess: (
+        dynamic result,
+      ) async {
+        final updateUserPassword = result['updateUserPassword'];
+
+        final status = updateUserPassword?['status'] as String?;
+        final message = updateUserPassword?['message'] as String?;
+
+        if (status == 'success') {
+          refreshAuthUser();
+
+          state = state.copyWith(
+            isChangingPassword: false,
+          );
+
+          final localizations = ref.read(
+            appLocalizationsProvider,
+          );
+          await onSuccess(
+            localizations.passwordChangedSuccessfully,
+          );
+        }
+        if (status != 'success') {
           state = state.copyWith(
             isChangingPassword: false,
           );
@@ -317,6 +329,30 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
 
     state = state.copyWith(
       user: user,
+    );
+  }
+
+  void updateTwoFactorAuthenticationStep({
+    required SecurityTwoFactorAuthenticationStepEnum twoFactorAuthStep,
+  }) {
+    if (twoFactorAuthStep == state.twoFactorAuthStep) {
+      return;
+    }
+
+    state = state.copyWith(
+      twoFactorAuthStep: twoFactorAuthStep,
+    );
+  }
+
+  void updatePinCode({
+    required String pinCode,
+  }) {
+    if (pinCode == state.pinCode) {
+      return;
+    }
+
+    state = state.copyWith(
+      pinCode: pinCode,
     );
   }
 

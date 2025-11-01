@@ -22,7 +22,7 @@ class LoginContainerView extends StatelessWidget {
 
         // Space
         const Gap(
-          AppDimensions.marginOrPadding08,
+          AppDimensions.marginOrPadding10,
         ),
 
         // Forgot password

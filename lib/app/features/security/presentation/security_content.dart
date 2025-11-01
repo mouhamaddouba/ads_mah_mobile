@@ -6,9 +6,9 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'providers/security_controller_provider.dart';
-import 'widgets/views/security_2fa_section_view.dart';
 import 'widgets/views/security_connected_devices_section_view.dart';
-import 'widgets/views/security_password_section_view.dart';
+import 'widgets/views/security_password_change_section_view.dart';
+import 'widgets/views/security_two_factor_authentication_section_view.dart';
 
 class SecurityContent extends ConsumerWidget {
   const SecurityContent({
@@ -54,7 +54,7 @@ class SecurityContent extends ConsumerWidget {
         ),
 
         // Two factor authentication
-        Security2FASectionView(),
+        SecurityTwoFactorAuthenticationSectionView(),
 
         // Space
         Gap(

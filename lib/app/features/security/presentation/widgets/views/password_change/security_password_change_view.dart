@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
@@ -41,7 +42,7 @@ class SecurityPasswordChangeView extends ConsumerWidget {
 
         // Space
         const Gap(
-          AppDimensions.marginOrPadding24,
+          AppDimensions.marginOrPadding10,
         ),
 
         // Password title
@@ -55,7 +56,7 @@ class SecurityPasswordChangeView extends ConsumerWidget {
 
         // Space
         const Gap(
-          AppDimensions.marginOrPadding24,
+          AppDimensions.marginOrPadding10,
         ),
 
         // Enter new password tip
@@ -69,7 +70,7 @@ class SecurityPasswordChangeView extends ConsumerWidget {
 
         // Space
         const Gap(
-          AppDimensions.marginOrPadding24,
+          AppDimensions.marginOrPadding10,
         ),
 
         // New password input
@@ -77,7 +78,7 @@ class SecurityPasswordChangeView extends ConsumerWidget {
 
         // Space
         const Gap(
-          AppDimensions.marginOrPadding24,
+          AppDimensions.marginOrPadding10,
         ),
 
         // Current password input
@@ -85,11 +86,34 @@ class SecurityPasswordChangeView extends ConsumerWidget {
 
         // Space
         const Gap(
-          AppDimensions.marginOrPadding24,
+          AppDimensions.marginOrPadding10,
         ),
 
         // Current password is wrong tip
         const SecurityPasswordChangeCurrentPasswordWrongView(),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding10,
+        ),
+
+        // You will be logged out tip
+        AppTextWidget(
+          '${context.localization.note}: ',
+          textAlign: TextAlign.center,
+          textColor: AppColors.yellow01,
+          fontSize: AppDimensions.fontSize14,
+          fontWeight: FontWeight.w800,
+          children: [
+            AppTextWidget(
+              context.localization.youWillBeLoggedOutOfAllOtherLoggedInDevices,
+              textAlign: TextAlign.center,
+              textColor: AppColors.yellow01,
+              fontSize: AppDimensions.fontSize14,
+              fontWeight: FontWeight.w600,
+            ),
+          ],
+        ),
 
         // Space
         const Gap(
