@@ -21,7 +21,7 @@ class GraphQLUserQueries {
             id
             sessionTitle
             additionalInfo
-            isCurrent            
+            isCurrent
           }
         }
       }

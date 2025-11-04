@@ -168,7 +168,6 @@ class CategoriesSelectController extends AutoDisposeNotifier<CategoriesSelectUiS
             // ),
           ];
 
-
           for (final category in dataState.data) {
             newViewModels.add(
               CategorySelectViewModel(
@@ -232,7 +231,7 @@ class CategoriesSelectController extends AutoDisposeNotifier<CategoriesSelectUiS
 
     var viewModel = viewModels[index];
 
-    final isSelectingAll = viewModel.data.id.isEmpty;
+    // final isSelectingAll = viewModel.data.id.isEmpty;
 
     if (!state.isMultiple) {
       for (var i = 0; i < viewModels.length; i++) {
@@ -248,17 +247,17 @@ class CategoriesSelectController extends AutoDisposeNotifier<CategoriesSelectUiS
       viewModels[index] = viewModel;
     } else {
       for (var i = 0; i < viewModels.length; i++) {
-        if (isSelectingAll) {
-          viewModels[i] = viewModels[i].copyWith(
-            isSelected: false,
-          );
-        } else {
-          if (viewModels[i].data.id.isEmpty) {
-            viewModels[i] = viewModels[i].copyWith(
-              isSelected: false,
-            );
-          }
-        }
+        // if (isSelectingAll) {
+        //   viewModels[i] = viewModels[i].copyWith(
+        //     isSelected: false,
+        //   );
+        // } else {
+        //   if (viewModels[i].data.id.isEmpty) {
+        //     viewModels[i] = viewModels[i].copyWith(
+        //       isSelected: false,
+        //     );
+        //   }
+        // }
       }
 
       viewModel = viewModel.copyWith(
@@ -275,11 +274,11 @@ class CategoriesSelectController extends AutoDisposeNotifier<CategoriesSelectUiS
 
       if (selectedCount == 0) {
         for (int i = 0; i < viewModels.length; i++) {
-          if (viewModels[i].data.id.isEmpty) {
-            viewModels[i] = viewModels[i].copyWith(
-              isSelected: true,
-            );
-          }
+          // if (viewModels[i].data.id.isEmpty) {
+          //   viewModels[i] = viewModels[i].copyWith(
+          //     isSelected: true,
+          //   );
+          // }
         }
       }
     }

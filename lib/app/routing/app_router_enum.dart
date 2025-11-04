@@ -41,6 +41,12 @@ enum AppRouterEnum {
     name: 'resetPassword',
   ),
 
+  // Ads
+  publishAd(
+    path: '/publishAd',
+    name: 'publishAd',
+  ),
+
   // Dashboard
   dashboard(
     path: '/dashboard',

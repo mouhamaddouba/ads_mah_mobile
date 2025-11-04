@@ -263,6 +263,66 @@ abstract class AppLocalizations {
   /// **'Connected devices'**
   String get connectedDevices;
 
+  /// No description provided for @currentDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Current device'**
+  String get currentDevice;
+
+  /// No description provided for @publishAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish ad'**
+  String get publishAd;
+
+  /// No description provided for @gettingStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get gettingStarted;
+
+  /// No description provided for @tellUsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us more'**
+  String get tellUsMore;
+
+  /// No description provided for @addImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Add images'**
+  String get addImages;
+
+  /// No description provided for @setYourPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your price'**
+  String get setYourPrice;
+
+  /// No description provided for @nameYourPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your price'**
+  String get nameYourPrice;
+
+  /// No description provided for @describeYourAdAccurately.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your price'**
+  String get describeYourAdAccurately;
+
+  /// No description provided for @whatIsYourAdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your classified ad\'s title?'**
+  String get whatIsYourAdTitle;
+
+  /// No description provided for @invalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid title'**
+  String get invalidTitle;
+
   /// No description provided for @login.
   ///
   /// In en, this message translates to:

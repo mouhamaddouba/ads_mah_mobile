@@ -1,0 +1,86 @@
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_type_enum.dart';
+import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
+
+import '../../../@application/categories/domain/entities/category.dart';
+import '../../core/utils/ad_validation_utils.dart';
+import '../../core/values/enums/ad_status_enum.dart';
+import 'ad_boost.dart';
+import 'ad_image.dart';
+
+class Ad {
+  final AdTypeEnum type;
+  final int id;
+  final AuthUserData user;
+  final Category category;
+  final String title;
+  final double price;
+  final List<AdBoost>? boosts;
+  final List<AdImage> images;
+  final String? location;
+  final AdStatusEnum status;
+  final bool isFavorited;
+  final String formattedPublishedAt;
+
+  bool get isTitleValid => AdValidationUtils.isTitleValid(
+        title: title,
+      );
+
+  const Ad({
+    required this.type,
+    required this.id,
+    required this.user,
+    required this.category,
+    required this.title,
+    required this.price,
+    required this.boosts,
+    required this.images,
+    required this.location,
+    required this.status,
+    this.isFavorited = false,
+    required this.formattedPublishedAt,
+  });
+
+  factory Ad.defaultObj() => Ad(
+        type: AdTypeEnum.values.first,
+        id: 0,
+        user: AuthUserData.defaultObject(),
+        category: Category.defaultObj(),
+        title: '',
+        price: 0,
+        boosts: null,
+        images: [],
+        location: '',
+        status: AdStatusEnum.values.first,
+        isFavorited: false,
+        formattedPublishedAt: '',
+      );
+
+  Ad copyWith({
+    AdTypeEnum? type,
+    int? id,
+    AuthUserData? user,
+    Category? category,
+    String? title,
+    double? price,
+    List<AdBoost>? boosts,
+    List<AdImage>? images,
+    String? location,
+    AdStatusEnum? status,
+    bool? isFavorited,
+    String? formattedPublishedAt,
+  }) =>
+      Ad(
+        type: type ?? this.type,
+        id: id ?? this.id,
+        user: user ?? this.user,
+        category: category ?? this.category,
+        title: title ?? this.title,
+        price: price ?? this.price,
+        boosts: boosts ?? this.boosts,
+        images: images ?? this.images,
+        location: location ?? this.location,
+        status: status ?? this.status,
+        isFavorited: isFavorited ?? this.isFavorited,
+        formattedPublishedAt: formattedPublishedAt ?? this.formattedPublishedAt,
+      );
+}

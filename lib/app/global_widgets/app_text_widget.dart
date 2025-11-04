@@ -1,7 +1,7 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_fonts.dart';
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -52,8 +52,8 @@ class AppTextWidget extends StatelessWidget {
     super.key,
     this.textStyle,
     this.textColor,
-    this.fontSize,
-    this.fontWeight,
+    this.fontSize = AppDimensions.fontSize16,
+    this.fontWeight = FontWeight.w400,
     this.letterSpacing = 0.0125,
     this.textAlign,
     this.children,

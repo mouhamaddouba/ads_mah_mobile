@@ -24,6 +24,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../features/@application/products/presentation/products_details/product_details_page.dart';
+import '../features/ads/presentation/publish_ad/publish_ad_page.dart';
 import '../features/auth/presentation/confirm_account/confirm_account_page.dart';
 import '../features/auth/presentation/reset_password/reset_password_page.dart';
 import '../features/dashboard/presentation/dashboard_page.dart';
@@ -170,6 +171,20 @@ abstract class AppRouterRoutes {
         return const AppErrorWidget(
           message: 'Extra error',
         );
+      },
+    ),
+
+    // Ads
+
+    // Publish ad
+    GoRoute(
+      path: AppRouterEnum.publishAd.path,
+      name: AppRouterEnum.publishAd.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const PublishAdPage();
       },
     ),
 

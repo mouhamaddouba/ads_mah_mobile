@@ -93,6 +93,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get connectedDevices => 'الأجهزة المتصلة';
 
   @override
+  String get currentDevice => 'الجهاز الحالي';
+
+  @override
+  String get publishAd => 'نشر إعلان';
+
+  @override
+  String get gettingStarted => 'فلنبدأ بالأساسيات';
+
+  @override
+  String get tellUsMore => 'أخبرنا بالمزيد';
+
+  @override
+  String get addImages => 'أضف صورا';
+
+  @override
+  String get setYourPrice => 'حدد سعرك';
+
+  @override
+  String get nameYourPrice => 'حدد سعرك';
+
+  @override
+  String get describeYourAdAccurately => 'Name your price';
+
+  @override
+  String get whatIsYourAdTitle => 'ما هو عنوان إعلانك المبوب؟';
+
+  @override
+  String get invalidTitle => 'العنوان غير صالح';
+
+  @override
   String get login => 'تسجيل الدخول';
 
   @override

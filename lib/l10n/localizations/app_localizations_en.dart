@@ -93,6 +93,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectedDevices => 'Connected devices';
 
   @override
+  String get currentDevice => 'Current device';
+
+  @override
+  String get publishAd => 'Publish ad';
+
+  @override
+  String get gettingStarted => 'Getting started';
+
+  @override
+  String get tellUsMore => 'Tell us more';
+
+  @override
+  String get addImages => 'Add images';
+
+  @override
+  String get setYourPrice => 'Set your price';
+
+  @override
+  String get nameYourPrice => 'Name your price';
+
+  @override
+  String get describeYourAdAccurately => 'Name your price';
+
+  @override
+  String get whatIsYourAdTitle => 'What is your classified ad\'s title?';
+
+  @override
+  String get invalidTitle => 'Invalid title';
+
+  @override
   String get login => 'Login';
 
   @override

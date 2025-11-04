@@ -54,13 +54,13 @@ class SecurityConnectedDevicesSectionView extends ConsumerWidget {
               fontSize: AppDimensions.fontSize16,
               children: [
                 AppTextWidget(
-                  ' ( ${connectedDevices.length} )',
+                  '  ${connectedDevices.length}',
                   // textColor: context.theme.colorScheme.primary,
                   fontWeight: FontWeight.w800,
                   fontSize: AppDimensions.fontSize16,
                 ),
                 AppTextWidget(
-                  ' ${context.localization.devicesConnectedToYourAccount}',
+                  '  ${context.localization.devicesConnectedToYourAccount}',
                   // textColor: context.theme.colorScheme.primary,
                   fontWeight: FontWeight.w400,
                   fontSize: AppDimensions.fontSize16,

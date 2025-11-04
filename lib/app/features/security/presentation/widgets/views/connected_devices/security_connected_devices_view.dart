@@ -78,11 +78,19 @@ class SecurityConnectedDevicesView extends ConsumerWidget {
               WidgetRef ref,
               Widget? child,
             ) {
-              final connectedDevices = ref.watch(
-                securityControllerProvider.select(
-                  (value) => value.connectedDevices,
-                ),
-              );
+              final connectedDevices = [
+                ...ref.watch(
+                  securityControllerProvider.select(
+                    (value) => value.connectedDevices,
+                  ),
+                )
+              ]..sort(
+                  (a, b) {
+                    if (b.isCurrentDevice) return 1;
+                    if (a.isCurrentDevice) return -1;
+                    return 0;
+                  },
+                );
 
               return ListView.builder(
                 shrinkWrap: true,

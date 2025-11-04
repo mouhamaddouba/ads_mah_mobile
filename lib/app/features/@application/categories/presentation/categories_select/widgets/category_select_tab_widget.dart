@@ -89,7 +89,7 @@ class CategorySelectTabWidget extends ConsumerWidget {
     final viewModel = viewModels[index];
     final category = viewModel.data;
     final isSelected = viewModels[index].isSelected;
-    final name = category.name ?? '';
+    // final name = category.name ?? '';
 
     return AppSkeletonizerWidget(
       isLoading: isLoading,
@@ -105,7 +105,8 @@ class CategorySelectTabWidget extends ConsumerWidget {
                 ),
         ),
         child: AppTextWidget(
-          name,
+          // name,
+          '',
           textColor: isDarkMode ? context.theme.colorScheme.primary : null,
           fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
           withBackground: true,

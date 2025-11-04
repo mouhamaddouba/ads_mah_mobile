@@ -59,7 +59,7 @@ class SecurityConnectedDevicesDeviceCardWidget extends StatelessWidget {
                       AppDimensions.marginOrPadding10,
                     ),
 
-                    // Title
+                    // Device name
                     Expanded(
                       child: AppTextWidget(
                         connectedDevice.name,
@@ -87,51 +87,60 @@ class SecurityConnectedDevicesDeviceCardWidget extends StatelessWidget {
             ),
           ),
 
-          // Disconnect button
-          Consumer(
-            builder: (
-              BuildContext context,
-              WidgetRef ref,
-              Widget? child,
-            ) {
-              final isDeletingThisDevice = ref.watch(
-                securityControllerProvider.select(
-                  (value) => value.isLoadingConnectedDevices && value.connectedDeviceIdBeingDeleted == connectedDevice.id,
-                ),
-              );
+          // Disconnect button or current device label
+          SizedBox(
+            width: AppDimensions.width80,
+            child: Center(
+              // child: connectedDevice.name == 'Windows - Chrome'
+              child: connectedDevice.isCurrentDevice
+                  ? AppTextWidget(
+                      context.localization.currentDevice,
+                      fontSize: AppDimensions.fontSize10,
+                      fontWeight: FontWeight.w700,
+                    )
+                  : Consumer(
+                      builder: (
+                        BuildContext context,
+                        WidgetRef ref,
+                        Widget? child,
+                      ) {
+                        final isDeletingThisDevice = ref.watch(
+                          securityControllerProvider.select(
+                            (value) => value.isLoadingConnectedDevices && value.connectedDeviceIdBeingDeleted == connectedDevice.id,
+                          ),
+                        );
 
-              if (isDeletingThisDevice) {
-                return const Center(
-                  child: AppProgressWidget(
-                    size: AppDimensions.circleSize20,
-                  ),
-                );
-              }
+                        if (isDeletingThisDevice) {
+                          return AppProgressWidget(
+                            size: AppDimensions.circleSize20,
+                          );
+                        }
 
-              return AppButtonWidget(
-                isGradient: false,
-                text: context.localization.disconnect,
-                fontSize: AppDimensions.fontSize10,
-                height: AppDimensions.height26,
-                width: AppDimensions.width80,
-                radius: AppDimensions.radius06,
-                onPressed: () async {
-                  final controller = ref.read(
-                    securityControllerProvider.notifier,
-                  );
-                  await controller.deleteConnectedDevice(
-                    deviceId: connectedDevice.id,
-                    onSuccess: (
-                      String message,
-                    ) async {},
-                    onFailure: (
-                      String message,
-                      DialogTypeEnum dialogTypeEnum,
-                    ) async {},
-                  );
-                },
-              );
-            },
+                        return AppButtonWidget(
+                          isGradient: false,
+                          text: context.localization.disconnect,
+                          fontSize: AppDimensions.fontSize10,
+                          height: AppDimensions.height26,
+                          radius: AppDimensions.radius06,
+                          onPressed: () async {
+                            final controller = ref.read(
+                              securityControllerProvider.notifier,
+                            );
+                            await controller.deleteConnectedDevice(
+                              deviceId: connectedDevice.id,
+                              onSuccess: (
+                                String message,
+                              ) async {},
+                              onFailure: (
+                                String message,
+                                DialogTypeEnum dialogTypeEnum,
+                              ) async {},
+                            );
+                          },
+                        );
+                      },
+                    ),
+            ),
           ),
         ],
       ),

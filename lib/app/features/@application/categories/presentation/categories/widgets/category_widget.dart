@@ -1,11 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_assets.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -52,12 +47,12 @@ class CategoryWidget extends ConsumerWidget {
     final viewModel = viewModels[index];
     final category = viewModel.data;
     // final isSelected = viewModels[index].isSelected;
-    final name = category.name ?? '';
+    // final name = category.name ?? '';
 
     final categoryType = viewModel.data;
 
-    final isImageNotNull = categoryType.image != null;
-    final image = isImageNotNull ? categoryType.image?.fullUrl.toResourcesUploadsUrl : AppAssets.getInstance().logoColored;
+    // final isImageNotNull = categoryType.image != null;
+    // final image = isImageNotNull ? categoryType.image?.fullUrl.toResourcesUploadsUrl : AppAssets.getInstance().logoColored;
 
     return AppSkeletonizerWidget(
       isLoading: isLoading,
@@ -77,24 +72,24 @@ class CategoryWidget extends ConsumerWidget {
         child: Column(
           children: [
             // Image
-            Flexible(
-              child: AppImageWidget(
-                path: image,
-                width: double.infinity,
-                color: isImageNotNull ? null : context.theme.colorScheme.primary,
-                isRounded: true,
-                backgroundColor: isImageNotNull ? AppColors.transparent : context.theme.colorScheme.secondary,
-                fit: isImageNotNull || isLoading ? BoxFit.cover : BoxFit.contain,
-              ),
-            ),
+            // Flexible(
+            //   child: AppImageWidget(
+            //     path: image,
+            //     width: double.infinity,
+            //     color: isImageNotNull ? null : context.theme.colorScheme.primary,
+            //     isRounded: true,
+            //     backgroundColor: isImageNotNull ? AppColors.transparent : context.theme.colorScheme.secondary,
+            //     fit: isImageNotNull || isLoading ? BoxFit.cover : BoxFit.contain,
+            //   ),
+            // ),
 
             // Name
-            AppTextWidget(
-              name,
-              // withBorder: isSelected,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-            ),
+            // AppTextWidget(
+            //   name,
+            //   // withBorder: isSelected,
+            //   textAlign: TextAlign.center,
+            //   maxLines: 1,
+            // ),
           ],
         ),
       ),

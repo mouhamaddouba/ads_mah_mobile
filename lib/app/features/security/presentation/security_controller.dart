@@ -2,8 +2,8 @@ import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/devices/domain/entities/device.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/app/graph_ql/graph_ql_users_mutations.dart';
-import 'package:ads_mah_mobile/app/graph_ql/graph_ql_users_queries.dart';
+import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_mutations.dart';
+import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_queries.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -275,7 +275,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
         final userResponse = result['user'];
         final connectedDevicesResponse = (userResponse['connectedDevices'] as List<dynamic>).cast<Map<String, dynamic>>();
 
-        List<Device> connectedDevices = connectedDevicesResponse.map(
+        final connectedDevices = connectedDevicesResponse.map(
           (
             Map<String, dynamic> element,
           ) {
