@@ -19,6 +19,7 @@ class PublishAdStep01View extends StatelessWidget {
         // Title input
         PublishAdStep01TitleInputView(),
 
+        // Space
         const Gap(
           AppDimensions.marginOrPadding10,
         ),

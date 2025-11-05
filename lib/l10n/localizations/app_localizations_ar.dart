@@ -999,10 +999,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get choose => 'اختر';
 
   @override
-  String get category => 'فئة';
+  String get category => 'الصنف';
 
   @override
-  String get categories => 'الفئات';
+  String get categories => 'الأصناف';
 
   @override
   String get classify => 'تصنيف';

@@ -1,6 +1,5 @@
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category_spec.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/graph_ql/categories/graph_ql_categories_queries.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
@@ -110,43 +109,33 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       onSuccess: (
         Map<String, dynamic> result,
       ) async {
-        final categoriesResponse = (result['categories'] as List<dynamic>).cast<Map<String, dynamic>>();
+        final categoriesResponse = (result['categories'] as List).cast<Map<String, dynamic>>();
 
         final categories = categoriesResponse.map(
           (
-            Map<String, dynamic> category,
+            Map<String, dynamic> categoryMap,
           ) {
-            final children = (category['descendantCategories'] as List<dynamic>).cast<Map<String, dynamic>>();
-
-            final categorySpecs = children.map(
-              (
-                Map<String, dynamic> categorySpec,
-              ) {
-                final categorySpecObj = CategorySpec.fromJson(
-                  categorySpec,
-                );
-                return categorySpecObj;
-              },
-            ).toList();
-
-            // final category = Category.fromJson(
-            //   element,
-            // );
+            final category = Category.fromJson(
+              categoryMap,
+            );
+            return category;
           },
         ).toList();
 
         state = state.copyWith(
-          connectedDevices: connectedDevices,
-          isLoadingConnectedDevices: false,
+          categories: categories,
+          isLoadingCategories: false,
         );
 
-        await onSuccess('');
+        await onSuccess(
+          '',
+        );
       },
       onFailure: (
         String message,
       ) async {
         state = state.copyWith(
-          isLoadingConnectedDevices: false,
+          isLoadingCategories: false,
         );
 
         await onFailure(

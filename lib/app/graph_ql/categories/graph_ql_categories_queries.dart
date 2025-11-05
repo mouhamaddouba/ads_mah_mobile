@@ -1,14 +1,14 @@
 class GraphQLCategoriesQueries {
   static String categories({
     bool all = false,
-    bool? categoryParentId,
+    bool? parentCategoryId,
   }) {
     final variables = <String>[];
     final arguments = <String>[];
 
-    if ((categoryParentId == true) || (all == true && categoryParentId != false)) {
-      variables.add('\$categoryParentId: Int!');
-      arguments.add('categoryParentId: \$categoryParentId');
+    if ((parentCategoryId == true) || (all == true && parentCategoryId != false)) {
+      variables.add('\$parentCategoryId: Int');
+      arguments.add('parentCategoryId: \$parentCategoryId');
     }
 
     final variableString = variables.join(', ');

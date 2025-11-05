@@ -3,32 +3,30 @@ import 'dart:convert';
 import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category_spec_selectable_value.dart';
 
 import '../../core/values/enums/category_spec_type_enum.dart';
+import 'category_spec_quantative_value_constraint.dart';
 
 class CategorySpec {
   final int? id;
-  final CategorySpec? parentCategorySpec; // not fetched yet
+  final CategorySpec? parentCategorySpec;
   final String? title;
   final bool isAbleToSpecifyWhenAdIsDemand;
-  final CategorySpecTypeEnum? type;
   final List<CategorySpecSelectableValue>? selectableValues;
-  final dynamic valuesConstraints;
+  final CategorySpecQuantativeValueConstraints? quantativeValueConstraints;
   final String? measurementUnit;
   final bool isRequired;
+
+  CategorySpecTypeEnum get type => selectableValues != null ? CategorySpecTypeEnum.selectable : CategorySpecTypeEnum.quantative;
 
   const CategorySpec({
     this.id,
     this.parentCategorySpec,
     this.title,
     this.isAbleToSpecifyWhenAdIsDemand = true,
-    this.type,
     this.selectableValues,
-    this.valuesConstraints,
+    this.quantativeValueConstraints,
     this.measurementUnit,
     this.isRequired = false,
-  }) : assert(
-          !(type == CategorySpecTypeEnum.selectable && (selectableValues == null || selectableValues.length == 0)),
-          'Must have a list of selectable values for a selectable type  category spec',
-        );
+  });
 
   factory CategorySpec.fromJson(
     Map<String, dynamic> json,
@@ -44,10 +42,7 @@ class CategorySpec {
       (
         element,
       ) =>
-          element.key ==
-          jsonDecode(
-            json['adTypes'],
-          ) as String,
+          element.key == json['valueType'] as String,
     );
 
     int? parentCategorySpecId;
@@ -55,37 +50,51 @@ class CategorySpec {
     final selectableValues = type == CategorySpecTypeEnum.quantative
         ? null
         : () {
-            final selectableValuesMap = (jsonDecode(
+            final selectableValuesMaps = (jsonDecode(
               json['valueList'],
             ) as List)
                 .cast<Map<String, dynamic>>();
 
-            return selectableValuesMap.map(
+            return selectableValuesMaps.map(
               (
-                Map<String, dynamic> selectableValue,
+                Map<String, dynamic> selectableValueMap,
               ) {
-                final categorySpecSelectableValue = CategorySpecSelectableValue.fromJson(
-                  selectableValue,
+                final selectableValue = CategorySpecSelectableValue.fromJson(
+                  selectableValueMap,
                 );
 
-                parentCategorySpecId ??= selectableValue['dependentSpecId'] as int;
+                parentCategorySpecId ??= selectableValueMap['dependentSpecId'] as int?;
 
-                return categorySpecSelectableValue;
+                return selectableValue;
               },
             ).toList();
           }();
 
+    final quantativeValueConstraintsMap = json['valueConstraints'] == null
+        ? null
+        : jsonDecode(
+            json['valueConstraints'],
+          ) as Map<String, dynamic>;
+
+    final quantativeValueConstraints = quantativeValueConstraintsMap == null
+        ? null
+        : CategorySpecQuantativeValueConstraints(
+            min: (quantativeValueConstraintsMap['min'] as int?)?.toDouble(),
+            max: (quantativeValueConstraintsMap['max'] as int?)?.toDouble(),
+          );
+
     return CategorySpec(
       id: json['id'] as int,
-      title: json['title'],
+      title: json['title'] as String?,
       isAbleToSpecifyWhenAdIsDemand: isAbleToSpecifyWhenAdIsDemand,
-      type: type,
       selectableValues: selectableValues,
-      parentCategorySpec: CategorySpec(
-        id: parentCategorySpecId,
-      ),
-      valuesConstraints: json['valueConstraints'],
-      measurementUnit: json['measurementUnit'] as String,
+      parentCategorySpec: parentCategorySpecId == null
+          ? null
+          : CategorySpec(
+              id: parentCategorySpecId,
+            ),
+      quantativeValueConstraints: quantativeValueConstraints,
+      measurementUnit: json['measurementUnit'] as String?,
       isRequired: json['isRequired'] as bool,
     );
   }
