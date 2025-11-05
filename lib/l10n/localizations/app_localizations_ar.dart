@@ -1002,6 +1002,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get category => 'الصنف';
 
   @override
+  String get chooseCategory => 'اختر صنفا';
+
+  @override
   String get categories => 'الأصناف';
 
   @override

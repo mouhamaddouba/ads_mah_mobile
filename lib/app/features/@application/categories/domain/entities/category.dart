@@ -3,7 +3,7 @@ import 'category_spec.dart';
 class Category {
   final int id;
   final String? title;
-  final int? hierarchyRank;
+  final int hierarchyRank;
   final Category? parent;
   final List<Category>? children;
   final List<CategorySpec>? specs;
@@ -11,7 +11,7 @@ class Category {
   const Category({
     required this.id,
     this.title,
-    this.hierarchyRank,
+    required this.hierarchyRank,
     this.parent,
     this.children,
     this.specs,
@@ -59,11 +59,12 @@ class Category {
     return Category(
       id: json['id'] as int,
       title: json['title'] as String?,
-      hierarchyRank: json['hierarchyRank'] as int?,
+      hierarchyRank: json['hierarchyRank'] == null ? -1 : json['hierarchyRank'] as int,
       parent: (json['parentCategoryId'] as int?) == null
           ? null
           : Category(
               id: json['parentCategoryId'] as int,
+              hierarchyRank: json['hierarchyRank'] == null ? -1 : (json['hierarchyRank'] as int) - 1,
             ),
       children: children,
       specs: specs,

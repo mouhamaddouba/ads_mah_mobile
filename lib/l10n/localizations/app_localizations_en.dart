@@ -1002,6 +1002,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get category => 'Category';
 
   @override
+  String get chooseCategory => 'Choose category';
+
+  @override
   String get categories => 'Categories';
 
   @override

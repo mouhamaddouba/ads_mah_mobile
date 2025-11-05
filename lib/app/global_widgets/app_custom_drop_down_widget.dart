@@ -4,12 +4,14 @@ import '../core/values/app_colors.dart';
 import '../core/values/app_dimensions.dart';
 import 'app_text_widget.dart';
 
-class AppCustomDropDownWidget<T> extends StatefulWidget {
+class AppCustomDropDownWidget<T> extends StatelessWidget {
   final T? initialValue;
   final bool isEditingMode;
   final List<T> values;
   final List<String> valuesLocalizations;
-  final ValueChanged<T>? onChanged;
+  final void Function(
+    T value,
+  )? onChanged;
 
   const AppCustomDropDownWidget({
     super.key,
@@ -24,19 +26,6 @@ class AppCustomDropDownWidget<T> extends StatefulWidget {
         );
 
   @override
-  State<AppCustomDropDownWidget<T>> createState() => _AppCustomDropDownWidgetState();
-}
-
-class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>> {
-  T? selectedValue;
-
-  @override
-  void initState() {
-    super.initState();
-    selectedValue = widget.initialValue ?? widget.values.first;
-  }
-
-  @override
   Widget build(
     BuildContext context,
   ) {
@@ -45,26 +34,26 @@ class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>>
         AppDimensions.radius08,
       ),
       elevation: 4,
-      value: selectedValue,
+      value: initialValue ?? values.first,
       isExpanded: true,
       decoration: InputDecoration(
         filled: true,
         fillColor: AppColors.fillingSecondary,
         enabledBorder: _getBorder(),
         border: _getBorder(),
-        enabled: widget.isEditingMode,
+        enabled: isEditingMode,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppDimensions.marginOrPadding12,
           vertical: AppDimensions.marginOrPadding08,
         ),
       ),
       items: List.generate(
-        widget.values.length,
+        values.length,
         (
           index,
         ) {
-          final value = widget.values[index];
-          final localizedLabel = widget.valuesLocalizations[index];
+          final value = values[index];
+          final localizedLabel = valuesLocalizations[index];
           return DropdownMenuItem<T>(
             value: value,
             child: AppTextWidget(
@@ -73,14 +62,11 @@ class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>>
           );
         },
       ),
-      onChanged: widget.isEditingMode
+      onChanged: isEditingMode
           ? (
               T? value,
             ) {
-              setState(
-                () => selectedValue = value,
-              );
-              widget.onChanged?.call(
+              onChanged?.call(
                 value!,
               );
             }

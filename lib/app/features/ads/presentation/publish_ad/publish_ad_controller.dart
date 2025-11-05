@@ -184,9 +184,9 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     );
   }
 
-  Future<void> updateAd({
+  void updateAd({
     required Ad? ad,
-  }) async {
+  }) {
     if (ad == state.ad) {
       return;
     }
@@ -194,6 +194,32 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     state = state.copyWith(
       ad: ad,
     );
+  }
+
+  void updateSelectedCategoryLevelToCategory({
+    required int level,
+    required Category category,
+  }) {
+    if (category == state.selectedCategoryLevelToCategory[level]) {
+      return;
+    }
+
+    final current = Map<int, Category>.from(
+      state.selectedCategoryLevelToCategory,
+    );
+
+    current.removeWhere(
+      (key, _) => key > level,
+    );
+
+    current[level] = category;
+
+    state = state.copyWith(
+      selectedCategoryLevelToCategory: current,
+    );
+
+    print('updated category to level');
+    print(state.selectedCategoryLevelToCategory);
   }
 
   ///endregion Events

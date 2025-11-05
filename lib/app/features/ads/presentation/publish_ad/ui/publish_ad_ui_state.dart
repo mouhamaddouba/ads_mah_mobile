@@ -9,6 +9,7 @@ class PublishAdUiState {
   final PublishAdStepEnum step;
   final Ad ad;
   final List<Category> categories;
+  final Map<int, Category> selectedCategoryLevelToCategory;
   final bool isLoadingCategories;
 
   bool get isDoingOperation => isLoadingCategories;
@@ -17,6 +18,7 @@ class PublishAdUiState {
     required this.step,
     required this.ad,
     required this.categories,
+    required this.selectedCategoryLevelToCategory,
     required this.isLoadingCategories,
   });
 
@@ -25,6 +27,7 @@ class PublishAdUiState {
           step: PublishAdStepEnum.values.first,
           ad: Ad.defaultObj(),
           categories: [],
+          selectedCategoryLevelToCategory: {},
           isLoadingCategories: false,
         );
 
@@ -32,12 +35,14 @@ class PublishAdUiState {
     PublishAdStepEnum? step,
     Ad? ad,
     List<Category>? categories,
+    Map<int, Category>? selectedCategoryLevelToCategory,
     bool? isLoadingCategories,
   }) =>
       PublishAdUiState(
         step: step ?? this.step,
         ad: ad ?? this.ad,
         categories: categories ?? this.categories,
+        selectedCategoryLevelToCategory: selectedCategoryLevelToCategory ?? this.selectedCategoryLevelToCategory,
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
       );
 }
