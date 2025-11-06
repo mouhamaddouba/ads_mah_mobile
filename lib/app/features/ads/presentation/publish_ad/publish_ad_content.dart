@@ -1,5 +1,4 @@
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/ads/core/values/enums/publish_ad/publish_ad_step_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/providers/publish_ad_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
@@ -45,22 +44,7 @@ class PublishAdContent extends ConsumerWidget {
         ),
 
         // Steps container
-        Consumer(
-          builder: (
-            BuildContext context,
-            WidgetRef ref,
-            Widget? child,
-          ) {
-            final controller = ref.read(
-              publishAdControllerProvider.notifier,
-            );
-            controller.updateStep(
-              step: PublishAdStepEnum.values.first,
-            );
-
-            return PublishAdStepsContainerView();
-          },
-        ),
+        PublishAdStepsContainerView(),
       ],
     );
   }

@@ -1,5 +1,7 @@
+import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/providers/publish_ad_controller_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/values/enums/publish_ad/publish_ad_step_enum.dart';
@@ -9,7 +11,7 @@ import 'step_03/publish_ad_step_03_view.dart';
 import 'step_04/publish_ad_step_04_view.dart';
 import 'step_05/publish_ad_step_05_view.dart';
 
-class PublishAdStepsContainerView extends ConsumerWidget {
+class PublishAdStepsContainerView extends HookConsumerWidget {
   const PublishAdStepsContainerView({
     super.key,
   });
@@ -19,6 +21,23 @@ class PublishAdStepsContainerView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    useEffect(
+      () {
+        AppFunctionUtils.delay(
+          callback: () {
+            final controller = ref.read(
+              publishAdControllerProvider.notifier,
+            );
+            controller.goToStep(
+              order: PublishAdStepEnum.step01.order,
+            );
+          },
+        );
+        return;
+      },
+      [],
+    );
+
     final publishAdStep = ref.watch(
       publishAdControllerProvider.select(
         (value) => value.step,

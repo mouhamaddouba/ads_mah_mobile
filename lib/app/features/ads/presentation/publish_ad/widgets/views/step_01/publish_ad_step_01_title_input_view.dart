@@ -55,6 +55,7 @@ class PublishAdStep01TitleInputView extends HookConsumerWidget {
               ? null
               : context.localization.invalidTitle,
       descriptionColor: context.theme.colorScheme.error,
+      isRequired: true,
     );
   }
 }

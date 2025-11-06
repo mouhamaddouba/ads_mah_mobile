@@ -1002,7 +1002,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get category => 'الصنف';
 
   @override
+  String get categorySpec => 'خاصية الصنف';
+
+  @override
   String get chooseCategory => 'اختر صنفا';
+
+  @override
+  String get adType => 'نوع الإعلان';
+
+  @override
+  String get supply => 'عرض';
+
+  @override
+  String get youHave => 'لديك';
+
+  @override
+  String get forSaleOrRent => 'للبيع أو للأجار';
+
+  @override
+  String get youAreLookingFor => 'أنت تبحث عن';
+
+  @override
+  String get demand => 'طلب';
 
   @override
   String get categories => 'الأصناف';

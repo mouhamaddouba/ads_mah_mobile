@@ -1,4 +1,3 @@
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
@@ -16,27 +15,25 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
     super.key,
   });
 
-  AppCustomDropDownWidget<Category> _buildDropDown({
+  Widget _buildDropDown({
     required List<Category> categories,
     required WidgetRef ref,
-    required List<AppCustomDropDownWidget<Category>> dropDowns,
+    required List<Widget> dropDowns,
+    required String title,
   }) {
-    print('build drop down');
-
     final localizations = ref.read(
       appLocalizationsProvider,
     );
 
     final categoriesWithChooseCategory = [
-      Category(
-        id: -1,
+      Category.chooseCategory(
         hierarchyRank: categories.first.hierarchyRank,
         title: localizations.chooseCategory,
       ),
       ...categories
     ];
 
-    final categoriesLocalizations = categoriesWithChooseCategory
+    final categoriesTitles = categoriesWithChooseCategory
         .map(
           (
             Category category,
@@ -45,58 +42,42 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
         )
         .toList();
 
-    return AppCustomDropDownWidget<Category>(
-      // isEditingMode: !isSavingUserAccountInformation,
-      values: categoriesWithChooseCategory,
-      initialValue: categoriesWithChooseCategory.first,
-      valuesLocalizations: categoriesLocalizations,
-      onChanged: (
-        Category value,
-      ) {
-        print('onChanged');
+    return AppLabelValueWidget(
+      label: title,
+      valueWidget: AppCustomDropDownWidget<Category>(
+        // isEditingMode: !isSavingUserAccountInformation,
+        values: categoriesWithChooseCategory,
+        initialValue: categoriesWithChooseCategory.first,
+        valuesTitles: categoriesTitles,
+        onChanged: (
+          Category value,
+        ) {
+          _updateDropDowns(
+            category: value,
+            ref: ref,
+            dropDowns: dropDowns,
+          );
 
-        // if (value.id == -1) {
-        //   return;
-        // }
-
-        // final controller = ref.read(
-        //   publishAdControllerProvider.notifier,
-        // );
-        // final ad = ref
-        //     .read(
-        //       publishAdControllerProvider,
-        //     )
-        //     .ad;
-        //
-        // controller.updateAd(
-        //   ad: ad.copyWith(
-        //     category: value,
-        //   ),
-        // );
-
-        _updateDropDowns(
-          category: value,
-          ref: ref,
-          dropDowns: dropDowns,
-        );
-
-        final controller = ref.read(
-          publishAdControllerProvider.notifier,
-        );
-        controller.updateSelectedCategoryLevelToCategory(
-          level: value.hierarchyRank,
-          category: value,
-        );
-      },
+          final controller = ref.read(
+            publishAdControllerProvider.notifier,
+          );
+          controller.updateSelectedCategory(
+            category: value,
+          );
+        },
+      ),
+      isRequired: true,
     );
   }
 
   void _updateDropDowns({
     required Category category,
     required WidgetRef ref,
-    required List<AppCustomDropDownWidget<Category>> dropDowns,
+    required List<Widget> dropDowns,
   }) {
-    print('update drop downs');
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
 
     dropDowns.removeRange(
       category.hierarchyRank,
@@ -108,15 +89,12 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
         categories: category.children!,
         ref: ref,
         dropDowns: dropDowns,
+        title: category.title ?? localizations.category,
       );
       dropDowns.add(
         dropDown,
       );
     }
-    //
-    // setState(
-    //   () {},
-    // );
   }
 
   @override
@@ -124,7 +102,7 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final dropDowns = useRef<List<AppCustomDropDownWidget<Category>>>(
+    final dropDowns = useRef<List<Widget>>(
       [],
     );
 
@@ -133,8 +111,6 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
         (value) => value.selectedCategoryLevelToCategory,
       ),
     );
-
-    print('build');
 
     useEffect(
       () {
@@ -149,42 +125,37 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
           return;
         }
 
+        final localizations = ref.read(
+          appLocalizationsProvider,
+        );
+
         dropDowns.value.add(
           _buildDropDown(
             categories: categories,
             ref: ref,
             dropDowns: dropDowns.value,
+            title: localizations.category,
           ),
         );
-
-        // updating provider early
-        // final controller = ref.read(
-        //   publishAdControllerProvider.notifier,
-        // );
-        // controller.updateSelectedCategoryLevelToCategory(
-        //   level: categories.first.hierarchyRank,
-        //   category: categories.first,
-        // );
 
         return;
       },
       [],
     );
 
-    return AppLabelValueWidget(
-      label: context.localization.category,
-      valueWidget: Column(
-        children: dropDowns.value.map(
-          (
-            AppCustomDropDownWidget<Category> dropDown,
-          ) {
-            return dropDown.addMargin(
-              bottom: AppDimensions.marginOrPadding10,
-            );
-          },
-        ).toList(),
-      ),
-      isRequired: true,
+    return Column(
+      children: dropDowns.value
+          .asMap()
+          .entries
+          .map(
+            (
+              MapEntry<int, Widget> entry,
+            ) =>
+                entry.value.addMargin(
+              top: entry.key == 0 ? AppDimensions.zero : AppDimensions.marginOrPadding10,
+            ),
+          )
+          .toList(),
     );
   }
 }

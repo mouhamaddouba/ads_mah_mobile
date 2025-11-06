@@ -1002,7 +1002,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get category => 'Category';
 
   @override
+  String get categorySpec => 'Category spec';
+
+  @override
   String get chooseCategory => 'Choose category';
+
+  @override
+  String get adType => 'Ad type';
+
+  @override
+  String get supply => 'Supply';
+
+  @override
+  String get youHave => 'You have';
+
+  @override
+  String get forSaleOrRent => 'for sale or rent';
+
+  @override
+  String get youAreLookingFor => 'You are looking for';
+
+  @override
+  String get demand => 'Demand';
 
   @override
   String get categories => 'Categories';

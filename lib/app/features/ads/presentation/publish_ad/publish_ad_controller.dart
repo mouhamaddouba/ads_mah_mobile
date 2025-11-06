@@ -1,8 +1,10 @@
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
+import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category_spec.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/graph_ql/categories/graph_ql_categories_queries.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/values/enums/publish_ad/publish_ad_step_enum.dart';
@@ -74,7 +76,63 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
         DialogTypeEnum dialogTypeEnum,
       ) async {},
     );
+
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    updateSelectedCategory(
+      category: Category.chooseCategory(
+        hierarchyRank: state.categories.first.hierarchyRank,
+        title: localizations.chooseCategory,
+      ),
+    );
   }
+
+  /// region Steps
+  Future<void> step01Next() async {
+    goToNextStep();
+  }
+
+  Future<void> step02Next() async {
+    goToNextStep();
+  }
+
+  void goToStep({
+    required int order,
+  }) {
+    state = state.copyWith(
+      step: PublishAdStepEnum.values[order - 1],
+    );
+  }
+
+  void goToNextStep() {
+    final currentStepOrder = PublishAdStepEnum.values.indexOf(
+          state.step,
+        ) +
+        1;
+
+    if (currentStepOrder < PublishAdStepEnum.values.length) {
+      goToStep(
+        order: currentStepOrder + 1,
+      );
+    }
+  }
+
+  void goToPreviousStep() {
+    final currentStepOrder = PublishAdStepEnum.values.indexOf(
+          state.step,
+        ) +
+        1;
+
+    if (currentStepOrder > 1) {
+      goToStep(
+        order: currentStepOrder - 1,
+      );
+    }
+  }
+
+  /// endregion Steps
 
   Future<void> getCategories({
     int? parentCategoryId,
@@ -172,18 +230,6 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   //   );
   // }
 
-  void updateStep({
-    required PublishAdStepEnum step,
-  }) {
-    if (step == state.step) {
-      return;
-    }
-
-    state = state.copyWith(
-      step: step,
-    );
-  }
-
   void updateAd({
     required Ad? ad,
   }) {
@@ -196,11 +242,10 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     );
   }
 
-  void updateSelectedCategoryLevelToCategory({
-    required int level,
+  void updateSelectedCategory({
     required Category category,
   }) {
-    if (category == state.selectedCategoryLevelToCategory[level]) {
+    if (category == state.selectedCategoryLevelToCategory[category.hierarchyRank]) {
       return;
     }
 
@@ -209,17 +254,48 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     );
 
     current.removeWhere(
-      (key, _) => key > level,
+      (key, _) => key > category.hierarchyRank,
     );
 
-    current[level] = category;
+    current[category.hierarchyRank] = category;
 
     state = state.copyWith(
       selectedCategoryLevelToCategory: current,
     );
 
-    print('updated category to level');
     print(state.selectedCategoryLevelToCategory);
+  }
+
+  void updateCategorySpecValue({
+    required CategorySpec spec,
+    required dynamic value,
+  }) {
+    if (value == state.categorySpecIdToValue[spec.id]) {
+      return;
+    }
+
+    final current = Map<int, dynamic>.from(
+      state.categorySpecIdToValue,
+    );
+
+    current[spec.id] = value;
+
+    final isSpecValueSetToNull = value == null;
+    final isSpecDependantOnAnotherSpec = spec.dependantOnCategorySpecId != null;
+    final isSpecDependantOnSpecValueSelected = current[spec.dependantOnCategorySpecId] != null;
+
+    // if (value == null) {
+    //   final dependents = state.leafCategory?.specs?.where((s) => s.dependantOnCategorySpecId == spec.id).toList() ?? [];
+    //   for (final dependent in dependents) {
+    //     current.remove(dependent.id);
+    //   }
+    // }
+
+    state = state.copyWith(
+      selectedCategorySpecIdToValue: current,
+    );
+
+    print(state.categorySpecIdToValue);
   }
 
   ///endregion Events

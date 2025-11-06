@@ -19,8 +19,17 @@ class Category {
 
   factory Category.defaultObj() => Category(
         id: 0,
-        title: '',
         hierarchyRank: 0,
+      );
+
+  factory Category.chooseCategory({
+    required int hierarchyRank,
+    required String title,
+  }) =>
+      Category(
+        id: -1,
+        hierarchyRank: hierarchyRank,
+        title: title,
       );
 
   factory Category.fromJson(
@@ -81,5 +90,22 @@ class Category {
       title: title ?? this.title,
       hierarchyRank: hierarchyRank ?? this.hierarchyRank,
     );
+  }
+
+  @override
+  String toString() {
+    // return 'Category: id: $id title: $title hierarchyRank: $hierarchyRank parent: ${parent?.id} children: ${children?.map(
+    //   (
+    //     Category child,
+    //   ) =>
+    //       '${child.id}',
+    // )} specs: ${specs?.map(
+    //       (
+    //       CategorySpec spec,
+    //       ) =>
+    //   '${spec.id}',
+    // )}';
+
+    return 'Category: $title specs: $specs';
   }
 }

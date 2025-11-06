@@ -5,8 +5,8 @@ enum CategorySpecTypeEnum {
   multiple(
     key: 'multiple',
   ),
-  quantative(
-    key: 'quantitative', // Its wrong like that from api
+  quantitative(
+    key: 'quantitative',
   ),
   ;
 

@@ -3,7 +3,9 @@ import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/widgets/
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
+import 'publish_ad_step_01_ad_type_input_view.dart';
 import 'publish_ad_step_01_category_input_view.dart';
+import 'publish_ad_step_01_navigation_view.dart';
 
 class PublishAdStep01View extends StatelessWidget {
   const PublishAdStep01View({
@@ -15,17 +17,33 @@ class PublishAdStep01View extends StatelessWidget {
     BuildContext context,
   ) {
     return Column(
-      children: [
+      children: const [
+        // Category input
+        PublishAdStep01CategoryInputView(),
+
+        // Space
+        Gap(
+          AppDimensions.marginOrPadding10,
+        ),
+
+        // Ad type
+        PublishAdStep01AdTypeInputView(),
+
+        // Space
+        Gap(
+          AppDimensions.marginOrPadding10,
+        ),
+
         // Title input
         PublishAdStep01TitleInputView(),
 
         // Space
-        const Gap(
-          AppDimensions.marginOrPadding10,
+        Gap(
+          AppDimensions.marginOrPadding24,
         ),
 
-        // Category input
-        PublishAdStep01CategoryInputView(),
+        // Step navigation
+        PublishAdStep01NavigationView(),
       ],
     );
   }

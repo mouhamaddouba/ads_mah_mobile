@@ -10,15 +10,41 @@ class PublishAdUiState {
   final Ad ad;
   final List<Category> categories;
   final Map<int, Category> selectedCategoryLevelToCategory;
+  final Map<int, dynamic> categorySpecIdToValue;
   final bool isLoadingCategories;
 
   bool get isDoingOperation => isLoadingCategories;
+
+  Category? get leafCategory {
+    if (selectedCategoryLevelToCategory.isEmpty) {
+      return null;
+    }
+
+    final lastLevel = selectedCategoryLevelToCategory.keys.reduce(
+      (a, b) => a > b ? a : b,
+    );
+
+    final lastCategory = selectedCategoryLevelToCategory[lastLevel]!;
+
+    // Ignore placeholder "Choose category" categories (id = -1)
+    if (lastCategory.id == -1) {
+      return null;
+    }
+
+    final isLeaf = lastCategory.children == null || lastCategory.children!.isEmpty;
+    if (!isLeaf) {
+      return null;
+    }
+
+    return lastCategory;
+  }
 
   const PublishAdUiState({
     required this.step,
     required this.ad,
     required this.categories,
     required this.selectedCategoryLevelToCategory,
+    required this.categorySpecIdToValue,
     required this.isLoadingCategories,
   });
 
@@ -28,6 +54,7 @@ class PublishAdUiState {
           ad: Ad.defaultObj(),
           categories: [],
           selectedCategoryLevelToCategory: {},
+          categorySpecIdToValue: {},
           isLoadingCategories: false,
         );
 
@@ -36,6 +63,7 @@ class PublishAdUiState {
     Ad? ad,
     List<Category>? categories,
     Map<int, Category>? selectedCategoryLevelToCategory,
+    Map<int, dynamic>? selectedCategorySpecIdToValue,
     bool? isLoadingCategories,
   }) =>
       PublishAdUiState(
@@ -43,6 +71,7 @@ class PublishAdUiState {
         ad: ad ?? this.ad,
         categories: categories ?? this.categories,
         selectedCategoryLevelToCategory: selectedCategoryLevelToCategory ?? this.selectedCategoryLevelToCategory,
+        categorySpecIdToValue: selectedCategorySpecIdToValue ?? this.categorySpecIdToValue,
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
       );
 }

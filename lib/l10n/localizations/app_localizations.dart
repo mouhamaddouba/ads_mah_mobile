@@ -2081,11 +2081,53 @@ abstract class AppLocalizations {
   /// **'Category'**
   String get category;
 
+  /// No description provided for @categorySpec.
+  ///
+  /// In en, this message translates to:
+  /// **'Category spec'**
+  String get categorySpec;
+
   /// No description provided for @chooseCategory.
   ///
   /// In en, this message translates to:
   /// **'Choose category'**
   String get chooseCategory;
+
+  /// No description provided for @adType.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad type'**
+  String get adType;
+
+  /// No description provided for @supply.
+  ///
+  /// In en, this message translates to:
+  /// **'Supply'**
+  String get supply;
+
+  /// No description provided for @youHave.
+  ///
+  /// In en, this message translates to:
+  /// **'You have'**
+  String get youHave;
+
+  /// No description provided for @forSaleOrRent.
+  ///
+  /// In en, this message translates to:
+  /// **'for sale or rent'**
+  String get forSaleOrRent;
+
+  /// No description provided for @youAreLookingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'You are looking for'**
+  String get youAreLookingFor;
+
+  /// No description provided for @demand.
+  ///
+  /// In en, this message translates to:
+  /// **'Demand'**
+  String get demand;
 
   /// No description provided for @categories.
   ///
