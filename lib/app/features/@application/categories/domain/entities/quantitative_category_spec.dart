@@ -10,7 +10,6 @@ class QuantitativeCategorySpec extends CategorySpec {
 
   const QuantitativeCategorySpec({
     required super.id,
-    super.dependantOnCategorySpecId,
     super.title,
     super.isAbleToSpecifyWhenAdIsDemand = true,
     super.isRequired = false,

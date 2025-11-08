@@ -5,15 +5,16 @@ import 'category_spec.dart';
 import 'selectable_category_spec_value.dart';
 
 class SelectableCategorySpec extends CategorySpec {
+  final int? parentDependencyCategorySpecId;
   final bool isMultiple;
   final List<SelectableCategorySpecValue> values;
 
   const SelectableCategorySpec({
     required super.id,
-    super.dependantOnCategorySpecId,
     super.title,
     super.isAbleToSpecifyWhenAdIsDemand = true,
     super.isRequired = false,
+    this.parentDependencyCategorySpecId,
     this.isMultiple = false,
     required this.values,
   });
@@ -32,7 +33,7 @@ class SelectableCategorySpec extends CategorySpec {
             .length ==
         2;
 
-    int? dependantOnCategorySpecId;
+    int? parentDependencyCategorySpecId;
 
     final values = () {
       final valuesMaps = (jsonDecode(
@@ -48,7 +49,7 @@ class SelectableCategorySpec extends CategorySpec {
             valuesMap,
           );
 
-          dependantOnCategorySpecId ??= valuesMap['dependentSpecId'] as int?;
+          parentDependencyCategorySpecId ??= valuesMap['dependentSpecId'] as int?;
 
           return selectableValue;
         },
@@ -60,7 +61,7 @@ class SelectableCategorySpec extends CategorySpec {
       title: json['title'] as String?,
       isAbleToSpecifyWhenAdIsDemand: isAbleToSpecifyWhenAdIsDemand,
       values: values,
-      dependantOnCategorySpecId: dependantOnCategorySpecId,
+      parentDependencyCategorySpecId: parentDependencyCategorySpecId,
       isRequired: json['isRequired'] as bool,
       isMultiple: isMultiple,
     );

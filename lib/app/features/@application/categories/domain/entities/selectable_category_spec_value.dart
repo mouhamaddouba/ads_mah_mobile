@@ -1,19 +1,21 @@
 class SelectableCategorySpecValue {
   final int id;
   final String value;
-  final String? dependantOnSelectableCategorySpecValue;
+  final String? parentDependencySelectableCategorySpecValue;
+
+  static const chooseSelectableCategorySpecValueObjId = -1;
 
   const SelectableCategorySpecValue({
     required this.id,
     required this.value,
-    this.dependantOnSelectableCategorySpecValue,
+    this.parentDependencySelectableCategorySpecValue,
   });
 
-  factory SelectableCategorySpecValue.chooseSelectableCategorySpecValue({
+  factory SelectableCategorySpecValue.chooseSelectableCategorySpecValueObj({
     required String title,
   }) =>
       SelectableCategorySpecValue(
-        id: -1,
+        id: chooseSelectableCategorySpecValueObjId,
         value: title,
       );
 
@@ -23,7 +25,7 @@ class SelectableCategorySpecValue {
       SelectableCategorySpecValue(
         id: json['id'] as int,
         value: json['value'] as String,
-        dependantOnSelectableCategorySpecValue: json['dependentSpecValue'] as String?,
+        parentDependencySelectableCategorySpecValue: json['dependentSpecValue'] as String?,
       );
 
   @override

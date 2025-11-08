@@ -35,9 +35,9 @@ class PublishAdStep01AdTypeInputView extends HookConsumerWidget {
     return AppLabelValueWidget(
       label: context.localization.adType,
       valueWidget: AppCustomDropDownWidget<AdTypeEnum>(
-        isEditingMode: isLeafCategory,
+        // isEditingMode: isLeafCategory,
         values: AdTypeEnum.values,
-        initialValue: AdTypeEnum.values.first,
+        value: adType,
         valuesTitles: [
           context.localization.supply,
           context.localization.demand,

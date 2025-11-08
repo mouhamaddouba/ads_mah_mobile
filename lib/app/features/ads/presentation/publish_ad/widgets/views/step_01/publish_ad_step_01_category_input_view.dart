@@ -17,6 +17,7 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
 
   Widget _buildDropDown({
     required List<Category> categories,
+    Category? selectedCategory,
     required WidgetRef ref,
     required List<Widget> dropDowns,
     required String title,
@@ -26,7 +27,7 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
     );
 
     final categoriesWithChooseCategory = [
-      Category.chooseCategory(
+      Category.chooseCategoryObj(
         hierarchyRank: categories.first.hierarchyRank,
         title: localizations.chooseCategory,
       ),
@@ -47,7 +48,7 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
       valueWidget: AppCustomDropDownWidget<Category>(
         // isEditingMode: !isSavingUserAccountInformation,
         values: categoriesWithChooseCategory,
-        initialValue: categoriesWithChooseCategory.first,
+        value: selectedCategory ?? categoriesWithChooseCategory.first,
         valuesTitles: categoriesTitles,
         onChanged: (
           Category value,
@@ -84,7 +85,10 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
       dropDowns.length,
     );
 
-    if (category.children != null && category.children!.isNotEmpty) {
+    final categoryIsChooseCategory = category.id == Category.chooseCategoryObjId;
+    final categoryHasChildren = category.children != null && category.children!.isNotEmpty;
+
+    if (!categoryIsChooseCategory && categoryHasChildren) {
       final dropDown = _buildDropDown(
         categories: category.children!,
         ref: ref,
@@ -120,7 +124,7 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
           ),
         );
 
-        // Delay?
+        // Delay? Early return?
         if (categories.isEmpty) {
           return;
         }
@@ -129,14 +133,87 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
           appLocalizationsProvider,
         );
 
-        dropDowns.value.add(
-          _buildDropDown(
-            categories: categories,
-            ref: ref,
-            dropDowns: dropDowns.value,
-            title: localizations.category,
+        dropDowns.value.clear();
+
+        final selectedCategoryLevelToCategory = ref.read(
+          publishAdControllerProvider.select(
+            (value) => value.selectedCategoryLevelToCategory,
           ),
         );
+
+        if (selectedCategoryLevelToCategory.isEmpty) {
+          dropDowns.value.add(
+            _buildDropDown(
+              categories: categories,
+              ref: ref,
+              dropDowns: dropDowns.value,
+              title: localizations.category,
+            ),
+          );
+        }
+        if (selectedCategoryLevelToCategory.isNotEmpty) {
+          selectedCategoryLevelToCategory.forEach(
+            (
+              int hierarchyRank,
+              Category selectedCategory,
+            ) {
+              List<Category> siblingCategories = [];
+
+              if (selectedCategory.hierarchyRank == 1) {
+                siblingCategories = categories;
+              }
+              if (selectedCategory.hierarchyRank != 1) {
+                // TODO: Needs fixing later
+                // final categoryIdToSiblingsIds = ref.read(
+                //   publishAdControllerProvider.select(
+                //     (value) => value.categoryIdToSiblingsIds,
+                //   ),
+                // );
+                //
+                // final categoryIdToCategory = ref.read(
+                //   publishAdControllerProvider.select(
+                //     (value) => value.categoryIdToCategory,
+                //   ),
+                // );
+                //
+                // print('ID TO CATEGORY $categoryIdToCategory');
+                //
+                // final siblingCategoriesIds = categoryIdToSiblingsIds[selectedCategory.id] ?? [];
+                //
+                // print('SIBLINGS $categoryIdToCategory');
+                //
+                // siblingCategories = siblingCategoriesIds
+                //     .map(
+                //       (
+                //         int id,
+                //       ) =>
+                //           categoryIdToCategory[id]!,
+                //     )
+                //     .toList();
+
+                for (final category in categories) {
+                  if (category.children != null &&
+                      category.children!.contains(
+                        selectedCategory,
+                      )) {
+                    siblingCategories = category.children!;
+                    break;
+                  }
+                }
+              }
+
+              dropDowns.value.add(
+                _buildDropDown(
+                  categories: siblingCategories,
+                  selectedCategory: selectedCategory,
+                  ref: ref,
+                  dropDowns: dropDowns.value,
+                  title: localizations.category,
+                ),
+              );
+            },
+          );
+        }
 
         return;
       },

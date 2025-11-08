@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 import 'publish_ad_step_02_category_specs_input_view.dart';
+import 'publish_ad_step_02_navigation_view.dart';
 
 class PublishAdStep02View extends StatelessWidget {
   const PublishAdStep02View({
@@ -10,7 +11,9 @@ class PublishAdStep02View extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context,) {
+  Widget build(
+    BuildContext context,
+  ) {
     return Column(
       children: const [
         // Category specs input
@@ -18,10 +21,11 @@ class PublishAdStep02View extends StatelessWidget {
 
         // Space
         Gap(
-          AppDimensions.marginOrPadding10,
+          AppDimensions.marginOrPadding24,
         ),
 
-        //
+        // Step navigation
+        PublishAdStep02NavigationView(),
       ],
     );
   }

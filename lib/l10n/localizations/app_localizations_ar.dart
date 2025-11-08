@@ -1008,6 +1008,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chooseCategory => 'اختر صنفا';
 
   @override
+  String get valueIsOutOfAllowedRange => 'القيمة خارج المجال المسموح';
+
+  @override
+  String get allowedRange => 'المجال المسموح';
+
+  @override
+  String get moreThanOrEquals => 'أكبر من أو يساوي';
+
+  @override
+  String get lessThanOrEquals => 'أقل من أو يساوي';
+
+  @override
+  String get unconstrained => 'غير مقيد';
+
+  @override
   String get adType => 'نوع الإعلان';
 
   @override

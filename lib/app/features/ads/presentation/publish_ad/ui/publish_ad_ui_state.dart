@@ -1,7 +1,9 @@
 import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
+import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/quantitative_category_spec.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/publish_ad/publish_ad_step_enum.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../@application/categories/domain/entities/category_spec.dart';
 import '../../../domain/entities/ad.dart';
 
 @immutable
@@ -9,13 +11,49 @@ class PublishAdUiState {
   final PublishAdStepEnum step;
   final Ad ad;
   final List<Category> categories;
+  final Map<int, List<int>> categoryIdToSiblingsIds;
+  final Map<int, Category> categoryIdToCategory;
+  final Map<int, CategorySpec> categorySpecIdToCategorySpec;
   final Map<int, Category> selectedCategoryLevelToCategory;
-  final Map<int, dynamic> categorySpecIdToValue;
+  final Map<int, dynamic> inputtedCategorySpecIdToValue;
+  final Map<int, List<int>> dependencyParentCategorySpecIdToChildrenIds;
   final bool isLoadingCategories;
 
   bool get isDoingOperation => isLoadingCategories;
 
+  bool isQuantitativeValueValid({
+    required QuantitativeCategorySpec spec,
+  }) {
+    final minConstraint = spec.minValueConstraint;
+    final maxConstraint = spec.maxValueConstraint;
+    if (minConstraint == null && maxConstraint == null) {
+      return true;
+    }
+
+    final value = inputtedCategorySpecIdToValue[spec.id] as String? ?? '';
+
+    if (!spec.isRequired) {
+      if (value.isEmpty) {
+        return true;
+      }
+    }
+
+    final quantitativeValue = double.tryParse(
+      value,
+    );
+
+    if (quantitativeValue == null) {
+      return false;
+    }
+
+    final isWithinMinConstraint = minConstraint == null ? true : quantitativeValue >= minConstraint;
+    final isWithinMaxConstraint = maxConstraint == null ? true : quantitativeValue <= maxConstraint;
+
+    return isWithinMinConstraint && isWithinMaxConstraint;
+  }
+
   Category? get leafCategory {
+    // TODO: Fix leaf category (when going from a step back to category step its not correct)
     if (selectedCategoryLevelToCategory.isEmpty) {
       return null;
     }
@@ -25,11 +63,6 @@ class PublishAdUiState {
     );
 
     final lastCategory = selectedCategoryLevelToCategory[lastLevel]!;
-
-    // Ignore placeholder "Choose category" categories (id = -1)
-    if (lastCategory.id == -1) {
-      return null;
-    }
 
     final isLeaf = lastCategory.children == null || lastCategory.children!.isEmpty;
     if (!isLeaf) {
@@ -43,8 +76,12 @@ class PublishAdUiState {
     required this.step,
     required this.ad,
     required this.categories,
+    required this.categoryIdToSiblingsIds,
+    required this.categoryIdToCategory,
+    required this.categorySpecIdToCategorySpec,
     required this.selectedCategoryLevelToCategory,
-    required this.categorySpecIdToValue,
+    required this.inputtedCategorySpecIdToValue,
+    required this.dependencyParentCategorySpecIdToChildrenIds,
     required this.isLoadingCategories,
   });
 
@@ -53,8 +90,12 @@ class PublishAdUiState {
           step: PublishAdStepEnum.values.first,
           ad: Ad.defaultObj(),
           categories: [],
+          categoryIdToSiblingsIds: {},
+          categoryIdToCategory: {},
+          categorySpecIdToCategorySpec: {},
           selectedCategoryLevelToCategory: {},
-          categorySpecIdToValue: {},
+          inputtedCategorySpecIdToValue: {},
+          dependencyParentCategorySpecIdToChildrenIds: {},
           isLoadingCategories: false,
         );
 
@@ -62,16 +103,24 @@ class PublishAdUiState {
     PublishAdStepEnum? step,
     Ad? ad,
     List<Category>? categories,
+    Map<int, List<int>>? categoryIdToSiblingsIds,
+    Map<int, Category>? categoryIdToCategory,
+    Map<int, CategorySpec>? categorySpecIdToCategorySpec,
     Map<int, Category>? selectedCategoryLevelToCategory,
-    Map<int, dynamic>? selectedCategorySpecIdToValue,
+    Map<int, dynamic>? inputtedCategorySpecIdToValue,
+    Map<int, List<int>>? dependencyParentCategorySpecIdToChildrenIds,
     bool? isLoadingCategories,
   }) =>
       PublishAdUiState(
         step: step ?? this.step,
         ad: ad ?? this.ad,
         categories: categories ?? this.categories,
+        categoryIdToSiblingsIds: categoryIdToSiblingsIds ?? this.categoryIdToSiblingsIds,
+        categoryIdToCategory: categoryIdToCategory ?? this.categoryIdToCategory,
+        categorySpecIdToCategorySpec: categorySpecIdToCategorySpec ?? this.categorySpecIdToCategorySpec,
         selectedCategoryLevelToCategory: selectedCategoryLevelToCategory ?? this.selectedCategoryLevelToCategory,
-        categorySpecIdToValue: selectedCategorySpecIdToValue ?? this.categorySpecIdToValue,
+        inputtedCategorySpecIdToValue: inputtedCategorySpecIdToValue ?? this.inputtedCategorySpecIdToValue,
+        dependencyParentCategorySpecIdToChildrenIds: dependencyParentCategorySpecIdToChildrenIds ?? this.dependencyParentCategorySpecIdToChildrenIds,
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
       );
 }

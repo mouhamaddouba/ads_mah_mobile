@@ -8,6 +8,8 @@ class Category {
   final List<Category>? children;
   final List<CategorySpec>? specs;
 
+  static const chooseCategoryObjId = -1;
+
   const Category({
     required this.id,
     this.title,
@@ -22,12 +24,12 @@ class Category {
         hierarchyRank: 0,
       );
 
-  factory Category.chooseCategory({
+  factory Category.chooseCategoryObj({
     required int hierarchyRank,
     required String title,
   }) =>
       Category(
-        id: -1,
+        id: chooseCategoryObjId,
         hierarchyRank: hierarchyRank,
         title: title,
       );
@@ -106,6 +108,6 @@ class Category {
     //   '${spec.id}',
     // )}';
 
-    return 'Category: $title specs: $specs';
+    return 'Category: $title';
   }
 }

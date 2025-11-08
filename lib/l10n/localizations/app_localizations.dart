@@ -2093,6 +2093,36 @@ abstract class AppLocalizations {
   /// **'Choose category'**
   String get chooseCategory;
 
+  /// No description provided for @valueIsOutOfAllowedRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Value is out of allowed range'**
+  String get valueIsOutOfAllowedRange;
+
+  /// No description provided for @allowedRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed range'**
+  String get allowedRange;
+
+  /// No description provided for @moreThanOrEquals.
+  ///
+  /// In en, this message translates to:
+  /// **'More than or equals'**
+  String get moreThanOrEquals;
+
+  /// No description provided for @lessThanOrEquals.
+  ///
+  /// In en, this message translates to:
+  /// **'Less than or equals'**
+  String get lessThanOrEquals;
+
+  /// No description provided for @unconstrained.
+  ///
+  /// In en, this message translates to:
+  /// **'Unconstrained'**
+  String get unconstrained;
+
   /// No description provided for @adType.
   ///
   /// In en, this message translates to:

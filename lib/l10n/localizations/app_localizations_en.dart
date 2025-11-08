@@ -1008,6 +1008,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseCategory => 'Choose category';
 
   @override
+  String get valueIsOutOfAllowedRange => 'Value is out of allowed range';
+
+  @override
+  String get allowedRange => 'Allowed range';
+
+  @override
+  String get moreThanOrEquals => 'More than or equals';
+
+  @override
+  String get lessThanOrEquals => 'Less than or equals';
+
+  @override
+  String get unconstrained => 'Unconstrained';
+
+  @override
   String get adType => 'Ad type';
 
   @override

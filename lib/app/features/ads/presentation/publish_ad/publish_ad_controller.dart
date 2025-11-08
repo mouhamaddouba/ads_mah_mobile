@@ -4,9 +4,10 @@ import 'package:ads_mah_mobile/app/features/@application/categories/domain/entit
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/graph_ql/categories/graph_ql_categories_queries.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
-import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../@application/categories/domain/entities/selectable_category_spec.dart';
+import '../../../@application/categories/domain/entities/selectable_category_spec_value.dart';
 import '../../core/values/enums/publish_ad/publish_ad_step_enum.dart';
 import '../../domain/entities/ad.dart';
 import 'ui/publish_ad_ui_state.dart';
@@ -76,17 +77,6 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
         DialogTypeEnum dialogTypeEnum,
       ) async {},
     );
-
-    final localizations = ref.read(
-      appLocalizationsProvider,
-    );
-
-    updateSelectedCategory(
-      category: Category.chooseCategory(
-        hierarchyRank: state.categories.first.hierarchyRank,
-        title: localizations.chooseCategory,
-      ),
-    );
   }
 
   /// region Steps
@@ -96,6 +86,10 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
 
   Future<void> step02Next() async {
     goToNextStep();
+  }
+
+  Future<void> step02Back() async {
+    goToPreviousStep();
   }
 
   void goToStep({
@@ -180,8 +174,21 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
           },
         ).toList();
 
+        final categoryIdToCategory = _mapCategoryIdToCategory(
+          categories,
+        );
+
+        final categorySpecIdToCategorySpec = _mapCategorySpecIdToCategorySpec();
+
+        final categoryIdToSiblingsIds = _mapCategoryIdToSiblingsIds(
+          categories,
+        );
+
         state = state.copyWith(
           categories: categories,
+          categoryIdToCategory: categoryIdToCategory,
+          categorySpecIdToCategorySpec: categorySpecIdToCategorySpec,
+          categoryIdToSiblingsIds: categoryIdToSiblingsIds,
           isLoadingCategories: false,
         );
 
@@ -253,11 +260,22 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       state.selectedCategoryLevelToCategory,
     );
 
-    current.removeWhere(
-      (key, _) => key > category.hierarchyRank,
-    );
+    if (category.id == Category.chooseCategoryObjId) {
+      current.remove(
+        category.hierarchyRank,
+      );
+    }
+    if (category.id != Category.chooseCategoryObjId) {
+      current[category.hierarchyRank] = category;
+    }
 
-    current[category.hierarchyRank] = category;
+    current.removeWhere(
+      (
+        int hierarchyRank,
+        Category category,
+      ) =>
+          hierarchyRank > category.hierarchyRank,
+    );
 
     state = state.copyWith(
       selectedCategoryLevelToCategory: current,
@@ -266,36 +284,169 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     print(state.selectedCategoryLevelToCategory);
   }
 
-  void updateCategorySpecValue({
+  Map<int, Category> _mapCategoryIdToCategory(
+    List<Category> categories,
+  ) {
+    final categoryIdToCategory = <int, Category>{};
+
+    for (final category in categories) {
+      categoryIdToCategory[category.id] = category;
+      if (category.children != null && category.children!.isNotEmpty) {
+        _mapCategoryIdToCategory(
+          category.children!,
+        );
+      }
+    }
+
+    return categoryIdToCategory;
+  }
+
+  Map<int, CategorySpec> _mapCategorySpecIdToCategorySpec() {
+    final categorySpecIdToCategorySpec = <int, CategorySpec>{};
+
+    for (final category in state.categories) {
+      if (category.specs == null || category.specs!.isEmpty) {
+        continue;
+      }
+
+      for (final spec in category.specs!) {
+        categorySpecIdToCategorySpec[spec.id] = spec;
+      }
+    }
+
+    return categorySpecIdToCategorySpec;
+  }
+
+  Map<int, List<int>> _mapCategoryIdToSiblingsIds(
+    List<Category> children,
+  ) {
+    final categoryIdToSiblingsIds = <int, List<int>>{};
+
+    void helper(
+      List<Category> nodes,
+    ) {
+      if (nodes.isEmpty) {
+        return;
+      }
+
+      final siblingIds = nodes
+          .map((
+            Category sibling,
+          ) =>
+              sibling.id)
+          .toList();
+
+      // For each category in this level, store all others as siblings
+      for (final category in nodes) {
+        categoryIdToSiblingsIds[category.id] = siblingIds
+            .where(
+              (
+                int id,
+              ) =>
+                  id != category.id,
+            )
+            .toList();
+      }
+
+      // Recurse down
+      for (final category in nodes) {
+        if (category.children != null && category.children!.isNotEmpty) {
+          helper(
+            category.children!,
+          );
+        }
+      }
+    }
+
+    helper(
+      children,
+    );
+    return categoryIdToSiblingsIds;
+  }
+
+  void mapLeafCategorySpecToChildren() {
+    final dependencyParentCategorySpecIdToChildrenIds = <int, List<int>>{};
+
+    for (final spec in state.leafCategory!.specs!) {
+      if (spec is! SelectableCategorySpec) {
+        continue;
+      }
+
+      final parentId = spec.parentDependencyCategorySpecId;
+      if (parentId == null) {
+        continue;
+      }
+
+      dependencyParentCategorySpecIdToChildrenIds
+          .putIfAbsent(
+            parentId,
+            () => [],
+          )
+          .add(
+            spec.id,
+          );
+    }
+
+    state = state.copyWith(
+      dependencyParentCategorySpecIdToChildrenIds: dependencyParentCategorySpecIdToChildrenIds,
+    );
+
+    print('spec id to children ids: $dependencyParentCategorySpecIdToChildrenIds');
+  }
+
+  void _clearDependencySpecs({
+    required int parentSpecId,
+    required Map<int, dynamic> inputtedCategorySpecIdToValue,
+  }) {
+    final children = state.dependencyParentCategorySpecIdToChildrenIds[parentSpecId];
+
+    if (children == null) {
+      return;
+    }
+
+    for (final childId in children) {
+      inputtedCategorySpecIdToValue.remove(
+        childId,
+      );
+      _clearDependencySpecs(
+        parentSpecId: childId,
+        inputtedCategorySpecIdToValue: inputtedCategorySpecIdToValue,
+      );
+    }
+  }
+
+  void updateInputtedCategorySpecValue({
     required CategorySpec spec,
     required dynamic value,
   }) {
-    if (value == state.categorySpecIdToValue[spec.id]) {
+    if (value == state.inputtedCategorySpecIdToValue[spec.id]) {
       return;
     }
 
     final current = Map<int, dynamic>.from(
-      state.categorySpecIdToValue,
+      state.inputtedCategorySpecIdToValue,
     );
 
     current[spec.id] = value;
 
-    final isSpecValueSetToNull = value == null;
-    final isSpecDependantOnAnotherSpec = spec.dependantOnCategorySpecId != null;
-    final isSpecDependantOnSpecValueSelected = current[spec.dependantOnCategorySpecId] != null;
+    final valueIsChooseSelectableCategorySpec =
+        value is SelectableCategorySpecValue && value.id == SelectableCategorySpecValue.chooseSelectableCategorySpecValueObjId;
+    if (valueIsChooseSelectableCategorySpec) {
+      current.remove(
+        spec.id,
+      );
+    }
 
-    // if (value == null) {
-    //   final dependents = state.leafCategory?.specs?.where((s) => s.dependantOnCategorySpecId == spec.id).toList() ?? [];
-    //   for (final dependent in dependents) {
-    //     current.remove(dependent.id);
-    //   }
-    // }
-
-    state = state.copyWith(
-      selectedCategorySpecIdToValue: current,
+    _clearDependencySpecs(
+      parentSpecId: spec.id,
+      inputtedCategorySpecIdToValue: current,
     );
 
-    print(state.categorySpecIdToValue);
+    state = state.copyWith(
+      inputtedCategorySpecIdToValue: current,
+    );
+
+    print(state.inputtedCategorySpecIdToValue);
   }
 
   ///endregion Events

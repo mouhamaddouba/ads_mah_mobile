@@ -21,25 +21,47 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
     BuildContext context,
     WidgetRef ref,
   ) {
-    final categorySpecIdToValue = ref.watch(
+    final inputtedCategorySpecIdToValue = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.categorySpecIdToValue,
+        (value) => value.inputtedCategorySpecIdToValue,
       ),
     );
 
-    print('build $spec');
+    final dependencyOnValueValidValues = [
+      ...spec.values,
+    ]..removeWhere(
+        (
+          SelectableCategorySpecValue value,
+        ) {
+          final parentDependencySpecId = spec.parentDependencyCategorySpecId;
+          final isNoDependencySpec = parentDependencySpecId == null;
+          if (isNoDependencySpec) {
+            return false;
+          }
 
-    final isDependantOnSpecValid = spec.dependantOnCategorySpecId == null ? true : categorySpecIdToValue[spec.dependantOnCategorySpecId] != null;
+          final parentDependencyValue = value.parentDependencySelectableCategorySpecValue;
+          final isNoDependencyValue = parentDependencyValue == null;
+          if (isNoDependencyValue) {
+            return false;
+          }
 
-    // final isDependantOnValueNotSelected = categorySpecIdToValue[spec.id] == null;
+          final parentDependencySpecValue = inputtedCategorySpecIdToValue[parentDependencySpecId];
+          final isParentDependencySpecValueNotSelected = parentDependencySpecValue == null;
+          if (isParentDependencySpecValueNotSelected) {
+            return false;
+          }
 
-    final isSpecAbleToSelect = isDependantOnSpecValid;
+          final parentDependencySpecSelectedValue = inputtedCategorySpecIdToValue[parentDependencySpecId] as SelectableCategorySpecValue;
+
+          return parentDependencySpecSelectedValue.value != value.parentDependencySelectableCategorySpecValue;
+        },
+      );
 
     final valuesWithChooseSpec = <SelectableCategorySpecValue>[
-      SelectableCategorySpecValue.chooseSelectableCategorySpecValue(
+      SelectableCategorySpecValue.chooseSelectableCategorySpecValueObj(
         title: '${context.localization.choose} ${spec.title}',
       ),
-      ...spec.values
+      ...dependencyOnValueValidValues
     ];
 
     final valuesTitles = valuesWithChooseSpec
@@ -51,12 +73,25 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
         )
         .toList();
 
+    final selectedValue = valuesWithChooseSpec.firstWhere(
+      (
+        SelectableCategorySpecValue value,
+      ) =>
+          value == inputtedCategorySpecIdToValue[spec.id],
+      orElse: () => valuesWithChooseSpec.first,
+    );
+
+    final isDependantOnSpecValid =
+        spec.parentDependencyCategorySpecId == null ? true : inputtedCategorySpecIdToValue[spec.parentDependencyCategorySpecId] != null;
+
+    final isSpecAbleToSelect = isDependantOnSpecValid;
+
     return AppLabelValueWidget(
       label: spec.title ?? context.localization.categorySpec,
       valueWidget: AppCustomDropDownWidget<SelectableCategorySpecValue>(
         isEditingMode: isSpecAbleToSelect,
         values: valuesWithChooseSpec,
-        initialValue: valuesWithChooseSpec.first,
+        value: selectedValue,
         valuesTitles: valuesTitles,
         onChanged: (
           SelectableCategorySpecValue value,
@@ -64,24 +99,10 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
           final controller = ref.read(
             publishAdControllerProvider.notifier,
           );
-          controller.updateCategorySpecValue(
+          controller.updateInputtedCategorySpecValue(
             spec: spec,
-            value: value.id == -1 ? null : value,
+            value: value,
           );
-
-          // final controller = ref.read(
-          //   publishAdControllerProvider.notifier,
-          // );
-          // final ad = ref
-          //     .read(
-          //       publishAdControllerProvider,
-          //     )
-          //     .ad;
-          // controller.updateAd(
-          //   ad: ad.copyWith(
-          //     type: value,
-          //   ),
-          // );
         },
       ),
       isRequired: spec.isRequired,
