@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/quantitative_category_spec.dart';
+import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/selectable_category_spec_value.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/publish_ad/publish_ad_step_enum.dart';
 import 'package:flutter/material.dart';
 
@@ -13,10 +14,14 @@ class PublishAdUiState {
   final List<Category> categories;
   final Map<int, List<int>> categoryIdToSiblingsIds;
   final Map<int, Category> categoryIdToCategory;
-  final Map<int, CategorySpec> categorySpecIdToCategorySpec;
   final Map<int, Category> selectedCategoryLevelToCategory;
-  final Map<int, dynamic> inputtedCategorySpecIdToValue;
+
+  final Map<int, CategorySpec> categorySpecIdToCategorySpec;
   final Map<int, List<int>> dependencyParentCategorySpecIdToChildrenIds;
+  final Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue;
+  final Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues;
+  final Map<int, String> quantitativeCategorySpecIdToValue;
+
   final bool isLoadingCategories;
 
   bool get isDoingOperation => isLoadingCategories;
@@ -30,7 +35,7 @@ class PublishAdUiState {
       return true;
     }
 
-    final value = inputtedCategorySpecIdToValue[spec.id] as String? ?? '';
+    final value = quantitativeCategorySpecIdToValue[spec.id] ?? '';
 
     if (!spec.isRequired) {
       if (value.isEmpty) {
@@ -53,7 +58,6 @@ class PublishAdUiState {
   }
 
   Category? get leafCategory {
-    // TODO: Fix leaf category (when going from a step back to category step its not correct)
     if (selectedCategoryLevelToCategory.isEmpty) {
       return null;
     }
@@ -80,7 +84,9 @@ class PublishAdUiState {
     required this.categoryIdToCategory,
     required this.categorySpecIdToCategorySpec,
     required this.selectedCategoryLevelToCategory,
-    required this.inputtedCategorySpecIdToValue,
+    required this.selectableCategorySpecIdToValue,
+    required this.multipleCategorySpecIdToValues,
+    required this.quantitativeCategorySpecIdToValue,
     required this.dependencyParentCategorySpecIdToChildrenIds,
     required this.isLoadingCategories,
   });
@@ -94,7 +100,9 @@ class PublishAdUiState {
           categoryIdToCategory: {},
           categorySpecIdToCategorySpec: {},
           selectedCategoryLevelToCategory: {},
-          inputtedCategorySpecIdToValue: {},
+          selectableCategorySpecIdToValue: {},
+          multipleCategorySpecIdToValues: {},
+          quantitativeCategorySpecIdToValue: {},
           dependencyParentCategorySpecIdToChildrenIds: {},
           isLoadingCategories: false,
         );
@@ -107,7 +115,9 @@ class PublishAdUiState {
     Map<int, Category>? categoryIdToCategory,
     Map<int, CategorySpec>? categorySpecIdToCategorySpec,
     Map<int, Category>? selectedCategoryLevelToCategory,
-    Map<int, dynamic>? inputtedCategorySpecIdToValue,
+    Map<int, SelectableCategorySpecValue>? selectableCategorySpecIdToValue,
+    Map<int, Set<SelectableCategorySpecValue>>? multipleCategorySpecIdToValues,
+    Map<int, String>? quantitativeCategorySpecIdToValue,
     Map<int, List<int>>? dependencyParentCategorySpecIdToChildrenIds,
     bool? isLoadingCategories,
   }) =>
@@ -119,7 +129,9 @@ class PublishAdUiState {
         categoryIdToCategory: categoryIdToCategory ?? this.categoryIdToCategory,
         categorySpecIdToCategorySpec: categorySpecIdToCategorySpec ?? this.categorySpecIdToCategorySpec,
         selectedCategoryLevelToCategory: selectedCategoryLevelToCategory ?? this.selectedCategoryLevelToCategory,
-        inputtedCategorySpecIdToValue: inputtedCategorySpecIdToValue ?? this.inputtedCategorySpecIdToValue,
+        selectableCategorySpecIdToValue: selectableCategorySpecIdToValue ?? this.selectableCategorySpecIdToValue,
+        multipleCategorySpecIdToValues: multipleCategorySpecIdToValues ?? this.multipleCategorySpecIdToValues,
+        quantitativeCategorySpecIdToValue: quantitativeCategorySpecIdToValue ?? this.quantitativeCategorySpecIdToValue,
         dependencyParentCategorySpecIdToChildrenIds: dependencyParentCategorySpecIdToChildrenIds ?? this.dependencyParentCategorySpecIdToChildrenIds,
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
       );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/values/enums/settings_email_step_enum.dart';
@@ -6,7 +7,7 @@ import '../../../providers/settings_controller_provider.dart';
 import 'settings_email_step_01_view.dart';
 import 'settings_email_step_02_view.dart';
 
-class SettingsEmailStepsContainer extends ConsumerWidget {
+class SettingsEmailStepsContainer extends HookConsumerWidget {
   const SettingsEmailStepsContainer({
     super.key,
   });
@@ -20,6 +21,19 @@ class SettingsEmailStepsContainer extends ConsumerWidget {
       settingsControllerProvider.select(
         (value) => value.emailEditStep,
       ),
+    );
+
+    useEffect(
+      () {
+        final controller = ref.read(
+          settingsControllerProvider.notifier,
+        );
+        controller.updateEmailEditStep(
+          emailEditStep: SettingsEmailStepEnum.values.first,
+        );
+        return;
+      },
+      [],
     );
 
     return switch (emailEditStep) {

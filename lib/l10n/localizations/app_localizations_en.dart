@@ -1023,6 +1023,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unconstrained => 'Unconstrained';
 
   @override
+  String get multiple => 'Multiple';
+
+  @override
   String get adType => 'Ad type';
 
   @override
@@ -1635,6 +1638,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cash => 'Cash';
+
+  @override
+  String get comma => ',';
 
   @override
   String get paymentMethods => 'Payment methods';

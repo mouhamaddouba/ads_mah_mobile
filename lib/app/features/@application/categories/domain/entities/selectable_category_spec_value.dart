@@ -32,4 +32,17 @@ class SelectableCategorySpecValue {
   String toString() {
     return 'SelectableCategorySpecValue: $value';
   }
+
+  @override
+  bool operator ==(
+    Object other,
+  ) =>
+      identical(
+        this,
+        other,
+      ) ||
+      other is SelectableCategorySpecValue && id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
 }

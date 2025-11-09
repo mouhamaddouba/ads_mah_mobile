@@ -1,141 +1,43 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_icon_button_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../core/values/app_colors.dart';
 import '../core/values/app_dimensions.dart';
 import 'app_text_widget.dart';
 
-// class AppCustomDropDownWidget<T> extends StatefulWidget {
-//   final T? initialValue;
-//   final bool isEditingMode;
-//   final List<T> values;
-//   final List<String> valuesTitles;
-//   final void Function(
-//     T value,
-//   )? onChanged;
-//
-//   const AppCustomDropDownWidget({
-//     super.key,
-//     this.initialValue,
-//     this.isEditingMode = true,
-//     required this.values,
-//     required this.valuesTitles,
-//     this.onChanged,
-//   }) : assert(
-//           values.length == valuesTitles.length,
-//           'Values must be the same length as their titles',
-//         );
-//
-//   @override
-//   State<AppCustomDropDownWidget<T>> createState() => _AppCustomDropDownWidgetState<T>();
-// }
-//
-// class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>> {
-//   late T _selectedValue;
-//
-//   @override
-//   void initState() {
-//     super.initState();
-//
-//     _selectedValue = widget.initialValue ?? widget.values.first;
-//   }
-//
-//   @override
-//   void didUpdateWidget(
-//     covariant AppCustomDropDownWidget<T> oldWidget,
-//   ) {
-//     super.didUpdateWidget(
-//       oldWidget,
-//     );
-//
-//     // Only reset if the list of values changes OR current value is invalid
-//     if (!widget.values.contains(
-//       _selectedValue,
-//     )) {
-//       _selectedValue = widget.initialValue ?? widget.values.first;
-//     }
-//   }
-//
-//   @override
-//   Widget build(
-//     BuildContext context,
-//   ) {
-//     return DropdownButtonFormField<T>(
-//       borderRadius: BorderRadius.circular(
-//         AppDimensions.radius08,
-//       ),
-//       elevation: 4,
-//       value: _selectedValue,
-//       isExpanded: true,
-//       decoration: InputDecoration(
-//         filled: true,
-//         fillColor: AppColors.fillingSecondary,
-//         enabledBorder: _getBorder(),
-//         border: _getBorder(),
-//         enabled: widget.isEditingMode,
-//         contentPadding: const EdgeInsets.symmetric(
-//           horizontal: AppDimensions.marginOrPadding12,
-//           vertical: AppDimensions.marginOrPadding08,
-//         ),
-//       ),
-//       items: List.generate(
-//         widget.values.length,
-//         (
-//           index,
-//         ) {
-//           final value = widget.values[index];
-//           final label = widget.valuesTitles[index];
-//           return DropdownMenuItem<T>(
-//             value: value,
-//             child: AppTextWidget(
-//               label,
-//             ),
-//           );
-//         },
-//       ),
-//       onChanged: widget.isEditingMode
-//           ? (
-//               T? value,
-//             ) {
-//               if (value == null) return;
-//               setState(
-//                 () => _selectedValue = value,
-//               );
-//               widget.onChanged?.call(
-//                 value,
-//               );
-//             }
-//           : null,
-//     );
-//   }
-//
-//   InputBorder _getBorder() => OutlineInputBorder(
-//         borderRadius: BorderRadius.circular(AppDimensions.radius08),
-//         borderSide: BorderSide.none,
-//       );
-// }
-
 class AppCustomDropDownWidget<T> extends StatelessWidget {
+  final bool isMultipleSelect;
   final T? initialValue;
   final T? value;
   final bool isEditingMode;
   final List<T> values;
+  final List<T>? multipleSelectModeSelectedValues;
   final List<String> valuesTitles;
   final void Function(
     T value,
   )? onChanged;
+  final void Function()? onClear;
 
   const AppCustomDropDownWidget({
     super.key,
+    this.isMultipleSelect = false,
     this.initialValue,
     this.value,
     this.isEditingMode = true,
     required this.values,
+    this.multipleSelectModeSelectedValues,
     required this.valuesTitles,
     this.onChanged,
-  }) : assert(
+    this.onClear,
+  })  : assert(
           values.length == valuesTitles.length,
           'Values must be the same length as their titles',
+        ),
+        assert(
+          !(isMultipleSelect == true && multipleSelectModeSelectedValues == null),
+          'Multiple select mode needs selected values list',
         );
 
   @override
@@ -161,31 +63,98 @@ class AppCustomDropDownWidget<T> extends StatelessWidget {
           vertical: AppDimensions.marginOrPadding08,
         ),
       ),
+      selectedItemBuilder: !isMultipleSelect
+          ? null
+          : (
+              BuildContext context,
+            ) {
+              final isMoreThanOneItemSelected = multipleSelectModeSelectedValues!.length > 1;
+
+              return List.generate(
+                values.length,
+                (
+                  index,
+                ) =>
+                    Row(
+                  children: [
+                    // Text
+                    if (!isMoreThanOneItemSelected)
+                      AppTextWidget(
+                        valuesTitles[index],
+                        textColor: isEditingMode ? context.theme.textTheme.bodyMedium!.color : context.theme.disabledColor,
+                      ),
+                    if (isMoreThanOneItemSelected)
+                      AppTextWidget(
+                        '${valuesTitles[values.indexOf(
+                          multipleSelectModeSelectedValues!.first,
+                        )]}  (+${(multipleSelectModeSelectedValues!.length - 1)})',
+                        textColor: isEditingMode ? context.theme.textTheme.bodyMedium!.color : context.theme.disabledColor,
+                      ),
+
+                    // Spacer
+                    const Spacer(),
+
+                    // Clear button
+                    AppIconButtonWidget(
+                      iconData: Icons.clear,
+                      onTap: () => onClear?.call(),
+                    ),
+                  ],
+                ),
+              );
+            },
       items: List.generate(
         values.length,
         (
           index,
         ) {
           final value = values[index];
-          final localizedLabel = valuesTitles[index];
+          final title = valuesTitles[index];
+
+          final textWidget = AppTextWidget(
+            title,
+            textColor: isEditingMode ? context.theme.textTheme.bodyMedium!.color : context.theme.disabledColor,
+          );
+
+          final valueIsSelected = !isMultipleSelect
+              ? false
+              : multipleSelectModeSelectedValues!.contains(
+                  value,
+                );
+
           return DropdownMenuItem<T>(
             value: value,
-            child: AppTextWidget(
-              localizedLabel,
-              textColor: isEditingMode ? context.theme.textTheme.bodyMedium!.color : context.theme.disabledColor,
-            ),
+            child: !isMultipleSelect
+                ? textWidget
+                : Row(
+                    children: [
+                      // Text
+                      textWidget,
+
+                      // Spacer
+                      if (index != 0) const Spacer(),
+
+                      // Selected/unselected icon
+                      if (index != 0)
+                        AppIconWidget(
+                          iconData: valueIsSelected ? Icons.check_circle : Icons.circle_outlined,
+                          size: AppDimensions.iconSize20,
+                          color: valueIsSelected ? context.theme.primaryColor : AppColors.gray00,
+                        ),
+                    ],
+                  ),
           );
         },
       ),
-      onChanged: isEditingMode
-          ? (
+      onChanged: !isEditingMode
+          ? null
+          : (
               T? value,
             ) {
               onChanged?.call(
                 value!,
               );
-            }
-          : null,
+            },
     );
   }
 

@@ -83,4 +83,17 @@ class Ad {
         isFavorited: isFavorited ?? this.isFavorited,
         formattedPublishedAt: formattedPublishedAt ?? this.formattedPublishedAt,
       );
+
+  @override
+  bool operator ==(
+    Object other,
+  ) =>
+      identical(
+        this,
+        other,
+      ) ||
+      other is Ad && id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
 }

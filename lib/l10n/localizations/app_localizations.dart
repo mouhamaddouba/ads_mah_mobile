@@ -2123,6 +2123,12 @@ abstract class AppLocalizations {
   /// **'Unconstrained'**
   String get unconstrained;
 
+  /// No description provided for @multiple.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple'**
+  String get multiple;
+
   /// No description provided for @adType.
   ///
   /// In en, this message translates to:
@@ -3346,6 +3352,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cash'**
   String get cash;
+
+  /// No description provided for @comma.
+  ///
+  /// In en, this message translates to:
+  /// **','**
+  String get comma;
 
   /// No description provided for @paymentMethods.
   ///

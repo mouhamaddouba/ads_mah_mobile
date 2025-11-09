@@ -1023,6 +1023,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unconstrained => 'غير مقيد';
 
   @override
+  String get multiple => 'متعدد';
+
+  @override
   String get adType => 'نوع الإعلان';
 
   @override
@@ -1635,6 +1638,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cash => 'كاش';
+
+  @override
+  String get comma => '،';
 
   @override
   String get paymentMethods => 'طرق الدفع';

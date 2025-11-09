@@ -59,7 +59,7 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
 
     final valuesWithChooseSpec = <SelectableCategorySpecValue>[
       SelectableCategorySpecValue.chooseSelectableCategorySpecValueObj(
-        title: '${context.localization.choose} ${spec.title}',
+        title: '${context.localization.choose} ${spec.title}${spec.isMultiple ? ' (${context.localization.multiple})' : ''}',
       ),
       ...dependencyOnValueValidValues
     ];
@@ -89,6 +89,11 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
     return AppLabelValueWidget(
       label: spec.title ?? context.localization.categorySpec,
       valueWidget: AppCustomDropDownWidget<SelectableCategorySpecValue>(
+        isMultipleSelect: spec.isMultiple,
+        multipleSelectModeSelectedValues: [
+          valuesWithChooseSpec[2],
+          valuesWithChooseSpec[1],
+        ],
         isEditingMode: isSpecAbleToSelect,
         values: valuesWithChooseSpec,
         value: selectedValue,
@@ -102,6 +107,7 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
           controller.updateInputtedCategorySpecValue(
             spec: spec,
             value: value,
+            isMultiple: spec.isMultiple,
           );
         },
       ),

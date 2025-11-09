@@ -5,7 +5,6 @@ import 'package:ads_mah_mobile/app/features/@application/categories/domain/entit
 import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/selectable_category_spec.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../../@application/categories/domain/entities/quantitative_category_spec.dart';
@@ -54,7 +53,9 @@ class PublishAdStep02CategorySpecsInputView extends HookConsumerWidget {
             CategorySpecTypeEnum.selectable => PublishAdStep02SelectableCategorySpecInputWidget(
                 spec: spec as SelectableCategorySpec,
               ),
-            CategorySpecTypeEnum.multiple => Gap(3),
+            CategorySpecTypeEnum.multiple => PublishAdStep02SelectableCategorySpecInputWidget(
+                spec: spec as SelectableCategorySpec,
+              ),
             CategorySpecTypeEnum.quantitative => PublishAdStep02QuantitativeCategorySpecInputWidget(
                 spec: spec as QuantitativeCategorySpec,
               ),

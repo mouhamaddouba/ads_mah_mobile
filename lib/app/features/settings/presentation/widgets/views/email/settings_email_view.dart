@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../core/values/enums/settings_email_step_enum.dart';
 import '../../../providers/settings_controller_provider.dart';
 import 'settings_email_steps_container.dart';
 
@@ -69,13 +68,6 @@ class SettingsEmailView extends ConsumerWidget {
               settingsControllerProvider.select(
                 (value) => value.isDoingOperation,
               ),
-            );
-
-            final controller = ref.read(
-              settingsControllerProvider.notifier,
-            );
-            controller.updateEmailEditStep(
-              emailEditStep: SettingsEmailStepEnum.values.first,
             );
 
             final isAllowedToEdit = !isDoingOperation;

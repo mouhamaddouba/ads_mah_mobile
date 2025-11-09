@@ -110,4 +110,17 @@ class Category {
 
     return 'Category: $title';
   }
+
+  @override
+  bool operator ==(
+    Object other,
+  ) =>
+      identical(
+        this,
+        other,
+      ) ||
+      other is Category && id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
 }

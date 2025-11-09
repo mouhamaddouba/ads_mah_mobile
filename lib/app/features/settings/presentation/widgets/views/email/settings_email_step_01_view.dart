@@ -16,15 +16,17 @@ class SettingsEmailStep01View extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context,
-      WidgetRef ref,) {
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
     final appAssets = ref.read(
       appAssetsProvider,
     );
 
     final email = ref.read(
       settingsControllerProvider.select(
-            (value) => value.user.email,
+        (value) => value.user.email,
       ),
     );
 
@@ -47,8 +49,10 @@ class SettingsEmailStep01View extends ConsumerWidget {
           isMessageWithCheckSpam: false,
           // email: user?.email ?? '',
           email: email,
-          purpose: AuthOneTimePasswordPurposeEnum.resetPassword,
-          onVerified: (String pincode,) {
+          purpose: AuthOneTimePasswordPurposeEnum.changeEmail,
+          onVerified: (
+            String pincode,
+          ) {
             final controller = ref.read(
               settingsControllerProvider.notifier,
             );

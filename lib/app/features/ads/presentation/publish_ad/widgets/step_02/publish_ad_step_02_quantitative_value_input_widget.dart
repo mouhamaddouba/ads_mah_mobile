@@ -56,7 +56,7 @@ class PublishAdStep02QuantitativeCategorySpecInputWidget extends HookConsumerWid
       } else if (!hasMin && hasMax) {
         return '${context.localization.lessThanOrEquals} ${spec.maxValueConstraint} ${spec.measurementUnit ?? ''}';
       } else if (hasMin && hasMax) {
-        return '[ ${spec.minValueConstraint} , ${spec.maxValueConstraint} ] ${spec.measurementUnit ?? ''}';
+        return '[${spec.minValueConstraint} - ${spec.maxValueConstraint}] ${spec.measurementUnit ?? ''}';
       } else if (!hasMin && !hasMax) {
         return context.localization.unconstrained;
       }

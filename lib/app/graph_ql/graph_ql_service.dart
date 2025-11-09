@@ -153,6 +153,10 @@ class GraphQLService {
         options,
       );
 
+      print(options.document);
+      print(document);
+      print(result);
+
       if (result.hasException) {
         result.exception.toString().log();
 
