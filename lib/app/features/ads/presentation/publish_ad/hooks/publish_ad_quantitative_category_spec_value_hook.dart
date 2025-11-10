@@ -32,10 +32,12 @@ class _PublishAdQuantitativeCategorySpecValueHook extends Hook<TextEditingContro
   });
 
   @override
-  HookState<TextEditingController, Hook<TextEditingController>> createState() => _PublishAdQuantitativeCategorySpecValueHookState();
+  HookState<TextEditingController, Hook<TextEditingController>> createState() =>
+      _PublishAdQuantitativeCategorySpecValueHookState();
 }
 
-class _PublishAdQuantitativeCategorySpecValueHookState extends HookState<TextEditingController, _PublishAdQuantitativeCategorySpecValueHook> {
+class _PublishAdQuantitativeCategorySpecValueHookState
+    extends HookState<TextEditingController, _PublishAdQuantitativeCategorySpecValueHook> {
   late final TextEditingController _publishAdQuantitativeCategorySpecValueTextEditingController;
 
   @override
@@ -75,8 +77,8 @@ class _PublishAdQuantitativeCategorySpecValueHookState extends HookState<TextEdi
     final controller = hook.ref.read(
       publishAdControllerProvider.notifier,
     );
-    controller.updateInputtedCategorySpecValue(
-      spec: hook.spec,
+    controller.updateQuantitativeCategorySpecValue(
+      specId: hook.spec.id,
       value: _publishAdQuantitativeCategorySpecValueTextEditingController.text,
     );
   }

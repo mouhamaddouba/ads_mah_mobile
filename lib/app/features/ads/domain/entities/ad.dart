@@ -84,16 +84,16 @@ class Ad {
         formattedPublishedAt: formattedPublishedAt ?? this.formattedPublishedAt,
       );
 
-  @override
-  bool operator ==(
-    Object other,
-  ) =>
-      identical(
-        this,
-        other,
-      ) ||
-      other is Ad && id == other.id;
-
-  @override
-  int get hashCode => id.hashCode;
+// @override
+// bool operator ==(
+//   Object other,
+// ) =>
+//     identical(
+//       this,
+//       other,
+//     ) ||
+//     other is Ad && id == other.id;
+//
+// @override
+// int get hashCode => id.hashCode;
 }

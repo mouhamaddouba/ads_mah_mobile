@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:flutter/material.dart';
@@ -68,7 +69,9 @@ class AppCustomDropDownWidget<T> extends StatelessWidget {
           : (
               BuildContext context,
             ) {
-              final isMoreThanOneItemSelected = multipleSelectModeSelectedValues!.length > 1;
+              final numberOfItemsSelected = multipleSelectModeSelectedValues!.length;
+              final isAtLeastOneItemSelected = numberOfItemsSelected > 0;
+              final isMoreThanOneItemSelected = numberOfItemsSelected > 1;
 
               return List.generate(
                 values.length,
@@ -81,24 +84,36 @@ class AppCustomDropDownWidget<T> extends StatelessWidget {
                     if (!isMoreThanOneItemSelected)
                       AppTextWidget(
                         valuesTitles[index],
-                        textColor: isEditingMode ? context.theme.textTheme.bodyMedium!.color : context.theme.disabledColor,
+                        textColor: isEditingMode
+                            ? context.theme.textTheme.bodyMedium!.color
+                            : context.theme.disabledColor,
                       ),
                     if (isMoreThanOneItemSelected)
                       AppTextWidget(
                         '${valuesTitles[values.indexOf(
                           multipleSelectModeSelectedValues!.first,
                         )]}  (+${(multipleSelectModeSelectedValues!.length - 1)})',
-                        textColor: isEditingMode ? context.theme.textTheme.bodyMedium!.color : context.theme.disabledColor,
+                        textColor: isEditingMode
+                            ? context.theme.textTheme.bodyMedium!.color
+                            : context.theme.disabledColor,
                       ),
 
                     // Spacer
                     const Spacer(),
 
                     // Clear button
-                    AppIconButtonWidget(
-                      iconData: Icons.clear,
-                      onTap: () => onClear?.call(),
-                    ),
+                    if (isAtLeastOneItemSelected)
+                      AppIconButtonWidget(
+                        iconData: Icons.clear,
+                        iconSize: AppDimensions.iconSize20,
+                        width: AppDimensions.width20,
+                        height: AppDimensions.height20,
+                        backgroundColor: AppColors.transparent,
+                        color: AppColors.gray00,
+                        onTap: () => onClear?.call(),
+                      ).addMargin(
+                        end: AppDimensions.marginOrPadding10,
+                      ),
                   ],
                 ),
               );
@@ -113,7 +128,8 @@ class AppCustomDropDownWidget<T> extends StatelessWidget {
 
           final textWidget = AppTextWidget(
             title,
-            textColor: isEditingMode ? context.theme.textTheme.bodyMedium!.color : context.theme.disabledColor,
+            textColor:
+                isEditingMode ? context.theme.textTheme.bodyMedium!.color : context.theme.disabledColor,
           );
 
           final valueIsSelected = !isMultipleSelect

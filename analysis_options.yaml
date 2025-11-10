@@ -25,7 +25,7 @@ linter:
   # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
 
 formatter:
-  page_width: 150
+  page_width: 105
   trailing_commas: preserve
 
 # Additional information about this file can be found at

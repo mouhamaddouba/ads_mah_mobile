@@ -21,47 +21,39 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
     BuildContext context,
     WidgetRef ref,
   ) {
-    final inputtedCategorySpecIdToValue = ref.watch(
+    print('SELECTABLE BUILD $spec');
+
+    // We have to use watch here because of categories dependencies (Widgets affect each other)
+    final selectableCategorySpecIdToValue = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.inputtedCategorySpecIdToValue,
+        (value) => value.selectableCategorySpecIdToValue,
       ),
     );
 
-    final dependencyOnValueValidValues = [
-      ...spec.values,
-    ]..removeWhere(
-        (
-          SelectableCategorySpecValue value,
-        ) {
-          final parentDependencySpecId = spec.parentDependencyCategorySpecId;
-          final isNoDependencySpec = parentDependencySpecId == null;
-          if (isNoDependencySpec) {
-            return false;
-          }
+    // Single selection mode
+    final selectedValue = selectableCategorySpecIdToValue[spec.id];
 
-          final parentDependencyValue = value.parentDependencySelectableCategorySpecValue;
-          final isNoDependencyValue = parentDependencyValue == null;
-          if (isNoDependencyValue) {
-            return false;
-          }
-
-          final parentDependencySpecValue = inputtedCategorySpecIdToValue[parentDependencySpecId];
-          final isParentDependencySpecValueNotSelected = parentDependencySpecValue == null;
-          if (isParentDependencySpecValueNotSelected) {
-            return false;
-          }
-
-          final parentDependencySpecSelectedValue = inputtedCategorySpecIdToValue[parentDependencySpecId] as SelectableCategorySpecValue;
-
-          return parentDependencySpecSelectedValue.value != value.parentDependencySelectableCategorySpecValue;
-        },
-      );
+    // Multiple selection mode
+    final multipleCategorySpecIdToValues = ref.read(
+      publishAdControllerProvider.select(
+        (value) => value.multipleCategorySpecIdToValues,
+      ),
+    );
+    final selectedValues = ref.watch(
+      publishAdControllerProvider.select(
+        (value) => value.multipleCategorySpecIdToValues[spec.id],
+      ),
+    );
 
     final valuesWithChooseSpec = <SelectableCategorySpecValue>[
       SelectableCategorySpecValue.chooseSelectableCategorySpecValueObj(
-        title: '${context.localization.choose} ${spec.title}${spec.isMultiple ? ' (${context.localization.multiple})' : ''}',
+        title:
+            '${context.localization.choose} ${spec.title}${spec.isMultiple ? ' (${context.localization.multiple})' : ''}',
       ),
-      ...dependencyOnValueValidValues
+      ...spec.dependencyOnValueValidValues(
+        selectableCategorySpecIdToValue: selectableCategorySpecIdToValue,
+        multipleCategorySpecIdToValue: multipleCategorySpecIdToValues,
+      ),
     ];
 
     final valuesTitles = valuesWithChooseSpec
@@ -73,30 +65,46 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
         )
         .toList();
 
-    final selectedValue = valuesWithChooseSpec.firstWhere(
+    // Single selection mode
+    final selectedValueFromExtendedChooseSpecList = valuesWithChooseSpec.firstWhere(
       (
         SelectableCategorySpecValue value,
       ) =>
-          value == inputtedCategorySpecIdToValue[spec.id],
+          value.id == selectedValue?.id,
       orElse: () => valuesWithChooseSpec.first,
     );
 
-    final isDependantOnSpecValid =
-        spec.parentDependencyCategorySpecId == null ? true : inputtedCategorySpecIdToValue[spec.parentDependencyCategorySpecId] != null;
+    // Multiple selection mode
+    final selectedValuesFromExtendedChooseSpecList = valuesWithChooseSpec
+        .where(
+          (
+            SelectableCategorySpecValue value,
+          ) =>
+              selectedValues?.any(
+                (
+                  SelectableCategorySpecValue selectedValue,
+                ) =>
+                    selectedValue.id == value.id,
+              ) ??
+              false,
+        )
+        .toList();
 
-    final isSpecAbleToSelect = isDependantOnSpecValid;
+    final isSpecDependencyValid = spec.isSpecDependencyValid(
+      selectableCategorySpecIdToValue: selectableCategorySpecIdToValue,
+      multipleCategorySpecIdToValue: multipleCategorySpecIdToValues,
+    );
+
+    final isSpecAbleToSelect = isSpecDependencyValid;
 
     return AppLabelValueWidget(
       label: spec.title ?? context.localization.categorySpec,
       valueWidget: AppCustomDropDownWidget<SelectableCategorySpecValue>(
         isMultipleSelect: spec.isMultiple,
-        multipleSelectModeSelectedValues: [
-          valuesWithChooseSpec[2],
-          valuesWithChooseSpec[1],
-        ],
+        multipleSelectModeSelectedValues: selectedValuesFromExtendedChooseSpecList,
         isEditingMode: isSpecAbleToSelect,
         values: valuesWithChooseSpec,
-        value: selectedValue,
+        value: selectedValueFromExtendedChooseSpecList,
         valuesTitles: valuesTitles,
         onChanged: (
           SelectableCategorySpecValue value,
@@ -104,12 +112,33 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
           final controller = ref.read(
             publishAdControllerProvider.notifier,
           );
-          controller.updateInputtedCategorySpecValue(
-            spec: spec,
-            value: value,
-            isMultiple: spec.isMultiple,
-          );
+          if (!spec.isMultiple) {
+            controller.updateSelectableCategorySpecValue(
+              specId: spec.id,
+              value: value,
+            );
+          }
+          if (spec.isMultiple) {
+            controller.updateMultipleCategorySpecValue(
+              specId: spec.id,
+              value: value,
+            );
+          }
         },
+        onClear: !spec.isMultiple
+            ? null
+            : () {
+                final controller = ref.read(
+                  publishAdControllerProvider.notifier,
+                );
+                controller.updateMultipleCategorySpecValue(
+                  specId: spec.id,
+                  value: SelectableCategorySpecValue.chooseSelectableCategorySpecValueObj(
+                    title: '',
+                  ),
+                  reset: true,
+                );
+              },
       ),
       isRequired: spec.isRequired,
     );

@@ -364,7 +364,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     return categoryIdToSiblingsIds;
   }
 
-  void mapLeafCategorySpecToChildren() {
+  void mapLeafCategorySpecToChildrenDependency() {
     final dependencyParentCategorySpecIdToChildrenIds = <int, List<int>>{};
 
     for (final spec in state.leafCategory!.specs!) {
@@ -397,20 +397,25 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   void _clearDependencySpecs({
     required int parentSpecId,
     required Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue,
+    required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValue,
   }) {
-    final children = state.dependencyParentCategorySpecIdToChildrenIds[parentSpecId];
+    final childrenIds = state.dependencyParentCategorySpecIdToChildrenIds[parentSpecId];
 
-    if (children == null) {
+    if (childrenIds == null) {
       return;
     }
 
-    for (final childId in children) {
+    for (final childId in childrenIds) {
       selectableCategorySpecIdToValue.remove(
+        childId,
+      );
+      multipleCategorySpecIdToValue.remove(
         childId,
       );
       _clearDependencySpecs(
         parentSpecId: childId,
         selectableCategorySpecIdToValue: selectableCategorySpecIdToValue,
+        multipleCategorySpecIdToValue: multipleCategorySpecIdToValue,
       );
     }
   }
@@ -429,7 +434,8 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
 
     current[specId] = value;
 
-    final valueIsChooseSelectableCategorySpec = value.id == SelectableCategorySpecValue.chooseSelectableCategorySpecValueObjId;
+    final valueIsChooseSelectableCategorySpec =
+        value.id == SelectableCategorySpecValue.chooseSelectableCategorySpecValueObjId;
     if (valueIsChooseSelectableCategorySpec) {
       current.remove(
         specId,
@@ -439,6 +445,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     _clearDependencySpecs(
       parentSpecId: specId,
       selectableCategorySpecIdToValue: current,
+      multipleCategorySpecIdToValue: state.multipleCategorySpecIdToValues,
     );
 
     state = state.copyWith(
@@ -451,69 +458,73 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   void updateMultipleCategorySpecValue({
     required int specId,
     required SelectableCategorySpecValue value,
+    bool reset = false,
   }) {
-    if (value == state.multipleCategorySpecIdToValues[specId]) {
-      return;
-    }
-
     final current = Map<int, Set<SelectableCategorySpecValue>>.from(
       state.multipleCategorySpecIdToValues,
     );
 
-    current[specId] = value;
+    if (reset) {
+      current[specId] = <SelectableCategorySpecValue>{};
+    }
+    if (!reset) {
+      final valueIsChooseSelectableCategorySpec =
+          value.id == SelectableCategorySpecValue.chooseSelectableCategorySpecValueObjId;
 
-    final valueIsChooseSelectableCategorySpec = value.id == SelectableCategorySpecValue.chooseSelectableCategorySpecValueObjId;
-    if (valueIsChooseSelectableCategorySpec) {
-      current[specId]?.remove(
-        value,
-      );
+      if (!valueIsChooseSelectableCategorySpec) {
+        final currentSet = Set<SelectableCategorySpecValue>.from(
+          current[specId] ?? <SelectableCategorySpecValue>{},
+        );
+
+        if (state.multipleCategorySpecIdToValues[specId]?.contains(
+              value,
+            ) ??
+            false) {
+          currentSet.remove(
+            value,
+          );
+        } else {
+          currentSet.add(
+            value,
+          );
+        }
+
+        current[specId] = currentSet;
+      }
     }
 
-    // TODO: CONTINUE HERE
     _clearDependencySpecs(
       parentSpecId: specId,
-      selectableCategorySpecIdToValue: current,
+      selectableCategorySpecIdToValue: state.selectableCategorySpecIdToValue,
+      multipleCategorySpecIdToValue: current,
     );
 
     state = state.copyWith(
-      inputtedCategorySpecIdToValue: current,
+      multipleCategorySpecIdToValues: current,
     );
 
-    print(state.inputtedCategorySpecIdToValue);
+    print(state.multipleCategorySpecIdToValues);
   }
 
-  void updateInputtedCategorySpecValue({
-    required CategorySpec spec,
-    required dynamic value,
+  void updateQuantitativeCategorySpecValue({
+    required int specId,
+    required String value,
   }) {
-    if (value == state.inputtedCategorySpecIdToValue[spec.id]) {
+    if (value == state.quantitativeCategorySpecIdToValue[specId]) {
       return;
     }
 
-    final current = Map<int, dynamic>.from(
-      state.inputtedCategorySpecIdToValue,
+    final current = Map<int, String>.from(
+      state.quantitativeCategorySpecIdToValue,
     );
 
-    current[spec.id] = value;
-
-    final valueIsChooseSelectableCategorySpec =
-        value is SelectableCategorySpecValue && value.id == SelectableCategorySpecValue.chooseSelectableCategorySpecValueObjId;
-    if (valueIsChooseSelectableCategorySpec) {
-      current.remove(
-        spec.id,
-      );
-    }
-
-    _clearDependencySpecs(
-      parentSpecId: spec.id,
-      selectableCategorySpecIdToValue: current,
-    );
+    current[specId] = value;
 
     state = state.copyWith(
-      inputtedCategorySpecIdToValue: current,
+      quantitativeCategorySpecIdToValue: current,
     );
 
-    print(state.inputtedCategorySpecIdToValue);
+    print(state.quantitativeCategorySpecIdToValue);
   }
 
   ///endregion Events

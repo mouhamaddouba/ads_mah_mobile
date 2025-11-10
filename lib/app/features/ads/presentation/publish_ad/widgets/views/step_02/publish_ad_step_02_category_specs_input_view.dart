@@ -35,7 +35,7 @@ class PublishAdStep02CategorySpecsInputView extends HookConsumerWidget {
             final controller = ref.read(
               publishAdControllerProvider.notifier,
             );
-            controller.mapLeafCategorySpecToChildren();
+            controller.mapLeafCategorySpecToChildrenDependency();
           },
         );
         return;

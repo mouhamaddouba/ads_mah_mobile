@@ -25,9 +25,9 @@ class PublishAdStep02QuantitativeCategorySpecInputWidget extends HookConsumerWid
     BuildContext context,
     WidgetRef ref,
   ) {
-    final inputtedCategorySpecIdToValue = ref.watch(
+    final quantitativeCategorySpecIdToValue = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.inputtedCategorySpecIdToValue,
+        (value) => value.quantitativeCategorySpecIdToValue,
       ),
     );
 
@@ -39,9 +39,10 @@ class PublishAdStep02QuantitativeCategorySpecInputWidget extends HookConsumerWid
       ),
     );
 
-    final value = inputtedCategorySpecIdToValue[spec.id] as String? ?? '';
+    final value = quantitativeCategorySpecIdToValue[spec.id] ?? '';
 
-    final publishAdQuantitativeCategorySpecValueTextEditingController = usePublishAdQuantitativeCategorySpecValue(
+    final publishAdQuantitativeCategorySpecValueTextEditingController =
+        usePublishAdQuantitativeCategorySpecValue(
       ref: ref,
       spec: spec,
       initialText: value,
@@ -94,7 +95,9 @@ class PublishAdStep02QuantitativeCategorySpecInputWidget extends HookConsumerWid
             ),
         ],
       ),
-      description: isQuantitativeValueValid ? allowedRangeTextWithTitle : context.localization.valueIsOutOfAllowedRange,
+      description: isQuantitativeValueValid
+          ? allowedRangeTextWithTitle
+          : context.localization.valueIsOutOfAllowedRange,
       descriptionColor: isQuantitativeValueValid ? AppColors.blue01 : context.theme.colorScheme.error,
       isRequired: spec.isRequired,
     );
