@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../../../../../core/log/app_log_utils.dart';
 import '../../../../../core/values/app_dimensions.dart';
@@ -12,6 +13,7 @@ import '../../../../../routing/app_router_routes.dart';
 import '../../../../../routing/app_router_utils.dart';
 
 abstract class ImageEditorUtils {
+  // Original, had a little bug where it doesn't show the edit
   static Future<XFile> imageEditor({
     required XFile file,
   }) async {
@@ -57,6 +59,52 @@ abstract class ImageEditorUtils {
         stackTrace: stackTrace,
       );
 
+      return file;
+    }
+  }
+
+  // Intended for fixing a bug, imageEditor is the original above
+  static Future<XFile> imageEditorWithNewPath({
+    required XFile file,
+  }) async {
+    final originalFile = File(
+      file.path,
+    );
+    if (!await originalFile.exists()) {
+      return file;
+    }
+
+    try {
+      final result = await AppRouterUtils.router.pushNamed(
+        AppRouterEnum.imageEditor.name,
+        extra: {
+          AppRouterKeys.file: originalFile,
+          AppRouterKeys.caption: '',
+        },
+      );
+
+      if (result != null && result is Map<String, dynamic>) {
+        final imageBytes = result[AppRouterKeys.imageBytes] as Uint8List;
+        final tempDir = await getTemporaryDirectory();
+        final newPath = '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg';
+        final newFile = await File(
+          newPath,
+        ).writeAsBytes(
+          imageBytes,
+        );
+
+        return XFile(
+          newFile.path,
+        );
+      }
+
+      return file;
+    } catch (exception, stackTrace) {
+      AppLogUtils.errorLog(
+        exception: exception,
+        message: 'Error occurred during image cropping',
+        stackTrace: stackTrace,
+      );
       return file;
     }
   }

@@ -8,6 +8,9 @@ class QuantitativeCategorySpec extends CategorySpec {
   final double? maxValueConstraint;
   final String? measurementUnit;
 
+  @override
+  CategorySpecTypeEnum get type => CategorySpecTypeEnum.quantitative;
+
   const QuantitativeCategorySpec({
     required super.id,
     super.title,
@@ -17,9 +20,6 @@ class QuantitativeCategorySpec extends CategorySpec {
     this.maxValueConstraint,
     this.measurementUnit,
   });
-
-  @override
-  CategorySpecTypeEnum get type => CategorySpecTypeEnum.quantitative;
 
   factory QuantitativeCategorySpec.fromJson(
     Map<String, dynamic> json,
@@ -37,9 +37,13 @@ class QuantitativeCategorySpec extends CategorySpec {
             json['valueConstraints'],
           ) as Map<String, dynamic>;
 
-    final minValueConstraint = quantativeValueConstraintsMap == null ? null : (quantativeValueConstraintsMap['min'] as int?)?.toDouble();
+    final minValueConstraint = quantativeValueConstraintsMap == null
+        ? null
+        : (quantativeValueConstraintsMap['min'] as int?)?.toDouble();
 
-    final maxValueConstraint = quantativeValueConstraintsMap == null ? null : (quantativeValueConstraintsMap['max'] as int?)?.toDouble();
+    final maxValueConstraint = quantativeValueConstraintsMap == null
+        ? null
+        : (quantativeValueConstraintsMap['max'] as int?)?.toDouble();
 
     return QuantitativeCategorySpec(
       id: json['id'] as int,

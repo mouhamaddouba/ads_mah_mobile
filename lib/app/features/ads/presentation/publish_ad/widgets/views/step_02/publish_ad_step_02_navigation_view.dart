@@ -1,7 +1,9 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/providers/publish_ad_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class PublishAdStep02NavigationView extends ConsumerWidget {
@@ -14,32 +16,76 @@ class PublishAdStep02NavigationView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    // final leafCategory = ref.watch(
-    //   publishAdControllerProvider.select(
-    //     (value) => value.leafCategory,
-    //   ),
-    // );
-    //
-    // final isTitleValid = ref.watch(
-    //   publishAdControllerProvider.select(
-    //     (value) => value.ad.isTitleValid,
-    //   ),
-    // );
-    //
-    // final bool isLeafCategory = leafCategory != null;
-    //
-    // final isInputValid = isLeafCategory && isTitleValid;
+    final leafCategory = ref.watch(
+      publishAdControllerProvider.select(
+        (value) => value.leafCategory,
+      ),
+    );
+    final selectableCategorySpecIdToValue = ref.watch(
+      publishAdControllerProvider.select(
+        (value) => value.selectableCategorySpecIdToValue,
+      ),
+    );
+    final multipleCategorySpecIdToValues = ref.watch(
+      publishAdControllerProvider.select(
+        (value) => value.multipleCategorySpecIdToValues,
+      ),
+    );
+    final quantitativeCategorySpecIdToValue = ref.watch(
+      publishAdControllerProvider.select(
+        (value) => value.quantitativeCategorySpecIdToValue,
+      ),
+    );
 
-    // Back (CHANGE THIS LATER TO PROPER ROW OF BACK AND NEXT FROM OTHER FILE)
-    return AppButtonWidget(
-      text: context.localization.back,
-      isGradient: false,
-      onPressed: () async {
-        final controller = ref.read(
-          publishAdControllerProvider.notifier,
-        );
-        await controller.step02Back();
-      },
+    final isRequiredCategorySpecsInputted = leafCategory?.isRequiredCategorySpecsInputted(
+          selectableCategorySpecIdToValue: selectableCategorySpecIdToValue,
+          multipleCategorySpecIdToValues: multipleCategorySpecIdToValues,
+          quantitativeCategorySpecIdToValue: quantitativeCategorySpecIdToValue,
+        ) ??
+        false;
+
+    final isInputValid = isRequiredCategorySpecsInputted;
+
+    return Row(
+      children: [
+        // Back
+        Expanded(
+          flex: 1,
+          child: AppButtonWidget(
+            text: context.localization.back,
+            textColor: context.theme.colorScheme.onSurface,
+            color: context.theme.colorScheme.secondary,
+            isGradient: false,
+            onPressed: () {
+              final controller = ref.read(
+                publishAdControllerProvider.notifier,
+              );
+              controller.step02Back();
+            },
+          ),
+        ),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding10,
+        ),
+
+        // Next
+        Expanded(
+          flex: 2,
+          child: AppButtonWidget(
+            text: context.localization.next,
+            disabled: !isInputValid,
+            isGradient: false,
+            onPressed: () {
+              final controller = ref.read(
+                publishAdControllerProvider.notifier,
+              );
+              controller.step02Next();
+            },
+          ),
+        ),
+      ],
     );
   }
 }

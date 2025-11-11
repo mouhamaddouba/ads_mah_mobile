@@ -1,4 +1,7 @@
+import 'package:ads_mah_mobile/app/features/@application/categories/core/values/enums/category_spec_type_enum.dart';
+
 import 'category_spec.dart';
+import 'selectable_category_spec_value.dart';
 
 class Category {
   final int id;
@@ -18,6 +21,34 @@ class Category {
     this.children,
     this.specs,
   });
+
+  bool isRequiredCategorySpecsInputted({
+    required Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue,
+    required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues,
+    required Map<int, String> quantitativeCategorySpecIdToValue,
+  }) {
+    if (specs == null || specs!.isEmpty) {
+      return true;
+    }
+
+    for (final spec in specs!) {
+      if (!spec.isRequired) {
+        continue;
+      }
+
+      final isInputted = switch (spec.type) {
+        CategorySpecTypeEnum.selectable => selectableCategorySpecIdToValue[spec.id] != null,
+        CategorySpecTypeEnum.multiple => multipleCategorySpecIdToValues[spec.id]?.isNotEmpty ?? false,
+        CategorySpecTypeEnum.quantitative => quantitativeCategorySpecIdToValue[spec.id] != null,
+      };
+
+      if (!isInputted) {
+        return false;
+      }
+    }
+
+    return true;
+  }
 
   factory Category.defaultObj() => Category(
         id: 0,

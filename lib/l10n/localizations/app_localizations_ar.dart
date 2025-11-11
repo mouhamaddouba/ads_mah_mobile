@@ -108,13 +108,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addImages => 'أضف صورا';
 
   @override
+  String get addRelevantImagesForYourClassifiedAd => 'أضف صورا ذات صلة بالإعلان المبوب';
+
+  @override
+  String get primaryImage => 'الصورة الرئيسية';
+
+  @override
   String get setYourPrice => 'حدد سعرك';
 
   @override
   String get nameYourPrice => 'حدد سعرك';
 
   @override
-  String get describeYourAdAccurately => 'Name your price';
+  String get describeYourAdAccurately => 'صف إعلانك بدقة';
 
   @override
   String get whatIsYourAdTitle => 'ما هو عنوان إعلانك المبوب؟';
@@ -1146,6 +1152,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get image => 'صورة';
 
   @override
+  String get theImage => 'الصورة';
+
+  @override
   String get relatedQuestions => 'الأسئلة المرتبطة';
 
   @override
@@ -1629,6 +1638,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get invalidPhoneNumberOrEmail => 'رقم الهاتف أو البريد الإلكتروني غير صالح';
+
+  @override
+  String get invalidPrice => 'السعر غير صالح';
 
   @override
   String get commercialRegistrationNumber => 'رقم السجل التجاري';

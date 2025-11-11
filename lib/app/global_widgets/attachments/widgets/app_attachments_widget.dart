@@ -8,12 +8,12 @@ import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/values/app_dimensions.dart';
 import '../../../features/generic/file_picker_sheet/file_picker_sheet_view.dart';
+import '../../../routing/app_router_utils.dart';
 import '../../app_default_dialog_widget.dart';
 import '../providers/attachments_controller_provider.dart';
 import '../view_models/attachments_view_model.dart';
@@ -108,7 +108,8 @@ class AppAttachmentsWidget extends HookConsumerWidget {
                                 onSuccess: (
                                   Media media,
                                 ) {
-                                  attachmentsViewModelState.value = attachmentsViewModelState.value.copyWith(
+                                  attachmentsViewModelState.value =
+                                      attachmentsViewModelState.value.copyWith(
                                     isUploading: false,
                                     sent: 0,
                                     total: 0,
@@ -129,7 +130,8 @@ class AppAttachmentsWidget extends HookConsumerWidget {
                                   int sent,
                                   int total,
                                 ) async {
-                                  attachmentsViewModelState.value = attachmentsViewModelState.value.copyWith(
+                                  attachmentsViewModelState.value =
+                                      attachmentsViewModelState.value.copyWith(
                                     isUploading: true,
                                     sent: sent,
                                     total: total,
@@ -139,7 +141,8 @@ class AppAttachmentsWidget extends HookConsumerWidget {
                                   String message,
                                   DialogTypeEnum dialogTypeEnum,
                                 ) async {
-                                  attachmentsViewModelState.value = attachmentsViewModelState.value.copyWith(
+                                  attachmentsViewModelState.value =
+                                      attachmentsViewModelState.value.copyWith(
                                     isUploading: false,
                                     sent: 0,
                                     total: 0,
@@ -149,7 +152,7 @@ class AppAttachmentsWidget extends HookConsumerWidget {
                                     message: message,
                                     dialogTypeEnum: dialogTypeEnum,
                                     onOk: () {
-                                      context.pop();
+                                      AppRouterUtils.router.pop();
                                     },
                                   );
                                 },

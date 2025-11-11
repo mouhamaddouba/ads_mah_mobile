@@ -92,6 +92,22 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     goToPreviousStep();
   }
 
+  Future<void> step03Next() async {
+    goToNextStep();
+  }
+
+  Future<void> step03Back() async {
+    goToPreviousStep();
+  }
+
+  Future<void> step04Next() async {
+    goToNextStep();
+  }
+
+  Future<void> step04Back() async {
+    goToPreviousStep();
+  }
+
   void goToStep({
     required int order,
   }) {

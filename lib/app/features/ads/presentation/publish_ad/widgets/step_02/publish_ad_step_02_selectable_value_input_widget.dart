@@ -29,21 +29,17 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
         (value) => value.selectableCategorySpecIdToValue,
       ),
     );
+    final multipleCategorySpecIdToValues = ref.watch(
+      publishAdControllerProvider.select(
+        (value) => value.multipleCategorySpecIdToValues,
+      ),
+    );
 
     // Single selection mode
     final selectedValue = selectableCategorySpecIdToValue[spec.id];
 
     // Multiple selection mode
-    final multipleCategorySpecIdToValues = ref.read(
-      publishAdControllerProvider.select(
-        (value) => value.multipleCategorySpecIdToValues,
-      ),
-    );
-    final selectedValues = ref.watch(
-      publishAdControllerProvider.select(
-        (value) => value.multipleCategorySpecIdToValues[spec.id],
-      ),
-    );
+    final selectedValues = multipleCategorySpecIdToValues[spec.id];
 
     final valuesWithChooseSpec = <SelectableCategorySpecValue>[
       SelectableCategorySpecValue.chooseSelectableCategorySpecValueObj(

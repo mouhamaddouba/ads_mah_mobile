@@ -1,4 +1,9 @@
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/widgets/views/step_04/publish_ad_price_input_view.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+
+import 'publish_ad_step_04_navigation_view.dart';
 
 class PublishAdStep04View extends StatelessWidget {
   const PublishAdStep04View({
@@ -9,8 +14,26 @@ class PublishAdStep04View extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return Column(
-      children: [],
+    return const Column(
+      children: [
+        // Giveaway input
+
+        // Space
+        Gap(
+          AppDimensions.marginOrPadding10,
+        ),
+
+        // Price input
+        PublishAdPriceInputView(),
+
+        // Space
+        Gap(
+          AppDimensions.marginOrPadding24,
+        ),
+
+        // Step navigation
+        PublishAdStep04NavigationView(),
+      ],
     );
   }
 }

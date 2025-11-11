@@ -128,11 +128,16 @@ class PublishAdUiState {
         categoryIdToSiblingsIds: categoryIdToSiblingsIds ?? this.categoryIdToSiblingsIds,
         categoryIdToCategory: categoryIdToCategory ?? this.categoryIdToCategory,
         categorySpecIdToCategorySpec: categorySpecIdToCategorySpec ?? this.categorySpecIdToCategorySpec,
-        selectedCategoryLevelToCategory: selectedCategoryLevelToCategory ?? this.selectedCategoryLevelToCategory,
-        selectableCategorySpecIdToValue: selectableCategorySpecIdToValue ?? this.selectableCategorySpecIdToValue,
-        multipleCategorySpecIdToValues: multipleCategorySpecIdToValues ?? this.multipleCategorySpecIdToValues,
-        quantitativeCategorySpecIdToValue: quantitativeCategorySpecIdToValue ?? this.quantitativeCategorySpecIdToValue,
-        dependencyParentCategorySpecIdToChildrenIds: dependencyParentCategorySpecIdToChildrenIds ?? this.dependencyParentCategorySpecIdToChildrenIds,
+        selectedCategoryLevelToCategory:
+            selectedCategoryLevelToCategory ?? this.selectedCategoryLevelToCategory,
+        selectableCategorySpecIdToValue:
+            selectableCategorySpecIdToValue ?? this.selectableCategorySpecIdToValue,
+        multipleCategorySpecIdToValues:
+            multipleCategorySpecIdToValues ?? this.multipleCategorySpecIdToValues,
+        quantitativeCategorySpecIdToValue:
+            quantitativeCategorySpecIdToValue ?? this.quantitativeCategorySpecIdToValue,
+        dependencyParentCategorySpecIdToChildrenIds: dependencyParentCategorySpecIdToChildrenIds ??
+            this.dependencyParentCategorySpecIdToChildrenIds,
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
       );
 }

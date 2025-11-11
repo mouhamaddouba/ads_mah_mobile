@@ -293,6 +293,18 @@ abstract class AppLocalizations {
   /// **'Add images'**
   String get addImages;
 
+  /// No description provided for @addRelevantImagesForYourClassifiedAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add relevant images for your classified ad'**
+  String get addRelevantImagesForYourClassifiedAd;
+
+  /// No description provided for @primaryImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary image'**
+  String get primaryImage;
+
   /// No description provided for @setYourPrice.
   ///
   /// In en, this message translates to:
@@ -308,7 +320,7 @@ abstract class AppLocalizations {
   /// No description provided for @describeYourAdAccurately.
   ///
   /// In en, this message translates to:
-  /// **'Name your price'**
+  /// **'Describe your ad accurately'**
   String get describeYourAdAccurately;
 
   /// No description provided for @whatIsYourAdTitle.
@@ -2369,6 +2381,12 @@ abstract class AppLocalizations {
   /// **'Image'**
   String get image;
 
+  /// No description provided for @theImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get theImage;
+
   /// No description provided for @relatedQuestions.
   ///
   /// In en, this message translates to:
@@ -3334,6 +3352,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invalid phone number or e-mail'**
   String get invalidPhoneNumberOrEmail;
+
+  /// No description provided for @invalidPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid price'**
+  String get invalidPrice;
 
   /// No description provided for @commercialRegistrationNumber.
   ///

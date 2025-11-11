@@ -16,8 +16,8 @@ class PublishAdStep01View extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return Column(
-      children: const [
+    return const Column(
+      children: [
         // Category input
         PublishAdStep01CategoryInputView(),
 

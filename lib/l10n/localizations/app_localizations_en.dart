@@ -108,13 +108,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addImages => 'Add images';
 
   @override
+  String get addRelevantImagesForYourClassifiedAd => 'Add relevant images for your classified ad';
+
+  @override
+  String get primaryImage => 'Primary image';
+
+  @override
   String get setYourPrice => 'Set your price';
 
   @override
   String get nameYourPrice => 'Name your price';
 
   @override
-  String get describeYourAdAccurately => 'Name your price';
+  String get describeYourAdAccurately => 'Describe your ad accurately';
 
   @override
   String get whatIsYourAdTitle => 'What is your classified ad\'s title?';
@@ -1146,6 +1152,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get image => 'Image';
 
   @override
+  String get theImage => 'Image';
+
+  @override
   String get relatedQuestions => 'Related questions';
 
   @override
@@ -1629,6 +1638,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidPhoneNumberOrEmail => 'Invalid phone number or e-mail';
+
+  @override
+  String get invalidPrice => 'Invalid price';
 
   @override
   String get commercialRegistrationNumber => 'Commercial registration number';

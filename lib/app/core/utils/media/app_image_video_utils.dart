@@ -92,7 +92,11 @@ abstract class AppImageVideoUtils {
       }
 
       if (withCropping && pickedImages.length == 1 && alwaysShowImgEditor) {
-        final croppedImage = await ImageEditorUtils.imageEditor(
+        // Original, imageEditor might have bugs
+        // final croppedImage = await ImageEditorUtils.imageEditor(
+        //   file: pickedImages.first,
+        // );
+        final croppedImage = await ImageEditorUtils.imageEditorWithNewPath(
           file: pickedImages.first,
         );
 

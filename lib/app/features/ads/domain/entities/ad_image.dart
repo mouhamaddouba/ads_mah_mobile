@@ -1,9 +1,9 @@
-import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_boost_enum.dart';
+import 'package:image_picker/image_picker.dart';
 
 class AdImage {
-  final String uri;
+  final XFile file;
 
   const AdImage({
-    required this.uri,
+    required this.file,
   });
 }

@@ -13,7 +13,8 @@ class Ad {
   final AuthUserData user;
   final Category category;
   final String title;
-  final double price;
+  final String price;
+  final bool isGiveAway;
   final List<AdBoost>? boosts;
   final List<AdImage> images;
   final String? location;
@@ -25,6 +26,10 @@ class Ad {
         title: title,
       );
 
+  bool get isPriceValid => AdValidationUtils.isPriceValid(
+        price: price,
+      );
+
   const Ad({
     required this.type,
     required this.id,
@@ -32,6 +37,7 @@ class Ad {
     required this.category,
     required this.title,
     required this.price,
+    required this.isGiveAway,
     required this.boosts,
     required this.images,
     required this.location,
@@ -46,7 +52,8 @@ class Ad {
         user: AuthUserData.defaultObject(),
         category: Category.defaultObj(),
         title: '',
-        price: 0,
+        price: '',
+        isGiveAway: false,
         boosts: null,
         images: [],
         location: '',
@@ -61,7 +68,8 @@ class Ad {
     AuthUserData? user,
     Category? category,
     String? title,
-    double? price,
+    String? price,
+    bool? isGiveAway,
     List<AdBoost>? boosts,
     List<AdImage>? images,
     String? location,
@@ -76,6 +84,7 @@ class Ad {
         category: category ?? this.category,
         title: title ?? this.title,
         price: price ?? this.price,
+        isGiveAway: isGiveAway ?? this.isGiveAway,
         boosts: boosts ?? this.boosts,
         images: images ?? this.images,
         location: location ?? this.location,

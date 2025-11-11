@@ -5,4 +5,16 @@ final class AdValidationUtils {
     required String title,
   }) =>
       title.isNotEmpty && title.length > 3;
+
+  static bool isPriceValid({
+    required String price,
+  }) {
+    final priceValue = double.tryParse(
+      price,
+    );
+    if (priceValue == null) {
+      return false;
+    }
+    return priceValue > 0;
+  }
 }

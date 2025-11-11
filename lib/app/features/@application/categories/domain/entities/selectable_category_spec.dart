@@ -9,41 +9,61 @@ class SelectableCategorySpec extends CategorySpec {
   final bool isMultiple;
   final List<SelectableCategorySpecValue> values;
 
+  @override
+  CategorySpecTypeEnum get type =>
+      isMultiple ? CategorySpecTypeEnum.multiple : CategorySpecTypeEnum.selectable;
+
+  const SelectableCategorySpec({
+    required super.id,
+    super.title,
+    super.isAbleToSpecifyWhenAdIsDemand = true,
+    super.isRequired = false,
+    this.parentDependencyCategorySpecId,
+    this.isMultiple = false,
+    required this.values,
+  });
+
   List<SelectableCategorySpecValue> dependencyOnValueValidValues({
     required Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue,
     required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValue,
   }) {
     return [
       ...values,
-    ]..removeWhere((
-        SelectableCategorySpecValue value,
-      ) {
-        final parentId = parentDependencyCategorySpecId;
-        if (parentId == null) return false;
+    ]..removeWhere(
+        (
+          SelectableCategorySpecValue value,
+        ) {
+          final parentId = parentDependencyCategorySpecId;
+          if (parentId == null) {
+            return false;
+          }
 
-        final dependencyValue = value.parentDependencySelectableCategorySpecValue;
-        if (dependencyValue == null) return false;
+          final dependencyValue = value.parentDependencySelectableCategorySpecValue;
+          if (dependencyValue == null) {
+            return false;
+          }
 
-        final singleParent = selectableCategorySpecIdToValue[parentId];
-        final multipleParent = multipleCategorySpecIdToValue[parentId];
+          final singleParent = selectableCategorySpecIdToValue[parentId];
+          final multipleParent = multipleCategorySpecIdToValue[parentId];
 
-        final noParentSelected =
-            singleParent == null && (multipleParent == null || multipleParent.isEmpty);
-        if (noParentSelected) {
-          return true;
-        }
+          final noParentSelected =
+              singleParent == null && (multipleParent == null || multipleParent.isEmpty);
+          if (noParentSelected) {
+            return true;
+          }
 
-        final singleMismatch = singleParent?.value != dependencyValue;
-        final multipleMismatch = !(multipleParent?.any(
-              (
-                SelectableCategorySpecValue selectedParent,
-              ) =>
-                  selectedParent.value == dependencyValue,
-            ) ??
-            false);
+          final singleMismatch = singleParent?.value != dependencyValue;
+          final multipleMismatch = !(multipleParent?.any(
+                (
+                  SelectableCategorySpecValue selectedParent,
+                ) =>
+                    selectedParent.value == dependencyValue,
+              ) ??
+              false);
 
-        return singleMismatch && multipleMismatch;
-      });
+          return singleMismatch && multipleMismatch;
+        },
+      );
   }
 
   bool isSpecDependencyValid({
@@ -63,20 +83,6 @@ class SelectableCategorySpec extends CategorySpec {
 
     return isParentSpecSelectedFromSingle || isParentSpecSelectedFromMultiple;
   }
-
-  const SelectableCategorySpec({
-    required super.id,
-    super.title,
-    super.isAbleToSpecifyWhenAdIsDemand = true,
-    super.isRequired = false,
-    this.parentDependencyCategorySpecId,
-    this.isMultiple = false,
-    required this.values,
-  });
-
-  @override
-  CategorySpecTypeEnum get type =>
-      isMultiple ? CategorySpecTypeEnum.multiple : CategorySpecTypeEnum.selectable;
 
   factory SelectableCategorySpec.fromJson({
     required Map<String, dynamic> json,

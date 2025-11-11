@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../providers/publish_ad_controller_provider.dart';
+import '../../providers/publish_ad_controller_provider.dart';
 
 TextEditingController usePublishAdTitle({
   required WidgetRef ref,
@@ -27,7 +27,8 @@ class _PublishAdTitleHook extends Hook<TextEditingController> {
   });
 
   @override
-  HookState<TextEditingController, Hook<TextEditingController>> createState() => _PublishAdTitleHookState();
+  HookState<TextEditingController, Hook<TextEditingController>> createState() =>
+      _PublishAdTitleHookState();
 }
 
 class _PublishAdTitleHookState extends HookState<TextEditingController, _PublishAdTitleHook> {
