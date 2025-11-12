@@ -36,11 +36,11 @@ class PublishAdStep03NavigationView extends ConsumerWidget {
             textColor: context.theme.colorScheme.onSurface,
             color: context.theme.colorScheme.secondary,
             isGradient: false,
-            onPressed: () {
+            onPressed: () async {
               final controller = ref.read(
                 publishAdControllerProvider.notifier,
               );
-              controller.step03Back();
+              await controller.step03Back();
             },
           ),
         ),
@@ -57,11 +57,11 @@ class PublishAdStep03NavigationView extends ConsumerWidget {
             text: context.localization.next,
             disabled: !isInputValid,
             isGradient: false,
-            onPressed: () {
+            onPressed: () async {
               final controller = ref.read(
                 publishAdControllerProvider.notifier,
               );
-              controller.step03Next();
+              await controller.step03Next();
             },
           ),
         ),

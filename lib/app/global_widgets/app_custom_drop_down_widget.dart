@@ -13,6 +13,7 @@ class AppCustomDropDownWidget<T> extends StatelessWidget {
   final T? initialValue;
   final T? value;
   final bool isEditingMode;
+  final bool isFirstItemChoose;
   final List<T> values;
   final List<T>? multipleSelectModeSelectedValues;
   final List<String> valuesTitles;
@@ -27,6 +28,7 @@ class AppCustomDropDownWidget<T> extends StatelessWidget {
     this.initialValue,
     this.value,
     this.isEditingMode = true,
+    this.isFirstItemChoose = false,
     required this.values,
     this.multipleSelectModeSelectedValues,
     required this.valuesTitles,
@@ -84,18 +86,26 @@ class AppCustomDropDownWidget<T> extends StatelessWidget {
                     if (!isMoreThanOneItemSelected)
                       AppTextWidget(
                         valuesTitles[index],
-                        textColor: isEditingMode
-                            ? context.theme.textTheme.bodyMedium!.color
-                            : context.theme.disabledColor,
+                        textColor: !isEditingMode
+                            ? context.theme.disabledColor
+                            : index != 0
+                                ? context.theme.textTheme.bodyMedium!.color
+                                : (isFirstItemChoose
+                                    ? AppColors.gray09
+                                    : context.theme.textTheme.bodyMedium!.color),
                       ),
                     if (isMoreThanOneItemSelected)
                       AppTextWidget(
                         '${valuesTitles[values.indexOf(
                           multipleSelectModeSelectedValues!.first,
                         )]}  (+${(multipleSelectModeSelectedValues!.length - 1)})',
-                        textColor: isEditingMode
-                            ? context.theme.textTheme.bodyMedium!.color
-                            : context.theme.disabledColor,
+                        textColor: !isEditingMode
+                            ? context.theme.disabledColor
+                            : index != 0
+                                ? context.theme.textTheme.bodyMedium!.color
+                                : (isFirstItemChoose
+                                    ? AppColors.gray09
+                                    : context.theme.textTheme.bodyMedium!.color),
                       ),
 
                     // Spacer
@@ -128,8 +138,11 @@ class AppCustomDropDownWidget<T> extends StatelessWidget {
 
           final textWidget = AppTextWidget(
             title,
-            textColor:
-                isEditingMode ? context.theme.textTheme.bodyMedium!.color : context.theme.disabledColor,
+            textColor: !isEditingMode
+                ? context.theme.disabledColor
+                : index != 0
+                    ? context.theme.textTheme.bodyMedium!.color
+                    : (isFirstItemChoose ? AppColors.gray09 : context.theme.textTheme.bodyMedium!.color),
           );
 
           final valueIsSelected = !isMultipleSelect

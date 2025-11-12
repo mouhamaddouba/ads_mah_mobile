@@ -6,6 +6,11 @@ final class AdValidationUtils {
   }) =>
       title.isNotEmpty && title.length > 3;
 
+  static bool isDescriptionValid({
+    required String description,
+  }) =>
+      description.isNotEmpty && description.length > 3;
+
   static bool isPriceValid({
     required String price,
   }) {

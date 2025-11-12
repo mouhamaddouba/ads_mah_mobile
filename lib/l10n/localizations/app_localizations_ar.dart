@@ -99,6 +99,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get publishAd => 'نشر إعلان';
 
   @override
+  String get publish => 'نشر';
+
+  @override
   String get gettingStarted => 'فلنبدأ بالأساسيات';
 
   @override
@@ -120,6 +123,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nameYourPrice => 'حدد سعرك';
 
   @override
+  String get donationGiveAway => 'تبرع (وهب)';
+
+  @override
   String get describeYourAdAccurately => 'صف إعلانك بدقة';
 
   @override
@@ -127,6 +133,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get invalidTitle => 'العنوان غير صالح';
+
+  @override
+  String get invalidDescription => 'الوصف غير صالح';
 
   @override
   String get login => 'تسجيل الدخول';
@@ -1033,6 +1042,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adType => 'نوع الإعلان';
+
+  @override
+  String get adTitle => 'عنوان الإعلان';
+
+  @override
+  String get adDescription => 'وصف الإعلان';
 
   @override
   String get supply => 'عرض';

@@ -16,15 +16,20 @@ class PublishAdStep04NavigationView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    // final images = ref.watch(
-    //   publishAdControllerProvider.select(
-    //     (value) => value.images,
-    //   ),
-    // );
+    final isPriceValid = ref.watch(
+      publishAdControllerProvider.select(
+        (value) => value.ad.isPriceValid,
+      ),
+    );
+    final isGiveAway = ref.watch(
+      publishAdControllerProvider.select(
+        (value) => value.ad.isGiveAway,
+      ),
+    );
 
-    // final isAtLeastOneImageSelected = images.isNotEmpty;
+    final isGiveAwayOrValidPrice = isGiveAway ? true : isPriceValid;
 
-    final isInputValid = true;
+    final isInputValid = isGiveAwayOrValidPrice;
 
     return Row(
       children: [
@@ -36,11 +41,11 @@ class PublishAdStep04NavigationView extends ConsumerWidget {
             textColor: context.theme.colorScheme.onSurface,
             color: context.theme.colorScheme.secondary,
             isGradient: false,
-            onPressed: () {
+            onPressed: () async {
               final controller = ref.read(
                 publishAdControllerProvider.notifier,
               );
-              controller.step04Back();
+              await controller.step04Back();
             },
           ),
         ),
@@ -57,11 +62,11 @@ class PublishAdStep04NavigationView extends ConsumerWidget {
             text: context.localization.next,
             disabled: !isInputValid,
             isGradient: false,
-            onPressed: () {
+            onPressed: () async {
               final controller = ref.read(
                 publishAdControllerProvider.notifier,
               );
-              controller.step04Next();
+              await controller.step04Next();
             },
           ),
         ),

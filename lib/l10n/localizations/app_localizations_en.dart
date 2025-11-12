@@ -99,6 +99,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publishAd => 'Publish ad';
 
   @override
+  String get publish => 'Publish';
+
+  @override
   String get gettingStarted => 'Getting started';
 
   @override
@@ -120,6 +123,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nameYourPrice => 'Name your price';
 
   @override
+  String get donationGiveAway => 'Donation (Give away)';
+
+  @override
   String get describeYourAdAccurately => 'Describe your ad accurately';
 
   @override
@@ -127,6 +133,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidTitle => 'Invalid title';
+
+  @override
+  String get invalidDescription => 'Invalid description';
 
   @override
   String get login => 'Login';
@@ -1033,6 +1042,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adType => 'Ad type';
+
+  @override
+  String get adTitle => 'Ad title';
+
+  @override
+  String get adDescription => 'Ad description';
 
   @override
   String get supply => 'Supply';

@@ -34,7 +34,7 @@ class _PublishAdPageState extends ConsumerState<PublishAdPage> {
             String message,
             DialogTypeEnum dialogTypeEnum,
           ) async {
-            context.showAlertDialog(
+            await context.showAlertDialog(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {

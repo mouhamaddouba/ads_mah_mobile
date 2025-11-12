@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category_spec.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/graph_ql/categories/graph_ql_categories_queries.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
@@ -65,17 +66,27 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       String message,
     ) onSuccess,
   }) async {
-    // maybe later we need to only retrieve the user just before clicking publish
-    // await refreshAuthUser();
-
-    await getCategories(
-      onSuccess: (
-        String message,
-      ) async {},
-      onFailure: (
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-      ) async {},
+    await Future.wait(
+      [
+        getAuthUserData(
+          onSuccess: (
+            String message,
+          ) async {},
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {},
+        ),
+        getCategories(
+          onSuccess: (
+            String message,
+          ) async {},
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {},
+        ),
+      ],
     );
   }
 
@@ -105,6 +116,14 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   }
 
   Future<void> step04Back() async {
+    goToPreviousStep();
+  }
+
+  Future<void> step05Next() async {
+    // create ad
+  }
+
+  Future<void> step05Back() async {
     goToPreviousStep();
   }
 
@@ -143,6 +162,32 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   }
 
   /// endregion Steps
+
+  Future<void> getAuthUserData({
+    int? parentCategoryId,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isLoadingUser: true,
+    );
+
+    final authService = ref.read(
+      authServiceProvider,
+    );
+
+    final user = await authService.getAuthUserData();
+
+    state = state.copyWith(
+      isLoadingUser: false,
+      user: user,
+    );
+  }
 
   Future<void> getCategories({
     int? parentCategoryId,
@@ -227,34 +272,105 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     );
   }
 
-  // Future<void> refreshAuthUser() async {
-  //   final authService = ref.read(
-  //     authServiceProvider,
-  //   );
-  //
-  //   final user = await authService.getAuthUserData();
-  //
-  //   state = state.copyWith(
-  //     user: user!.copyWith(),
-  //     userBeforeUpdate: user.copyWith(),
-  //     isLoadingUser: false,
-  //   );
-  // }
-
-  // Future<void> updateUser({
-  //   required AuthUserData? user,
-  // }) async {
-  //   if (user == state.user) {
-  //     return;
-  //   }
-  //
-  //   state = state.copyWith(
-  //     user: user,
-  //   );
-  // }
+  Future<void> createAd({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    // final isDoingOperation = state.isDoingOperation;
+    // if (isDoingOperation) {
+    //   return;
+    // }
+    //
+    // state = state.copyWith(
+    //   isCreatingAd: true,
+    // );
+    //
+    // final graphQLService = ref.read(
+    //   graphQLServiceProvider,
+    // );
+    // await graphQLService.mutate(
+    //   path: AppUrls.authorized,
+    //   document: GraphQLAdsMutations.createAd(
+    //     all: true,
+    //   ),
+    //   variables: {
+    //     'userId': state.user.id,
+    //     'categoryId': state.leafCategory!.id,
+    //     'categorySpecs': state.leafCategory!.specs,
+    //     'type': state.ad.type.key,
+    //     'price': state.ad.price,
+    //     'title': state.ad.title,
+    //     'status': state.ad.status.key,
+    //   },
+    //   onSuccess: (
+    //     Map<String, dynamic> result,
+    //   ) async {
+    //     final deleteUser = result['deleteUser'];
+    //     final status = deleteUser?['status'] as String?;
+    //     final message = deleteUser?['message'] as String?;
+    //
+    //     if (status == 'success') {
+    //       state = state.copyWith(
+    //         userBeforeUpdate: state.user,
+    //         isDeletingUser: false,
+    //       );
+    //
+    //       final localizations = ref.read(
+    //         appLocalizationsProvider,
+    //       );
+    //
+    //       await onSuccess(
+    //         localizations.accountDeletedSuccessfully,
+    //       );
+    //
+    //       final authService = ref.read(
+    //         authServiceProvider,
+    //       );
+    //       authService.logout(
+    //         onSuccess: () {},
+    //         onFailure: (
+    //           String message,
+    //         ) async {
+    //           await onFailure(
+    //             message,
+    //             DialogTypeEnum.error,
+    //           );
+    //         },
+    //       );
+    //     } else {
+    //       state = state.copyWith(
+    //         isDeletingUser: false,
+    //       );
+    //
+    //       await onFailure(
+    //         message ?? 'Data error',
+    //         DialogTypeEnum.error,
+    //       );
+    //     }
+    //     // to login
+    //   },
+    //   onFailure: (
+    //     String message,
+    //   ) async {
+    //     state = state.copyWith(
+    //       isDeletingUser: false,
+    //     );
+    //
+    //     await onFailure(
+    //       message,
+    //       DialogTypeEnum.error,
+    //     );
+    //   },
+    // );
+  }
 
   void updateAd({
-    required Ad? ad,
+    required Ad ad,
   }) {
     if (ad == state.ad) {
       return;

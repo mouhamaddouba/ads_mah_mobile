@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../providers/publish_ad_controller_provider.dart';
+import '../providers/publish_ad_controller_provider.dart';
 
 TextEditingController usePublishAdQuantitativeCategorySpecValue({
   required WidgetRef ref,

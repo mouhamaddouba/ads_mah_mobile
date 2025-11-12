@@ -3,66 +3,67 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../providers/publish_ad_controller_provider.dart';
+import '../providers/publish_ad_controller_provider.dart';
 
-TextEditingController usePublishAdTitle({
+TextEditingController usePublishAdDescription({
   required WidgetRef ref,
   String initialText = '',
 }) {
   return use(
-    _PublishAdTitleHook(
+    _PublishAdDescriptionHook(
       ref: ref,
       initialText: initialText,
     ),
   );
 }
 
-class _PublishAdTitleHook extends Hook<TextEditingController> {
+class _PublishAdDescriptionHook extends Hook<TextEditingController> {
   final WidgetRef ref;
   final String initialText;
 
-  const _PublishAdTitleHook({
+  const _PublishAdDescriptionHook({
     required this.ref,
     required this.initialText,
   });
 
   @override
   HookState<TextEditingController, Hook<TextEditingController>> createState() =>
-      _PublishAdTitleHookState();
+      _PublishAdDescriptionHookState();
 }
 
-class _PublishAdTitleHookState extends HookState<TextEditingController, _PublishAdTitleHook> {
-  late final TextEditingController _publishAdTitleTextEditingController;
+class _PublishAdDescriptionHookState
+    extends HookState<TextEditingController, _PublishAdDescriptionHook> {
+  late final TextEditingController _publishAdDescriptionTextEditingController;
 
   @override
   void initHook() {
     super.initHook();
-    _publishAdTitleTextEditingController = TextEditingController(
+    _publishAdDescriptionTextEditingController = TextEditingController(
       text: hook.initialText,
     );
-    _publishAdTitleTextEditingController.addListener(
+    _publishAdDescriptionTextEditingController.addListener(
       listener,
     );
   }
 
   @override
   TextEditingController build(BuildContext context) {
-    return _publishAdTitleTextEditingController;
+    return _publishAdDescriptionTextEditingController;
   }
 
   @override
-  void didUpdateHook(_PublishAdTitleHook oldHook) {
+  void didUpdateHook(_PublishAdDescriptionHook oldHook) {
     super.didUpdateHook(oldHook);
   }
 
   @override
   void dispose() {
-    _publishAdTitleTextEditingController.removeListener(
+    _publishAdDescriptionTextEditingController.removeListener(
       listener,
     );
-    _publishAdTitleTextEditingController.dispose();
+    _publishAdDescriptionTextEditingController.dispose();
 
-    'publishAdTitleTextEditingController dispose'.log();
+    'publishAdDescriptionTextEditingController dispose'.log();
 
     super.dispose();
   }
@@ -78,7 +79,7 @@ class _PublishAdTitleHookState extends HookState<TextEditingController, _Publish
         .ad;
     controller.updateAd(
       ad: ad.copyWith(
-        title: _publishAdTitleTextEditingController.text,
+        description: _publishAdDescriptionTextEditingController.text,
       ),
     );
   }

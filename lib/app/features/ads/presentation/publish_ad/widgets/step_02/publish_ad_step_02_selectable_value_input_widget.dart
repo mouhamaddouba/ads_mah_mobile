@@ -96,6 +96,7 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
     return AppLabelValueWidget(
       label: spec.title ?? context.localization.categorySpec,
       valueWidget: AppCustomDropDownWidget<SelectableCategorySpecValue>(
+        isFirstItemChoose: true,
         isMultipleSelect: spec.isMultiple,
         multipleSelectModeSelectedValues: selectedValuesFromExtendedChooseSpecList,
         isEditingMode: isSpecAbleToSelect,

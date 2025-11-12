@@ -27,10 +27,6 @@ class GraphQLAdsMutations {
       variables.add('\$categorySpecs: [String!]');
       arguments.add('categorySpecs: \$categorySpecs');
     }
-    if ((categorySpecs == true) || (all == true && categorySpecs != false)) {
-      variables.add('\$categorySpecs: String!');
-      arguments.add('categorySpecs: \$categorySpecs');
-    }
     if ((type == true) || (all == true && type != false)) {
       variables.add('\$type: String!');
       arguments.add('type: \$type');

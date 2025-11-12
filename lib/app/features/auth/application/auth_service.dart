@@ -176,58 +176,57 @@ class AuthService {
       String message,
     ) onFailure,
   }) async {
-    // final apiCaller = ref.read(
-    //   apiCallerProvider,
-    // );
-    //
-    // apiCaller.post(
-    //   token: await token,
-    //   url: '${AppUrls.serverUrl}/${AppUrls.logout}',
-    //   data: {},
-    //   onSuccess: (
-    //     dynamic data,
-    //   ) async {
-    // Code temporarily cancelled until fix of logout api
-    final subscribedTopics = await FcmTopicsUtils.getAll();
-
-    await FcmTopicsUtils.unSubscribeTopics(
-      topics: subscribedTopics,
+    final apiCaller = ref.read(
+      apiCallerProvider,
     );
 
-    await appStorage.removeAll();
-    await appStorage.removeAllSecure();
+    apiCaller.post(
+      token: await token,
+      url: AppUrls.logout,
+      data: {},
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final subscribedTopics = await FcmTopicsUtils.getAll();
 
-    final path = AppFileUtils.getLearningDirectoryPath();
-    await AppFileUtils.deleteDirectory(
-      path,
-    );
+        await FcmTopicsUtils.unSubscribeTopics(
+          topics: subscribedTopics,
+        );
 
-    await AppHiveUtils.clearBoxes(
-      appHiveAdapters: AppHiveAdapterEnum.all,
-      encryptionCipher: AppHiveConstants.encryptionCipher,
-      path: AppHiveConstants.path,
-      prefix: AppHiveConstants.prefix,
-      suffix: AppHiveConstants.suffix,
-    );
+        await appStorage.removeAll();
+        await appStorage.removeAllSecure();
 
-    final dashboardController = ref.read(
-      dashboardControllerProvider.notifier,
-    );
-    dashboardController.updateSelectedPageKey(
-      value: DashboardPageEnum.home.key,
-    );
+        final path = AppFileUtils.getLearningDirectoryPath();
+        await AppFileUtils.deleteDirectory(
+          path,
+        );
 
-    onSuccess();
-    // },
-    // onError: (
-    //   String? key,
-    //   String errorMessage,
-    // ) async {
-    //   onFailure(
-    //     errorMessage,
-    //   );
-    // },
-    // );
+        await AppHiveUtils.clearBoxes(
+          appHiveAdapters: AppHiveAdapterEnum.all,
+          encryptionCipher: AppHiveConstants.encryptionCipher,
+          path: AppHiveConstants.path,
+          prefix: AppHiveConstants.prefix,
+          suffix: AppHiveConstants.suffix,
+        );
+
+        final dashboardController = ref.read(
+          dashboardControllerProvider.notifier,
+        );
+        dashboardController.updateSelectedPageKey(
+          value: DashboardPageEnum.home.key,
+        );
+
+        onSuccess();
+      },
+      onError: (
+        String? key,
+        String errorMessage,
+      ) async {
+        onFailure(
+          errorMessage,
+        );
+      },
+    );
 
     // Old logout via use case
     // final authInfoLogoutUseCase = ref.read(

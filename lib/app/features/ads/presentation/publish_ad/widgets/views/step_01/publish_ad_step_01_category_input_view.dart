@@ -46,6 +46,7 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
     return AppLabelValueWidget(
       label: title,
       valueWidget: AppCustomDropDownWidget<Category>(
+        isFirstItemChoose: true,
         // isEditingMode: !isSavingUserAccountInformation,
         values: categoriesWithChooseCategory,
         value: selectedCategory ?? categoriesWithChooseCategory.first,

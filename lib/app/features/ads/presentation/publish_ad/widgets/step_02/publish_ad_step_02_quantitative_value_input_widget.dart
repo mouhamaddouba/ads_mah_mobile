@@ -9,7 +9,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../hooks/step_02/publish_ad_quantitative_category_spec_value_hook.dart';
+import '../../hooks/publish_ad_quantitative_category_spec_value_hook.dart';
 import '../../providers/publish_ad_controller_provider.dart';
 
 class PublishAdStep02QuantitativeCategorySpecInputWidget extends HookConsumerWidget {
@@ -81,7 +81,7 @@ class PublishAdStep02QuantitativeCategorySpecInputWidget extends HookConsumerWid
                 signed: true,
               ),
               textAlign: TextAlign.start,
-              prefixIconData: Icons.scale,
+              prefixIconData: Icons.speed,
               hintText: ' ',
             ),
           ),

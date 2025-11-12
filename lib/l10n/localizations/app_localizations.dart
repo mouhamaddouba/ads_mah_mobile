@@ -275,6 +275,12 @@ abstract class AppLocalizations {
   /// **'Publish ad'**
   String get publishAd;
 
+  /// No description provided for @publish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get publish;
+
   /// No description provided for @gettingStarted.
   ///
   /// In en, this message translates to:
@@ -317,6 +323,12 @@ abstract class AppLocalizations {
   /// **'Name your price'**
   String get nameYourPrice;
 
+  /// No description provided for @donationGiveAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation (Give away)'**
+  String get donationGiveAway;
+
   /// No description provided for @describeYourAdAccurately.
   ///
   /// In en, this message translates to:
@@ -334,6 +346,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invalid title'**
   String get invalidTitle;
+
+  /// No description provided for @invalidDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid description'**
+  String get invalidDescription;
 
   /// No description provided for @login.
   ///
@@ -2146,6 +2164,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ad type'**
   String get adType;
+
+  /// No description provided for @adTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad title'**
+  String get adTitle;
+
+  /// No description provided for @adDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad description'**
+  String get adDescription;
 
   /// No description provided for @supply.
   ///

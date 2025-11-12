@@ -13,6 +13,7 @@ class Ad {
   final AuthUserData user;
   final Category category;
   final String title;
+  final String description;
   final String price;
   final bool isGiveAway;
   final List<AdBoost>? boosts;
@@ -26,6 +27,10 @@ class Ad {
         title: title,
       );
 
+  bool get isDescriptionValid => AdValidationUtils.isDescriptionValid(
+        description: description,
+      );
+
   bool get isPriceValid => AdValidationUtils.isPriceValid(
         price: price,
       );
@@ -36,6 +41,7 @@ class Ad {
     required this.user,
     required this.category,
     required this.title,
+    required this.description,
     required this.price,
     required this.isGiveAway,
     required this.boosts,
@@ -52,6 +58,7 @@ class Ad {
         user: AuthUserData.defaultObject(),
         category: Category.defaultObj(),
         title: '',
+        description: '',
         price: '',
         isGiveAway: false,
         boosts: null,
@@ -68,6 +75,7 @@ class Ad {
     AuthUserData? user,
     Category? category,
     String? title,
+    String? description,
     String? price,
     bool? isGiveAway,
     List<AdBoost>? boosts,
@@ -83,6 +91,7 @@ class Ad {
         user: user ?? this.user,
         category: category ?? this.category,
         title: title ?? this.title,
+        description: description ?? this.description,
         price: price ?? this.price,
         isGiveAway: isGiveAway ?? this.isGiveAway,
         boosts: boosts ?? this.boosts,

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../core/values/constants/ad_constants.dart';
-import '../../../hooks/step_01/publish_ad_title_hook.dart';
+import '../../../hooks/publish_ad_title_hook.dart';
 import '../../../providers/publish_ad_controller_provider.dart';
 
 class PublishAdStep01TitleInputView extends HookConsumerWidget {
@@ -43,7 +43,7 @@ class PublishAdStep01TitleInputView extends HookConsumerWidget {
         text: publishAdTitle,
         textController: publishAdTitleTextEditingController,
         // isEnabled: !isSavingUserAccountInformation,
-        maxLength: AdConstants.maxAdTitleLength,
+        maxLength: AdConstants.adTitleMaxLength,
         keyboardType: TextInputType.multiline,
         textAlign: TextAlign.start,
         prefixIconData: Icons.short_text,
