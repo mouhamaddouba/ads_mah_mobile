@@ -10,6 +10,7 @@ class GraphQLUsersMutations {
     bool? bio,
     bool? address,
     bool? isOnline,
+    bool? mfaRequired,
   }) {
     final variables = <String>[];
     final arguments = <String>[];
@@ -49,6 +50,10 @@ class GraphQLUsersMutations {
     if ((isOnline == true) || (all == true && isOnline != false)) {
       variables.add('\$isOnline: Boolean!');
       arguments.add('isOnline: \$isOnline');
+    }
+    if ((mfaRequired == true) || (all == true && mfaRequired != false)) {
+      variables.add('\$mfaRequired: Boolean!');
+      arguments.add('mfaRequired: \$mfaRequired');
     }
 
     final variableString = variables.join(', ');

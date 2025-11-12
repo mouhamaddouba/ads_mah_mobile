@@ -7,10 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import 'settings_email_input_view.dart';
+import '../../../providers/settings_controller_provider.dart';
 import 'settings_email_save_view.dart';
+import 'settings_new_email_input_view.dart';
 
-class SettingsEmailStep02View extends ConsumerWidget {
+class SettingsEmailStep02View extends StatelessWidget {
   const SettingsEmailStep02View({
     super.key,
   });
@@ -18,19 +19,26 @@ class SettingsEmailStep02View extends ConsumerWidget {
   @override
   Widget build(
     BuildContext context,
-    WidgetRef ref,
   ) {
-    final appAssets = ref.read(
-      appAssetsProvider,
-    );
-
     return Column(
       children: [
         // Image
-        AppImageWidget(
-          path: appAssets.emailFlavor,
-          width: AppDimensions.width100,
-          height: AppDimensions.height100,
+        Consumer(
+          builder: (
+            BuildContext context,
+            WidgetRef ref,
+            Widget? child,
+          ) {
+            final appAssets = ref.read(
+              appAssetsProvider,
+            );
+
+            return AppImageWidget(
+              path: appAssets.emailFlavor,
+              width: AppDimensions.width100,
+              height: AppDimensions.height100,
+            );
+          },
         ),
 
         // Space
@@ -49,11 +57,44 @@ class SettingsEmailStep02View extends ConsumerWidget {
 
         // Space
         const Gap(
-          AppDimensions.marginOrPadding10,
+          AppDimensions.marginOrPadding24,
+        ),
+
+        // Old email sub title
+        AppTextWidget(
+          context.localization.oldEmail,
+          textAlign: TextAlign.center,
+          textColor: context.theme.textTheme.bodySmall!.color,
+        ),
+
+        // Old email
+        Consumer(
+          builder: (
+            BuildContext context,
+            WidgetRef ref,
+            Widget? child,
+          ) {
+            final email = ref.read(
+              settingsControllerProvider.select(
+                (value) => value.user.email,
+              ),
+            );
+
+            return AppTextWidget(
+              email,
+              textAlign: TextAlign.center,
+              textColor: context.theme.textTheme.bodySmall!.color,
+            );
+          },
+        ),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
         ),
 
         // New email
-        const SettingsEmailInputView(),
+        const SettingsNewEmailInputView(),
 
         // Space
         const Gap(

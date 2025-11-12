@@ -43,12 +43,12 @@ class AuthUserData {
   final bool isTwoFactorAuthEnabled;
   final Media? profilePicture;
 
-  bool get isEmailValid => AppValidationUtils.isEmailValid(
-        email: email,
-      );
-
   bool get isUsernameValid => AppValidationUtils.isUsernameValid(
         username: username,
+      );
+
+  bool get isEmailValid => AppValidationUtils.isEmailValid(
+        email: email,
       );
 
   bool get isFirstNameValid => AppValidationUtils.isFirstNameValid(

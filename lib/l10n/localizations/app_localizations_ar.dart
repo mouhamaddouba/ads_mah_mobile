@@ -84,7 +84,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get verificationCodeWillBeSentViaSmsOrEmailEachTimeYouTryToLogIn => 'سيتم إرسال رمز تحقق إليك عبر SMS أو البريد الإلكتروني في كل مرة تحاول فيها تسجيل الدخول من جهاز جديد، مما يعزز مستوى حماية حسابك';
 
   @override
-  String get sendVerificationCodeViaEmailToEnable => 'إرسال رمز تحقق عبر البريد الإلكتروني للتفعيل';
+  String get sendVerificationCodeViaEmailToEnableOrDisable => 'إرسال رمز تحقق عبر البريد الإلكتروني للتفعيل أو إلغاء التفعيل';
 
   @override
   String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled => 'حسابك غير محمي بالقدر الكافي نتيجة لعدم تفعيل هذه الميزة';
@@ -174,6 +174,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get newEmail => 'البريد الإلكتروني الجديد';
 
   @override
+  String get oldEmail => 'البريد الإلكتروني القديم';
+
+  @override
   String get register => 'تسجيل';
 
   @override
@@ -205,6 +208,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get passwordChangedSuccessfully => 'تم تعديل كلمة المرور بنجاح';
+
+  @override
+  String get twoFactorAuthenticationEnabledSuccessfully => 'تم تفعيل التحقق بخطوتين بنجاح';
+
+  @override
+  String get twoFactorAuthenticationDisabledSuccessfully => 'تم تعطيل التحقق بخطوتين بنجاح';
 
   @override
   String get profile => 'الحساب';

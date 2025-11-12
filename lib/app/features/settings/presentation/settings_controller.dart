@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
+import 'package:ads_mah_mobile/app/features/settings/presentation/routing/settings_routing.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
 import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_mutations.dart';
@@ -133,7 +134,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       SettingsTypeEnum.email => {
           'id': state.user.id,
           'email': state.userBeforeUpdate.email,
-          'newEmail': state.user.email,
+          'newEmail': state.newEmail,
         },
       SettingsTypeEnum.residenceLocation => {
           'id': state.user.id,
@@ -148,7 +149,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
-    await graphQLService.mutate(
+    await graphQLService.mutation(
       path: AppUrls.authorized,
       document: mutationDocument,
       variables: mutationVariables,
@@ -166,8 +167,14 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
         final message = update?['message'] as String?;
 
         if (status == 'success') {
+          final userWithPotentiallyEditedEmail = state.user.copyWith(
+            email: state.isEditingEmail ? state.newEmail : state.user.email,
+          );
+
           state = state.copyWith(
-            userBeforeUpdate: state.user,
+            userBeforeUpdate: userWithPotentiallyEditedEmail,
+            user: userWithPotentiallyEditedEmail,
+            newEmail: '',
             isEditingAccountInformation: false,
             isEditingEmail: false,
             isEditingResidenceLocation: false,
@@ -181,7 +188,8 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
             SettingsTypeEnum.accountInformation => localizations.accountInformationEdittedSuccessfully,
             SettingsTypeEnum.email => localizations.emailEdittedSuccessfully,
             SettingsTypeEnum.residenceLocation => localizations.residenceLocationEdittedSuccessfully,
-            SettingsTypeEnum.onlineStatusVisibility => localizations.onlineStatusVisibilityEdittedSuccessfully,
+            SettingsTypeEnum.onlineStatusVisibility =>
+              localizations.onlineStatusVisibilityEdittedSuccessfully,
           };
 
           await onSuccess(
@@ -237,7 +245,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
-    await graphQLService.mutate(
+    await graphQLService.mutation(
       path: AppUrls.authorized,
       document: GraphQLUsersMutations.deleteUser(
         id: true,
@@ -280,6 +288,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
               );
             },
           );
+          ref.settingsToLogin();
         } else {
           state = state.copyWith(
             isDeletingUser: false,
@@ -584,6 +593,18 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
 
     state = state.copyWith(
       pinCode: pinCode,
+    );
+  }
+
+  void updateNewEmail({
+    required String newEmail,
+  }) {
+    if (newEmail == state.newEmail) {
+      return;
+    }
+
+    state = state.copyWith(
+      newEmail: newEmail,
     );
   }
 

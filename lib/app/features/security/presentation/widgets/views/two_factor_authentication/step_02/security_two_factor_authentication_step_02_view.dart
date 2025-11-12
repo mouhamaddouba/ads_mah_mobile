@@ -2,14 +2,14 @@ import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/verification/verification_view.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../../auth/core/values/enums/auth_one_time_password_purpose_enum.dart';
-import '../../../../../core/values/enums/security_two_factor_authentication_step_enum.dart';
 import '../../../../providers/security_controller_provider.dart';
 
 class SecurityTwoFactorAuthenticationStep02View extends StatelessWidget {
@@ -67,15 +67,35 @@ class SecurityTwoFactorAuthenticationStep02View extends StatelessWidget {
               purpose: AuthOneTimePasswordPurposeEnum.twoFactorAuthentication,
               onVerified: (
                 String pincode,
-              ) {
+              ) async {
                 final controller = ref.read(
                   securityControllerProvider.notifier,
                 );
                 controller.updatePinCode(
+                  // Useless for this case but we might introduce an additional step in the future
                   pinCode: pincode,
                 );
-                controller.updateTwoFactorAuthenticationStep(
-                  twoFactorAuthStep: SecurityTwoFactorAuthenticationStepEnum.step03,
+                await controller.changeTwoFactorAuthentication(
+                  onSuccess: (
+                    String message,
+                  ) async {
+                    context.pop();
+                    context.showToast(
+                      message,
+                    );
+                  },
+                  onFailure: (
+                    String message,
+                    DialogTypeEnum dialogTypeEnum,
+                  ) async {
+                    await context.showAlertDialog(
+                      message: message,
+                      dialogTypeEnum: dialogTypeEnum,
+                      onOk: () {
+                        context.pop();
+                      },
+                    );
+                  },
                 );
               },
             );

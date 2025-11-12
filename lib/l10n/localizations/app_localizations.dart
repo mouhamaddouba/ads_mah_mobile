@@ -245,11 +245,11 @@ abstract class AppLocalizations {
   /// **'A verification code will be sent to you via SMS or e-mail each time you try to log in to your account from a new device, which enhances your account protection'**
   String get verificationCodeWillBeSentViaSmsOrEmailEachTimeYouTryToLogIn;
 
-  /// No description provided for @sendVerificationCodeViaEmailToEnable.
+  /// No description provided for @sendVerificationCodeViaEmailToEnableOrDisable.
   ///
   /// In en, this message translates to:
-  /// **'Send verification code via e-mail to enable'**
-  String get sendVerificationCodeViaEmailToEnable;
+  /// **'Send verification code via e-mail to enable or disable'**
+  String get sendVerificationCodeViaEmailToEnableOrDisable;
 
   /// No description provided for @yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled.
   ///
@@ -425,6 +425,12 @@ abstract class AppLocalizations {
   /// **'New e-mail'**
   String get newEmail;
 
+  /// No description provided for @oldEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Old e-mail'**
+  String get oldEmail;
+
   /// No description provided for @register.
   ///
   /// In en, this message translates to:
@@ -490,6 +496,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password changed successfully'**
   String get passwordChangedSuccessfully;
+
+  /// No description provided for @twoFactorAuthenticationEnabledSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor authentication enabled successfully'**
+  String get twoFactorAuthenticationEnabledSuccessfully;
+
+  /// No description provided for @twoFactorAuthenticationDisabledSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor authentication disabled successfully'**
+  String get twoFactorAuthenticationDisabledSuccessfully;
 
   /// No description provided for @profile.
   ///

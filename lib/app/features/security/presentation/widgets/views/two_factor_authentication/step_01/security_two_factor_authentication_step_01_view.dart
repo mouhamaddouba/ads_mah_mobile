@@ -96,7 +96,7 @@ class SecurityTwoFactorAuthenticationStep01View extends StatelessWidget {
                   // Send verification code via email to enable
                   Expanded(
                     child: AppTextWidget(
-                      '${context.localization.sendVerificationCodeViaEmailToEnable}\n$email',
+                      '${context.localization.sendVerificationCodeViaEmailToEnableOrDisable}\n$email',
                       textAlign: TextAlign.start,
                       fontSize: AppDimensions.fontSize16,
                       fontWeight: FontWeight.w400,

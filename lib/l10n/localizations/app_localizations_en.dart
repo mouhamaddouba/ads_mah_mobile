@@ -84,7 +84,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verificationCodeWillBeSentViaSmsOrEmailEachTimeYouTryToLogIn => 'A verification code will be sent to you via SMS or e-mail each time you try to log in to your account from a new device, which enhances your account protection';
 
   @override
-  String get sendVerificationCodeViaEmailToEnable => 'Send verification code via e-mail to enable';
+  String get sendVerificationCodeViaEmailToEnableOrDisable => 'Send verification code via e-mail to enable or disable';
 
   @override
   String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled => 'Your account protection is weak because this feature is disabled';
@@ -174,6 +174,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newEmail => 'New e-mail';
 
   @override
+  String get oldEmail => 'Old e-mail';
+
+  @override
   String get register => 'Register';
 
   @override
@@ -205,6 +208,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordChangedSuccessfully => 'Password changed successfully';
+
+  @override
+  String get twoFactorAuthenticationEnabledSuccessfully => 'Two-factor authentication enabled successfully';
+
+  @override
+  String get twoFactorAuthenticationDisabledSuccessfully => 'Two-factor authentication disabled successfully';
 
   @override
   String get profile => 'Profile';

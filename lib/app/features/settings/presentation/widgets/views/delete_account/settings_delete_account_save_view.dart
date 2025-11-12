@@ -64,7 +64,11 @@ class SettingsDeleteAccountSaveView extends ConsumerWidget {
             controller.deleteUser(
               onSuccess: (
                 String message,
-              ) async {},
+              ) async {
+                context.showToast(
+                  message,
+                );
+              },
               onFailure: (
                 String message,
                 DialogTypeEnum dialogTypeEnum,

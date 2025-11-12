@@ -5,7 +5,6 @@ import '../../../../core/values/enums/security_two_factor_authentication_step_en
 import '../../../providers/security_controller_provider.dart';
 import 'step_01/security_two_factor_authentication_step_01_view.dart';
 import 'step_02/security_two_factor_authentication_step_02_view.dart';
-import 'step_03/security_two_factor_authentication_step_03_view.dart';
 
 class SecurityTwoFactorAuthenticationStepsContainerView extends ConsumerWidget {
   const SecurityTwoFactorAuthenticationStepsContainerView({
@@ -24,9 +23,10 @@ class SecurityTwoFactorAuthenticationStepsContainerView extends ConsumerWidget {
     );
 
     return switch (step) {
-      SecurityTwoFactorAuthenticationStepEnum.step01 => const SecurityTwoFactorAuthenticationStep01View(),
-      SecurityTwoFactorAuthenticationStepEnum.step02 => const SecurityTwoFactorAuthenticationStep02View(),
-      SecurityTwoFactorAuthenticationStepEnum.step03 => const SecurityTwoFactorAuthenticationStep03View(),
+      SecurityTwoFactorAuthenticationStepEnum.step01 =>
+        const SecurityTwoFactorAuthenticationStep01View(),
+      SecurityTwoFactorAuthenticationStepEnum.step02 =>
+        const SecurityTwoFactorAuthenticationStep02View(),
     };
   }
 }

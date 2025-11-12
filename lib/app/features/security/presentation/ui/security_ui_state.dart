@@ -8,7 +8,7 @@ import '../../core/values/enums/security_two_factor_authentication_step_enum.dar
 
 @immutable
 class SecurityUiState {
-  final AuthUserData userBeforeUpdate;
+  // final AuthUserData userBeforeUpdate;
   final AuthUserData user;
   final bool isLoadingUser;
   final bool isChangingPassword;
@@ -28,9 +28,11 @@ class SecurityUiState {
 
   IconData get passwordLastUpdatedSinceIcon => Icons.verified_user;
 
-  Color get twoFactorAuthenticationEnabledColor => user.isTwoFactorAuthEnabled ? AppColors.green02 : AppColors.red02;
+  Color get twoFactorAuthenticationEnabledColor =>
+      user.isTwoFactorAuthEnabled ? AppColors.green02 : AppColors.red02;
 
-  IconData get twoFactorAuthenticationEnabledIcon => user.isTwoFactorAuthEnabled ? Icons.verified_user : Icons.gpp_bad;
+  IconData get twoFactorAuthenticationEnabledIcon =>
+      user.isTwoFactorAuthEnabled ? Icons.verified_user : Icons.gpp_bad;
 
   int get accountProtectionLevel => 2;
 
@@ -46,10 +48,11 @@ class SecurityUiState {
         password: newPassword,
       );
 
-  bool get isDoingOperation => isChangingPassword || isChangingTwoFactorAuthentication || isLoadingConnectedDevices;
+  bool get isDoingOperation =>
+      isChangingPassword || isChangingTwoFactorAuthentication || isLoadingConnectedDevices;
 
   const SecurityUiState({
-    required this.userBeforeUpdate,
+    // required this.userBeforeUpdate,
     required this.user,
     required this.isLoadingUser,
     required this.isChangingPassword,
@@ -68,7 +71,7 @@ class SecurityUiState {
 
   SecurityUiState.defaultObj()
       : this(
-          userBeforeUpdate: AuthUserData.defaultObject(),
+          // userBeforeUpdate: AuthUserData.defaultObject(),
           user: AuthUserData.defaultObject(),
           isLoadingUser: true,
           isChangingPassword: false,
@@ -86,7 +89,7 @@ class SecurityUiState {
         );
 
   SecurityUiState copyWith({
-    AuthUserData? userBeforeUpdate,
+    // AuthUserData? userBeforeUpdate,
     AuthUserData? user,
     bool? isLoadingUser,
     bool? isChangingPassword,
@@ -103,11 +106,12 @@ class SecurityUiState {
     List<Device>? connectedDevices,
   }) =>
       SecurityUiState(
-        userBeforeUpdate: userBeforeUpdate ?? this.userBeforeUpdate,
+        // userBeforeUpdate: userBeforeUpdate ?? this.userBeforeUpdate,
         user: user ?? this.user,
         isLoadingUser: isLoadingUser ?? this.isLoadingUser,
         isChangingPassword: isChangingPassword ?? this.isChangingPassword,
-        isChangingTwoFactorAuthentication: isChangingTwoFactorAuthentication ?? this.isChangingTwoFactorAuthentication,
+        isChangingTwoFactorAuthentication:
+            isChangingTwoFactorAuthentication ?? this.isChangingTwoFactorAuthentication,
         currentPassword: currentPassword ?? this.currentPassword,
         isCurrentPasswordWrong: isCurrentPasswordWrong ?? this.isCurrentPasswordWrong,
         isCurrentPasswordShown: isCurrentPasswordShown ?? this.isCurrentPasswordShown,
@@ -116,7 +120,8 @@ class SecurityUiState {
         twoFactorAuthStep: twoFactorAuthStep ?? this.twoFactorAuthStep,
         pinCode: pinCode ?? this.pinCode,
         isLoadingConnectedDevices: isLoadingConnectedDevices ?? this.isLoadingConnectedDevices,
-        connectedDeviceIdBeingDeleted: connectedDeviceIdBeingDeleted ?? this.connectedDeviceIdBeingDeleted,
+        connectedDeviceIdBeingDeleted:
+            connectedDeviceIdBeingDeleted ?? this.connectedDeviceIdBeingDeleted,
         connectedDevices: connectedDevices ?? this.connectedDevices,
       );
 }

@@ -11,7 +11,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../providers/settings_controller_provider.dart';
 import 'settings_email_steps_container.dart';
 
-class SettingsEmailView extends ConsumerWidget {
+class SettingsEmailView extends StatelessWidget {
   const SettingsEmailView({
     super.key,
   });
@@ -19,14 +19,7 @@ class SettingsEmailView extends ConsumerWidget {
   @override
   Widget build(
     BuildContext context,
-    WidgetRef ref,
   ) {
-    final user = ref
-        .read(
-          settingsControllerProvider,
-        )
-        .user;
-
     return Column(
       children: [
         Row(
@@ -44,9 +37,23 @@ class SettingsEmailView extends ConsumerWidget {
             // Email address
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: AppTextWidget(
-                user?.email ?? '',
-                textAlign: TextAlign.start,
+              child: Consumer(
+                builder: (
+                  BuildContext context,
+                  WidgetRef ref,
+                  Widget? child,
+                ) {
+                  final email = ref.watch(
+                    settingsControllerProvider.select(
+                      (value) => value.user.email,
+                    ),
+                  );
+
+                  return AppTextWidget(
+                    email,
+                    textAlign: TextAlign.start,
+                  );
+                },
               ),
             ),
           ],

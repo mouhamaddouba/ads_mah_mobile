@@ -26,15 +26,15 @@ class SettingsEmailSaveView extends ConsumerWidget {
       ),
     );
 
-    final email = ref.watch(
+    final newEmail = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.user.email,
+        (value) => value.newEmail,
       ),
     );
 
-    final isEmailValid = ref.read(
+    final isNewEmailValid = ref.read(
       settingsControllerProvider.select(
-        (value) => value.user.isEmailValid,
+        (value) => value.isNewEmailValid,
       ),
     );
 
@@ -52,9 +52,9 @@ class SettingsEmailSaveView extends ConsumerWidget {
 
     final isLoading = isEditingEmail;
 
-    final emailChanged = userBeforeUpdate.email != email;
+    final emailChanged = userBeforeUpdate.email != newEmail;
 
-    final isInputValid = !isLoading && emailChanged && isEmailValid;
+    final isInputValid = !isLoading && emailChanged && isNewEmailValid;
 
     final isAllowedToEdit = isInputValid && !isDoingOperation;
 

@@ -86,7 +86,6 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
 
     state = state.copyWith(
       user: user!.copyWith(),
-      userBeforeUpdate: user.copyWith(),
       isLoadingUser: false,
     );
   }
@@ -182,7 +181,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
-    await graphQLService.mutate(
+    await graphQLService.mutation(
       path: AppUrls.authorized,
       document: GraphQLUsersMutations.updateUserPassword(
         all: true,
@@ -273,7 +272,8 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       ) async {
         // needs error handling, maybe a try catch or nullability checking
         final userResponse = result['user'];
-        final connectedDevicesResponse = (userResponse['connectedDevices'] as List<dynamic>).cast<Map<String, dynamic>>();
+        final connectedDevicesResponse =
+            (userResponse['connectedDevices'] as List<dynamic>).cast<Map<String, dynamic>>();
 
         final connectedDevices = connectedDevicesResponse.map(
           (
@@ -307,6 +307,88 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
     );
   }
 
+  Future<void> changeTwoFactorAuthentication({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final isDoingOperation = state.isDoingOperation;
+    if (isDoingOperation) {
+      return;
+    }
+
+    state = state.copyWith(
+      isChangingTwoFactorAuthentication: true,
+    );
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLUsersMutations.updateUser(
+        id: true,
+        mfaRequired: true,
+      ),
+      variables: {
+        'id': state.user.id,
+        'mfaRequired': !state.user.isTwoFactorAuthEnabled,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final updateUserResponse = result['updateUser'];
+        final status = updateUserResponse?['status'] as String?;
+        final message = updateUserResponse?['message'] as String?;
+
+        if (status == 'success') {
+          state = state.copyWith(
+            user: state.user.copyWith(
+              isTwoFactorAuthEnabled: !state.user.isTwoFactorAuthEnabled,
+            ),
+            isChangingTwoFactorAuthentication: false,
+          );
+
+          final localizations = ref.read(
+            appLocalizationsProvider,
+          );
+
+          await onSuccess(
+            state.user.isTwoFactorAuthEnabled
+                ? localizations.twoFactorAuthenticationEnabledSuccessfully
+                : localizations.twoFactorAuthenticationDisabledSuccessfully,
+          );
+        }
+        if (status != 'success') {
+          state = state.copyWith(
+            isChangingTwoFactorAuthentication: false,
+          );
+
+          await onFailure(
+            message ?? 'Data error',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        state = state.copyWith(
+          isChangingTwoFactorAuthentication: false,
+        );
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
   Future<void> deleteConnectedDevice({
     required int deviceId,
     required Future<void> Function(
@@ -330,7 +412,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
-    await graphQLService.mutate(
+    await graphQLService.mutation(
       path: AppUrls.authorized,
       document: GraphQLUsersMutations.deleteConnectedDevice(
         all: true,

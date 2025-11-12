@@ -2,6 +2,7 @@ import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_user_inf
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/utils/app_validation_utils.dart';
 import '../../../auth/domain/entities/auth_user_data.dart';
 import '../../core/values/enums/settings_email_step_enum.dart';
 
@@ -12,6 +13,7 @@ class SettingsUiState {
   final AuthUserData user;
   final SettingsEmailStepEnum emailEditStep;
   final String pinCode;
+  final String newEmail;
   final bool isEditingMode;
   final bool isEditingAccountInformation;
   final bool isEditingEmail;
@@ -20,7 +22,15 @@ class SettingsUiState {
   final bool isDeletingUser;
 
   bool get isDoingOperation =>
-      isEditingAccountInformation || isEditingEmail || isEditingResidenceLocation || isEditingOnlineStatusVisibility || isDeletingUser;
+      isEditingAccountInformation ||
+      isEditingEmail ||
+      isEditingResidenceLocation ||
+      isEditingOnlineStatusVisibility ||
+      isDeletingUser;
+
+  bool get isNewEmailValid => AppValidationUtils.isEmailValid(
+        email: newEmail,
+      );
 
   final int sentFromUploadingImage;
   final int totalFromUploadingImage;
@@ -34,6 +44,7 @@ class SettingsUiState {
     required this.user,
     required this.emailEditStep,
     required this.pinCode,
+    required this.newEmail,
     required this.isEditingMode,
     required this.isEditingAccountInformation,
     required this.isEditingEmail,
@@ -53,6 +64,7 @@ class SettingsUiState {
           userBeforeUpdate: AuthUserData.defaultObject(),
           emailEditStep: SettingsEmailStepEnum.values.first,
           pinCode: '',
+          newEmail: '',
           isEditingMode: false,
           isEditingAccountInformation: false,
           isEditingEmail: false,
@@ -71,6 +83,7 @@ class SettingsUiState {
     AuthUserData? userBeforeUpdate,
     SettingsEmailStepEnum? emailEditStep,
     String? pinCode,
+    String? newEmail,
     bool? isEditingMode,
     bool? isEditingAccountInformation,
     bool? isEditingEmail,
@@ -88,11 +101,13 @@ class SettingsUiState {
         userBeforeUpdate: userBeforeUpdate ?? this.userBeforeUpdate,
         emailEditStep: emailEditStep ?? this.emailEditStep,
         pinCode: pinCode ?? this.pinCode,
+        newEmail: newEmail ?? this.newEmail,
         isEditingMode: isEditingMode ?? this.isEditingMode,
         isEditingAccountInformation: isEditingAccountInformation ?? this.isEditingAccountInformation,
         isEditingEmail: isEditingEmail ?? this.isEditingEmail,
         isEditingResidenceLocation: isEditingResidenceLocation ?? this.isEditingResidenceLocation,
-        isEditingOnlineStatusVisibility: isEditingOnlineStatusVisibility ?? this.isEditingOnlineStatusVisibility,
+        isEditingOnlineStatusVisibility:
+            isEditingOnlineStatusVisibility ?? this.isEditingOnlineStatusVisibility,
         isDeletingUser: isDeletingUser ?? this.isDeletingUser,
         sentFromUploadingImage: sentFromUploadingImage ?? this.sentFromUploadingImage,
         totalFromUploadingImage: totalFromUploadingImage ?? this.totalFromUploadingImage,
