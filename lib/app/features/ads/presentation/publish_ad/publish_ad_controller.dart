@@ -214,7 +214,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     await graphQLService.query(
       customPath: '${AppUrls.serverUrl}/api',
       document: GraphQLCategoriesQueries.categories(
-        all: true,
+        allParameters: true,
       ),
       variables: {
         'parentCategoryId': parentCategoryId,

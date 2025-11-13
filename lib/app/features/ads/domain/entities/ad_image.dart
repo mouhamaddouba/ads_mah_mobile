@@ -1,9 +1,11 @@
 import 'package:image_picker/image_picker.dart';
 
 class AdImage {
-  final XFile file;
+  final XFile? file;
+  final String? uri;
 
   const AdImage({
-    required this.file,
+    this.file,
+    this.uri,
   });
 }

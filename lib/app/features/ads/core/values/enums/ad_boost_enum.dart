@@ -1,9 +1,12 @@
 enum AdBoostTypeEnum {
-  boost01(
-    key: '1',
+  special(
+    key: 'special',
   ),
-  boost02(
-    key: '2',
+  prioritized(
+    key: 'prioritized',
+  ),
+  urgent(
+    key: 'urgent',
   ),
   ;
 

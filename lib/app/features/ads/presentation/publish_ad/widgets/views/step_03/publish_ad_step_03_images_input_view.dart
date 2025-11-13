@@ -28,7 +28,7 @@ class PublishAdStep03ImagesInputView extends ConsumerWidget {
             (
               AdImage adImage,
             ) =>
-                adImage.file,
+                adImage.file!, // maybe needs handling later on editing
           )
           .toList(),
       onChanged: (
