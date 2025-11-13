@@ -35,7 +35,7 @@ class SecurityTwoFactorAuthenticationStep02View extends StatelessWidget {
             );
 
             return AppImageWidget(
-              path: appAssets.pincode,
+              path: appAssets.pinCode,
               width: AppDimensions.width100,
               height: AppDimensions.height100,
             );
@@ -64,7 +64,7 @@ class SecurityTwoFactorAuthenticationStep02View extends StatelessWidget {
               isMessageWithCheckSpam: false,
               // email: user?.email ?? '',
               email: email,
-              purpose: AuthOneTimePasswordPurposeEnum.twoFactorAuthentication,
+              purpose: AuthOneTimePasswordPurposeEnum.changeTwoFactorAuthentication,
               onVerified: (
                 String pincode,
               ) async {

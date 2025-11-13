@@ -24,8 +24,10 @@ class SecurityUiState {
   final int? connectedDeviceIdBeingDeleted;
   final List<Device> connectedDevices;
 
+  // TODO: Change later when api dates format are fixed to handle dates properly
   Color get passwordLastUpdatedSinceColor => AppColors.green02;
 
+  // TODO: Change later when api dates format are fixed to handle dates properly
   IconData get passwordLastUpdatedSinceIcon => Icons.verified_user;
 
   Color get twoFactorAuthenticationEnabledColor =>
@@ -34,9 +36,25 @@ class SecurityUiState {
   IconData get twoFactorAuthenticationEnabledIcon =>
       user.isTwoFactorAuthEnabled ? Icons.verified_user : Icons.gpp_bad;
 
-  int get accountProtectionLevel => 2;
+  int get accountProtectionLevel {
+    int level = 1;
+    if (user.isTwoFactorAuthEnabled) {
+      level++;
+    }
+    // TODO: Change later if date format is fixed from api to handle dates properly
+    // if (user.passwordUpdatedAt) {
+    //   level++;
+    // }
+    level++;
+    return level;
+  }
 
-  Color get accountProtectionLevelColor => AppColors.yellow01;
+  Color get accountProtectionLevelColor => switch (accountProtectionLevel) {
+        1 => AppColors.red02,
+        2 => AppColors.yellow01,
+        3 => AppColors.green02,
+        int() => AppColors.orange01,
+      };
 
   IconData get accountProtectionLevelIcon => Icons.verified_user;
 

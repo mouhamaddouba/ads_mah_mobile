@@ -6,10 +6,13 @@ import 'package:ads_mah_mobile/app/core/network/api_caller_provider.dart';
 import 'package:ads_mah_mobile/app/core/notifications/fcm/fcm_topics_utils.dart';
 import 'package:ads_mah_mobile/app/core/storage/app_storage.dart';
 import 'package:ads_mah_mobile/app/core/storage/app_storage_provider.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_device_info_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/media/app_file_utils.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/core/enum/dashboard_page_enum.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/presentation/providers/dashboard_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/values/constants/app_urls.dart';
@@ -168,6 +171,103 @@ class AuthService {
     }
 
     return null;
+  }
+
+  Future<void> login({
+    required String email,
+    required String password,
+    String? pinCodeForTwoFactorAuthentication,
+    required Future<void> Function(
+      bool isTwoFactorAuthenticationRequired,
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final deviceInfo = await AppDeviceInfoUtils.getDeviceInfo();
+    final formattedDeviceName = '${deviceInfo['manufacturer']} - ${deviceInfo['model']}';
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.postFormData(
+      url: AppUrls.login,
+      token: '',
+      data: FormData.fromMap(
+        {
+          'email': email,
+          'password': password,
+          'device_name': formattedDeviceName,
+          'pinCode': pinCodeForTwoFactorAuthentication ?? '',
+        },
+      ),
+      onSuccess: (
+        dynamic data,
+      ) async {
+        if (data is Map<String, dynamic> && data['status'] == 'requiresMfa') {
+          await onSuccess(
+            true,
+            '',
+          );
+          return;
+        }
+
+        await afterLoggedIn(
+          authData: AuthData(
+            user: AuthUserData.defaultObject().copyWith(
+              email: email,
+            ),
+            tokens: AuthTokensData.defaultObject().copyWith(
+              token: data as String,
+            ),
+          ),
+        );
+
+        // final authNextStepService = ref.read(
+        //   authNextStepServiceProvider,
+        // );
+        //
+        // await authNextStepService.process(
+        //   onSuccess: () async {
+        //     ref.toDashboard();
+        //   },
+        //   onFailure: (
+        //     Failure failure,
+        //   ) async {
+        //     state = state.copyWith(
+        //       isLoggingIn: false,
+        //     );
+        //
+        //     onFailure(
+        //       failure.message,
+        //       DialogTypeEnum.error,
+        //     );
+        //   },
+        // );
+        await onSuccess(
+          false,
+          '',
+        );
+      },
+      onError: (
+        String? key,
+        String message,
+      ) async {
+        // if (failure.key == AuthErrors.emailNotConfirmedKey || failure.key == AuthErrors.phoneNumberNotConfirmedKey) {
+        //   _resendCode(
+        //     byEmail: byEmail,
+        //     onFailure: onFailure,
+        //   );
+        // } else {
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+        // }
+      },
+    );
   }
 
   Future<void> logout({

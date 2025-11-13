@@ -82,7 +82,7 @@ class AppAssets {
 
   String get settings => '$_imagesFlavors/img_settings.png';
 
-  String get pincode => '$_imagesFlavors/img_pincode.png';
+  String get pinCode => '$_imagesFlavors/img_pincode.png';
 
   String get emailFlavor => '$_imagesFlavors/img_email.png';
 

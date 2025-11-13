@@ -1,15 +1,8 @@
-import 'package:ads_mah_mobile/app/core/network/api_caller_provider.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
-import 'package:ads_mah_mobile/app/features/auth/presentation/login/routing/login_routing.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../domain/entities/auth_data.dart';
-import '../../domain/entities/auth_tokens_data.dart';
-import '../../providers/auth_device_id_service_provider.dart';
 import '../../providers/auth_service_provider.dart';
 import 'ui/login_ui_state.dart';
 
@@ -78,7 +71,12 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
     // }
   }
 
-  void login({
+  Future<void> login({
+    String? pinCodeForTwoFactorAuthentication,
+    required Future<void> Function(
+      bool isTwoFactorAuthenticationRequired,
+      String message,
+    ) onSuccess,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -116,96 +114,50 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
     // final email = byEmail ? state.phoneNumberOrEmail : '';
     // final phoneNumber = !byEmail ? '${state.phoneNumberOrEmail.countryCode}${state.phoneNumberOrEmail}' : '';
     //
-    final authDeviceIdService = ref.read(
-      authDeviceIdServiceProvider,
-    );
-
-    final deviceId = await authDeviceIdService.read();
+    // final authDeviceIdService = ref.read(
+    //   authDeviceIdServiceProvider,
+    // );
+    // final deviceId = await authDeviceIdService.read();
 
     state = state.copyWith(
       isLoggingIn: true,
     );
 
-    /// region Implementing direct api call here
-    final apiCaller = ref.read(
-      apiCallerProvider,
+    final authService = ref.read(
+      authServiceProvider,
     );
 
-    await apiCaller.postFormData(
-      url: AppUrls.login,
-      token: '',
-      data: FormData.fromMap(
-        {
-          'email': state.user.email,
-          'password': state.password,
-          'device_name': deviceId,
-        },
-      ),
+    await authService.login(
+      email: state.user.email,
+      password: state.password,
+      pinCodeForTwoFactorAuthentication: pinCodeForTwoFactorAuthentication,
       onSuccess: (
-        dynamic data,
-      ) async {
-        final authService = ref.read(
-          authServiceProvider,
-        );
-
-        await authService.afterLoggedIn(
-          authData: AuthData(
-            user: AuthUserData.defaultObject().copyWith(
-              email: state.user.email,
-            ),
-            tokens: AuthTokensData.defaultObject().copyWith(
-              token: data as String,
-            ),
-          ),
-        );
-
-        // final authNextStepService = ref.read(
-        //   authNextStepServiceProvider,
-        // );
-        //
-        // await authNextStepService.process(
-        //   onSuccess: () async {
-        //     ref.toDashboard();
-        //   },
-        //   onFailure: (
-        //     Failure failure,
-        //   ) async {
-        //     state = state.copyWith(
-        //       isLoggingIn: false,
-        //     );
-        //
-        //     onFailure(
-        //       failure.message,
-        //       DialogTypeEnum.error,
-        //     );
-        //   },
-        // );
-
-        ref.toDashboard();
-      },
-      onError: (
-        String? key,
+        bool isTwoFactorAuthenticationRequired,
         String message,
       ) async {
         state = state.copyWith(
           isLoggingIn: false,
         );
 
-        // if (failure.key == AuthErrors.emailNotConfirmedKey || failure.key == AuthErrors.phoneNumberNotConfirmedKey) {
-        //   _resendCode(
-        //     byEmail: byEmail,
-        //     onFailure: onFailure,
-        //   );
-        // } else {
+        await onSuccess(
+          isTwoFactorAuthenticationRequired,
+          message,
+        );
+      },
+      onFailure: (
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+      ) async {
+        state = state.copyWith(
+          isLoggingIn: false,
+        );
+
         await onFailure(
           message,
           DialogTypeEnum.error,
         );
-        // }
       },
     );
-
-    /// endregion Implementing direct api call here
 
     /// region Original login via loginUseCase
     // final loginUseCase = ref.read(

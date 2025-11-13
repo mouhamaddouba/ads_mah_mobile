@@ -90,6 +90,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled => 'حسابك غير محمي بالقدر الكافي نتيجة لعدم تفعيل هذه الميزة';
 
   @override
+  String get yourAccountHasAnEnhancedProtectionLevel => 'يتمتع حسابك بمستوى حماية معزز';
+
+  @override
   String get connectedDevices => 'الأجهزة المتصلة';
 
   @override
@@ -490,6 +493,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get disconnect => 'قطع الاتصال';
+
+  @override
+  String get deviceDisconnectedSuccessfully => 'تم قطع الاتصال بالجهاز بنجاح';
 
   @override
   String get questionsWithTags => 'الأسئلة المصنفة';

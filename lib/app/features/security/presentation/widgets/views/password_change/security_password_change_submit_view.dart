@@ -75,11 +75,11 @@ class SecurityPasswordChangeSubmitView extends ConsumerWidget {
       text: context.localization.changePassword,
       disabled: !isAllowedToSubmit,
       isGradient: false,
-      onPressed: () {
+      onPressed: () async {
         final controller = ref.read(
           securityControllerProvider.notifier,
         );
-        controller.changePassword(
+        await controller.changePassword(
           onSuccess: (
             String message,
           ) async {

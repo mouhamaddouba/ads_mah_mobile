@@ -106,7 +106,9 @@ class SecurityConnectedDevicesDeviceCardWidget extends StatelessWidget {
                       ) {
                         final isDeletingThisDevice = ref.watch(
                           securityControllerProvider.select(
-                            (value) => value.isLoadingConnectedDevices && value.connectedDeviceIdBeingDeleted == connectedDevice.id,
+                            (value) =>
+                                value.isLoadingConnectedDevices &&
+                                value.connectedDeviceIdBeingDeleted == connectedDevice.id,
                           ),
                         );
 
@@ -130,7 +132,11 @@ class SecurityConnectedDevicesDeviceCardWidget extends StatelessWidget {
                               deviceId: connectedDevice.id,
                               onSuccess: (
                                 String message,
-                              ) async {},
+                              ) async {
+                                context.showToast(
+                                  message,
+                                );
+                              },
                               onFailure: (
                                 String message,
                                 DialogTypeEnum dialogTypeEnum,

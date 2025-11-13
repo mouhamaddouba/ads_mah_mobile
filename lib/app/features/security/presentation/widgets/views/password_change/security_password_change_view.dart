@@ -34,7 +34,7 @@ class SecurityPasswordChangeView extends ConsumerWidget {
         Align(
           alignment: Alignment.center,
           child: AppImageWidget(
-            path: appAssets.pincode,
+            path: appAssets.pinCode,
             width: AppDimensions.width100,
             height: AppDimensions.height100,
           ),

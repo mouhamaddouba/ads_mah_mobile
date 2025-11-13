@@ -34,7 +34,7 @@ class SettingsEmailStep01View extends ConsumerWidget {
       children: [
         // Image
         AppImageWidget(
-          path: appAssets.pincode,
+          path: appAssets.pinCode,
           width: AppDimensions.width100,
           height: AppDimensions.height100,
         ),

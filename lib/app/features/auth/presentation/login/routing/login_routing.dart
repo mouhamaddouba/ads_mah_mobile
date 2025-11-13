@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 extension LoginRoutingContext on BuildContext {
-  void toDashboard() {
+  void loginToDashboard() {
     goNamed(
       AppRouterEnum.dashboard.name,
     );
@@ -45,7 +45,7 @@ extension LoginRoutingContext on BuildContext {
 }
 
 extension LoginRoutingRef on Ref {
-  void toDashboard() {
+  void loginToDashboard() {
     router.goNamed(
       AppRouterEnum.dashboard.name,
     );

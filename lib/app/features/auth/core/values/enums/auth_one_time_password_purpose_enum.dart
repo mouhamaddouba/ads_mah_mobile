@@ -8,8 +8,11 @@ enum AuthOneTimePasswordPurposeEnum {
   changeEmail(
     key: 'changeEmail',
   ),
-  twoFactorAuthentication(
+  changeTwoFactorAuthentication(
     key: 'enableTwoFactorAuth',
+  ),
+  twoFactorAuthentication(
+    key: 'mfa',
   ),
   ;
 

@@ -21,13 +21,19 @@ class SecurityTwoFactorAuthenticationSectionView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final twoFactorAuthenticationEnabledIcon = ref.watch(
+    final isTwoFactorAuthEnabled = ref.watch(
+      securityControllerProvider.select(
+        (value) => value.user.isTwoFactorAuthEnabled,
+      ),
+    );
+
+    final twoFactorAuthenticationEnabledIcon = ref.read(
       securityControllerProvider.select(
         (value) => value.twoFactorAuthenticationEnabledIcon,
       ),
     );
 
-    final twoFactorAuthenticationEnabledColor = ref.watch(
+    final twoFactorAuthenticationEnabledColor = ref.read(
       securityControllerProvider.select(
         (value) => value.twoFactorAuthenticationEnabledColor,
       ),
@@ -47,7 +53,9 @@ class SecurityTwoFactorAuthenticationSectionView extends ConsumerWidget {
       ),
       title: context.localization.twoFactorAuthentication,
       content: AppTextWidget(
-        context.localization.yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled,
+        isTwoFactorAuthEnabled
+            ? context.localization.yourAccountHasAnEnhancedProtectionLevel
+            : context.localization.yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled,
         // textColor: context.theme.colorScheme.primary,
         fontWeight: FontWeight.w400,
         fontSize: AppDimensions.fontSize16,

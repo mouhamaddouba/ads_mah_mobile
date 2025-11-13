@@ -90,6 +90,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled => 'Your account protection is weak because this feature is disabled';
 
   @override
+  String get yourAccountHasAnEnhancedProtectionLevel => 'Your account has an enhanced protection level';
+
+  @override
   String get connectedDevices => 'Connected devices';
 
   @override
@@ -490,6 +493,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disconnect => 'Disconnect';
+
+  @override
+  String get deviceDisconnectedSuccessfully => 'Device disconnected successfully';
 
   @override
   String get questionsWithTags => 'Questions with tags';

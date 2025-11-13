@@ -257,6 +257,12 @@ abstract class AppLocalizations {
   /// **'Your account protection is weak because this feature is disabled'**
   String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled;
 
+  /// No description provided for @yourAccountHasAnEnhancedProtectionLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has an enhanced protection level'**
+  String get yourAccountHasAnEnhancedProtectionLevel;
+
   /// No description provided for @connectedDevices.
   ///
   /// In en, this message translates to:
@@ -1060,6 +1066,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Disconnect'**
   String get disconnect;
+
+  /// No description provided for @deviceDisconnectedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Device disconnected successfully'**
+  String get deviceDisconnectedSuccessfully;
 
   /// No description provided for @questionsWithTags.
   ///

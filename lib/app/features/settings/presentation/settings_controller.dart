@@ -277,7 +277,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
           final authService = ref.read(
             authServiceProvider,
           );
-          authService.logout(
+          await authService.logout(
             onSuccess: () {},
             onFailure: (
               String message,

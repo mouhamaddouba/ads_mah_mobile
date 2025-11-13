@@ -18,6 +18,6 @@ class Device {
         id: json['id'] as int,
         name: json['sessionTitle'],
         time: json['additionalInfo'],
-        isCurrentDevice: json['isCurrent'] == '1',
+        isCurrentDevice: json['isCurrent'] as int == 1,
       );
 }

@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/devices/domain/entities/device.dart';
+import 'package:ads_mah_mobile/app/features/security/presentation/routing/security_routing.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_mutations.dart';
 import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_queries.dart';
@@ -199,17 +200,58 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
         final message = updateUserPassword?['message'] as String?;
 
         if (status == 'success') {
-          refreshAuthUser();
-
-          state = state.copyWith(
-            isChangingPassword: false,
+          final authService = ref.read(
+            authServiceProvider,
           );
 
-          final localizations = ref.read(
-            appLocalizationsProvider,
+          // Log out
+          await authService.logout(
+            onSuccess: () {},
+            onFailure: (
+              String message,
+            ) async {},
           );
-          await onSuccess(
-            localizations.passwordChangedSuccessfully,
+
+          // Log in
+          await authService.login(
+            email: state.user.email,
+            password: state.newPassword,
+            // TODO: Maybe needs a fix later when api 2FA is fixed
+            pinCodeForTwoFactorAuthentication: '',
+            onSuccess: (
+              bool isTwoFactorAuthenticationRequired,
+              String message,
+            ) async {
+              await refreshAuthUser();
+
+              state = state.copyWith(
+                isChangingPassword: false,
+                currentPassword: '',
+                newPassword: '',
+              );
+
+              final localizations = ref.read(
+                appLocalizationsProvider,
+              );
+              await onSuccess(
+                localizations.passwordChangedSuccessfully,
+              );
+            },
+            onFailure: (
+              String message,
+              DialogTypeEnum dialogTypeEnum,
+            ) async {
+              state = state.copyWith(
+                isChangingPassword: false,
+              );
+
+              ref.securityToLogin();
+
+              await onFailure(
+                message,
+                DialogTypeEnum.error,
+              );
+            },
           );
         }
         if (status != 'success') {
@@ -260,7 +302,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       graphQLServiceProvider,
     );
     await graphQLService.query(
-      customPath: '${AppUrls.serverUrl}/api',
+      path: AppUrls.authorized,
       document: GraphQLUserQueries.user(
         all: true,
       ),
@@ -423,7 +465,6 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       onSuccess: (
         Map<String, dynamic> result,
       ) async {
-        // needs error handling, maybe a try catch or nullability checking
         final deleteConnectedDevice = result['deleteConnectedDevice'];
         final status = deleteConnectedDevice?['status'] as String?;
         final message = deleteConnectedDevice?['message'] as String?;
@@ -432,13 +473,23 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
           state = state.copyWith(
             isLoadingConnectedDevices: false,
             connectedDeviceIdBeingDeleted: null,
+            connectedDevices: [
+              ...state.connectedDevices
+                ..removeWhere(
+                  (
+                    Device device,
+                  ) =>
+                      device.id == deviceId,
+                ),
+            ],
           );
 
           final localizations = ref.read(
             appLocalizationsProvider,
           );
+
           await onSuccess(
-            '',
+            localizations.deviceDisconnectedSuccessfully,
           );
         }
         if (status != 'success') {
