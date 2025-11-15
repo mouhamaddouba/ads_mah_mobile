@@ -1,5 +1,5 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-final adIndexProvider = Provider.autoDispose<int>(
+final adWidgetIndexProvider = Provider.autoDispose<int>(
   (ref) => throw UnimplementedError(),
 );

@@ -4,7 +4,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../domain/entities/category.dart';
+import '../../../../categories/domain/entities/category.dart';
 import '../../domain/use_cases/categories_get_all_use_case.dart' as get_all_use_case;
 import '../../providers/categories_get_all_use_case_provider.dart';
 import 'ui/categories_select_ui_state.dart';

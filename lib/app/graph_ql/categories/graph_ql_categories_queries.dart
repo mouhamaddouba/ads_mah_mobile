@@ -1,7 +1,7 @@
 import '../graph_ql_field.dart';
-import 'fields/graph_ql_categories_category.dart';
-import 'fields/graph_ql_categories_category_spec.dart';
-import 'fields/graph_ql_categories_descendant_category.dart';
+import 'fields/graph_ql_categories_category_field.dart';
+import 'fields/graph_ql_categories_category_spec_field.dart';
+import 'fields/graph_ql_categories_descendant_category_field.dart';
 
 class GraphQLCategoriesQueries {
   static String categories({
@@ -9,6 +9,7 @@ class GraphQLCategoriesQueries {
     bool allFields = false,
     // Parameters
     bool? parentCategoryIdParameter,
+    bool? enabledParameter,
     // Fields
     bool? categoryIdField,
     bool? categoryTitleField,
@@ -20,6 +21,7 @@ class GraphQLCategoriesQueries {
     bool? descendantCategoryCategorySpecsField,
     bool? categorySpecIdField,
     bool? categorySpecTitleField,
+    bool? categorySpecFeaturedAsChildCategoryField,
     bool? categorySpecAdTypesField,
     bool? categorySpecValueTypeField,
     bool? categorySpecValueListField,
@@ -33,8 +35,20 @@ class GraphQLCategoriesQueries {
 
     if ((parentCategoryIdParameter == true) ||
         (allParameters == true && parentCategoryIdParameter != false)) {
-      variables.add('\$parentCategoryId: Int');
-      arguments.add('parentCategoryId: \$parentCategoryId');
+      variables.add(
+        '\$parentCategoryId: Int',
+      );
+      arguments.add(
+        'parentCategoryId: \$parentCategoryId',
+      );
+    }
+    if ((enabledParameter == true) || (allParameters == true && enabledParameter != false)) {
+      variables.add(
+        '\$enabled: Boolean',
+      );
+      arguments.add(
+        'enabled: \$enabled',
+      );
     }
 
     final variableString = variables.join(
@@ -49,83 +63,89 @@ class GraphQLCategoriesQueries {
 
     if ((categoryIdField == true) || (allFields == true && categoryIdField != false)) {
       fields.add(
-        GraphQLCategoriesCategory.id,
+        GraphQLCategoriesCategoryField.id,
       );
     }
     if ((categoryTitleField == true) || (allFields == true && categoryTitleField != false)) {
       fields.add(
-        GraphQLCategoriesCategory.title,
+        GraphQLCategoriesCategoryField.title,
       );
     }
     if ((categoryHierarchyRankField == true) ||
         (allFields == true && categoryHierarchyRankField != false)) {
       fields.add(
-        GraphQLCategoriesCategory.hierarchyRank,
+        GraphQLCategoriesCategoryField.hierarchyRank,
       );
     }
 
     if ((descendantCategoryIdField == true) ||
         (allFields == true && descendantCategoryIdField != false)) {
       fields.add(
-        GraphQLCategoriesDescendantCategory.id,
+        GraphQLCategoriesDescendantCategoryField.id,
       );
     }
     if ((descendantCategoryTitleField == true) ||
         (allFields == true && descendantCategoryTitleField != false)) {
       fields.add(
-        GraphQLCategoriesDescendantCategory.title,
+        GraphQLCategoriesDescendantCategoryField.title,
       );
     }
     if ((descendantCategoryHierarchyRankField == true) ||
         (allFields == true && descendantCategoryHierarchyRankField != false)) {
       fields.add(
-        GraphQLCategoriesDescendantCategory.hierarchyRank,
+        GraphQLCategoriesDescendantCategoryField.hierarchyRank,
       );
     }
 
     if ((categorySpecIdField == true) || (allFields == true && categorySpecIdField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpec.id,
+        GraphQLCategoriesCategorySpecField.id,
       );
     }
     if ((categorySpecTitleField == true) || (allFields == true && categorySpecTitleField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpec.title,
+        GraphQLCategoriesCategorySpecField.title,
+      );
+    }
+    if ((categorySpecFeaturedAsChildCategoryField == true) ||
+        (allFields == true && categorySpecFeaturedAsChildCategoryField != false)) {
+      fields.add(
+        GraphQLCategoriesCategorySpecField.featuredAsChildCategory,
       );
     }
     if ((categorySpecAdTypesField == true) || (allFields == true && categorySpecAdTypesField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpec.adTypes,
+        GraphQLCategoriesCategorySpecField.adTypes,
       );
     }
     if ((categorySpecValueTypeField == true) ||
         (allFields == true && categorySpecValueTypeField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpec.valueType,
+        GraphQLCategoriesCategorySpecField.valueType,
       );
     }
     if ((categorySpecValueListField == true) ||
         (allFields == true && categorySpecValueListField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpec.valueList,
+        GraphQLCategoriesCategorySpecField.valueList,
       );
     }
     if ((categorySpecValueConstraintsField == true) ||
         (allFields == true && categorySpecValueConstraintsField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpec.valueConstraints,
+        GraphQLCategoriesCategorySpecField.valueConstraints,
       );
     }
     if ((categorySpecMeasurementUnitField == true) ||
         (allFields == true && categorySpecMeasurementUnitField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpec.measurementUnit,
+        GraphQLCategoriesCategorySpecField.measurementUnit,
       );
     }
     if ((categorySpecIsRequiredField == true) ||
         (allFields == true && categorySpecIsRequiredField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpec.isRequired,
+        GraphQLCategoriesCategorySpecField.isRequired,
       );
     }
 
@@ -133,12 +153,10 @@ class GraphQLCategoriesQueries {
       fields: fields,
     );
 
-    return '''
-      query categories($variableString) {
-        categories($argumentString) {
-          $selectedFields
-        }
-      }
-    ''';
+    return '''query categories($variableString) {
+  categories($argumentString) {
+$selectedFields
+  }
+}''';
   }
 }

@@ -1790,7 +1790,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get normal => 'طبيعي';
 
   @override
-  String get urgent => 'مستعجل';
+  String get urgent => 'عاجل';
 
   @override
   String get device => 'جهاز';

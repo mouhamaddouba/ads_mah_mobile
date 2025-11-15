@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../domain/entities/category.dart';
+import '../../../../categories/domain/entities/category.dart';
 import 'providers/categories_select_controller_provider.dart';
 import 'widgets/views/categories_select_list_view.dart';
 import 'widgets/views/categories_select_tab_view.dart';

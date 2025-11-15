@@ -1,0 +1,67 @@
+import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
+import 'package:dartz/dartz.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../graph_ql/ads/graph_ql_ads_queries.dart';
+import 'core/values/enums/ad_status_enum.dart';
+import 'domain/entities/ad.dart';
+
+class AdsService {
+  final Ref ref;
+
+  const AdsService({
+    required this.ref,
+  });
+
+  Future<Either<Failure, List<Ad>>> getAll({
+    required int categoryIdParameter,
+    required AdStatusEnum statusParameter,
+  }) async {
+    late final Either<Failure, List<Ad>> eitherResult;
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.query(
+      customPath: '${AppUrls.serverUrl}/api',
+      document: GraphQLAdsQueries.ads(
+        allFields: true,
+      ),
+      variables: {
+        'categoryId': categoryIdParameter,
+        'status': statusParameter.key,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final adsResponse = (result['ads'] as List).cast<Map<String, dynamic>>();
+
+        eitherResult = Right(
+          adsResponse.map(
+            (
+              Map<String, dynamic> adMap,
+            ) {
+              final ad = Ad.fromJson(
+                adMap,
+              );
+              return ad;
+            },
+          ).toList(),
+        );
+      },
+      onFailure: (
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    return eitherResult;
+  }
+}

@@ -1,11 +1,11 @@
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/quantitative_category_spec.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/selectable_category_spec_value.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/publish_ad/publish_ad_step_enum.dart';
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category_spec.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitative_category_spec.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec_value.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../@application/categories/domain/entities/category_spec.dart';
 import '../../../domain/entities/ad.dart';
 
 @immutable
@@ -13,6 +13,7 @@ class PublishAdUiState {
   final PublishAdStepEnum step;
   final AuthUserData user;
   final Ad ad;
+  final bool isGiveAway;
   final List<Category> categories;
   final Map<int, List<int>> categoryIdToSiblingsIds;
   final Map<int, Category> categoryIdToCategory;
@@ -53,6 +54,7 @@ class PublishAdUiState {
     required this.step,
     required this.user,
     required this.ad,
+    required this.isGiveAway,
     required this.categories,
     required this.categoryIdToSiblingsIds,
     required this.categoryIdToCategory,
@@ -70,8 +72,9 @@ class PublishAdUiState {
   PublishAdUiState.defaultObj()
       : this(
           step: PublishAdStepEnum.values.first,
-          user: AuthUserData.defaultObject(),
+          user: AuthUserData.defaultObj(),
           ad: Ad.defaultObj(),
+          isGiveAway: false,
           categories: [],
           categoryIdToSiblingsIds: {},
           categoryIdToCategory: {},
@@ -82,7 +85,7 @@ class PublishAdUiState {
           quantitativeCategorySpecIdToValue: {},
           dependencyParentCategorySpecIdToChildrenIds: {},
           isLoadingUser: true,
-          isLoadingCategories: false,
+          isLoadingCategories: true,
           isCreatingAd: false,
         );
 
@@ -90,6 +93,7 @@ class PublishAdUiState {
     PublishAdStepEnum? step,
     AuthUserData? user,
     Ad? ad,
+    bool? isGiveAway,
     List<Category>? categories,
     Map<int, List<int>>? categoryIdToSiblingsIds,
     Map<int, Category>? categoryIdToCategory,
@@ -107,6 +111,7 @@ class PublishAdUiState {
         step: step ?? this.step,
         user: user ?? this.user,
         ad: ad ?? this.ad,
+        isGiveAway: isGiveAway ?? this.isGiveAway,
         categories: categories ?? this.categories,
         categoryIdToSiblingsIds: categoryIdToSiblingsIds ?? this.categoryIdToSiblingsIds,
         categoryIdToCategory: categoryIdToCategory ?? this.categoryIdToCategory,

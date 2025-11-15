@@ -32,13 +32,13 @@ class PublishAdPriceInputView extends HookConsumerWidget {
     );
     final isGiveAway = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.ad.isGiveAway,
+        (value) => value.isGiveAway,
       ),
     );
 
     final priceTextEditingController = usePublishAdPrice(
       ref: ref,
-      initialText: price,
+      initialText: price as String? ?? '',
     );
 
     final isGiveAwayOrValidPrice = isGiveAway ? true : isPriceValid;
@@ -51,7 +51,7 @@ class PublishAdPriceInputView extends HookConsumerWidget {
           // Text field
           Expanded(
             child: AppTextFieldWidget(
-              text: price,
+              text: price as String? ?? '',
               textController: priceTextEditingController,
               isEnabled: !isGiveAway,
               keyboardType: TextInputType.numberWithOptions(

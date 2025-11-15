@@ -39,7 +39,7 @@ class ForgotPasswordUiState {
   ForgotPasswordUiState.defaultObj()
       : this(
           step: AuthForgotPasswordStepEnum.values.first,
-          user: AuthUserData.defaultObject(),
+          user: AuthUserData.defaultObj(),
           pinCode: '',
           password: '',
           passwordConfirm: '',

@@ -8,4 +8,12 @@ class AdImage {
     this.file,
     this.uri,
   });
+
+  factory AdImage.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return AdImage(
+      uri: json['uri'],
+    );
+  }
 }

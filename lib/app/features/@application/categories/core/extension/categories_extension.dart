@@ -1,4 +1,4 @@
-import '../../domain/entities/category.dart';
+import '../../../../categories/domain/entities/category.dart';
 
 extension CategoriesListExtension on List<Category> {
   List<int> get ids => map(

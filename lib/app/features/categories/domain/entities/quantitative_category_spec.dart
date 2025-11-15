@@ -14,6 +14,7 @@ class QuantitativeCategorySpec extends CategorySpec {
   const QuantitativeCategorySpec({
     required super.id,
     super.title,
+    required super.featuredAsChildCategory,
     super.isAbleToSpecifyWhenAdIsDemand = true,
     super.isRequired = false,
     this.minValueConstraint,
@@ -48,6 +49,7 @@ class QuantitativeCategorySpec extends CategorySpec {
     return QuantitativeCategorySpec(
       id: json['id'] as int,
       title: json['title'] as String?,
+      featuredAsChildCategory: json['featuredAsChildCategory'] as bool,
       isAbleToSpecifyWhenAdIsDemand: isAbleToSpecifyWhenAdIsDemand,
       minValueConstraint: minValueConstraint,
       maxValueConstraint: maxValueConstraint,

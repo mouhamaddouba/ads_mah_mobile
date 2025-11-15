@@ -1,30 +1,36 @@
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/view_models/ad_view_model.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/values/enums/ad_status_enum.dart';
+
 @immutable
 class AdsUiState {
-  final bool isLoadingCategories;
+  final bool isLoadingAdViewModels;
   final List<AdViewModel> viewModels;
 
-  bool get isDoingOperation => isLoadingCategories;
+  bool get isDoingOperation => isLoadingAdViewModels;
 
   const AdsUiState({
-    required this.isLoadingCategories,
+    required this.isLoadingAdViewModels,
     required this.viewModels,
   });
 
   AdsUiState.defaultObj()
       : this(
-          isLoadingCategories: false,
-          viewModels: AdViewModel.defaultObj().mockData,
-        );
+    isLoadingAdViewModels: true,
+    viewModels: AdViewModel
+        .defaultObj()
+        .mockData,
+  );
 
   AdsUiState copyWith({
-    bool? isLoadingCategories,
+    int? categoryIdParameter,
+    AdStatusEnum? statusParameter,
+    bool? isLoadingAdViewModels,
     List<AdViewModel>? viewModels,
   }) =>
       AdsUiState(
-        isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
+        isLoadingAdViewModels: isLoadingAdViewModels ?? this.isLoadingAdViewModels,
         viewModels: viewModels ?? this.viewModels,
       );
 }

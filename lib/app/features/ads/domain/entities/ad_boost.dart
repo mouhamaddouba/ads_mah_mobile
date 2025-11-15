@@ -6,4 +6,12 @@ class AdBoost {
   const AdBoost({
     required this.type,
   });
+
+  factory AdBoost.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return AdBoost(
+      type: json['type'],
+    );
+  }
 }

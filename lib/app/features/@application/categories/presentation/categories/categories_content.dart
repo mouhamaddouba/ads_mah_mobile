@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../domain/entities/category.dart';
+import '../../../../categories/domain/entities/category.dart';
 import 'widgets/views/categories_grid_view.dart';
 import 'widgets/views/categories_header_view.dart';
 

@@ -23,7 +23,7 @@ class PublishAdStep04NavigationView extends ConsumerWidget {
     );
     final isGiveAway = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.ad.isGiveAway,
+        (value) => value.isGiveAway,
       ),
     );
 

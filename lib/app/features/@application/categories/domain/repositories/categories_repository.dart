@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import '../entities/category.dart';
+import '../../../../categories/domain/entities/category.dart';
 
 abstract class CategoriesRepository {
   Future<Either<Failure, DataState<List<Category>>>> getAll({

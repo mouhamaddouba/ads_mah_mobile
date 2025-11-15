@@ -3,7 +3,7 @@ import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/use_case/use_case.dart';
 
-import '../entities/category.dart';
+import '../../../../categories/domain/entities/category.dart';
 import '../repositories/categories_repository.dart';
 
 class CategoriesGetAllUseCase extends UseCase<DataState<List<Category>>, Params> {

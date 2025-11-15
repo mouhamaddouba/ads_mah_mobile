@@ -1,6 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_custom_drop_down_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';

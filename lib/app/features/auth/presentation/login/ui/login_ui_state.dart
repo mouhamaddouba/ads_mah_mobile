@@ -20,7 +20,7 @@ class LoginUiState {
 
   LoginUiState.defaultObj()
       : this(
-          user: AuthUserData.defaultObject(),
+          user: AuthUserData.defaultObj(),
           isLoggingIn: false,
           password: '',
           isPasswordShown: false,

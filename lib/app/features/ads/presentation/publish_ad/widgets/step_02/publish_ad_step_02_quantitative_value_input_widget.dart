@@ -2,7 +2,7 @@ import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/quantitative_category_spec.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitative_category_spec.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';

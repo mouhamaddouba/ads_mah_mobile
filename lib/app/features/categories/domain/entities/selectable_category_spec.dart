@@ -16,6 +16,7 @@ class SelectableCategorySpec extends CategorySpec {
   const SelectableCategorySpec({
     required super.id,
     super.title,
+    required super.featuredAsChildCategory,
     super.isAbleToSpecifyWhenAdIsDemand = true,
     super.isRequired = false,
     this.parentDependencyCategorySpecId,
@@ -121,6 +122,7 @@ class SelectableCategorySpec extends CategorySpec {
     return SelectableCategorySpec(
       id: json['id'] as int,
       title: json['title'] as String?,
+      featuredAsChildCategory: json['featuredAsChildCategory'] as bool,
       isAbleToSpecifyWhenAdIsDemand: isAbleToSpecifyWhenAdIsDemand,
       values: values,
       parentDependencyCategorySpecId: parentDependencyCategorySpecId,

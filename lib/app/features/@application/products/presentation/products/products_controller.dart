@@ -1,9 +1,10 @@
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/@application/products/core/utils/products_utils.dart';
 import 'package:ads_mah_mobile/app/features/@application/products/domain/entities/product.dart';
-import 'package:ads_mah_mobile/app/features/@application/products/domain/use_cases/products_get_all_use_case.dart' as products_get_all;
+import 'package:ads_mah_mobile/app/features/@application/products/domain/use_cases/products_get_all_use_case.dart'
+    as products_get_all;
 import 'package:ads_mah_mobile/app/features/@application/products/presentation/products/view_models/product_get_all_view_model.dart';
 import 'package:ads_mah_mobile/app/features/@application/products/providers/products_get_all_use_case_provider.dart';
 import 'package:ads_mah_mobile/app/features/addresses/domain/entities/address.dart';

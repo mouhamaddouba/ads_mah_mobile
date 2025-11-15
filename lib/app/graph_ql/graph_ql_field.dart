@@ -11,7 +11,11 @@ class GraphQLField {
 
   static String buildSelectionSet({
     required List<GraphQLField> fields,
+    int indentLevel = 2, // Because we already have some indentation
   }) {
+    final indent = '  ' * indentLevel;
+    final nextIndentLevel = indentLevel + 1;
+
     final grouped = <String, List<GraphQLField>>{};
 
     for (final field in fields) {
@@ -25,6 +29,7 @@ class GraphQLField {
             1,
           )
           .toList();
+
       grouped
           .putIfAbsent(
             head,
@@ -40,13 +45,16 @@ class GraphQLField {
 
     final topLevelFields = fields
         .where(
-          (GraphQLField f) => f.path.isEmpty,
+          (
+            GraphQLField f,
+          ) =>
+              f.path.isEmpty,
         )
         .map(
           (
             GraphQLField f,
           ) =>
-              f.name,
+              '$indent${f.name}',
         )
         .toList();
 
@@ -54,10 +62,15 @@ class GraphQLField {
       (
         MapEntry<String, List<GraphQLField>> entry,
       ) {
-        final childSet = buildSelectionSet(
+        final nested = buildSelectionSet(
           fields: entry.value,
+          indentLevel: nextIndentLevel,
         );
-        return '${entry.key} { $childSet }';
+
+        return '''
+$indent${entry.key} {
+$nested
+$indent}''';
       },
     ).toList();
 

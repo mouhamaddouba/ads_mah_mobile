@@ -1,6 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_no_data_found_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
@@ -33,7 +33,6 @@ class CategoriesGridView extends ConsumerWidget {
       ),
     );
 
-
     if (viewModels.isEmpty) {
       return Center(
         child: AppNoDataFoundWidget(
@@ -43,9 +42,9 @@ class CategoriesGridView extends ConsumerWidget {
             );
             controller.refresh(
               onFailure: (
-                  String message,
-                  DialogTypeEnum dialogTypeEnum,
-                  ) async {
+                String message,
+                DialogTypeEnum dialogTypeEnum,
+              ) async {
                 await context.showAlertDialog(
                   message: message,
                   dialogTypeEnum: dialogTypeEnum,

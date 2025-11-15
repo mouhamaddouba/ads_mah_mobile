@@ -1,4 +1,4 @@
-import 'package:ads_mah_mobile/app/features/@application/categories/core/values/enums/category_spec_type_enum.dart';
+import 'package:ads_mah_mobile/app/features/categories/core/values/enums/category_spec_type_enum.dart';
 
 import 'category_spec.dart';
 import 'selectable_category_spec_value.dart';

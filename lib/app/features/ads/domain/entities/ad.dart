@@ -1,7 +1,7 @@
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_type_enum.dart';
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
 
-import '../../../@application/categories/domain/entities/category.dart';
+import '../../../categories/domain/entities/category.dart';
 import '../../core/utils/ad_validation_utils.dart';
 import '../../core/values/enums/ad_status_enum.dart';
 import 'ad_boost.dart';
@@ -14,8 +14,7 @@ class Ad {
   final Category category;
   final String title;
   final String description;
-  final String price;
-  final bool isGiveAway;
+  final double? price;
   final List<AdBoost>? boosts;
   final List<AdImage> images;
   final String? location;
@@ -43,7 +42,6 @@ class Ad {
     required this.title,
     required this.description,
     required this.price,
-    required this.isGiveAway,
     required this.boosts,
     required this.images,
     required this.location,
@@ -55,12 +53,11 @@ class Ad {
   factory Ad.defaultObj() => Ad(
         type: AdTypeEnum.values.first,
         id: 0,
-        user: AuthUserData.defaultObject(),
+        user: AuthUserData.defaultObj(),
         category: Category.defaultObj(),
         title: '',
         description: '',
-        price: '',
-        isGiveAway: false,
+        price: null,
         boosts: null,
         images: [],
         location: '',
@@ -69,6 +66,78 @@ class Ad {
         formattedPublishedAt: '',
       );
 
+  factory Ad.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final userMap = json['user'] as Map<String, dynamic>;
+    final user = AuthUserData.defaultObj().copyWith(
+      username: userMap['username'] as String?,
+      profilePictureUri: userMap['profilePic'] as String?,
+    );
+
+    final categoryMap = json['category'] as Map<String, dynamic>;
+    final category = Category.defaultObj().copyWith(
+      id: categoryMap['id'] as int,
+      title: categoryMap['title'] as String,
+    );
+
+    final boostsMaps = (json['boosts'] as List?)?.cast<Map<String, dynamic>>();
+    List<AdBoost>? boosts;
+    if (boostsMaps != null && boostsMaps.isNotEmpty) {
+      boosts = boostsMaps.map(
+        (
+          Map<String, dynamic> boostMap,
+        ) {
+          final boost = AdBoost.fromJson(
+            boostMap,
+          );
+          return boost;
+        },
+      ).toList();
+    }
+
+    final imagesMaps = (json['images'] as List?)?.cast<Map<String, dynamic>>();
+    List<AdImage>? images;
+    if (imagesMaps != null && imagesMaps.isNotEmpty) {
+      images = imagesMaps.map(
+        (
+          Map<String, dynamic> imageMap,
+        ) {
+          final image = AdImage.fromJson(
+            imageMap,
+          );
+          return image;
+        },
+      ).toList();
+    }
+
+    return Ad(
+      type: AdTypeEnum.values.firstWhere(
+        (
+          AdTypeEnum type,
+        ) =>
+            type.key == json['type'] as String,
+      ),
+      id: json['id'] as int,
+      user: user,
+      category: category,
+      title: json['title'] as String,
+      description: json['description'] as String,
+      price: json['price'] as double?,
+      boosts: boosts,
+      images: images!,
+      location: json['location'] as String?,
+      status: AdStatusEnum.values.firstWhere(
+        (
+          AdStatusEnum status,
+        ) =>
+            status.key == json['status'] as String,
+      ),
+      isFavorited: json['isFavorited'] as bool,
+      formattedPublishedAt: json['formattedPublishedAt'] as String,
+    );
+  }
+
   Ad copyWith({
     AdTypeEnum? type,
     int? id,
@@ -76,8 +145,7 @@ class Ad {
     Category? category,
     String? title,
     String? description,
-    String? price,
-    bool? isGiveAway,
+    double? price,
     List<AdBoost>? boosts,
     List<AdImage>? images,
     String? location,
@@ -93,7 +161,6 @@ class Ad {
         title: title ?? this.title,
         description: description ?? this.description,
         price: price ?? this.price,
-        isGiveAway: isGiveAway ?? this.isGiveAway,
         boosts: boosts ?? this.boosts,
         images: images ?? this.images,
         location: location ?? this.location,

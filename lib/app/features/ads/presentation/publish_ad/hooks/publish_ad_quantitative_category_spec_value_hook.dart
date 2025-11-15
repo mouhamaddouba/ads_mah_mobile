@@ -1,5 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/quantitative_category_spec.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitative_category_spec.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';

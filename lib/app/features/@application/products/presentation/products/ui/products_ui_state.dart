@@ -1,5 +1,5 @@
 import 'package:ads_mah_mobile/app/core/network_response/network_response.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/@application/products/presentation/products/view_models/product_get_all_view_model.dart';
 
 class ProductsUiState {

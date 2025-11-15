@@ -6,7 +6,7 @@ import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/log/app_log_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_network_utils.dart';
 
-import '../../domain/entities/category.dart';
+import '../../../../categories/domain/entities/category.dart';
 import '../../domain/entities/mappers/category_mappers.dart';
 import '../../domain/repositories/categories_repository.dart';
 import '../data_sources/categories_remote_data_source.dart';

@@ -5,6 +5,7 @@ import 'selectable_category_spec.dart';
 abstract class CategorySpec {
   final int id;
   final String? title;
+  final bool featuredAsChildCategory;
   final bool isAbleToSpecifyWhenAdIsDemand;
   final bool isRequired;
 
@@ -13,6 +14,7 @@ abstract class CategorySpec {
   const CategorySpec({
     required this.id,
     this.title,
+    required this.featuredAsChildCategory,
     this.isAbleToSpecifyWhenAdIsDemand = true,
     this.isRequired = false,
   });

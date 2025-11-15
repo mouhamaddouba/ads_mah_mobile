@@ -5,7 +5,7 @@ import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../domain/entities/category.dart';
+import '../../../../../categories/domain/entities/category.dart';
 import '../providers/categories_controller_provider.dart';
 import '../providers/categories_index_provider.dart';
 

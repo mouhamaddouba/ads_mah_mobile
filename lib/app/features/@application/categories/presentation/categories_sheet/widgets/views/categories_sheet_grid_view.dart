@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../domain/entities/category.dart';
+import '../../../../../../categories/domain/entities/category.dart';
 import '../../providers/categories_sheet_controller_provider.dart';
 
 class CategoriesSheetGridView extends ConsumerWidget {

@@ -1,7 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/enums/date_time_type_enum.dart';
-import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/values/enums/auth_personal_title_enum.dart';
@@ -41,7 +40,7 @@ class AuthUserData {
   final String residenceLocation;
   final bool isOnlineVisible;
   final bool isTwoFactorAuthEnabled;
-  final Media? profilePicture;
+  final String? profilePictureUri;
 
   bool get isUsernameValid => AppValidationUtils.isUsernameValid(
         username: username,
@@ -96,10 +95,10 @@ class AuthUserData {
     required this.residenceLocation,
     required this.isOnlineVisible,
     required this.isTwoFactorAuthEnabled,
-    required this.profilePicture,
+    required this.profilePictureUri,
   });
 
-  AuthUserData.defaultObject()
+  AuthUserData.defaultObj()
       : this(
           id: 0,
           email: '',
@@ -119,7 +118,7 @@ class AuthUserData {
           residenceLocation: '',
           isOnlineVisible: false,
           isTwoFactorAuthEnabled: false,
-          profilePicture: null,
+          profilePictureUri: null,
         );
 
   factory AuthUserData.fromJson(
@@ -148,7 +147,7 @@ class AuthUserData {
         residenceLocation: json['address'] ?? '',
         isOnlineVisible: json['is_online'],
         isTwoFactorAuthEnabled: json['mfa_required'],
-        profilePicture: json['profile_pic'],
+        profilePictureUri: json['profile_pic'],
       );
 
   Map<String, dynamic> toJson() => {
@@ -170,7 +169,7 @@ class AuthUserData {
         'address': residenceLocation,
         'is_online': isOnlineVisible,
         'mfa_required': isTwoFactorAuthEnabled,
-        'profile_pic': profilePicture,
+        'profile_pic': profilePictureUri,
       };
 
   AuthUserData copyWith({
@@ -192,7 +191,7 @@ class AuthUserData {
     String? residenceLocation,
     bool? isOnlineVisible,
     bool? isTwoFactorAuthEnabled,
-    Media? profilePicture,
+    String? profilePictureUri,
   }) =>
       AuthUserData(
         id: id ?? this.id,
@@ -213,6 +212,6 @@ class AuthUserData {
         residenceLocation: residenceLocation ?? this.residenceLocation,
         isOnlineVisible: isOnlineVisible ?? this.isOnlineVisible,
         isTwoFactorAuthEnabled: isTwoFactorAuthEnabled ?? this.isTwoFactorAuthEnabled,
-        profilePicture: profilePicture ?? this.profilePicture,
+        profilePictureUri: profilePictureUri ?? this.profilePictureUri,
       );
 }

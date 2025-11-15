@@ -216,7 +216,7 @@ class AuthService {
 
         await afterLoggedIn(
           authData: AuthData(
-            user: AuthUserData.defaultObject().copyWith(
+            user: AuthUserData.defaultObj().copyWith(
               email: email,
             ),
             tokens: AuthTokensData.defaultObject().copyWith(

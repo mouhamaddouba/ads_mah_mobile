@@ -1,13 +1,13 @@
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/core/values/enums/category_spec_type_enum.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/category_spec.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/selectable_category_spec.dart';
+import 'package:ads_mah_mobile/app/features/categories/core/values/enums/category_spec_type_enum.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category_spec.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitative_category_spec.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../../@application/categories/domain/entities/quantitative_category_spec.dart';
 import '../../../providers/publish_ad_controller_provider.dart';
 import '../../step_02/publish_ad_step_02_quantitative_value_input_widget.dart';
 import '../../step_02/publish_ad_step_02_selectable_value_input_widget.dart';

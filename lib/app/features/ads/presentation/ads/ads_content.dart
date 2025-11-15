@@ -1,9 +1,9 @@
-import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/providers/publish_ad_controller_provider.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import 'providers/ad_index_provider.dart';
+import 'providers/ad_widget_index_provider.dart';
 import 'widgets/ad_widget.dart';
 
 class AdsContent extends ConsumerWidget {
@@ -16,26 +16,27 @@ class AdsContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isLoadingCategories = ref.watch(
-      publishAdControllerProvider.select(
-        (value) => value.isLoadingCategories,
+    final isLoadingAdViewModels = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.isLoadingAdViewModels,
       ),
     );
 
-    if (isLoadingCategories) {
-      return Center(
+    if (isLoadingAdViewModels) {
+      return const Center(
         child: AppProgressWidget(),
       );
     }
 
     return ListView.builder(
+      itemCount: 10,
       itemBuilder: (
         BuildContext context,
         int index,
       ) {
         return ProviderScope(
           overrides: [
-            adIndexProvider.overrideWithValue(
+            adWidgetIndexProvider.overrideWithValue(
               index,
             ),
           ],

@@ -90,7 +90,7 @@ class SecurityUiState {
   SecurityUiState.defaultObj()
       : this(
           // userBeforeUpdate: AuthUserData.defaultObject(),
-          user: AuthUserData.defaultObject(),
+          user: AuthUserData.defaultObj(),
           isLoadingUser: true,
           isChangingPassword: false,
           isChangingTwoFactorAuthentication: false,

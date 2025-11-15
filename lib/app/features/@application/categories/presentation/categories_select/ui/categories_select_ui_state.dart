@@ -1,6 +1,6 @@
 import 'package:ads_mah_mobile/app/core/network_response/network_response.dart';
 
-import '../../../domain/entities/category.dart';
+import '../../../../../categories/domain/entities/category.dart';
 import '../view_models/category_select_view_model.dart';
 
 class CategoriesSelectUiState {

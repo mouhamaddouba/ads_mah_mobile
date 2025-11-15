@@ -1,5 +1,5 @@
 import '../../../data/models/remote/response/categories_get_all_response_dto.dart';
-import '../category.dart';
+import '../../../../../categories/domain/entities/category.dart';
 
 extension CategoriesGetAllResponseDtoExtensions on CategoriesGetAllResponseDto {
   Category get toDomain => Category(

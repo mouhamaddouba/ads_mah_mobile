@@ -1,10 +1,6 @@
-import 'dart:async';
-
 import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
 import 'package:flutter/widgets.dart';
-import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/phone_number_info.dart';
 
-import '../../../core/values/enums/auth_personal_title_enum.dart';
 import '../../../core/values/enums/auth_register_step_enum.dart';
 import '../../../domain/entities/auth_user_data.dart';
 
@@ -43,7 +39,7 @@ class RegisterUiState {
   RegisterUiState.defaultObj()
       : this(
           step: AuthRegisterStepEnum.values.first,
-          user: AuthUserData.defaultObject(),
+          user: AuthUserData.defaultObj(),
           pinCode: '',
           password: '',
           passwordConfirm: '',

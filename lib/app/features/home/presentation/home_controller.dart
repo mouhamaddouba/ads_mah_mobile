@@ -5,8 +5,9 @@ import 'package:ads_mah_mobile/app/features/@application/category_types/provider
 import 'package:ads_mah_mobile/app/features/home/presentation/ui/home_ui_state.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import '../../@application/categories/domain/entities/category.dart';
-import '../../@application/category_types/domain/use_cases/category_types_get_all_use_case.dart' as get_all_use_case;
+import '../../categories/domain/entities/category.dart';
+import '../../@application/category_types/domain/use_cases/category_types_get_all_use_case.dart'
+    as get_all_use_case;
 import '../../auth/providers/auth_service_provider.dart';
 
 class HomeController extends AutoDisposeNotifier<HomeUiState> {

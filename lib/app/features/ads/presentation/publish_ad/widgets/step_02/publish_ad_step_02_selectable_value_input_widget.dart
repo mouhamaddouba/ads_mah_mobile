@@ -1,6 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/selectable_category_spec.dart';
-import 'package:ads_mah_mobile/app/features/@application/categories/domain/entities/selectable_category_spec_value.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec_value.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_custom_drop_down_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:flutter/material.dart';

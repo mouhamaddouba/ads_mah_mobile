@@ -17,7 +17,7 @@ class PublishAdStep04GiveAwayInputView extends ConsumerWidget {
   ) {
     final isGiveAway = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.ad.isGiveAway,
+        (value) => value.isGiveAway,
       ),
     );
 
@@ -31,16 +31,8 @@ class PublishAdStep04GiveAwayInputView extends ConsumerWidget {
         final controller = ref.read(
           publishAdControllerProvider.notifier,
         );
-        final ad = ref
-            .read(
-              publishAdControllerProvider,
-            )
-            .ad;
-        controller.updateAd(
-          ad: ad.copyWith(
-            isGiveAway: value,
-            price: '',
-          ),
+        controller.updateGiveAway(
+          isGiveAway: value,
         );
       },
     );

@@ -1,7 +1,12 @@
+import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../core/values/enums/ad_status_enum.dart';
+import '../../domain/entities/ad.dart';
+import '../../providers/ads_service_provider.dart';
 import 'ui/ads_ui_state.dart';
+import 'view_models/ad_view_model.dart';
 
 class AdsController extends AutoDisposeNotifier<AdsUiState> {
   @override
@@ -48,6 +53,8 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   ///region Events
 
   Future<void> afterViewReady({
+    required int categoryIdParameter,
+    required AdStatusEnum statusParameter,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -56,7 +63,62 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       String message,
     ) onSuccess,
   }) async {
-    //
+    await _getAllAds(
+      categoryIdParameter: categoryIdParameter,
+      statusParameter: statusParameter,
+      onSuccess: onSuccess,
+      onFailure: onFailure,
+    );
+  }
+
+  Future<void> _getAllAds({
+    required int categoryIdParameter,
+    required AdStatusEnum statusParameter,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+    final allCategories = await adsService.getAll(
+      categoryIdParameter: categoryIdParameter,
+      statusParameter: statusParameter,
+    );
+    allCategories.fold(
+      (
+        Failure failure,
+      ) async {
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        List<Ad> ads,
+      ) async {
+        state = state.copyWith(
+          isLoadingAdViewModels: false,
+          viewModels: ads.map(
+            (
+              Ad ad,
+            ) {
+              return AdViewModel(
+                data: ad,
+              );
+            },
+          ).toList(),
+        );
+
+        await onSuccess(
+          '',
+        );
+      },
+    );
   }
 
   ///endregion Events

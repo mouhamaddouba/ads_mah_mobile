@@ -60,8 +60,8 @@ class SettingsUiState {
   SettingsUiState.defaultObj()
       : this(
           isLoading: true,
-          user: AuthUserData.defaultObject(),
-          userBeforeUpdate: AuthUserData.defaultObject(),
+          user: AuthUserData.defaultObj(),
+          userBeforeUpdate: AuthUserData.defaultObj(),
           emailEditStep: SettingsEmailStepEnum.values.first,
           pinCode: '',
           newEmail: '',
