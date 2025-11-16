@@ -1,11 +1,15 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_format_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_boost_enum.dart';
+import 'package:ads_mah_mobile/app/features/ads/domain/entities/ad_boost.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ad_widget_index_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -23,10 +27,18 @@ class AdWidget extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context,
-      WidgetRef ref,) {
-    final appAssets = ref.read(
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final appAssets = ref.watch(
       appAssetsProvider,
+    );
+
+    final isLoadingAdViewModels = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.isLoadingAdViewModels,
+      ),
     );
 
     final index = ref.watch(
@@ -35,159 +47,217 @@ class AdWidget extends ConsumerWidget {
 
     final viewModels = ref.watch(
       adsControllerProvider.select(
-            (value) => value.viewModels,
+        (value) => value.viewModels,
       ),
     );
 
-    // final viewModel = viewModels[index];
-    // final id = viewModel.data.id;
+    final viewModel = viewModels[index];
+    final userProfilePictureUri = viewModel.data.user.profilePictureUri;
+    final username = viewModel.data.user.username;
+    final adFirstImageUri = viewModel.data.images.first.uri;
+    final boosts = viewModel.data.boosts;
+    final title = viewModel.data.title;
+    final price = viewModel.data.price;
+    final location = viewModel.data.location;
+    final formattedPublishedAt = viewModel.data.formattedPublishedAt;
 
-    return SizedBox(
-      width: AppDimensions.width200,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Publisher user
-          Row(
-            children: [
-              // Avatar
-              AppIconWidget(
-                iconData: Icons.person,
-                size: 20,
-                color: AppColors.white01,
-                withBackground: true,
-                backgroundSize: 30,
-                backgroundColor: AppColors.gray00,
-              ),
+    return AppSkeletonizerWidget(
+      isLoading: isLoadingAdViewModels,
+      child: SizedBox(
+        width: AppDimensions.width225,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Publisher user
+            Row(
+              children: [
+                // Avatar
+                if (userProfilePictureUri == null)
+                  AppSkeletonizerWidget(
+                    isLoading: isLoadingAdViewModels,
+                    isShadeWidget: true,
+                    child: AppIconWidget(
+                      iconData: Icons.person,
+                      size: AppDimensions.iconSize20,
+                      color: AppColors.white01,
+                      withBackground: true,
+                      backgroundSize: AppDimensions.iconSize30,
+                      backgroundColor: AppColors.gray00,
+                    ),
+                  ),
+                if (userProfilePictureUri != null)
+                  AppImageWidget(
+                    path: userProfilePictureUri,
+                    width: AppDimensions.width30,
+                    height: AppDimensions.height30,
+                    radius: AppDimensions.radius30,
+                    fit: BoxFit.cover,
+                    isRounded: true,
+                  ),
 
-              // Space
-              const Gap(
-                AppDimensions.marginOrPadding10,
-              ),
-
-              // Username
-              Expanded(
-                child: AppTextWidget(
-                  'usernamePlaceholderusernamePlaceholder',
-                  maxLines: 2,
+                // Space
+                const Gap(
+                  AppDimensions.marginOrPadding10,
                 ),
-              ),
-            ],
-          ),
 
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding10,
-          ),
+                // Username
+                Expanded(
+                  child: AppTextWidget(
+                    username,
+                    maxLines: 1,
+                  ),
+                ),
+              ],
+            ),
 
-          // Ad
-          Stack(
-            children: [
-              // Image
-              AppImageWidget(
-                path:
-                'https://tarboosh.cloud/storage/site/doPPUBgD1bGVe1cxxS73XmyBkOlH1bSpBm3vKtyB.webp',
-                fit: BoxFit.cover,
-                width: AppDimensions.width200,
-                height: AppDimensions.height300,
-                isRounded: true,
-              ),
+            // Space
+            const Gap(
+              AppDimensions.marginOrPadding10,
+            ),
 
-              PositionedDirectional(
-                top: AppDimensions.offset10,
-                start: AppDimensions.offset10,
-                end: AppDimensions.offset10,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Boosts
-                    if (isWithBoostsTags)
-                      Expanded(
-                        child: Wrap(
-                          spacing: 10,
-                          runSpacing: 10,
-                          // Loop through ad boost list
-                          children: List.generate(
-                            3, // boosts length
-                                (int index,) {
-                              return AppTextWidget(
-                                textAlign: TextAlign.center,
-                                context.localization.urgent,
-                                isChip: true,
-                                withBackground: true,
-                                textColor: context.theme.colorScheme.onPrimary,
-                                backgroundColor: context.theme.primaryColor,
-                              );
-                            },
+            // Ad
+            Stack(
+              children: [
+                // Image
+                AppImageWidget(
+                  path: adFirstImageUri ?? appAssets.ad,
+                  width: AppDimensions.width225,
+                  height: AppDimensions.height300,
+                  fit: BoxFit.cover,
+                  isRounded: true,
+                ),
+
+                PositionedDirectional(
+                  top: AppDimensions.offset10,
+                  start: AppDimensions.offset10,
+                  end: AppDimensions.offset10,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Boosts
+                      if (isWithBoostsTags)
+                        Expanded(
+                          child: boosts == null || boosts.isEmpty
+                              ? SizedBox()
+                              : Wrap(
+                                  spacing: AppDimensions.marginOrPadding10,
+                                  runSpacing: AppDimensions.marginOrPadding10,
+                                  children: boosts.map(
+                                    (
+                                      AdBoost boost,
+                                    ) {
+                                      return AppSkeletonizerWidget(
+                                        isLoading: isLoadingAdViewModels,
+                                        isIgnoreWidget: true,
+                                        child: AppTextWidget(
+                                          switch (boost.type) {
+                                            AdBoostTypeEnum.special => context.localization.special,
+                                            AdBoostTypeEnum.prioritized =>
+                                              context.localization.prioritized,
+                                            AdBoostTypeEnum.urgent => context.localization.urgent,
+                                          },
+                                          backgroundRadius: AppDimensions.radius05,
+                                          fontWeight: FontWeight.w800,
+                                          textAlign: TextAlign.center,
+                                          isChip: true,
+                                          withBackground: true,
+                                          textColor: context.theme.colorScheme.onPrimary,
+                                          backgroundColor: switch (boost.type) {
+                                            AdBoostTypeEnum.special => AppColors.green05,
+                                            AdBoostTypeEnum.prioritized => AppColors.blue01,
+                                            AdBoostTypeEnum.urgent => AppColors.red02,
+                                          },
+                                        ),
+                                      );
+                                    },
+                                  ).toList(),
+                                ),
+                        ),
+
+                      // Space
+                      if (isWithFavorite)
+                        const Gap(
+                          AppDimensions.marginOrPadding10,
+                        ),
+
+                      // Favorite button
+                      if (isWithFavorite)
+                        AppSkeletonizerWidget(
+                          isLoading: isLoadingAdViewModels,
+                          isIgnoreWidget: true,
+                          child: AppIconWidget(
+                            iconData: Icons.favorite_outline,
+                            withBackground: true,
+                            backgroundColor: context.theme.colorScheme.surface,
+                            color: context.theme.colorScheme.onSurface,
+                            enableBackgroundColor: true,
+                            size: AppDimensions.iconSize20,
+                            backgroundSize: AppDimensions.iconSize30,
+                            onTap: () {},
                           ),
                         ),
-                      ),
-
-                    // Favorite button
-                    if (isWithFavorite)
-                      AppIconWidget(
-                        iconData: Icons.favorite_outline,
-                        withBackground: true,
-                        backgroundColor: context.theme.colorScheme.surface,
-                        color: context.theme.colorScheme.onSurface,
-                        enableBackgroundColor: true,
-                        size: AppDimensions.iconSize20,
-                        backgroundSize: AppDimensions.iconSize30,
-                        onTap: () {},
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
+              ],
+            ),
+
+            // Space
+            const Gap(
+              AppDimensions.marginOrPadding10,
+            ),
+
+            // Title
+            AppTextWidget(
+              title,
+              maxLines: 1,
+              fontWeight: FontWeight.w800,
+            ),
+
+            // Space
+            const Gap(
+              AppDimensions.marginOrPadding04,
+            ),
+
+            // Price
+            AppTextWidget(
+              price == null
+                  ? context.localization.freeGiveAway
+                  : '${AppFormatUtils.formatPrice(
+                      price: price,
+                    )} ${context.localization.sp}',
+              maxLines: 1,
+              fontWeight: FontWeight.w800,
+            ),
+
+            // Space
+            const Gap(
+              AppDimensions.marginOrPadding04,
+            ),
+
+            // Location
+            if (location != null)
+              AppTextWidget(
+                location,
+                maxLines: 1,
+                textColor: AppColors.gray09,
               ),
-            ],
-          ),
 
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding10,
-          ),
+            // Space
+            if (location != null)
+              const Gap(
+                AppDimensions.marginOrPadding04,
+              ),
 
-          // Title
-          AppTextWidget(
-            'فرن هاي لايف 5 رؤوس عنوان عنوان عنوان',
-            maxLines: 2,
-            fontWeight: FontWeight.w800,
-          ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding04,
-          ),
-
-          // Price
-          AppTextWidget(
-            '7000000 SP',
-            fontWeight: FontWeight.w800,
-          ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding04,
-          ),
-
-          // Location
-          AppTextWidget(
-            'موقع موقع موقع موقع موقع موقع',
-            maxLines: 2,
-            textColor: AppColors.gray09,
-          ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding04,
-          ),
-
-          // Publish time
-          AppTextWidget(
-            '11/10/205 - 10:13 PM',
-            fontSize: AppDimensions.fontSize14,
-            textColor: AppColors.gray09,
-          ),
-        ],
+            // Publish time
+            AppTextWidget(
+              formattedPublishedAt,
+              maxLines: 1,
+              fontSize: AppDimensions.fontSize14,
+              textColor: AppColors.gray09,
+            ),
+          ],
+        ),
       ),
     );
   }

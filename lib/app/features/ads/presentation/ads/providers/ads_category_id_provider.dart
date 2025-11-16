@@ -1,6 +1,6 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-final adsCategoryIdParameterProvider = Provider.autoDispose<int>(
+final adsCategoryIdProvider = Provider.autoDispose<int>(
   (
     Ref ref,
   ) =>

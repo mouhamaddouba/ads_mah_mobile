@@ -90,6 +90,10 @@ class AppAssets {
 
   String get devices => '$_imagesFlavors/img_devices.png';
 
+  String get category => '$_imagesFlavors/img_category.png';
+
+  String get ad => '$_imagesFlavors/img_ad.png';
+
   String get logoWhite => '$_imagesFlavors/logo/img_logo_white.png';
 
   String get logoColored => '$_imagesFlavors/logo/img_logo_colored.png';

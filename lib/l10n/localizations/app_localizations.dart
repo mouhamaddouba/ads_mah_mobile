@@ -335,6 +335,12 @@ abstract class AppLocalizations {
   /// **'Donation (Give away)'**
   String get donationGiveAway;
 
+  /// No description provided for @freeGiveAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Free (Give away)'**
+  String get freeGiveAway;
+
   /// No description provided for @describeYourAdAccurately.
   ///
   /// In en, this message translates to:
@@ -3659,6 +3665,18 @@ abstract class AppLocalizations {
   /// **'Urgent'**
   String get urgent;
 
+  /// No description provided for @special.
+  ///
+  /// In en, this message translates to:
+  /// **'Special'**
+  String get special;
+
+  /// No description provided for @prioritized.
+  ///
+  /// In en, this message translates to:
+  /// **'Prioritized'**
+  String get prioritized;
+
   /// No description provided for @device.
   ///
   /// In en, this message translates to:
@@ -4564,6 +4582,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No thing'**
   String get nothing;
+
+  /// No description provided for @latestAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest ads'**
+  String get latestAds;
+
+  /// No description provided for @bestCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Best categories'**
+  String get bestCategories;
 
   /// No description provided for @tellUsALittleMore.
   ///

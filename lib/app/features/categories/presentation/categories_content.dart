@@ -1,7 +1,11 @@
-import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/providers/publish_ad_controller_provider.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
+import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../../core/values/app_dimensions.dart';
+import 'providers/categories_controller_provider.dart';
+import 'providers/category_widget_index_provider.dart';
+import 'widgets/category_widget.dart';
 
 class CategoriesContent extends ConsumerWidget {
   const CategoriesContent({
@@ -13,18 +17,32 @@ class CategoriesContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isLoadingCategories = ref.watch(
-      publishAdControllerProvider.select(
-        (value) => value.isLoadingCategories,
+    final viewModels = ref.watch(
+      categoriesControllerProvider.select(
+        (value) => value.viewModels,
       ),
     );
 
-    if (isLoadingCategories) {
-      return Center(
-        child: AppProgressWidget(),
-      );
-    }
-
-    return Placeholder();
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: List.generate(
+          viewModels.length,
+          (
+            int index,
+          ) =>
+              ProviderScope(
+            overrides: [
+              categoryWidgetIndexProvider.overrideWithValue(
+                index,
+              ),
+            ],
+            child: const CategoryWidget().addMargin(
+              start: index == 0 ? AppDimensions.zero : AppDimensions.marginOrPadding10,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

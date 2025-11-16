@@ -1,7 +1,11 @@
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../core/error/failures.dart';
+import '../domain/entities/category.dart';
+import '../providers/categories_service_provider.dart';
 import 'ui/categories_ui_state.dart';
+import 'view_models/category_view_model.dart';
 
 class CategoriesController extends AutoDisposeNotifier<CategoriesUiState> {
   @override
@@ -56,7 +60,64 @@ class CategoriesController extends AutoDisposeNotifier<CategoriesUiState> {
       String message,
     ) onSuccess,
   }) async {
-    //
+    await _getAllCategories(
+      onSuccess: onSuccess,
+      onFailure: onFailure,
+    );
+  }
+
+  Future<void> _getAllCategories({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final categoriesService = ref.read(
+      categoriesServiceProvider,
+    );
+    final allCategories = await categoriesService.getAll(
+      parentCategoryIdParameter: null,
+      categoryIdField: true,
+      categoryTitleField: true,
+      categoryImageUrlField: true,
+    );
+    allCategories.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isLoadingCategoryViewModels: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        List<Category> categories,
+      ) async {
+        state = state.copyWith(
+          isLoadingCategoryViewModels: false,
+          viewModels: categories.map(
+            (
+              Category category,
+            ) {
+              return CategoryViewModel(
+                data: category,
+              );
+            },
+          ).toList(),
+        );
+
+        await onSuccess(
+          '',
+        );
+      },
+    );
   }
 
   ///endregion Events

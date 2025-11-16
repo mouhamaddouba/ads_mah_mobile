@@ -63,6 +63,7 @@ class LoginSubmitView extends ConsumerWidget {
           ) async {
             if (isTwoFactorAuthenticationRequired) {
               await context.showAlertDialog(
+                dialogTypeEnum: DialogTypeEnum.neutral,
                 content: LoginTwoFactorAuthenticationView(),
                 onClose: () async {},
               );

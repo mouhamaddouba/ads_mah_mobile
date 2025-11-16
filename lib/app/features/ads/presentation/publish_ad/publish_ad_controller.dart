@@ -20,19 +20,19 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     final state = _onInit();
 
     ref.onResume(
-          () {
+      () {
         _onResume();
       },
     );
 
     ref.onCancel(
-          () {
+      () {
         _onCancel();
       },
     );
 
     ref.onDispose(
-          () {
+      () {
         _onDispose();
       },
     );
@@ -58,19 +58,23 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
 
   Future<void> afterViewReady({
     required Future<void> Function(
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-        ) onFailure,
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
     required Future<void> Function(
-        String message,
-        ) onSuccess,
+      String message,
+    ) onSuccess,
   }) async {
     await Future.wait(
       [
         _getAuthUserData(
-          onSuccess: (String message,) async {},
-          onFailure: (String message,
-              DialogTypeEnum dialogTypeEnum,) async {},
+          onSuccess: (
+            String message,
+          ) async {},
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {},
         ),
         _getAllCategories(
           onSuccess: onSuccess,
@@ -127,8 +131,8 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
 
   void goToNextStep() {
     final currentStepOrder = PublishAdStepEnum.values.indexOf(
-      state.step,
-    ) +
+          state.step,
+        ) +
         1;
 
     if (currentStepOrder < PublishAdStepEnum.values.length) {
@@ -140,8 +144,8 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
 
   void goToPreviousStep() {
     final currentStepOrder = PublishAdStepEnum.values.indexOf(
-      state.step,
-    ) +
+          state.step,
+        ) +
         1;
 
     if (currentStepOrder > 1) {
@@ -155,25 +159,35 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
 
   Future<void> _getAllCategories({
     required Future<void> Function(
-        String message,
-        ) onSuccess,
+      String message,
+    ) onSuccess,
     required Future<void> Function(
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-        ) onFailure,
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
   }) async {
     final categoriesService = ref.read(
       categoriesServiceProvider,
     );
-    final allCategories = await categoriesService.getAll();
+    final allCategories = await categoriesService.getAll(
+      parentCategoryIdParameter: null,
+    );
     allCategories.fold(
-          (Failure failure,) async {
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isLoadingCategories: false,
+        );
+
         await onFailure(
           failure.message,
           DialogTypeEnum.error,
         );
       },
-          (List<Category> categories,) async {
+      (
+        List<Category> categories,
+      ) async {
         final categoryIdToCategory = _mapCategoryIdToCategory(
           categories,
         );
@@ -202,12 +216,12 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   Future<void> _getAuthUserData({
     int? parentCategoryId,
     required Future<void> Function(
-        String message,
-        ) onSuccess,
+      String message,
+    ) onSuccess,
     required Future<void> Function(
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-        ) onFailure,
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
   }) async {
     state = state.copyWith(
       isLoadingUser: true,
@@ -227,12 +241,12 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
 
   Future<void> createAd({
     required Future<void> Function(
-        String message,
-        ) onSuccess,
+      String message,
+    ) onSuccess,
     required Future<void> Function(
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-        ) onFailure,
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
   }) async {
     // final isDoingOperation = state.isDoingOperation;
     // if (isDoingOperation) {
@@ -366,9 +380,11 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     }
 
     current.removeWhere(
-          (int hierarchyRank,
-          Category _,) =>
-      hierarchyRank > category.hierarchyRank,
+      (
+        int hierarchyRank,
+        Category _,
+      ) =>
+          hierarchyRank > category.hierarchyRank,
     );
 
     state = state.copyWith(
@@ -378,7 +394,9 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     print(state.selectedCategoryLevelToCategory);
   }
 
-  Map<int, Category> _mapCategoryIdToCategory(List<Category> categories,) {
+  Map<int, Category> _mapCategoryIdToCategory(
+    List<Category> categories,
+  ) {
     final categoryIdToCategory = <int, Category>{};
 
     for (final category in categories) {
@@ -409,26 +427,34 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     return categorySpecIdToCategorySpec;
   }
 
-  Map<int, List<int>> _mapCategoryIdToSiblingsIds(List<Category> children,) {
+  Map<int, List<int>> _mapCategoryIdToSiblingsIds(
+    List<Category> children,
+  ) {
     final categoryIdToSiblingsIds = <int, List<int>>{};
 
-    void helper(List<Category> nodes,) {
+    void helper(
+      List<Category> nodes,
+    ) {
       if (nodes.isEmpty) {
         return;
       }
 
       final siblingIds = nodes
-          .map((Category sibling,) =>
-      sibling.id)
+          .map((
+            Category sibling,
+          ) =>
+              sibling.id)
           .toList();
 
       // For each category in this level, store all others as siblings
       for (final category in nodes) {
         categoryIdToSiblingsIds[category.id] = siblingIds
             .where(
-              (int id,) =>
-          id != category.id,
-        )
+              (
+                int id,
+              ) =>
+                  id != category.id,
+            )
             .toList();
       }
 
@@ -463,12 +489,12 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
 
       dependencyParentCategorySpecIdToChildrenIds
           .putIfAbsent(
-        parentId,
+            parentId,
             () => [],
-      )
+          )
           .add(
-        spec.id,
-      );
+            spec.id,
+          );
     }
 
     state = state.copyWith(
@@ -561,8 +587,8 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
         );
 
         if (state.multipleCategorySpecIdToValues[specId]?.contains(
-          value,
-        ) ??
+              value,
+            ) ??
             false) {
           currentSet.remove(
             value,
@@ -611,5 +637,5 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     print(state.quantitativeCategorySpecIdToValue);
   }
 
-///endregion Events
+  ///endregion Events
 }

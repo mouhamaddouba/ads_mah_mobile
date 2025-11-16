@@ -129,6 +129,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get donationGiveAway => 'تبرع (وهب)';
 
   @override
+  String get freeGiveAway => 'مجاني (وهب)';
+
+  @override
   String get describeYourAdAccurately => 'صف إعلانك بدقة';
 
   @override
@@ -1793,6 +1796,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get urgent => 'عاجل';
 
   @override
+  String get special => 'خاص';
+
+  @override
+  String get prioritized => 'مميز';
+
+  @override
   String get device => 'جهاز';
 
   @override
@@ -2244,6 +2253,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nothing => 'لايوجد';
+
+  @override
+  String get latestAds => 'آخر ما تم نشره على المنصة';
+
+  @override
+  String get bestCategories => 'أفضل الأصناف';
 
   @override
   String get tellUsALittleMore => 'أخبرنا المزيد';

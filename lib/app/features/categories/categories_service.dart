@@ -14,7 +14,30 @@ class CategoriesService {
     required this.ref,
   });
 
-  Future<Either<Failure, List<Category>>> getAll() async {
+  Future<Either<Failure, List<Category>>> getAll({
+    required int? parentCategoryIdParameter,
+    bool enabledParameter = true,
+    bool allFields = false,
+    bool? categoryIdField,
+    bool? categoryTitleField,
+    bool? categoryImageUrlField,
+    bool? categoryHierarchyRankField,
+    bool? categoryDescendantCategoriesField,
+    bool? descendantCategoryIdField,
+    bool? descendantCategoryTitleField,
+    bool? descendantCategoryImageUrlField,
+    bool? descendantCategoryHierarchyRankField,
+    bool? descendantCategoryCategorySpecsField,
+    bool? categorySpecIdField,
+    bool? categorySpecTitleField,
+    bool? categorySpecFeaturedAsChildCategoryField,
+    bool? categorySpecAdTypesField,
+    bool? categorySpecValueTypeField,
+    bool? categorySpecValueListField,
+    bool? categorySpecValueConstraintsField,
+    bool? categorySpecMeasurementUnitField,
+    bool? categorySpecIsRequiredField,
+  }) async {
     late final Either<Failure, List<Category>> eitherResult;
 
     final graphQLService = ref.read(
@@ -23,8 +46,31 @@ class CategoriesService {
     await graphQLService.query(
       customPath: '${AppUrls.serverUrl}/api',
       document: GraphQLCategoriesQueries.categories(
-        allFields: true,
+        allFields: allFields,
+        categoryIdField: categoryIdField,
+        categoryTitleField: categoryTitleField,
+        categoryImageUrlField: categoryImageUrlField,
+        categoryHierarchyRankField: categoryHierarchyRankField,
+        categoryDescendantCategoriesField: categoryDescendantCategoriesField,
+        descendantCategoryIdField: descendantCategoryIdField,
+        descendantCategoryTitleField: descendantCategoryTitleField,
+        descendantCategoryImageUrlField: descendantCategoryImageUrlField,
+        descendantCategoryHierarchyRankField: descendantCategoryHierarchyRankField,
+        descendantCategoryCategorySpecsField: descendantCategoryCategorySpecsField,
+        categorySpecIdField: categorySpecIdField,
+        categorySpecTitleField: categorySpecTitleField,
+        categorySpecFeaturedAsChildCategoryField: categorySpecFeaturedAsChildCategoryField,
+        categorySpecAdTypesField: categorySpecAdTypesField,
+        categorySpecValueTypeField: categorySpecValueTypeField,
+        categorySpecValueListField: categorySpecValueListField,
+        categorySpecValueConstraintsField: categorySpecValueConstraintsField,
+        categorySpecMeasurementUnitField: categorySpecMeasurementUnitField,
+        categorySpecIsRequiredField: categorySpecIsRequiredField,
       ),
+      variables: {
+        'parentCategoryId': parentCategoryIdParameter,
+        'enabled': enabledParameter,
+      },
       onSuccess: (
         Map<String, dynamic> result,
       ) async {

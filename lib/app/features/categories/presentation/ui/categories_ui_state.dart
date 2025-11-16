@@ -1,30 +1,31 @@
-import 'package:ads_mah_mobile/app/features/ads/presentation/ads/view_models/ad_view_model.dart';
 import 'package:flutter/material.dart';
+
+import '../view_models/category_view_model.dart';
 
 @immutable
 class CategoriesUiState {
-  final bool isLoadingCategories;
-  final List<AdViewModel> viewModels;
+  final bool isLoadingCategoryViewModels;
+  final List<CategoryViewModel> viewModels;
 
-  bool get isDoingOperation => isLoadingCategories;
+  bool get isDoingOperation => isLoadingCategoryViewModels;
 
   const CategoriesUiState({
-    required this.isLoadingCategories,
+    required this.isLoadingCategoryViewModels,
     required this.viewModels,
   });
 
   CategoriesUiState.defaultObj()
       : this(
-          isLoadingCategories: false,
-          viewModels: AdViewModel.defaultObj().mockData,
+          isLoadingCategoryViewModels: true,
+          viewModels: CategoryViewModel.defaultObj().mockData,
         );
 
   CategoriesUiState copyWith({
-    bool? isLoadingCategories,
-    List<AdViewModel>? viewModels,
+    bool? isLoadingCategoryViewModels,
+    List<CategoryViewModel>? viewModels,
   }) =>
       CategoriesUiState(
-        isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
+        isLoadingCategoryViewModels: isLoadingCategoryViewModels ?? this.isLoadingCategoryViewModels,
         viewModels: viewModels ?? this.viewModels,
       );
 }

@@ -14,6 +14,9 @@ class GraphQLCategoriesDescendantCategoryField extends GraphQLField {
   static const title = GraphQLCategoriesDescendantCategoryField(
     name: 'title',
   );
+  static const imageUrl = GraphQLCategoriesDescendantCategoryField(
+    name: 'imageUrl',
+  );
   static const hierarchyRank = GraphQLCategoriesDescendantCategoryField(
     name: 'hierarchyRank',
   );

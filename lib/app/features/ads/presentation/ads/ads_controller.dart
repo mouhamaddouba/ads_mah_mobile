@@ -53,8 +53,8 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   ///region Events
 
   Future<void> afterViewReady({
-    required int categoryIdParameter,
-    required AdStatusEnum statusParameter,
+    required int categoryId,
+    required AdStatusEnum status,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -64,16 +64,16 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     ) onSuccess,
   }) async {
     await _getAllAds(
-      categoryIdParameter: categoryIdParameter,
-      statusParameter: statusParameter,
+      categoryId: categoryId,
+      status: status,
       onSuccess: onSuccess,
       onFailure: onFailure,
     );
   }
 
   Future<void> _getAllAds({
-    required int categoryIdParameter,
-    required AdStatusEnum statusParameter,
+    required int categoryId,
+    required AdStatusEnum status,
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -86,13 +86,17 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       adsServiceProvider,
     );
     final allCategories = await adsService.getAll(
-      categoryIdParameter: categoryIdParameter,
-      statusParameter: statusParameter,
+      categoryIdParameter: categoryId,
+      statusParameter: status,
     );
     allCategories.fold(
       (
         Failure failure,
       ) async {
+        state = state.copyWith(
+          isLoadingAdViewModels: false,
+        );
+
         await onFailure(
           failure.message,
           DialogTypeEnum.error,

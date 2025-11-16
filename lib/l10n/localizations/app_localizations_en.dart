@@ -129,6 +129,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donationGiveAway => 'Donation (Give away)';
 
   @override
+  String get freeGiveAway => 'Free (Give away)';
+
+  @override
   String get describeYourAdAccurately => 'Describe your ad accurately';
 
   @override
@@ -1793,6 +1796,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get urgent => 'Urgent';
 
   @override
+  String get special => 'Special';
+
+  @override
+  String get prioritized => 'Prioritized';
+
+  @override
   String get device => 'Device';
 
   @override
@@ -2244,6 +2253,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nothing => 'No thing';
+
+  @override
+  String get latestAds => 'Latest ads';
+
+  @override
+  String get bestCategories => 'Best categories';
 
   @override
   String get tellUsALittleMore => 'Tell us a little more';

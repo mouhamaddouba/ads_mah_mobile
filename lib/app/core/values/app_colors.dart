@@ -101,6 +101,15 @@ abstract class AppColors {
     end: AlignmentDirectional.topCenter,
   );
 
+  static const linearGradientBlackBottomToCenter = LinearGradient(
+    colors: [
+      Color(0xD0000000),
+      Colors.transparent,
+    ],
+    begin: AlignmentDirectional.bottomCenter,
+    end: AlignmentDirectional.center,
+  );
+
   static const shimmerGradient = LinearGradient(
     colors: [
       AppColors.gray01,

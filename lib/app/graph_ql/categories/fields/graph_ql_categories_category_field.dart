@@ -11,6 +11,9 @@ class GraphQLCategoriesCategoryField extends GraphQLField {
   static const title = GraphQLCategoriesCategoryField(
     name: 'title',
   );
+  static const imageUrl = GraphQLCategoriesCategoryField(
+    name: 'imageUrl',
+  );
   static const hierarchyRank = GraphQLCategoriesCategoryField(
     name: 'hierarchyRank',
   );

@@ -11,7 +11,12 @@ class AdBoost {
     Map<String, dynamic> json,
   ) {
     return AdBoost(
-      type: json['type'],
+      type: AdBoostTypeEnum.values.firstWhere(
+        (
+          AdBoostTypeEnum boostType,
+        ) =>
+            boostType.key == json['type'] as String,
+      ),
     );
   }
 }

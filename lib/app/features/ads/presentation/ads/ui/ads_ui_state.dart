@@ -1,7 +1,7 @@
-import 'package:ads_mah_mobile/app/features/ads/presentation/ads/view_models/ad_view_model.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/values/enums/ad_status_enum.dart';
+import '../view_models/ad_view_model.dart';
 
 @immutable
 class AdsUiState {
@@ -17,11 +17,9 @@ class AdsUiState {
 
   AdsUiState.defaultObj()
       : this(
-    isLoadingAdViewModels: true,
-    viewModels: AdViewModel
-        .defaultObj()
-        .mockData,
-  );
+          isLoadingAdViewModels: true,
+          viewModels: AdViewModel.defaultObj().mockData,
+        );
 
   AdsUiState copyWith({
     int? categoryIdParameter,

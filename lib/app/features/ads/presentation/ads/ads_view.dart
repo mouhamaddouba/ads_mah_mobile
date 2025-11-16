@@ -6,9 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'ads_content.dart';
-import 'providers/ads_category_id_parameter_provider.dart';
+import 'providers/ads_category_id_provider.dart';
 import 'providers/ads_controller_provider.dart';
-import 'providers/ads_status_parameter_provider.dart';
+import 'providers/ads_status_provider.dart';
 
 class AdsView extends ConsumerStatefulWidget {
   const AdsView({
@@ -26,19 +26,19 @@ class _PublishAdViewState extends ConsumerState<AdsView> {
 
     AppFunctionUtils.delay(
       callback: () async {
-        final categoryIdParameter = ref.read(
-          adsCategoryIdParameterProvider,
+        final categoryId = ref.read(
+          adsCategoryIdProvider,
         );
-        final statusParameter = ref.read(
-          adsStatusParameterProvider,
+        final status = ref.read(
+          adsStatusProvider,
         );
 
         final controller = ref.read(
           adsControllerProvider.notifier,
         );
         await controller.afterViewReady(
-          categoryIdParameter: categoryIdParameter,
-          statusParameter: statusParameter,
+          categoryId: categoryId,
+          status: status,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

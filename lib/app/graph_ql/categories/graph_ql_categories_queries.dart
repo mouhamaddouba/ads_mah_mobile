@@ -5,18 +5,16 @@ import 'fields/graph_ql_categories_descendant_category_field.dart';
 
 class GraphQLCategoriesQueries {
   static String categories({
-    bool allParameters = false,
     bool allFields = false,
-    // Parameters
-    bool? parentCategoryIdParameter,
-    bool? enabledParameter,
     // Fields
     bool? categoryIdField,
     bool? categoryTitleField,
+    bool? categoryImageUrlField,
     bool? categoryHierarchyRankField,
     bool? categoryDescendantCategoriesField,
     bool? descendantCategoryIdField,
     bool? descendantCategoryTitleField,
+    bool? descendantCategoryImageUrlField,
     bool? descendantCategoryHierarchyRankField,
     bool? descendantCategoryCategorySpecsField,
     bool? categorySpecIdField,
@@ -33,23 +31,19 @@ class GraphQLCategoriesQueries {
     final variables = <String>[];
     final arguments = <String>[];
 
-    if ((parentCategoryIdParameter == true) ||
-        (allParameters == true && parentCategoryIdParameter != false)) {
-      variables.add(
-        '\$parentCategoryId: Int',
-      );
-      arguments.add(
-        'parentCategoryId: \$parentCategoryId',
-      );
-    }
-    if ((enabledParameter == true) || (allParameters == true && enabledParameter != false)) {
-      variables.add(
-        '\$enabled: Boolean',
-      );
-      arguments.add(
-        'enabled: \$enabled',
-      );
-    }
+    variables.add(
+      '\$parentCategoryId: Int',
+    );
+    arguments.add(
+      'parentCategoryId: \$parentCategoryId',
+    );
+
+    variables.add(
+      '\$enabled: Boolean!',
+    );
+    arguments.add(
+      'enabled: \$enabled',
+    );
 
     final variableString = variables.join(
       ', ',
@@ -71,6 +65,11 @@ class GraphQLCategoriesQueries {
         GraphQLCategoriesCategoryField.title,
       );
     }
+    if ((categoryImageUrlField == true) || (allFields == true && categoryImageUrlField != false)) {
+      fields.add(
+        GraphQLCategoriesCategoryField.imageUrl,
+      );
+    }
     if ((categoryHierarchyRankField == true) ||
         (allFields == true && categoryHierarchyRankField != false)) {
       fields.add(
@@ -88,6 +87,12 @@ class GraphQLCategoriesQueries {
         (allFields == true && descendantCategoryTitleField != false)) {
       fields.add(
         GraphQLCategoriesDescendantCategoryField.title,
+      );
+    }
+    if ((descendantCategoryImageUrlField == true) ||
+        (allFields == true && descendantCategoryImageUrlField != false)) {
+      fields.add(
+        GraphQLCategoriesDescendantCategoryField.imageUrl,
       );
     }
     if ((descendantCategoryHierarchyRankField == true) ||

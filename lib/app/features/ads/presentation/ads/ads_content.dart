@@ -1,6 +1,11 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'providers/ad_widget_index_provider.dart';
@@ -22,27 +27,81 @@ class AdsContent extends ConsumerWidget {
       ),
     );
 
-    if (isLoadingAdViewModels) {
-      return const Center(
-        child: AppProgressWidget(),
-      );
-    }
+    final viewModels = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.viewModels,
+      ),
+    );
 
-    return ListView.builder(
-      itemCount: 10,
-      itemBuilder: (
-        BuildContext context,
-        int index,
-      ) {
-        return ProviderScope(
-          overrides: [
-            adWidgetIndexProvider.overrideWithValue(
-              index,
+    // if (isLoadingAdViewModels) {
+    //   return const Center(
+    //     child: AppProgressWidget(),
+    //   );
+    // }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Category title
+        AppSkeletonizerWidget(
+          isLoading: isLoadingAdViewModels,
+          child: AppTextWidget(
+            viewModels.first.data.category.title ?? context.localization.category,
+            fontSize: AppDimensions.fontSize26,
+          ),
+        ),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
+        ),
+
+        // Ads list
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: List.generate(
+              viewModels.length,
+              (
+                int index,
+              ) =>
+                  ProviderScope(
+                overrides: [
+                  adWidgetIndexProvider.overrideWithValue(
+                    index,
+                  ),
+                ],
+                child: const AdWidget().addMargin(
+                  start: index == 0 ? AppDimensions.zero : AppDimensions.marginOrPadding10,
+                ),
+              ),
             ),
-          ],
-          child: const AdWidget(),
-        );
-      },
+          ),
+        ),
+
+        // SizedBox(
+        //   height: 500,
+        //   child: ListView.builder(
+        //     itemCount: 10,
+        //     itemExtent: 200,
+        //     cacheExtent: 200,
+        //     scrollDirection: Axis.horizontal,
+        //     itemBuilder: (
+        //       BuildContext context,
+        //       int index,
+        //     ) {
+        //       return ProviderScope(
+        //         overrides: [
+        //           adWidgetIndexProvider.overrideWithValue(
+        //             index,
+        //           ),
+        //         ],
+        //         child: const AdWidget(),
+        //       );
+        //     },
+        //   ),
+        // ),
+      ],
     );
   }
 }

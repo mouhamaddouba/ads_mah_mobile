@@ -354,6 +354,7 @@ abstract class AppDimensions {
   static const offset05 = 05.0;
   static const offset08 = 08.0;
   static const offset10 = 10.0;
+  static const offset13 = 13.0;
 
   static const childAspectRatioMain = 1.13;
 

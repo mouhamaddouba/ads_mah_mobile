@@ -5,18 +5,47 @@ class AppSkeletonizerWidget extends StatelessWidget {
   final bool isLoading;
   final Widget child;
 
+  // final bool isLeafWidget;
+  final bool isShadeWidget;
+  final bool isIgnoreWidget;
+
   const AppSkeletonizerWidget({
     super.key,
     required this.child,
     required this.isLoading,
+    // this.isLeafWidget = false,
+    this.isShadeWidget = false,
+    this.isIgnoreWidget = false,
   });
 
   @override
   Widget build(
     BuildContext context,
   ) {
+    // if (isLeafWidget) {
+    //   return Skeleton.leaf(
+    //     enabled: isLoading,
+    //     child: child,
+    //   );
+    // }
+
+    if (isShadeWidget) {
+      return Skeleton.shade(
+        shade: isLoading,
+        child: child,
+      );
+    }
+
+    if (isIgnoreWidget) {
+      return Skeleton.ignore(
+        ignore: isLoading,
+        child: child,
+      );
+    }
+
     return Skeletonizer(
       enabled: isLoading,
+      // containersColor: AppColors.transparent,
       child: child,
     );
   }

@@ -1,3 +1,5 @@
+import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_boost_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_type_enum.dart';
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
 
@@ -72,14 +74,23 @@ class Ad {
     final userMap = json['user'] as Map<String, dynamic>;
     final user = AuthUserData.defaultObj().copyWith(
       username: userMap['username'] as String?,
-      profilePictureUri: userMap['profilePic'] as String?,
+      profilePictureUri: (userMap['profilePic'] as String?) == null
+          ? null
+          : '${AppUrls.serverUrl}/storage/${userMap['profilePic'] as String?}',
     );
 
     final categoryMap = json['category'] as Map<String, dynamic>;
     final category = Category.defaultObj().copyWith(
-      id: categoryMap['id'] as int,
-      title: categoryMap['title'] as String,
+      id: categoryMap['id'] as int?,
+      title: categoryMap['title'] as String?,
     );
+
+    final priceOrZero = (json['price'] as int?)?.toDouble();
+    final price = priceOrZero == null
+        ? null
+        : priceOrZero <= 0
+            ? null
+            : priceOrZero;
 
     final boostsMaps = (json['boosts'] as List?)?.cast<Map<String, dynamic>>();
     List<AdBoost>? boosts;
@@ -93,7 +104,20 @@ class Ad {
           );
           return boost;
         },
-      ).toList();
+      ).toList()
+        ..sort(
+          (a, b) {
+            final bPriority = AdBoostTypeEnum.values.indexOf(
+              b.type,
+            );
+            final aPriority = AdBoostTypeEnum.values.indexOf(
+              a.type,
+            );
+            return bPriority.compareTo(
+              aPriority,
+            );
+          },
+        );
     }
 
     final imagesMaps = (json['images'] as List?)?.cast<Map<String, dynamic>>();
@@ -111,30 +135,31 @@ class Ad {
       ).toList();
     }
 
-    return Ad(
+    return Ad.defaultObj().copyWith(
       type: AdTypeEnum.values.firstWhere(
         (
           AdTypeEnum type,
         ) =>
-            type.key == json['type'] as String,
+            type.key == json['type'] as String?,
+        orElse: () => AdTypeEnum.values.first,
       ),
-      id: json['id'] as int,
+      id: json['id'] as int?,
       user: user,
       category: category,
-      title: json['title'] as String,
-      description: json['description'] as String,
-      price: json['price'] as double?,
+      title: json['title'] as String?,
+      description: json['description'] as String?,
+      price: price,
       boosts: boosts,
-      images: images!,
+      images: images,
       location: json['location'] as String?,
       status: AdStatusEnum.values.firstWhere(
-        (
-          AdStatusEnum status,
-        ) =>
-            status.key == json['status'] as String,
-      ),
-      isFavorited: json['isFavorited'] as bool,
-      formattedPublishedAt: json['formattedPublishedAt'] as String,
+          (
+            AdStatusEnum status,
+          ) =>
+              status.key == json['status'] as String?,
+          orElse: () => AdStatusEnum.values.first),
+      isFavorited: json['isFavorited'] as bool?,
+      formattedPublishedAt: json['formattedPublishedAt'] as String?,
     );
   }
 

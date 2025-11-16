@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/categories/core/values/enums/category_spec_type_enum.dart';
 
 import 'category_spec.dart';
@@ -6,6 +7,7 @@ import 'selectable_category_spec_value.dart';
 class Category {
   final int id;
   final String? title;
+  final String? imageUrl;
   final int hierarchyRank;
   final Category? parent;
   final List<Category>? children;
@@ -16,6 +18,7 @@ class Category {
   const Category({
     required this.id,
     this.title,
+    this.imageUrl,
     required this.hierarchyRank,
     this.parent,
     this.children,
@@ -98,14 +101,17 @@ class Category {
       ).toList();
     }
 
-    return Category(
-      id: json['id'] as int,
+    return Category.defaultObj().copyWith(
+      id: json['id'] as int?,
       title: json['title'] as String?,
+      imageUrl: (json['imageUrl'] as String?) == null
+          ? null
+          : '${AppUrls.serverUrl}/storage/${json['imageUrl'] as String?}',
       hierarchyRank: json['hierarchyRank'] == null ? -1 : json['hierarchyRank'] as int,
       parent: (json['parentCategoryId'] as int?) == null
           ? null
-          : Category(
-              id: json['parentCategoryId'] as int,
+          : Category.defaultObj().copyWith(
+              id: json['parentCategoryId'] as int?,
               hierarchyRank: json['hierarchyRank'] == null ? -1 : (json['hierarchyRank'] as int) - 1,
             ),
       children: children,
@@ -116,12 +122,20 @@ class Category {
   Category copyWith({
     int? id,
     String? title,
+    String? imageUrl,
     int? hierarchyRank,
+    Category? parent,
+    List<Category>? children,
+    List<CategorySpec>? specs,
   }) {
     return Category(
       id: id ?? this.id,
       title: title ?? this.title,
+      imageUrl: imageUrl ?? this.imageUrl,
       hierarchyRank: hierarchyRank ?? this.hierarchyRank,
+      parent: parent ?? this.parent,
+      children: children ?? this.children,
+      specs: specs ?? this.specs,
     );
   }
 
