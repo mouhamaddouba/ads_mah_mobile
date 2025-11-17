@@ -34,7 +34,7 @@ class AppButtonWidget extends StatelessWidget {
     this.width,
     this.height,
     this.radius,
-    this.fontWeight = FontWeight.w700,
+    this.fontWeight = FontWeight.w800,
     this.isBordered = false,
     required this.onPressed,
     this.color,

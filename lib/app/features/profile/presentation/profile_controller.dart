@@ -5,16 +5,16 @@ import 'package:ads_mah_mobile/app/core/use_case/use_case.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/auth_info_profile_data.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/providers/auth_info_profile_use_case_provider.dart';
-import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
-import 'package:ads_mah_mobile/app/features/medias/providers/medias_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/graph_ql/graph_ql_utils.dart';
+import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_mutations.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
-import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/network/api_caller_provider.dart';
 import '../../../core/values/constants/app_urls.dart';
+import '../../../graph_ql/graph_ql_service_provider.dart';
 import '../../auth/domain/entities/auth_tokens_data.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
 import '../../auth_info/domain/entities/auth_info_data.dart';
@@ -388,69 +388,145 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
     );
   }
 
+  // Future<void> upload({
+  //   required List<XFile> files,
+  //   required Future<void> Function(
+  //     String message,
+  //     DialogTypeEnum dialogTypeEnum,
+  //   ) onFailure,
+  //   required void Function(
+  //     Media media,
+  //   ) onSuccess,
+  // }) async {
+  //   if (files.length != 1) {
+  //     return;
+  //   }
+  //
+  //   final service = ref.read(
+  //     mediasServiceProvider,
+  //   );
+  //
+  //   state = state.copyWith(
+  //     isUploading: true,
+  //   );
+  //
+  //   final result = await service.upload(
+  //     file: files.first,
+  //     onSuccess: (
+  //       Media media,
+  //     ) async {
+  //       state = state.copyWith(
+  //         user: state.user?.copyWith(),
+  //         isUploading: false,
+  //         isSubmitButtonEnabled: true,
+  //       );
+  //
+  //       onSuccess(
+  //         media,
+  //       );
+  //     },
+  //     onError: (
+  //       String? key,
+  //       String errorMessage,
+  //     ) {
+  //       state = state.copyWith(
+  //         isUploading: false,
+  //       );
+  //
+  //       onFailure(
+  //         errorMessage,
+  //         DialogTypeEnum.error,
+  //       );
+  //     },
+  //     onSendProgress: (
+  //       int sent,
+  //       int total,
+  //     ) {
+  //       state = state.copyWith(
+  //         sentFromUploadingImage: sent,
+  //         totalFromUploadingImage: total,
+  //       );
+  //     },
+  //     cancelToken: CancelToken(),
+  //     isProtected: false,
+  //     isEncrypted: false,
+  //     isPublic: false,
+  //   );
+  // }
+
   Future<void> upload({
-    required List<XFile> files,
+    required XFile xFile,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
-    required void Function(
-      Media media,
+    required Future<void> Function(
+      String message,
     ) onSuccess,
   }) async {
-    if (files.length != 1) {
+    if (state.isUploading) {
       return;
     }
-
-    final service = ref.read(
-      mediasServiceProvider,
-    );
 
     state = state.copyWith(
       isUploading: true,
     );
 
-    final result = await service.upload(
-      file: files.first,
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLUsersMutations.updateProfilePic(),
+      variables: {
+        'id': state.user?.id,
+        'uploadedImage': await GraphQLUtils.xFileToMultipartFile(
+          xFile: xFile,
+        ),
+      },
       onSuccess: (
-        Media media,
+        Map<String, dynamic> result,
+      ) async {
+        final updateProfilePic = result['updateProfilePic'];
+        final status = updateProfilePic?['status'] as String?;
+        final message = updateProfilePic?['message'] as String?;
+
+        if (status == 'success') {
+          state = state.copyWith(
+            isUploading: false,
+            user: state.user?.copyWith(),
+          );
+
+          final localizations = ref.read(
+            appLocalizationsProvider,
+          );
+
+          await onSuccess(
+            localizations.profilePictureUpdatedSuccessfully,
+          );
+        } else {
+          state = state.copyWith(
+            isUploading: false,
+          );
+
+          await onFailure(
+            message ?? 'Data error',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+      onFailure: (
+        String message,
       ) async {
         state = state.copyWith(
-          user: state.user?.copyWith(),
-          isUploading: false,
-          isSubmitButtonEnabled: true,
-        );
-
-        onSuccess(
-          media,
-        );
-      },
-      onError: (
-        String? key,
-        String errorMessage,
-      ) {
-        state = state.copyWith(
           isUploading: false,
         );
 
-        onFailure(
-          errorMessage,
+        await onFailure(
+          message,
           DialogTypeEnum.error,
         );
       },
-      onSendProgress: (
-        int sent,
-        int total,
-      ) {
-        state = state.copyWith(
-          sentFromUploadingImage: sent,
-          totalFromUploadingImage: total,
-        );
-      },
-      cancelToken: CancelToken(),
-      isProtected: false,
-      isEncrypted: false,
-      isPublic: false,
     );
   }
 

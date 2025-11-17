@@ -105,6 +105,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publish => 'Publish';
 
   @override
+  String get publishAnAd => 'Publish an ad';
+
+  @override
+  String get timeForSales => 'Time for sales!';
+
+  @override
   String get gettingStarted => 'Getting started';
 
   @override
@@ -988,6 +994,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeletedSuccessfully => 'Account deleted successfully';
+
+  @override
+  String get profilePictureUpdatedSuccessfully => 'Profile picture updated successfully';
+
+  @override
+  String get profilePictureRemovedSuccessfully => 'Profile picture removed successfully';
 
   @override
   String get thereIsNoBanks => 'There is no banks';

@@ -1,12 +1,13 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ads/ads_controller.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../ads/core/values/enums/ad_status_enum.dart';
@@ -15,6 +16,7 @@ import '../../ads/presentation/ads/providers/ads_category_id_provider.dart';
 import '../../ads/presentation/ads/providers/ads_status_provider.dart';
 import '../../categories/presentation/categories_view.dart';
 import 'widgets/views/home_app_bar_view.dart';
+import 'widgets/views/home_post_an_ad_view.dart';
 
 class HomeContent extends HookWidget {
   final void Function() openDrawer;
@@ -29,6 +31,8 @@ class HomeContent extends HookWidget {
     BuildContext context,
   ) {
     final scrollController = useScrollController();
+
+    final homeAdsCategoryIds = [10, 6, 5];
 
     return CustomScrollView(
       controller: scrollController,
@@ -46,21 +50,15 @@ class HomeContent extends HookWidget {
           ),
         ),
 
-        // Temporary button for create ad
+        // Post an ad
         SliverToBoxAdapter(
-          child: AppButtonWidget(
-            onPressed: () {
-              context.pushNamed('publishAd');
-            },
-            text: 'Publish ad test button',
-            isGradient: false,
-          ),
+          child: HomePostAnAdView(),
         ),
 
-        // Space temp
+        // Space
         SliverToBoxAdapter(
           child: const Gap(
-            AppDimensions.marginOrPadding50,
+            AppDimensions.marginOrPadding16,
           ),
         ),
 
@@ -73,7 +71,7 @@ class HomeContent extends HookWidget {
                 // Best categories title
                 AppTextWidget(
                   context.localization.bestCategories,
-                  fontSize: AppDimensions.fontSize26,
+                  fontSize: AppDimensions.fontSize24,
                 ),
 
                 // Space
@@ -91,7 +89,7 @@ class HomeContent extends HookWidget {
         // Space
         SliverToBoxAdapter(
           child: const Gap(
-            AppDimensions.marginOrPadding24,
+            AppDimensions.marginOrPadding16,
           ),
         ),
 
@@ -104,7 +102,7 @@ class HomeContent extends HookWidget {
                 // Latest ads title
                 AppTextWidget(
                   context.localization.latestAds,
-                  fontSize: AppDimensions.fontSize26,
+                  fontSize: AppDimensions.fontSize24,
                 ),
 
                 // Space
@@ -112,18 +110,23 @@ class HomeContent extends HookWidget {
                   AppDimensions.marginOrPadding24,
                 ),
 
-                // Ads list (temp) (will make 3 here)
-                ProviderScope(
-                  overrides: [
-                    adsCategoryIdProvider.overrideWithValue(
-                      5, // which categories??
+                for (final categoryId in homeAdsCategoryIds)
+                  ProviderScope(
+                    overrides: [
+                      adsCategoryIdProvider.overrideWithValue(
+                        categoryId,
+                      ),
+                      adsStatusProvider.overrideWithValue(
+                        AdStatusEnum.published,
+                      ),
+                      adsControllerProvider.overrideWith(
+                        () => AdsController(),
+                      ),
+                    ],
+                    child: const AdsView().addMargin(
+                      bottom: AppDimensions.marginOrPadding24,
                     ),
-                    adsStatusProvider.overrideWithValue(
-                      AdStatusEnum.published,
-                    ),
-                  ],
-                  child: const AdsView(),
-                ),
+                  ),
               ],
             ),
           ),

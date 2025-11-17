@@ -287,6 +287,18 @@ abstract class AppLocalizations {
   /// **'Publish'**
   String get publish;
 
+  /// No description provided for @publishAnAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish an ad'**
+  String get publishAnAd;
+
+  /// No description provided for @timeForSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for sales!'**
+  String get timeForSales;
+
   /// No description provided for @gettingStarted.
   ///
   /// In en, this message translates to:
@@ -2056,6 +2068,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account deleted successfully'**
   String get accountDeletedSuccessfully;
+
+  /// No description provided for @profilePictureUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile picture updated successfully'**
+  String get profilePictureUpdatedSuccessfully;
+
+  /// No description provided for @profilePictureRemovedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile picture removed successfully'**
+  String get profilePictureRemovedSuccessfully;
 
   /// No description provided for @thereIsNoBanks.
   ///

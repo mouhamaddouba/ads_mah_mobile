@@ -60,6 +60,7 @@ class AdWidget extends ConsumerWidget {
     final price = viewModel.data.price;
     final location = viewModel.data.location;
     final formattedPublishedAt = viewModel.data.formattedPublishedAt;
+    final adId = viewModel.data.id;
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdViewModels,
@@ -78,11 +79,11 @@ class AdWidget extends ConsumerWidget {
                     isShadeWidget: true,
                     child: AppIconWidget(
                       iconData: Icons.person,
-                      size: AppDimensions.iconSize20,
-                      color: AppColors.white01,
+                      size: AppDimensions.iconSize24,
+                      color: context.theme.primaryColor,
                       withBackground: true,
                       backgroundSize: AppDimensions.iconSize30,
-                      backgroundColor: AppColors.gray00,
+                      backgroundColor: AppColors.fillingSecondary,
                     ),
                   ),
                 if (userProfilePictureUri != null)
@@ -125,6 +126,14 @@ class AdWidget extends ConsumerWidget {
                   height: AppDimensions.height300,
                   fit: BoxFit.cover,
                   isRounded: true,
+                  onPressed: () async {
+                    final controller = ref.read(
+                      adsControllerProvider.notifier,
+                    );
+                    controller.goToAdDetails(
+                      adId: adId,
+                    );
+                  },
                 ),
 
                 PositionedDirectional(
@@ -186,6 +195,7 @@ class AdWidget extends ConsumerWidget {
                           isLoading: isLoadingAdViewModels,
                           isIgnoreWidget: true,
                           child: AppIconWidget(
+                            // Maybe change to app icon button widget or button widget with icon
                             iconData: Icons.favorite_outline,
                             withBackground: true,
                             backgroundColor: context.theme.colorScheme.surface,
@@ -210,7 +220,7 @@ class AdWidget extends ConsumerWidget {
             // Title
             AppTextWidget(
               title,
-              maxLines: 1,
+              maxLines: 2,
               fontWeight: FontWeight.w800,
             ),
 
@@ -226,7 +236,7 @@ class AdWidget extends ConsumerWidget {
                   : '${AppFormatUtils.formatPrice(
                       price: price,
                     )} ${context.localization.sp}',
-              maxLines: 1,
+              maxLines: 2,
               fontWeight: FontWeight.w800,
             ),
 
@@ -239,7 +249,7 @@ class AdWidget extends ConsumerWidget {
             if (location != null)
               AppTextWidget(
                 location,
-                maxLines: 1,
+                maxLines: 2,
                 textColor: AppColors.gray09,
               ),
 

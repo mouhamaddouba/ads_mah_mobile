@@ -151,6 +151,7 @@ abstract class AppDimensions {
   static const iconSize60 = 60.0;
   static const iconSize64 = 64.0;
   static const iconSize80 = 80.0;
+  static const iconSize100 = 100.0;
 
   static const fieldHeight40 = 40.0;
   static const fieldHeight48 = 48.0;

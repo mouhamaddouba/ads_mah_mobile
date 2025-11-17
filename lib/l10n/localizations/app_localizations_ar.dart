@@ -105,6 +105,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get publish => 'نشر';
 
   @override
+  String get publishAnAd => 'إنشر إعلانا';
+
+  @override
+  String get timeForSales => 'حان وقت المبيع!';
+
+  @override
   String get gettingStarted => 'فلنبدأ بالأساسيات';
 
   @override
@@ -988,6 +994,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountDeletedSuccessfully => 'تم حذف الحساب بنجاح';
+
+  @override
+  String get profilePictureUpdatedSuccessfully => 'تم تعديل الصورة الشخصية بنجاح';
+
+  @override
+  String get profilePictureRemovedSuccessfully => 'تم إزالة الصورة الشخصية بنجاح';
 
   @override
   String get thereIsNoBanks => 'لا يوجد بنوك';

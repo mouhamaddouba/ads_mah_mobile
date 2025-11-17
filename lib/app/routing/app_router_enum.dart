@@ -46,6 +46,10 @@ enum AppRouterEnum {
     path: '/publishAd',
     name: 'publishAd',
   ),
+  adDetails(
+    path: '/ad/:adId',
+    name: 'adDetails',
+  ),
 
   // Dashboard
   dashboard(

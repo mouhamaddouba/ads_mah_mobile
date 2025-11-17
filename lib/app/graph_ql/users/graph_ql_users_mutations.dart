@@ -104,6 +104,29 @@ class GraphQLUsersMutations {
     ''';
   }
 
+  static String updateProfilePic() {
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$id: Int!');
+    arguments.add('id: \$id');
+
+    variables.add('\$uploadedImage: Upload!');
+    arguments.add('uploadedImage: \$uploadedImage');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation updateProfilePic($variableString) {
+        updateProfilePic($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
+
   static String deleteUser({
     bool all = false,
     bool? id,

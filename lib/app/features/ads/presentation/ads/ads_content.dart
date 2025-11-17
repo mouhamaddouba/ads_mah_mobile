@@ -47,7 +47,7 @@ class AdsContent extends ConsumerWidget {
           isLoading: isLoadingAdViewModels,
           child: AppTextWidget(
             viewModels.first.data.category.title ?? context.localization.category,
-            fontSize: AppDimensions.fontSize26,
+            fontSize: AppDimensions.fontSize24,
           ),
         ),
 

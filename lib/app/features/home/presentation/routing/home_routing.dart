@@ -33,4 +33,10 @@ extension HomeRouting on BuildContext {
       AppRouterEnum.favorites.name,
     );
   }
+
+  void homeToPublishAd() {
+    pushNamed(
+      AppRouterEnum.publishAd.name,
+    );
+  }
 }

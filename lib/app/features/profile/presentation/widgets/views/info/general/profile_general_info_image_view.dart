@@ -5,13 +5,11 @@ import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dar
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/generic/file_picker_sheet/file_picker_sheet_view.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
@@ -38,12 +36,6 @@ class ProfileGeneralInfoImageView extends HookConsumerWidget {
       return const ProfileGeneralInfoImageUploadingView();
     }
 
-    final user = ref
-        .read(
-          profileControllerProvider,
-        )
-        .user;
-
     final imageState = useState<Media?>(
       null,
     );
@@ -67,7 +59,8 @@ class ProfileGeneralInfoImageView extends HookConsumerWidget {
           shape: const CircleBorder(),
           clipBehavior: Clip.antiAlias,
           child: AppImageWidget(
-            path: imageState.value != null ? imageState.value!.fullUrl.toResourcesUploadsUrl : profilePath,
+            path:
+                imageState.value != null ? imageState.value!.fullUrl.toResourcesUploadsUrl : profilePath,
             height: AppDimensions.height100,
             width: AppDimensions.width100,
             isCircle: true,
@@ -89,24 +82,24 @@ class ProfileGeneralInfoImageView extends HookConsumerWidget {
                           final controller = ref.read(
                             profileControllerProvider.notifier,
                           );
-                          controller.upload(
-                            files: files,
-                            onFailure: (
-                              String message,
-                              DialogTypeEnum dialogTypeEnum,
-                            ) async {
-                              await context.showAlertDialog(
-                                message: message,
-                                dialogTypeEnum: dialogTypeEnum,
-                                onOk: () {
-                                  context.pop();
-                                },
-                              );
-                            },
-                            onSuccess: (Media media) {
-                              imageState.value = media;
-                            },
-                          );
+                          // controller.upload(
+                          //   files: files,
+                          //   onFailure: (
+                          //     String message,
+                          //     DialogTypeEnum dialogTypeEnum,
+                          //   ) async {
+                          //     await context.showAlertDialog(
+                          //       message: message,
+                          //       dialogTypeEnum: dialogTypeEnum,
+                          //       onOk: () {
+                          //         context.pop();
+                          //       },
+                          //     );
+                          //   },
+                          //   onSuccess: (Media media) {
+                          //     imageState.value = media;
+                          //   },
+                          // );
                         },
                       ),
                     );
@@ -138,24 +131,24 @@ class ProfileGeneralInfoImageView extends HookConsumerWidget {
                         profileControllerProvider.notifier,
                       );
 
-                      controller.upload(
-                        files: files,
-                        onFailure: (
-                          String message,
-                          DialogTypeEnum dialogTypeEnum,
-                        ) async {
-                          await context.showAlertDialog(
-                            message: message,
-                            dialogTypeEnum: dialogTypeEnum,
-                            onOk: () {
-                              context.pop();
-                            },
-                          );
-                        },
-                        onSuccess: (Media media) {
-                          imageState.value = media;
-                        },
-                      );
+                      // controller.upload(
+                      //   files: files,
+                      //   onFailure: (
+                      //     String message,
+                      //     DialogTypeEnum dialogTypeEnum,
+                      //   ) async {
+                      //     await context.showAlertDialog(
+                      //       message: message,
+                      //       dialogTypeEnum: dialogTypeEnum,
+                      //       onOk: () {
+                      //         context.pop();
+                      //       },
+                      //     );
+                      //   },
+                      //   onSuccess: (Media media) {
+                      //     imageState.value = media;
+                      //   },
+                      // );
                     },
                   ),
                 );

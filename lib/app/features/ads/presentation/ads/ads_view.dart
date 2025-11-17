@@ -16,10 +16,10 @@ class AdsView extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _PublishAdViewState();
+  ConsumerState<ConsumerStatefulWidget> createState() => _AdsViewState();
 }
 
-class _PublishAdViewState extends ConsumerState<AdsView> {
+class _AdsViewState extends ConsumerState<AdsView> {
   @override
   void initState() {
     super.initState();

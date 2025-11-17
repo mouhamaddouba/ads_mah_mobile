@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ads/routing/ads_routing.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -68,6 +69,14 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       status: status,
       onSuccess: onSuccess,
       onFailure: onFailure,
+    );
+  }
+
+  void goToAdDetails({
+    required int adId,
+  }) {
+    ref.adsToAdDetails(
+      adId: adId,
     );
   }
 

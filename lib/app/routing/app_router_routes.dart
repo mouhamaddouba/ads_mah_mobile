@@ -24,6 +24,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../features/@application/products/presentation/products_details/product_details_page.dart';
+import '../features/ads/presentation/ad_details/ad_details_page.dart';
 import '../features/ads/presentation/publish_ad/publish_ad_page.dart';
 import '../features/auth/presentation/confirm_account/confirm_account_page.dart';
 import '../features/auth/presentation/reset_password/reset_password_page.dart';
@@ -185,6 +186,40 @@ abstract class AppRouterRoutes {
         GoRouterState state,
       ) {
         return const PublishAdPage();
+      },
+    ),
+
+    // Ad details
+    GoRoute(
+      path: AppRouterEnum.adDetails.path,
+      name: AppRouterEnum.adDetails.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        final adId = state.pathParameters[AppRouterKeys.adId];
+
+        if (adId == null) {
+          return const AppErrorWidget(
+            message: 'Path parameter error, ad ID needed',
+          );
+        }
+
+        // return ProviderScope(
+        //   overrides: [
+        //     productDetailsControllerProvider.overrideWith(
+        //       () => ProductDetailsController(),
+        //     ),
+        //   ],
+        //   child: AdDetailsPage(
+        //     id: id,
+        //   ),
+        // );
+        return AdDetailsPage(
+          id: int.parse(
+            adId,
+          ),
+        );
       },
     ),
 

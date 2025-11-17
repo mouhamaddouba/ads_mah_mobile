@@ -58,6 +58,7 @@ abstract class AppRouterKeys {
   static const storeId = 'storeId';
   static const storeBranchId = 'storeBranchId';
   static const productId = 'productId';
+  static const adId = 'adId';
   static const productVariationId = 'productVariationId';
   static const deliveryUserId = 'deliveryUserId';
   static const productBundleId = 'productBundleId';

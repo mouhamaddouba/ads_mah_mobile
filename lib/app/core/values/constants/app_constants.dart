@@ -4,6 +4,8 @@ abstract class AppConstants {
   static const defaultShortString = 'Default';
   static const defaultLongString =
       'Default default default default default default default default default default default default default default default default';
+  static const defaultShortNumber = 123456;
+  static const defaultLongNumber = 1234567890;
 
   static const maxChunksCount = 5;
 
