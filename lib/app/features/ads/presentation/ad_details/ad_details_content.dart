@@ -1,20 +1,25 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/users/presentation/users_info/view_models/user_info_view_model.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/users_info/widgets/user_info_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../ad_specs/ad_specs_view.dart';
+import '../ad_specs/providers/ad_specs_specs_provider.dart';
+import 'providers/ad_details_controller_provider.dart';
+import 'widgets/views/ad_details_ad_description_view.dart';
 import 'widgets/views/ad_details_ad_images_view.dart';
+import 'widgets/views/ad_details_ad_location_view.dart';
+import 'widgets/views/ad_details_ad_price_view.dart';
+import 'widgets/views/ad_details_ad_title_view.dart';
 
-class AdDetailsContent extends StatelessWidget {
+class AdDetailsContent extends ConsumerWidget {
   const AdDetailsContent({
     super.key,
   });
@@ -22,11 +27,24 @@ class AdDetailsContent extends StatelessWidget {
   @override
   Widget build(
     BuildContext context,
+    WidgetRef ref,
   ) {
+    final isLoadingAdDetailsViewModel = ref.watch(
+      adDetailsControllerProvider.select(
+        (value) => value.isLoadingAdDetailsViewModel,
+      ),
+    );
+
+    final viewModel = ref.watch(
+      adDetailsControllerProvider.select(
+        (value) => value.viewModel,
+      ),
+    );
+
     return ListView(
       children: [
         // Ad images
-        const AdDetailsAdImagesView(),
+        const AdDetailsAdImagesView(), // Needs skeletonizer inside
 
         // Space
         const Gap(
@@ -35,7 +53,7 @@ class AdDetailsContent extends StatelessWidget {
 
         // Rest of components with margin
         AppSkeletonizerWidget(
-          isLoading: false,
+          isLoading: isLoadingAdDetailsViewModel,
           child: AppContainerWidget(
             padding: EdgeInsetsDirectional.only(
               start: AppDimensions.marginOrPadding16,
@@ -45,18 +63,7 @@ class AdDetailsContent extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Ad title
-                Consumer(
-                  builder: (
-                    BuildContext context,
-                    WidgetRef ref,
-                    Widget? child,
-                  ) {
-                    return AppTextWidget(
-                      'فرن هاي لايف' ?? context.localization.title,
-                      fontSize: AppDimensions.fontSize24,
-                    );
-                  },
-                ),
+                const AdDetailsAdTitleView(),
 
                 // Space
                 const Gap(
@@ -64,18 +71,7 @@ class AdDetailsContent extends StatelessWidget {
                 ),
 
                 // Ad price
-                Consumer(
-                  builder: (
-                    BuildContext context,
-                    WidgetRef ref,
-                    Widget? child,
-                  ) {
-                    return AppTextWidget(
-                      '10,000 ل.س.',
-                      fontSize: AppDimensions.fontSize18,
-                    );
-                  },
-                ),
+                const AdDetailsAdPriceView(),
 
                 // Space
                 const Gap(
@@ -83,37 +79,18 @@ class AdDetailsContent extends StatelessWidget {
                 ),
 
                 // Ad location
-                Consumer(
-                  builder: (
-                    BuildContext context,
-                    WidgetRef ref,
-                    Widget? child,
-                  ) {
-                    return AppTextWidget(
-                      'موقع تجريبي',
-                      fontSize: AppDimensions.fontSize14,
-                      fontWeight: FontWeight.w600,
-                      isChip: true,
-                      withBackground: true,
-                      backgroundColor: AppColors.blue02,
-                      prefix: AppIconWidget(
-                        iconData: Icons.my_location,
-                        size: AppDimensions.iconSize18,
-                      ),
-                      isFlexible: true,
-                    );
-                  },
-                ),
+                const AdDetailsAdLocationView(),
 
                 // Divider
-                AppDividerWidget(
-                  color: context.theme.colorScheme.onSurface,
+                const AppDividerWidget(
+                  color: AppColors.gray03,
                   height: AppDimensions.marginOrPadding60,
                 ),
 
                 // Publisher user
                 UserInfoWidget(
-                  viewModel: UserInfoViewModel.defaultObj(),
+                  userInfo: viewModel.data.user!,
+                  isWithBorder: true,
                 ),
 
                 // Space
@@ -133,26 +110,23 @@ class AdDetailsContent extends StatelessWidget {
                 ),
 
                 // Ad description
-                Consumer(
-                  builder: (
-                    BuildContext context,
-                    WidgetRef ref,
-                    Widget? child,
-                  ) {
-                    return AppTextWidget(
-                      'هذا وصف تجريبي وصف وصف وصف وصف وصف وصف وصف وصف وصف وصف وصف وصف',
-                      fontSize: AppDimensions.fontSize18,
-                    );
-                  },
-                ),
+                const AdDetailsAdDescriptionView(),
 
                 // Divider
-                AppDividerWidget(
-                  color: context.theme.colorScheme.onSurface,
+                const AppDividerWidget(
+                  color: AppColors.gray03,
                   height: AppDimensions.marginOrPadding60,
                 ),
 
-                //
+                // Ad Specs
+                ProviderScope(
+                  overrides: [
+                    adSpecsSpecsProvider.overrideWithValue(
+                      viewModel.data.specs!,
+                    ),
+                  ],
+                  child: const AdSpecsView(),
+                ),
               ],
             ),
           ),

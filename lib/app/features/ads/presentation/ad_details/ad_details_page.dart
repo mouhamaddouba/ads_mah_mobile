@@ -33,6 +33,7 @@ class _AdDetailsViewState extends ConsumerState<AdDetailsPage> {
           adDetailsControllerProvider.notifier,
         );
         await controller.afterViewReady(
+          id: widget.id,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

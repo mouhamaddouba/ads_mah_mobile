@@ -142,7 +142,7 @@ class PublishAdUiState {
 
     final value = quantitativeCategorySpecIdToValue[spec.id] ?? '';
 
-    if (!spec.isRequired) {
+    if (!spec.isRequired!) {
       if (value.isEmpty) {
         return true;
       }

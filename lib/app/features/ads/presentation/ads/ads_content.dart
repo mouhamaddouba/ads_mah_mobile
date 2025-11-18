@@ -46,7 +46,7 @@ class AdsContent extends ConsumerWidget {
         AppSkeletonizerWidget(
           isLoading: isLoadingAdViewModels,
           child: AppTextWidget(
-            viewModels.first.data.category.title ?? context.localization.category,
+            viewModels.first.data.category!.title ?? context.localization.category,
             fontSize: AppDimensions.fontSize24,
           ),
         ),

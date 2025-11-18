@@ -653,6 +653,12 @@ abstract class AppLocalizations {
   /// **'Classified Ads'**
   String get classifiedAds;
 
+  /// No description provided for @classifiedAdsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Classified ads'**
+  String get classifiedAdsCount;
+
   /// No description provided for @manageYourClassifiedAds.
   ///
   /// In en, this message translates to:

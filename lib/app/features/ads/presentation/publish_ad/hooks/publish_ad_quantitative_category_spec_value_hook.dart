@@ -78,7 +78,7 @@ class _PublishAdQuantitativeCategorySpecValueHookState
       publishAdControllerProvider.notifier,
     );
     controller.updateQuantitativeCategorySpecValue(
-      specId: hook.spec.id,
+      specId: hook.spec.id!,
       value: _publishAdQuantitativeCategorySpecValueTextEditingController.text,
     );
   }

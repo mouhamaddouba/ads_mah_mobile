@@ -1,49 +1,82 @@
+import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+
 class UserInfo {
   final int? id;
   final String? username;
-  final String? createdAt;
-  final String? lastSeenAt;
-  final String? bio;
-  final String? residenceLocation;
   final String? profilePictureUri;
+  final String? memberSince;
+  final String? lastSeenAt;
+  final int? postedAdCount;
+  final List<UserInfo>? followers;
 
   const UserInfo({
-    required this.id,
-    required this.username,
-    required this.createdAt,
-    required this.lastSeenAt,
-    required this.bio,
-    required this.residenceLocation,
-    required this.profilePictureUri,
+    this.id,
+    this.username,
+    this.profilePictureUri,
+    this.memberSince,
+    this.lastSeenAt,
+    this.postedAdCount,
+    this.followers,
   });
 
   const UserInfo.defaultObj()
       : this(
-          id: null,
-          username: null,
-          createdAt: null,
-          lastSeenAt: null,
-          bio: null,
-          residenceLocation: null,
-          profilePictureUri: null,
+          id: -1,
+          username: '',
+          profilePictureUri: '',
+          memberSince: '',
+          lastSeenAt: '',
+          postedAdCount: -1,
+          followers: const [],
         );
+
+  factory UserInfo.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final followersMaps = (json['followers'] as List?)?.cast<Map<String, dynamic>>();
+    List<UserInfo>? followers;
+    if (followersMaps != null && followersMaps.isNotEmpty) {
+      followers = followersMaps.map(
+        (
+          Map<String, dynamic> followerMap,
+        ) {
+          final follower = UserInfo.fromJson(
+            followerMap,
+          );
+          return follower;
+        },
+      ).toList();
+    }
+
+    return UserInfo(
+      id: json['id'] as int?,
+      username: json['username'] as String?,
+      profilePictureUri: (json['profilePic'] as String?) == null
+          ? null
+          : '${AppUrls.serverUrl}/storage/${json['profilePic'] as String}',
+      memberSince: json['memberSince'] as String?,
+      lastSeenAt: json['lastSeenAt'] as String?,
+      postedAdCount: json['postedAdCount'] as int?,
+      followers: followers,
+    );
+  }
 
   UserInfo copyWith({
     int? id,
     String? username,
-    String? createdAt,
-    String? lastSeenAt,
-    String? bio,
-    String? residenceLocation,
     String? profilePictureUri,
+    String? memberSince,
+    String? lastSeenAt,
+    int? postedAdCount,
+    List<UserInfo>? followers,
   }) =>
       UserInfo(
         id: id ?? this.id,
         username: username ?? this.username,
-        createdAt: createdAt ?? this.createdAt,
-        lastSeenAt: lastSeenAt ?? this.lastSeenAt,
-        bio: bio ?? this.bio,
-        residenceLocation: residenceLocation ?? this.residenceLocation,
         profilePictureUri: profilePictureUri ?? this.profilePictureUri,
+        memberSince: memberSince ?? this.memberSince,
+        lastSeenAt: lastSeenAt ?? this.lastSeenAt,
+        postedAdCount: postedAdCount ?? this.postedAdCount,
+        followers: followers ?? this.followers,
       );
 }

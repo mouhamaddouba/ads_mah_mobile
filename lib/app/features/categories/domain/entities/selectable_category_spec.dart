@@ -5,31 +5,43 @@ import 'category_spec.dart';
 import 'selectable_category_spec_value.dart';
 
 class SelectableCategorySpec extends CategorySpec {
-  final int? parentDependencyCategorySpecId;
   final bool isMultiple;
-  final List<SelectableCategorySpecValue> values;
+  final int? parentDependencyCategorySpecId;
+  final List<SelectableCategorySpecValue>? values;
 
   @override
   CategorySpecTypeEnum get type =>
       isMultiple ? CategorySpecTypeEnum.multiple : CategorySpecTypeEnum.selectable;
 
   const SelectableCategorySpec({
-    required super.id,
+    super.id,
     super.title,
-    required super.featuredAsChildCategory,
-    super.isAbleToSpecifyWhenAdIsDemand = true,
-    super.isRequired = false,
+    super.featuredAsChildCategory,
+    super.isAbleToSpecifyWhenAdIsDemand,
+    super.isRequired,
+    required this.isMultiple,
     this.parentDependencyCategorySpecId,
-    this.isMultiple = false,
-    required this.values,
+    this.values,
   });
+
+  const SelectableCategorySpec.defaultObj()
+      : this(
+          id: -1,
+          title: '',
+          featuredAsChildCategory: false,
+          isAbleToSpecifyWhenAdIsDemand: true,
+          isRequired: false,
+          isMultiple: false,
+          parentDependencyCategorySpecId: -1,
+          values: const [],
+        );
 
   List<SelectableCategorySpecValue> dependencyOnValueValidValues({
     required Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue,
     required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValue,
   }) {
     return [
-      ...values,
+      ...values!,
     ]..removeWhere(
         (
           SelectableCategorySpecValue value,
@@ -89,16 +101,22 @@ class SelectableCategorySpec extends CategorySpec {
     required Map<String, dynamic> json,
     required bool isMultiple,
   }) {
-    final isAbleToSpecifyWhenAdIsDemand = (jsonDecode(
-          json['adTypes'],
-        ) as List)
-            .cast<String>()
-            .length ==
-        2;
+    final isAbleToSpecifyWhenAdIsDemand = json['adTypes'] == null
+        ? null
+        : (jsonDecode(
+              json['adTypes'],
+            ) as List)
+                .cast<String>()
+                .length ==
+            2;
 
     int? parentDependencyCategorySpecId;
 
     final values = () {
+      if (json['valueList'] == null) {
+        return null;
+      }
+
       final valuesMaps = (jsonDecode(
         json['valueList'],
       ) as List)
@@ -120,14 +138,37 @@ class SelectableCategorySpec extends CategorySpec {
     }();
 
     return SelectableCategorySpec(
-      id: json['id'] as int,
+      id: json['id'] as int?,
       title: json['title'] as String?,
-      featuredAsChildCategory: json['featuredAsChildCategory'] as bool,
+      featuredAsChildCategory: json['featuredAsChildCategory'] as bool?,
       isAbleToSpecifyWhenAdIsDemand: isAbleToSpecifyWhenAdIsDemand,
       values: values,
-      parentDependencyCategorySpecId: parentDependencyCategorySpecId,
-      isRequired: json['isRequired'] as bool,
       isMultiple: isMultiple,
+      parentDependencyCategorySpecId: parentDependencyCategorySpecId,
+      isRequired: json['isRequired'] as bool?,
+    );
+  }
+
+  SelectableCategorySpec copyWith({
+    int? id,
+    String? title,
+    bool? featuredAsChildCategory,
+    bool? isAbleToSpecifyWhenAdIsDemand,
+    bool? isRequired,
+    int? parentDependencyCategorySpecId,
+    bool? isMultiple,
+    List<SelectableCategorySpecValue>? values,
+  }) {
+    return SelectableCategorySpec(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      featuredAsChildCategory: featuredAsChildCategory ?? this.featuredAsChildCategory,
+      isAbleToSpecifyWhenAdIsDemand: isAbleToSpecifyWhenAdIsDemand ?? this.isAbleToSpecifyWhenAdIsDemand,
+      isRequired: isRequired ?? this.isRequired,
+      parentDependencyCategorySpecId:
+          parentDependencyCategorySpecId ?? this.parentDependencyCategorySpecId,
+      isMultiple: isMultiple ?? this.isMultiple,
+      values: values ?? this.values,
     );
   }
 }

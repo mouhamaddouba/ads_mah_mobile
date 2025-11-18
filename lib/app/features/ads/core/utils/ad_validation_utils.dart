@@ -2,9 +2,14 @@ final class AdValidationUtils {
   const AdValidationUtils._();
 
   static bool isTitleValid({
-    required String title,
-  }) =>
-      title.isNotEmpty && title.length > 3;
+    required String? title,
+  }) {
+    if (title == null) {
+      return false;
+    }
+
+    return title.isNotEmpty && title.length > 3;
+  }
 
   static bool isDescriptionValid({
     required String? description,

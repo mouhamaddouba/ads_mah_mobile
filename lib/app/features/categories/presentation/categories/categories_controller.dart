@@ -1,9 +1,9 @@
+import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../core/error/failures.dart';
-import '../domain/entities/category.dart';
-import '../providers/categories_service_provider.dart';
+import '../../domain/entities/category.dart';
+import '../../providers/categories_service_provider.dart';
 import 'ui/categories_ui_state.dart';
 import 'view_models/category_view_model.dart';
 
@@ -78,13 +78,13 @@ class CategoriesController extends AutoDisposeNotifier<CategoriesUiState> {
     final categoriesService = ref.read(
       categoriesServiceProvider,
     );
-    final allCategories = await categoriesService.getAll(
+    final result = await categoriesService.getAll(
       parentCategoryIdParameter: null,
       categoryIdField: true,
       categoryTitleField: true,
       categoryImageUrlField: true,
     );
-    allCategories.fold(
+    result.fold(
       (
         Failure failure,
       ) async {

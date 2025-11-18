@@ -20,7 +20,7 @@ class PublishAdStep05DescriptionInputView extends HookConsumerWidget {
   ) {
     final description = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.ad.description,
+        (value) => value.ad.description!,
       ),
     );
 

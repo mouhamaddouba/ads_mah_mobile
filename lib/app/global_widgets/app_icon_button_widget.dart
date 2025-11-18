@@ -1,3 +1,5 @@
+import 'dart:math' as Math;
+
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
@@ -11,6 +13,8 @@ class AppIconButtonWidget extends StatelessWidget {
   final double iconSize;
   final double width;
   final double height;
+  final double radius;
+  final bool isCircular;
 
   const AppIconButtonWidget({
     super.key,
@@ -21,6 +25,8 @@ class AppIconButtonWidget extends StatelessWidget {
     this.iconSize = AppDimensions.iconSize24,
     this.width = AppDimensions.width40,
     this.height = AppDimensions.height40,
+    this.radius = AppDimensions.radius08,
+    this.isCircular = false,
   });
 
   @override
@@ -33,7 +39,12 @@ class AppIconButtonWidget extends StatelessWidget {
       child: Material(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(
-            AppDimensions.radius08,
+            isCircular
+                ? Math.min(
+                    width,
+                    height,
+                  )
+                : radius,
           ),
         ),
         color: backgroundColor ?? context.theme.colorScheme.surface,
@@ -43,7 +54,12 @@ class AppIconButtonWidget extends StatelessWidget {
           color: color ?? context.theme.colorScheme.primary,
           withBackground: true,
           backgroundColor: backgroundColor ?? context.theme.colorScheme.surface,
-          backgroundRadius: AppDimensions.radius08,
+          backgroundRadius: isCircular
+              ? Math.min(
+                  width,
+                  height,
+                )
+              : radius,
           backgroundSize: AppDimensions.iconSize24,
           onTap: onTap,
           size: iconSize,

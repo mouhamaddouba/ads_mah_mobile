@@ -1,7 +1,7 @@
 import '../graph_ql_field.dart';
-import 'fields/graph_ql_categories_category_field.dart';
-import 'fields/graph_ql_categories_category_spec_field.dart';
-import 'fields/graph_ql_categories_descendant_category_field.dart';
+import 'fields/graph_ql_category_descendant_category_category_spec_field.dart';
+import 'fields/graph_ql_category_descendant_category_field.dart';
+import 'fields/graph_ql_category_field.dart';
 
 class GraphQLCategoriesQueries {
   static String categories({
@@ -57,100 +57,100 @@ class GraphQLCategoriesQueries {
 
     if ((categoryIdField == true) || (allFields == true && categoryIdField != false)) {
       fields.add(
-        GraphQLCategoriesCategoryField.id,
+        GraphQLCategoryField.id,
       );
     }
     if ((categoryTitleField == true) || (allFields == true && categoryTitleField != false)) {
       fields.add(
-        GraphQLCategoriesCategoryField.title,
+        GraphQLCategoryField.title,
       );
     }
     if ((categoryImageUrlField == true) || (allFields == true && categoryImageUrlField != false)) {
       fields.add(
-        GraphQLCategoriesCategoryField.imageUrl,
+        GraphQLCategoryField.imageUrl,
       );
     }
     if ((categoryHierarchyRankField == true) ||
         (allFields == true && categoryHierarchyRankField != false)) {
       fields.add(
-        GraphQLCategoriesCategoryField.hierarchyRank,
+        GraphQLCategoryField.hierarchyRank,
       );
     }
 
     if ((descendantCategoryIdField == true) ||
         (allFields == true && descendantCategoryIdField != false)) {
       fields.add(
-        GraphQLCategoriesDescendantCategoryField.id,
+        GraphQLCategoryDescendantCategoryField.id,
       );
     }
     if ((descendantCategoryTitleField == true) ||
         (allFields == true && descendantCategoryTitleField != false)) {
       fields.add(
-        GraphQLCategoriesDescendantCategoryField.title,
+        GraphQLCategoryDescendantCategoryField.title,
       );
     }
     if ((descendantCategoryImageUrlField == true) ||
         (allFields == true && descendantCategoryImageUrlField != false)) {
       fields.add(
-        GraphQLCategoriesDescendantCategoryField.imageUrl,
+        GraphQLCategoryDescendantCategoryField.imageUrl,
       );
     }
     if ((descendantCategoryHierarchyRankField == true) ||
         (allFields == true && descendantCategoryHierarchyRankField != false)) {
       fields.add(
-        GraphQLCategoriesDescendantCategoryField.hierarchyRank,
+        GraphQLCategoryDescendantCategoryField.hierarchyRank,
       );
     }
 
     if ((categorySpecIdField == true) || (allFields == true && categorySpecIdField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpecField.id,
+        GraphQLCategoryDescendantCategoryCategorySpecField.id,
       );
     }
     if ((categorySpecTitleField == true) || (allFields == true && categorySpecTitleField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpecField.title,
+        GraphQLCategoryDescendantCategoryCategorySpecField.title,
       );
     }
     if ((categorySpecFeaturedAsChildCategoryField == true) ||
         (allFields == true && categorySpecFeaturedAsChildCategoryField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpecField.featuredAsChildCategory,
+        GraphQLCategoryDescendantCategoryCategorySpecField.featuredAsChildCategory,
       );
     }
     if ((categorySpecAdTypesField == true) || (allFields == true && categorySpecAdTypesField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpecField.adTypes,
+        GraphQLCategoryDescendantCategoryCategorySpecField.adTypes,
       );
     }
     if ((categorySpecValueTypeField == true) ||
         (allFields == true && categorySpecValueTypeField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpecField.valueType,
+        GraphQLCategoryDescendantCategoryCategorySpecField.valueType,
       );
     }
     if ((categorySpecValueListField == true) ||
         (allFields == true && categorySpecValueListField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpecField.valueList,
+        GraphQLCategoryDescendantCategoryCategorySpecField.valueList,
       );
     }
     if ((categorySpecValueConstraintsField == true) ||
         (allFields == true && categorySpecValueConstraintsField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpecField.valueConstraints,
+        GraphQLCategoryDescendantCategoryCategorySpecField.valueConstraints,
       );
     }
     if ((categorySpecMeasurementUnitField == true) ||
         (allFields == true && categorySpecMeasurementUnitField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpecField.measurementUnit,
+        GraphQLCategoryDescendantCategoryCategorySpecField.measurementUnit,
       );
     }
     if ((categorySpecIsRequiredField == true) ||
         (allFields == true && categorySpecIsRequiredField != false)) {
       fields.add(
-        GraphQLCategoriesCategorySpecField.isRequired,
+        GraphQLCategoryDescendantCategoryCategorySpecField.isRequired,
       );
     }
 

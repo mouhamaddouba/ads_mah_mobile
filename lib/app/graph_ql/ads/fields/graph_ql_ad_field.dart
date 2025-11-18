@@ -1,0 +1,38 @@
+import 'package:ads_mah_mobile/app/graph_ql/graph_ql_field.dart';
+
+class GraphQLAdField extends GraphQLField {
+  const GraphQLAdField({
+    required super.name,
+  });
+
+  static const id = GraphQLAdField(
+    name: 'id',
+  );
+  static const existingChatId = GraphQLAdField(
+    name: 'existingChatId',
+  );
+  static const title = GraphQLAdField(
+    name: 'title',
+  );
+  static const price = GraphQLAdField(
+    name: 'price',
+  );
+  static const location = GraphQLAdField(
+    name: 'location',
+  );
+  static const description = GraphQLAdField(
+    name: 'description',
+  );
+  static const status = GraphQLAdField(
+    name: 'status',
+  );
+  static const isFavorited = GraphQLAdField(
+    name: 'isFavorited',
+  );
+  static const favoritesCount = GraphQLAdField(
+    name: 'favoritesCount',
+  );
+  static const formattedPublishedAt = GraphQLAdField(
+    name: 'formattedPublishedAt',
+  );
+}

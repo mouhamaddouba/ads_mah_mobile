@@ -2,9 +2,9 @@ import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../core/values/app_dimensions.dart';
-import 'providers/categories_controller_provider.dart';
+import '../../../../core/values/app_dimensions.dart';
 import 'providers/category_widget_index_provider.dart';
+import 'providers/categories_controller_provider.dart';
 import 'widgets/category_widget.dart';
 
 class CategoriesContent extends ConsumerWidget {

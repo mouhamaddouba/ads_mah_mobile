@@ -52,15 +52,15 @@ class AdWidget extends ConsumerWidget {
     );
 
     final viewModel = viewModels[index];
-    final userProfilePictureUri = viewModel.data.user.profilePictureUri;
-    final username = viewModel.data.user.username;
-    final adFirstImageUri = viewModel.data.images.first.uri;
+    final userProfilePictureUri = viewModel.data.user!.profilePictureUri;
+    final username = viewModel.data.user!.username;
+    final adFirstImageUri = viewModel.data.images!.first.uri;
     final boosts = viewModel.data.boosts;
-    final title = viewModel.data.title;
+    final title = viewModel.data.title!;
     final price = viewModel.data.price;
     final location = viewModel.data.location;
-    final formattedPublishedAt = viewModel.data.formattedPublishedAt;
-    final adId = viewModel.data.id;
+    final formattedPublishedAt = viewModel.data.formattedPublishedAt!;
+    final adId = viewModel.data.id!;
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdViewModels,
@@ -104,7 +104,7 @@ class AdWidget extends ConsumerWidget {
                 // Username
                 Expanded(
                   child: AppTextWidget(
-                    username,
+                    username ?? '',
                     maxLines: 1,
                   ),
                 ),

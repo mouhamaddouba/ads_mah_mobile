@@ -94,11 +94,11 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     final adsService = ref.read(
       adsServiceProvider,
     );
-    final allCategories = await adsService.getAll(
+    final result = await adsService.getAll(
       categoryIdParameter: categoryId,
       statusParameter: status,
     );
-    allCategories.fold(
+    result.fold(
       (
         Failure failure,
       ) async {

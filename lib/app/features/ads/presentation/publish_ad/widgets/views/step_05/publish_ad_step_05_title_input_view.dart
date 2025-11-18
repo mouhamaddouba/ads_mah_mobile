@@ -20,7 +20,7 @@ class PublishAdStep05TitleInputView extends HookConsumerWidget {
   ) {
     final publishAdTitle = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.ad.title,
+        (value) => value.ad.title!,
       ),
     );
 

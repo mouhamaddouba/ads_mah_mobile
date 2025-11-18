@@ -1,10 +1,4 @@
 enum AdStatusEnum {
-  toPublish(
-    key: 'published',
-  ),
-  toPublishDraft(
-    key: 'published',
-  ),
   published(
     key: 'published',
   ),

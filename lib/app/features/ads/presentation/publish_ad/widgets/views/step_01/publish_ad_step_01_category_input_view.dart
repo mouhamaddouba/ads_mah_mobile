@@ -28,7 +28,7 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
 
     final categoriesWithChooseCategory = [
       Category.chooseCategoryObj(
-        hierarchyRank: categories.first.hierarchyRank,
+        hierarchyRank: categories.first.hierarchyRank!,
         title: localizations.chooseCategory,
       ),
       ...categories
@@ -82,7 +82,7 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
     );
 
     dropDowns.removeRange(
-      category.hierarchyRank,
+      category.hierarchyRank!,
       dropDowns.length,
     );
 

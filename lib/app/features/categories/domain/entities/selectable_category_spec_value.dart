@@ -1,15 +1,22 @@
 class SelectableCategorySpecValue {
-  final int id;
-  final String value;
+  final int? id;
+  final String? value;
   final String? parentDependencySelectableCategorySpecValue;
 
   static const chooseSelectableCategorySpecValueObjId = -1;
 
   const SelectableCategorySpecValue({
-    required this.id,
-    required this.value,
+    this.id,
+    this.value,
     this.parentDependencySelectableCategorySpecValue,
   });
+
+  const SelectableCategorySpecValue.defaultObj()
+      : this(
+          id: -1,
+          value: '',
+          parentDependencySelectableCategorySpecValue: '',
+        );
 
   factory SelectableCategorySpecValue.chooseSelectableCategorySpecValueObj({
     required String title,
@@ -23,8 +30,8 @@ class SelectableCategorySpecValue {
     Map<String, dynamic> json,
   ) =>
       SelectableCategorySpecValue(
-        id: json['id'] as int,
-        value: json['value'] as String,
+        id: json['id'] as int?,
+        value: json['value'] as String?,
         parentDependencySelectableCategorySpecValue: json['dependentSpecValue'] as String?,
       );
 

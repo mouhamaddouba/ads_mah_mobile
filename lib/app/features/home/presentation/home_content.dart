@@ -14,7 +14,7 @@ import '../../ads/core/values/enums/ad_status_enum.dart';
 import '../../ads/presentation/ads/ads_view.dart';
 import '../../ads/presentation/ads/providers/ads_category_id_provider.dart';
 import '../../ads/presentation/ads/providers/ads_status_provider.dart';
-import '../../categories/presentation/categories_view.dart';
+import '../../categories/presentation/categories/categories_view.dart';
 import 'widgets/views/home_app_bar_view.dart';
 import 'widgets/views/home_post_an_ad_view.dart';
 

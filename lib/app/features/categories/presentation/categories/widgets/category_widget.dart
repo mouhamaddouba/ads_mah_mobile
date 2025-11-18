@@ -50,19 +50,27 @@ class CategoryWidget extends ConsumerWidget {
       child: Stack(
         children: [
           // Image
-          AppImageWidget(
-            path: imageUrl ?? appAssets.category,
-            width: AppDimensions.width200,
-            height: AppDimensions.height120,
-            fit: BoxFit.cover,
-            isRounded: true,
+          AppSkeletonizerWidget(
+            isLoading: isLoadingCategoryViewModels,
+            isIgnoreWidget: true,
+            child: AppImageWidget(
+              path: imageUrl ?? appAssets.category,
+              width: AppDimensions.width200,
+              height: AppDimensions.height120,
+              fit: BoxFit.cover,
+              isRounded: true,
+            ),
           ),
 
           // Bottom overlay
-          const AppOverlayWidget(
-            width: AppDimensions.width200,
-            height: AppDimensions.height120,
-            gradient: AppColors.linearGradientBlackBottomToCenter,
+          AppSkeletonizerWidget(
+            isLoading: isLoadingCategoryViewModels,
+            isShadeWidget: true,
+            child: const AppOverlayWidget(
+              width: AppDimensions.width200,
+              height: AppDimensions.height120,
+              gradient: AppColors.linearGradientBlackBottomToCenter,
+            ),
           ),
 
           // Title

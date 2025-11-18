@@ -99,7 +99,7 @@ class PublishAdStep02QuantitativeCategorySpecInputWidget extends HookConsumerWid
           ? allowedRangeTextWithTitle
           : context.localization.valueIsOutOfAllowedRange,
       descriptionColor: isQuantitativeValueValid ? AppColors.blue01 : context.theme.colorScheme.error,
-      isRequired: spec.isRequired,
+      isRequired: spec.isRequired!,
     );
   }
 }

@@ -8,6 +8,7 @@ class AppSkeletonizerWidget extends StatelessWidget {
   // final bool isLeafWidget;
   final bool isShadeWidget;
   final bool isIgnoreWidget;
+  final Widget? replaceWidget;
 
   const AppSkeletonizerWidget({
     super.key,
@@ -16,6 +17,7 @@ class AppSkeletonizerWidget extends StatelessWidget {
     // this.isLeafWidget = false,
     this.isShadeWidget = false,
     this.isIgnoreWidget = false,
+    this.replaceWidget,
   });
 
   @override
@@ -39,6 +41,14 @@ class AppSkeletonizerWidget extends StatelessWidget {
     if (isIgnoreWidget) {
       return Skeleton.ignore(
         ignore: isLoading,
+        child: child,
+      );
+    }
+
+    if (replaceWidget != null) {
+      return Skeleton.replace(
+        replacement: replaceWidget!,
+        replace: isLoading,
         child: child,
       );
     }

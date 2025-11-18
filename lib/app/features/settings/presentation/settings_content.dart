@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/settings/presentation/widgets/views/residence_location/settings_residence_location_view.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
@@ -59,11 +60,9 @@ class SettingsContent extends ConsumerWidget {
         const SettingsAccountInformationView(),
 
         // Divider
-        AppDividerWidget(
-          color: context.theme.colorScheme.onSurface,
-          top: AppDimensions.marginOrPadding24,
-          bottom: AppDimensions.marginOrPadding24,
-          height: AppDimensions.marginOrPadding24,
+        const AppDividerWidget(
+          color: AppColors.gray03,
+          height: AppDimensions.marginOrPadding60,
         ),
 
         // Location of residence title
@@ -84,11 +83,9 @@ class SettingsContent extends ConsumerWidget {
         const SettingsResidenceLocationView(),
 
         // Divider
-        AppDividerWidget(
-          color: context.theme.colorScheme.onSurface,
-          top: AppDimensions.marginOrPadding24,
-          bottom: AppDimensions.marginOrPadding24,
-          height: AppDimensions.marginOrPadding24,
+        const AppDividerWidget(
+          color: AppColors.gray03,
+          height: AppDimensions.marginOrPadding60,
         ),
 
         // Email title
@@ -109,11 +106,9 @@ class SettingsContent extends ConsumerWidget {
         const SettingsEmailView(),
 
         // Divider
-        AppDividerWidget(
-          color: context.theme.colorScheme.onSurface,
-          top: AppDimensions.marginOrPadding24,
-          bottom: AppDimensions.marginOrPadding24,
-          height: AppDimensions.marginOrPadding24,
+        const AppDividerWidget(
+          color: AppColors.gray03,
+          height: AppDimensions.marginOrPadding60,
         ),
 
         // Online status visibility title
@@ -134,11 +129,9 @@ class SettingsContent extends ConsumerWidget {
         const SettingsOnlineStatusVisibilityView(),
 
         // Divider
-        AppDividerWidget(
-          color: context.theme.colorScheme.onSurface,
-          top: AppDimensions.marginOrPadding24,
-          bottom: AppDimensions.marginOrPadding24,
-          height: AppDimensions.marginOrPadding24,
+        const AppDividerWidget(
+          color: AppColors.gray03,
+          height: AppDimensions.marginOrPadding60,
         ),
 
         // Delete account title

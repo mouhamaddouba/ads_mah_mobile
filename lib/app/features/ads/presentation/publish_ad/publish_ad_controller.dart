@@ -376,7 +376,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       );
     }
     if (category.id != Category.chooseCategoryObjId) {
-      current[category.hierarchyRank] = category;
+      current[category.hierarchyRank!] = category;
     }
 
     current.removeWhere(
@@ -384,7 +384,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
         int hierarchyRank,
         Category _,
       ) =>
-          hierarchyRank > category.hierarchyRank,
+          hierarchyRank > category.hierarchyRank!,
     );
 
     state = state.copyWith(
@@ -400,7 +400,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     final categoryIdToCategory = <int, Category>{};
 
     for (final category in categories) {
-      categoryIdToCategory[category.id] = category;
+      categoryIdToCategory[category.id!] = category;
       if (category.children != null && category.children!.isNotEmpty) {
         _mapCategoryIdToCategory(
           category.children!,
@@ -420,7 +420,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       }
 
       for (final spec in category.specs!) {
-        categorySpecIdToCategorySpec[spec.id] = spec;
+        categorySpecIdToCategorySpec[spec.id!] = spec;
       }
     }
 
@@ -443,12 +443,12 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
           .map((
             Category sibling,
           ) =>
-              sibling.id)
+              sibling.id!)
           .toList();
 
       // For each category in this level, store all others as siblings
       for (final category in nodes) {
-        categoryIdToSiblingsIds[category.id] = siblingIds
+        categoryIdToSiblingsIds[category.id!] = siblingIds
             .where(
               (
                 int id,
@@ -493,7 +493,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
             () => [],
           )
           .add(
-            spec.id,
+            spec.id!,
           );
     }
 

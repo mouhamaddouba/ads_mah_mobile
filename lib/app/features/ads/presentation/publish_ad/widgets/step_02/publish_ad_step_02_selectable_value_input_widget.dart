@@ -57,7 +57,7 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
           (
             SelectableCategorySpecValue value,
           ) =>
-              value.value,
+              value.value!,
         )
         .toList();
 
@@ -111,13 +111,13 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
           );
           if (!spec.isMultiple) {
             controller.updateSelectableCategorySpecValue(
-              specId: spec.id,
+              specId: spec.id!,
               value: value,
             );
           }
           if (spec.isMultiple) {
             controller.updateMultipleCategorySpecValue(
-              specId: spec.id,
+              specId: spec.id!,
               value: value,
             );
           }
@@ -129,7 +129,7 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
                   publishAdControllerProvider.notifier,
                 );
                 controller.updateMultipleCategorySpecValue(
-                  specId: spec.id,
+                  specId: spec.id!,
                   value: SelectableCategorySpecValue.chooseSelectableCategorySpecValueObj(
                     title: '',
                   ),
@@ -137,7 +137,7 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
                 );
               },
       ),
-      isRequired: spec.isRequired,
+      isRequired: spec.isRequired!,
     );
   }
 }

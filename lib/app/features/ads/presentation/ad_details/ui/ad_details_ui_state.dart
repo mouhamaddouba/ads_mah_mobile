@@ -1,31 +1,31 @@
 import 'package:flutter/material.dart';
 
-import '../../../domain/entities/ad.dart';
+import '../view_models/ad_details_view_model.dart';
 
 @immutable
 class AdDetailsUiState {
-  final bool isLoadingAdViewModels;
-  final Ad ad;
+  final bool isLoadingAdDetailsViewModel;
+  final AdDetailsViewModel viewModel;
 
-  bool get isDoingOperation => isLoadingAdViewModels;
+  bool get isDoingOperation => isLoadingAdDetailsViewModel;
 
   const AdDetailsUiState({
-    required this.isLoadingAdViewModels,
-    required this.ad,
+    required this.isLoadingAdDetailsViewModel,
+    required this.viewModel,
   });
 
   AdDetailsUiState.defaultObj()
       : this(
-          isLoadingAdViewModels: true,
-          ad: Ad.defaultObj(),
+          isLoadingAdDetailsViewModel: true,
+          viewModel: AdDetailsViewModel.defaultObj(),
         );
 
   AdDetailsUiState copyWith({
-    bool? isLoadingAdViewModels,
-    Ad? ad,
+    bool? isLoadingAdDetailsViewModel,
+    AdDetailsViewModel? viewModel,
   }) =>
       AdDetailsUiState(
-        isLoadingAdViewModels: isLoadingAdViewModels ?? this.isLoadingAdViewModels,
-        ad: ad ?? this.ad,
+        isLoadingAdDetailsViewModel: isLoadingAdDetailsViewModel ?? this.isLoadingAdDetailsViewModel,
+        viewModel: viewModel ?? this.viewModel,
       );
 }

@@ -18,7 +18,7 @@ class PublishAdStep03NavigationView extends ConsumerWidget {
   ) {
     final images = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.ad.images,
+        (value) => value.ad.images!,
       ),
     );
 

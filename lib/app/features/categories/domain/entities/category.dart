@@ -5,21 +5,21 @@ import 'category_spec.dart';
 import 'selectable_category_spec_value.dart';
 
 class Category {
-  final int id;
+  final int? id;
   final String? title;
   final String? imageUrl;
-  final int hierarchyRank;
+  final int? hierarchyRank;
   final Category? parent;
   final List<Category>? children;
   final List<CategorySpec>? specs;
 
-  static const chooseCategoryObjId = -1;
+  static const chooseCategoryObjId = -2;
 
   const Category({
-    required this.id,
+    this.id,
     this.title,
     this.imageUrl,
-    required this.hierarchyRank,
+    this.hierarchyRank,
     this.parent,
     this.children,
     this.specs,
@@ -35,7 +35,7 @@ class Category {
     }
 
     for (final spec in specs!) {
-      if (!spec.isRequired) {
+      if (!spec.isRequired!) {
         continue;
       }
 
@@ -53,10 +53,16 @@ class Category {
     return true;
   }
 
-  factory Category.defaultObj() => Category(
-        id: 0,
-        hierarchyRank: 0,
-      );
+  const Category.defaultObj()
+      : this(
+          id: -1,
+          title: '',
+          imageUrl: '',
+          hierarchyRank: -1,
+          parent: null,
+          children: const [],
+          specs: const [],
+        );
 
   factory Category.chooseCategoryObj({
     required int hierarchyRank,
@@ -71,9 +77,25 @@ class Category {
   factory Category.fromJson(
     Map<String, dynamic> json,
   ) {
+    final parent = () {
+      final parentCategoryMap = json['parentCategory'] as Map<String, dynamic>?;
+      if (parentCategoryMap != null) {
+        return Category.fromJson(
+          parentCategoryMap,
+        );
+      }
+
+      if ((json['parentCategoryId'] as int?) != null) {
+        Category(
+          id: json['parentCategoryId'] as int,
+          hierarchyRank: json['hierarchyRank'] == null ? null : (json['hierarchyRank'] as int) - 1,
+        );
+      }
+    }();
+
     final childrenMaps = (json['descendantCategories'] as List?)?.cast<Map<String, dynamic>>();
     List<Category>? children;
-    if (childrenMaps != null) {
+    if (childrenMaps != null && childrenMaps.isNotEmpty) {
       children = childrenMaps.map(
         (
           Map<String, dynamic> childMap,
@@ -88,7 +110,7 @@ class Category {
 
     final specsMaps = (json['categorySpecs'] as List?)?.cast<Map<String, dynamic>>();
     List<CategorySpec>? specs;
-    if (specsMaps != null) {
+    if (specsMaps != null && specsMaps.isNotEmpty) {
       specs = specsMaps.map(
         (
           Map<String, dynamic> specMap,
@@ -101,19 +123,14 @@ class Category {
       ).toList();
     }
 
-    return Category.defaultObj().copyWith(
+    return Category(
       id: json['id'] as int?,
       title: json['title'] as String?,
       imageUrl: (json['imageUrl'] as String?) == null
           ? null
-          : '${AppUrls.serverUrl}/storage/${json['imageUrl'] as String?}',
-      hierarchyRank: json['hierarchyRank'] == null ? -1 : json['hierarchyRank'] as int,
-      parent: (json['parentCategoryId'] as int?) == null
-          ? null
-          : Category.defaultObj().copyWith(
-              id: json['parentCategoryId'] as int?,
-              hierarchyRank: json['hierarchyRank'] == null ? -1 : (json['hierarchyRank'] as int) - 1,
-            ),
+          : '${AppUrls.serverUrl}/storage/${json['imageUrl'] as String}',
+      hierarchyRank: json['hierarchyRank'] as int?,
+      parent: parent,
       children: children,
       specs: specs,
     );

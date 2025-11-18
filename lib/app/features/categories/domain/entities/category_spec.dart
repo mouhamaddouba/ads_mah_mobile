@@ -3,33 +3,36 @@ import 'quantitative_category_spec.dart';
 import 'selectable_category_spec.dart';
 
 abstract class CategorySpec {
-  final int id;
+  final int? id;
   final String? title;
-  final bool featuredAsChildCategory;
-  final bool isAbleToSpecifyWhenAdIsDemand;
-  final bool isRequired;
+  final bool? featuredAsChildCategory;
+  final bool? isAbleToSpecifyWhenAdIsDemand;
+  final bool? isRequired;
 
   CategorySpecTypeEnum get type;
 
   const CategorySpec({
-    required this.id,
+    this.id,
     this.title,
-    required this.featuredAsChildCategory,
-    this.isAbleToSpecifyWhenAdIsDemand = true,
-    this.isRequired = false,
+    this.featuredAsChildCategory,
+    this.isAbleToSpecifyWhenAdIsDemand,
+    this.isRequired,
   });
 
   factory CategorySpec.fromJson(
     Map<String, dynamic> json,
   ) {
-    final type = CategorySpecTypeEnum.values.firstWhere(
-      (
-        element,
-      ) =>
-          element.key == json['valueType'] as String,
-    );
+    final type = (json['valueType'] as String?) == null
+        ? null
+        : CategorySpecTypeEnum.values.firstWhere(
+            (
+              element,
+            ) =>
+                element.key == json['valueType'] as String,
+          );
 
     return switch (type) {
+      null => SelectableCategorySpec.defaultObj(),
       CategorySpecTypeEnum.selectable => SelectableCategorySpec.fromJson(
           json: json,
           isMultiple: false,

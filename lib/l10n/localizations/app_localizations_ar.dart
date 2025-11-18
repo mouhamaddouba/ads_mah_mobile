@@ -288,6 +288,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get classifiedAds => 'الإعلانات المبوبة';
 
   @override
+  String get classifiedAdsCount => 'إعلانات مبوبة';
+
+  @override
   String get manageYourClassifiedAds => 'إدارة إعلاناتك المبوبة المنشورة';
 
   @override

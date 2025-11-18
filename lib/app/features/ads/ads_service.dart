@@ -64,4 +64,45 @@ class AdsService {
 
     return eitherResult;
   }
+
+  Future<Either<Failure, Ad>> get({
+    required int idParameter,
+  }) async {
+    late final Either<Failure, Ad> eitherResult;
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.query(
+      customPath: '${AppUrls.serverUrl}/api',
+      document: GraphQLAdsQueries.ad(
+        allFields: true,
+      ),
+      variables: {
+        'id': idParameter,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final adResponse = (result['ad'] as List).cast<Map<String, dynamic>>();
+
+        eitherResult = Right(
+          Ad.fromJson(
+            adResponse.first,
+          ),
+        );
+      },
+      onFailure: (
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    return eitherResult;
+  }
 }

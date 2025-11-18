@@ -1,28 +1,32 @@
-import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_boost_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_type_enum.dart';
-import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
 
 import '../../../categories/domain/entities/category.dart';
+import '../../../users/domain/entities/user_info.dart';
 import '../../core/utils/ad_validation_utils.dart';
 import '../../core/values/enums/ad_status_enum.dart';
 import 'ad_boost.dart';
 import 'ad_image.dart';
+import 'ad_spec.dart';
 
 class Ad {
-  final AdTypeEnum type;
-  final int id;
-  final AuthUserData user;
-  final Category category;
-  final String title;
-  final String description;
+  final AdTypeEnum? type;
+  final int? id;
+  final UserInfo? user;
+  final Category? category;
+  final String? title;
+  final String? description;
   final double? price;
   final List<AdBoost>? boosts;
-  final List<AdImage> images;
+  final List<AdImage>? images;
   final String? location;
-  final AdStatusEnum status;
-  final bool isFavorited;
-  final String formattedPublishedAt;
+  final AdStatusEnum? status;
+  final bool? isFavorited;
+  final String? formattedPublishedAt;
+  final int? existingChatId;
+  final int? favoritesCount;
+  final List<AdSpec>? specs;
+  final List<Ad>? relevantAds;
 
   bool get isTitleValid => AdValidationUtils.isTitleValid(
         title: title,
@@ -37,53 +41,62 @@ class Ad {
       );
 
   const Ad({
-    required this.type,
-    required this.id,
-    required this.user,
-    required this.category,
-    required this.title,
-    required this.description,
-    required this.price,
-    required this.boosts,
-    required this.images,
-    required this.location,
-    required this.status,
-    this.isFavorited = false,
-    required this.formattedPublishedAt,
+    this.type,
+    this.id,
+    this.user,
+    this.category,
+    this.title,
+    this.description,
+    this.price,
+    this.boosts,
+    this.images,
+    this.location,
+    this.status,
+    this.isFavorited,
+    this.formattedPublishedAt,
+    this.existingChatId,
+    this.favoritesCount,
+    this.specs,
+    this.relevantAds,
   });
 
-  factory Ad.defaultObj() => Ad(
-        type: AdTypeEnum.values.first,
-        id: 0,
-        user: AuthUserData.defaultObj(),
-        category: Category.defaultObj(),
-        title: '',
-        description: '',
-        price: null,
-        boosts: null,
-        images: [],
-        location: '',
-        status: AdStatusEnum.values.first,
-        isFavorited: false,
-        formattedPublishedAt: '',
-      );
+  Ad.defaultObj()
+      : this(
+          type: AdTypeEnum.values.first,
+          id: -1,
+          user: UserInfo.defaultObj(),
+          category: Category.defaultObj(),
+          title: '',
+          description: '',
+          price: 0.0,
+          boosts: const [],
+          images: const [],
+          location: '',
+          status: AdStatusEnum.values.first,
+          isFavorited: false,
+          formattedPublishedAt: '',
+          existingChatId: -1,
+          favoritesCount: -1,
+          specs: const [],
+          relevantAds: const [],
+        );
 
   factory Ad.fromJson(
     Map<String, dynamic> json,
   ) {
-    final userMap = json['user'] as Map<String, dynamic>;
-    final user = AuthUserData.defaultObj().copyWith(
-      username: userMap['username'] as String?,
-      profilePictureUri: (userMap['profilePic'] as String?) == null
-          ? null
-          : '${AppUrls.serverUrl}/storage/${userMap['profilePic'] as String?}',
-    );
+    final userMap = json['user'] as Map<String, dynamic>?;
+    final user = userMap == null
+        ? null
+        : UserInfo.fromJson(
+            userMap,
+          );
 
-    final categoryMap = json['category'] as Map<String, dynamic>;
-    final category = Category.defaultObj().copyWith(
-      id: categoryMap['id'] as int?,
-      title: categoryMap['title'] as String?,
-    );
+    final categoryMap = json['category'] as Map<String, dynamic>?;
+    final category = categoryMap == null
+        ? null
+        : Category.fromJson(
+            categoryMap,
+          );
 
     final priceOrZero = (json['price'] as int?)?.toDouble();
     final price = priceOrZero == null
@@ -135,14 +148,45 @@ class Ad {
       ).toList();
     }
 
-    return Ad.defaultObj().copyWith(
-      type: AdTypeEnum.values.firstWhere(
+    final specsMaps = (json['specs'] as List?)?.cast<Map<String, dynamic>>();
+    List<AdSpec>? specs;
+    if (specsMaps != null && specsMaps.isNotEmpty) {
+      specs = specsMaps.map(
         (
-          AdTypeEnum type,
-        ) =>
-            type.key == json['type'] as String?,
-        orElse: () => AdTypeEnum.values.first,
-      ),
+          Map<String, dynamic> specMap,
+        ) {
+          final spec = AdSpec.fromJson(
+            specMap,
+          );
+          return spec;
+        },
+      ).toList();
+    }
+
+    final relevantAdsMaps = (json['relevantAds'] as List?)?.cast<Map<String, dynamic>>();
+    List<Ad>? relevantAds;
+    if (relevantAdsMaps != null && relevantAdsMaps.isNotEmpty) {
+      relevantAds = relevantAdsMaps.map(
+        (
+          Map<String, dynamic> relevantAdMap,
+        ) {
+          final relevantAd = Ad.fromJson(
+            relevantAdMap,
+          );
+          return relevantAd;
+        },
+      ).toList();
+    }
+
+    return Ad(
+      type: (json['type'] as String?) == null
+          ? null
+          : AdTypeEnum.values.firstWhere(
+              (
+                AdTypeEnum type,
+              ) =>
+                  type.key == json['type'] as String,
+            ),
       id: json['id'] as int?,
       user: user,
       category: category,
@@ -152,21 +196,27 @@ class Ad {
       boosts: boosts,
       images: images,
       location: json['location'] as String?,
-      status: AdStatusEnum.values.firstWhere(
-          (
-            AdStatusEnum status,
-          ) =>
-              status.key == json['status'] as String?,
-          orElse: () => AdStatusEnum.values.first),
+      status: (json['status'] as String?) == null
+          ? null
+          : AdStatusEnum.values.firstWhere(
+              (
+                AdStatusEnum status,
+              ) =>
+                  status.key == json['status'] as String,
+            ),
       isFavorited: json['isFavorited'] as bool?,
       formattedPublishedAt: json['formattedPublishedAt'] as String?,
+      existingChatId: json['existingChatId'] as int?,
+      favoritesCount: json['favoritesCount'] as int?,
+      specs: specs,
+      relevantAds: relevantAds,
     );
   }
 
   Ad copyWith({
     AdTypeEnum? type,
     int? id,
-    AuthUserData? user,
+    UserInfo? user,
     Category? category,
     String? title,
     String? description,
@@ -177,6 +227,10 @@ class Ad {
     AdStatusEnum? status,
     bool? isFavorited,
     String? formattedPublishedAt,
+    int? existingChatId,
+    int? favoritesCount,
+    List<AdSpec>? specs,
+    List<Ad>? relevantAds,
   }) =>
       Ad(
         type: type ?? this.type,
@@ -192,6 +246,10 @@ class Ad {
         status: status ?? this.status,
         isFavorited: isFavorited ?? this.isFavorited,
         formattedPublishedAt: formattedPublishedAt ?? this.formattedPublishedAt,
+        existingChatId: existingChatId ?? this.existingChatId,
+        favoritesCount: favoritesCount ?? this.favoritesCount,
+        specs: specs ?? this.specs,
+        relevantAds: relevantAds ?? this.relevantAds,
       );
 
 // @override
