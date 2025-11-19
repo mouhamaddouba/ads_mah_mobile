@@ -15,9 +15,16 @@ class CategoriesService {
   });
 
   Future<Either<Failure, List<Category>>> getAll({
-    required int? parentCategoryIdParameter,
-    bool enabledParameter = true,
+    bool allParameters = false,
     bool allFields = false,
+    // Parameters
+    bool? parentCategoryIdParameter,
+    int? parentCategoryIdParameterValue,
+    bool? enabledParameter,
+    bool? enabledParameterValue,
+    bool? idParameter,
+    int? idParameterValue,
+    // Fields
     bool? categoryIdField,
     bool? categoryTitleField,
     bool? categoryImageUrlField,
@@ -46,7 +53,11 @@ class CategoriesService {
     await graphQLService.query(
       customPath: '${AppUrls.serverUrl}/api',
       document: GraphQLCategoriesQueries.categories(
+        allParameters: allParameters,
         allFields: allFields,
+        parentCategoryIdParameter: parentCategoryIdParameter,
+        enabledParameter: enabledParameter,
+        idParameter: idParameter,
         categoryIdField: categoryIdField,
         categoryTitleField: categoryTitleField,
         categoryImageUrlField: categoryImageUrlField,
@@ -68,8 +79,10 @@ class CategoriesService {
         categorySpecIsRequiredField: categorySpecIsRequiredField,
       ),
       variables: {
-        'parentCategoryId': parentCategoryIdParameter,
-        'enabled': enabledParameter,
+        if (parentCategoryIdParameter == true || allParameters)
+          'parentCategoryId': parentCategoryIdParameterValue,
+        if (enabledParameter == true || allParameters) 'enabled': enabledParameterValue,
+        if (idParameter == true || allParameters) 'id': idParameterValue,
       },
       onSuccess: (
         Map<String, dynamic> result,

@@ -5,13 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../domain/entities/ad_spec.dart';
 import 'ad_specs_content.dart';
 import 'providers/ad_specs_controller_provider.dart';
-import 'providers/ad_specs_specs_provider.dart';
 
 class AdSpecsView extends ConsumerStatefulWidget {
+  final List<AdSpec> specs;
+
   const AdSpecsView({
     super.key,
+    required this.specs,
   });
 
   @override
@@ -25,15 +28,11 @@ class _AdSpecsViewState extends ConsumerState<AdSpecsView> {
 
     AppFunctionUtils.delay(
       callback: () async {
-        final specs = ref.read(
-          adSpecsSpecsProvider,
-        );
-
         final controller = ref.read(
           adSpecsControllerProvider.notifier,
         );
         await controller.afterViewReady(
-          specs: specs,
+          specs: widget.specs,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

@@ -5,14 +5,23 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../core/values/enums/ad_status_enum.dart';
+import '../../domain/entities/ad.dart';
 import 'ads_content.dart';
-import 'providers/ads_category_id_provider.dart';
 import 'providers/ads_controller_provider.dart';
-import 'providers/ads_status_provider.dart';
 
 class AdsView extends ConsumerStatefulWidget {
+  final String title;
+  final int? categoryId;
+  final AdStatusEnum? status;
+  final List<Ad>? ads;
+
   const AdsView({
     super.key,
+    required this.title,
+    this.categoryId,
+    this.status = AdStatusEnum.published,
+    this.ads,
   });
 
   @override
@@ -26,19 +35,14 @@ class _AdsViewState extends ConsumerState<AdsView> {
 
     AppFunctionUtils.delay(
       callback: () async {
-        final categoryId = ref.read(
-          adsCategoryIdProvider,
-        );
-        final status = ref.read(
-          adsStatusProvider,
-        );
-
         final controller = ref.read(
           adsControllerProvider.notifier,
         );
         await controller.afterViewReady(
-          categoryId: categoryId,
-          status: status,
+          title: widget.title,
+          categoryId: widget.categoryId,
+          status: widget.status,
+          ads: widget.ads,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

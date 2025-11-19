@@ -1,4 +1,3 @@
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
@@ -33,6 +32,12 @@ class AdsContent extends ConsumerWidget {
       ),
     );
 
+    final title = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.title,
+      ),
+    );
+
     // if (isLoadingAdViewModels) {
     //   return const Center(
     //     child: AppProgressWidget(),
@@ -42,11 +47,11 @@ class AdsContent extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Category title
+        // Title
         AppSkeletonizerWidget(
           isLoading: isLoadingAdViewModels,
           child: AppTextWidget(
-            viewModels.first.data.category!.title ?? context.localization.category,
+            title,
             fontSize: AppDimensions.fontSize24,
           ),
         ),
@@ -60,6 +65,7 @@ class AdsContent extends ConsumerWidget {
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: List.generate(
               viewModels.length,
               (

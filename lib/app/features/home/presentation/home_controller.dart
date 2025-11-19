@@ -5,10 +5,11 @@ import 'package:ads_mah_mobile/app/features/@application/category_types/provider
 import 'package:ads_mah_mobile/app/features/home/presentation/ui/home_ui_state.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import '../../categories/domain/entities/category.dart';
+
 import '../../@application/category_types/domain/use_cases/category_types_get_all_use_case.dart'
     as get_all_use_case;
-import '../../auth/providers/auth_service_provider.dart';
+import '../../categories/domain/entities/category.dart';
+import '../../categories/providers/categories_service_provider.dart';
 
 class HomeController extends AutoDisposeNotifier<HomeUiState> {
   @override
@@ -56,17 +57,82 @@ class HomeController extends AutoDisposeNotifier<HomeUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    final authService = ref.read(
-      authServiceProvider,
-    );
-    final isGuest = false;
+    // final authService = ref.read(
+    //   authServiceProvider,
+    // );
+    // final isGuest = false;
+    //
+    // state = state.copyWith(
+    //   isGuest: isGuest,
+    // );
+    //
+    // getAllCategoryTypes(
+    //   onFailure: onFailure,
+    // );
 
-    state = state.copyWith(
-      isGuest: isGuest,
-    );
-
-    getAllCategoryTypes(
+    await _getHomeCategoryIdToCategoryTitle(
+      onSuccess: (
+        String message,
+      ) async {},
       onFailure: onFailure,
+    );
+  }
+
+  Future<void> _getHomeCategoryIdToCategoryTitle({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final categoriesService = ref.read(
+      categoriesServiceProvider,
+    );
+    final result = await categoriesService.getAll(
+      categoryIdField: true,
+      categoryTitleField: true,
+    );
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isLoadingCategoryTitles: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        List<Category> categories,
+      ) async {
+        final categoryIdToCategoryTitle = <int, String>{
+          10: '',
+          6: '',
+          5: '',
+        };
+
+        for (final category in categories) {
+          if (categoryIdToCategoryTitle.keys.contains(
+            category.id!,
+          )) {
+            categoryIdToCategoryTitle[category.id!] = category.title!;
+          }
+        }
+
+        state = state.copyWith(
+          isLoadingCategoryTitles: false,
+          categoryIdToCategoryTitle: categoryIdToCategoryTitle,
+        );
+
+        await onSuccess(
+          '',
+        );
+      },
     );
   }
 

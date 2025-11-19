@@ -2183,11 +2183,95 @@ abstract class AppLocalizations {
   /// **'Category spec'**
   String get categorySpec;
 
+  /// No description provided for @specs.
+  ///
+  /// In en, this message translates to:
+  /// **'Specs'**
+  String get specs;
+
+  /// No description provided for @mapIsUnderDevelopment.
+  ///
+  /// In en, this message translates to:
+  /// **'Map is under development'**
+  String get mapIsUnderDevelopment;
+
   /// No description provided for @chooseCategory.
   ///
   /// In en, this message translates to:
   /// **'Choose category'**
   String get chooseCategory;
+
+  /// No description provided for @follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get follow;
+
+  /// No description provided for @followed.
+  ///
+  /// In en, this message translates to:
+  /// **'Followed'**
+  String get followed;
+
+  /// No description provided for @memberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since'**
+  String get memberSince;
+
+  /// No description provided for @lastSeenAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen at'**
+  String get lastSeenAt;
+
+  /// No description provided for @reportThisAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this ad'**
+  String get reportThisAd;
+
+  /// No description provided for @adsThatMightCatchYourInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads that might catch your interest'**
+  String get adsThatMightCatchYourInterest;
+
+  /// No description provided for @manageMyClassifiedAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage my classified ad'**
+  String get manageMyClassifiedAd;
+
+  /// No description provided for @temporarilyPauseAdPublication.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporarily pause ad publication'**
+  String get temporarilyPauseAdPublication;
+
+  /// No description provided for @editAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit ad'**
+  String get editAd;
+
+  /// No description provided for @deleteAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete ad'**
+  String get deleteAd;
+
+  /// No description provided for @manage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get manage;
+
+  /// No description provided for @message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get message;
 
   /// No description provided for @valueIsOutOfAllowedRange.
   ///

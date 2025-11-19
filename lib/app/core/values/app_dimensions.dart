@@ -120,6 +120,8 @@ abstract class AppDimensions {
   static const radius15 = 15.0;
   static const radius16 = 16.0;
   static const radius20 = 20.0;
+  static const radius24 = 24.0;
+  static const radius28 = 28.0;
   static const radius30 = 30.0;
   static const radius40 = 40.0;
   static const radius50 = 50.0;

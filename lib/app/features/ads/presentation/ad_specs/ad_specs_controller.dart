@@ -59,7 +59,7 @@ class AdSpecsController extends AutoDisposeNotifier<AdSpecsUiState> {
       String message,
     ) onSuccess,
   }) async {
-    state.copyWith(
+    state = state.copyWith(
       isLoadingAdSpecViewModels: false,
       viewModels: specs.map(
         (

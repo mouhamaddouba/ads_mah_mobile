@@ -142,6 +142,7 @@ $selectedFields
     bool? userMemberSinceField,
     bool? userLastSeenAtField,
     bool? userPostedAdCountField,
+    bool? userIsOnlineField,
 
     // Ad user followers
     bool? userFollowerIdField,
@@ -246,6 +247,9 @@ $selectedFields
     }
     if ((userPostedAdCountField == true) || (allFields && userPostedAdCountField != false)) {
       fields.add(GraphQLAdUserField.postedAdCount);
+    }
+    if ((userIsOnlineField == true) || (allFields && userIsOnlineField != false)) {
+      fields.add(GraphQLAdUserField.isOnline);
     }
 
     // Ad user followers

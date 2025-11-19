@@ -38,4 +38,9 @@ class AdSpec {
         categorySpec: categorySpec ?? this.categorySpec,
         value: value ?? this.value,
       );
+
+  @override
+  String toString() {
+    return '$categorySpec $value';
+  }
 }

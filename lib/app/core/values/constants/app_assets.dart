@@ -94,6 +94,8 @@ class AppAssets {
 
   String get ad => '$_imagesFlavors/img_ad.png';
 
+  String get user => '$_imagesFlavors/img_user.png';
+
   String get logoWhite => '$_imagesFlavors/logo/img_logo_white.png';
 
   String get logoColored => '$_imagesFlavors/logo/img_logo_colored.png';

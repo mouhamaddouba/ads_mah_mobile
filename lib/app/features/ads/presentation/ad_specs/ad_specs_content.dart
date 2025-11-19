@@ -1,8 +1,6 @@
-import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../core/values/app_dimensions.dart';
 import 'providers/ad_spec_widget_index_provider.dart';
 import 'providers/ad_specs_controller_provider.dart';
 import 'widgets/ad_spec_widget.dart';
@@ -24,6 +22,7 @@ class AdSpecsContent extends ConsumerWidget {
     );
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: List.generate(
         viewModels.length,
         (
@@ -35,9 +34,7 @@ class AdSpecsContent extends ConsumerWidget {
               index,
             ),
           ],
-          child: const AdSpecWidget().addMargin(
-            start: index == 0 ? AppDimensions.zero : AppDimensions.marginOrPadding10,
-          ),
+          child: const AdSpecWidget(),
         ),
       ),
     );

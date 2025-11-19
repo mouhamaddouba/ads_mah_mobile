@@ -8,6 +8,7 @@ class UserInfo {
   final String? lastSeenAt;
   final int? postedAdCount;
   final List<UserInfo>? followers;
+  final bool? isOnline;
 
   const UserInfo({
     this.id,
@@ -17,6 +18,7 @@ class UserInfo {
     this.lastSeenAt,
     this.postedAdCount,
     this.followers,
+    this.isOnline,
   });
 
   const UserInfo.defaultObj()
@@ -28,6 +30,7 @@ class UserInfo {
           lastSeenAt: '',
           postedAdCount: -1,
           followers: const [],
+          isOnline: false,
         );
 
   factory UserInfo.fromJson(
@@ -58,6 +61,7 @@ class UserInfo {
       lastSeenAt: json['lastSeenAt'] as String?,
       postedAdCount: json['postedAdCount'] as int?,
       followers: followers,
+      isOnline: (json['isOnline'] as String?) == null ? null : (json['isOnline'] as String) == '1',
     );
   }
 
@@ -69,6 +73,7 @@ class UserInfo {
     String? lastSeenAt,
     int? postedAdCount,
     List<UserInfo>? followers,
+    bool? isOnline,
   }) =>
       UserInfo(
         id: id ?? this.id,
@@ -78,5 +83,6 @@ class UserInfo {
         lastSeenAt: lastSeenAt ?? this.lastSeenAt,
         postedAdCount: postedAdCount ?? this.postedAdCount,
         followers: followers ?? this.followers,
+        isOnline: isOnline ?? this.isOnline,
       );
 }

@@ -1053,7 +1053,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get categorySpec => 'خاصية الصنف';
 
   @override
+  String get specs => 'المواصفات';
+
+  @override
+  String get mapIsUnderDevelopment => 'الخريطة قيد التطوير';
+
+  @override
   String get chooseCategory => 'اختر صنفا';
+
+  @override
+  String get follow => 'متابعة';
+
+  @override
+  String get followed => 'أتابعه';
+
+  @override
+  String get memberSince => 'عضو منذ';
+
+  @override
+  String get lastSeenAt => 'آخر نشاط عند';
+
+  @override
+  String get reportThisAd => 'إبلاغ عن هذا الإعلان';
+
+  @override
+  String get adsThatMightCatchYourInterest => 'إعلانات قد تثير اهتمامك';
+
+  @override
+  String get manageMyClassifiedAd => 'إدارة إعلاني المبوب';
+
+  @override
+  String get temporarilyPauseAdPublication => 'إيقاف مؤقت لنشر الإعلان';
+
+  @override
+  String get editAd => 'تعديل الإعلان';
+
+  @override
+  String get deleteAd => 'حذف الإعلان';
+
+  @override
+  String get manage => 'إدارة';
+
+  @override
+  String get message => 'مراسلة';
 
   @override
   String get valueIsOutOfAllowedRange => 'القيمة خارج المجال المسموح';

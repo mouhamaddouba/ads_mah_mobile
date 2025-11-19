@@ -11,13 +11,17 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../ad_specs/ad_specs_view.dart';
-import '../ad_specs/providers/ad_specs_specs_provider.dart';
+import '../ads/ads_controller.dart';
+import '../ads/ads_view.dart';
+import '../ads/providers/ads_controller_provider.dart';
 import 'providers/ad_details_controller_provider.dart';
 import 'widgets/views/ad_details_ad_description_view.dart';
 import 'widgets/views/ad_details_ad_images_view.dart';
-import 'widgets/views/ad_details_ad_location_view.dart';
+import 'widgets/views/ad_details_ad_location_chip_view.dart';
 import 'widgets/views/ad_details_ad_price_view.dart';
+import 'widgets/views/ad_details_ad_report_view.dart';
 import 'widgets/views/ad_details_ad_title_view.dart';
+import 'widgets/views/ad_details_manage_my_ad_view.dart';
 
 class AdDetailsContent extends ConsumerWidget {
   const AdDetailsContent({
@@ -78,8 +82,16 @@ class AdDetailsContent extends ConsumerWidget {
                   AppDimensions.marginOrPadding10,
                 ),
 
-                // Ad location
-                const AdDetailsAdLocationView(),
+                // Ad location chip
+                const AdDetailsAdLocationChipView(),
+
+                // Space
+                const Gap(
+                  AppDimensions.marginOrPadding24,
+                ),
+
+                // Manage my ad
+                const AdDetailsManageMyAdView(),
 
                 // Divider
                 const AppDividerWidget(
@@ -87,10 +99,9 @@ class AdDetailsContent extends ConsumerWidget {
                   height: AppDimensions.marginOrPadding60,
                 ),
 
-                // Publisher user
+                // Ad publisher user
                 UserInfoWidget(
                   userInfo: viewModel.data.user!,
-                  isWithBorder: true,
                 ),
 
                 // Space
@@ -106,7 +117,7 @@ class AdDetailsContent extends ConsumerWidget {
 
                 // Space
                 const Gap(
-                  AppDimensions.marginOrPadding10,
+                  AppDimensions.marginOrPadding24,
                 ),
 
                 // Ad description
@@ -118,14 +129,79 @@ class AdDetailsContent extends ConsumerWidget {
                   height: AppDimensions.marginOrPadding60,
                 ),
 
+                // Ad specs title
+                AppTextWidget(
+                  context.localization.specs,
+                  fontSize: AppDimensions.fontSize24,
+                ),
+
+                // Space
+                const Gap(
+                  AppDimensions.marginOrPadding24,
+                ),
+
                 // Ad Specs
+                AdSpecsView(
+                  specs: viewModel.data.specs!,
+                ),
+
+                // Divider
+                const AppDividerWidget(
+                  color: AppColors.gray03,
+                  height: AppDimensions.marginOrPadding60,
+                ),
+
+                // Ad location
+                // AdDetailsAdLocationView(),
+
+                // Divider
+                // const AppDividerWidget(
+                //   color: AppColors.gray03,
+                //   height: AppDimensions.marginOrPadding60,
+                // ),
+
+                // Ad publisher user follow
+                UserInfoWidget(
+                  userInfo: viewModel.data.user!,
+                  isWithBorder: false,
+                  isWithGoToUserProfile: false,
+                  isWithPostedAdCount: false,
+                  isWithFollow: true,
+                  isWithMemberSince: true,
+                  isWithLastSeenAt: true,
+                ),
+
+                // Divider
+                const AppDividerWidget(
+                  color: AppColors.gray03,
+                  height: AppDimensions.marginOrPadding60,
+                ),
+
+                // Ad report
+                const AdDetailsAdReportView(),
+
+                // Divider
+                const AppDividerWidget(
+                  color: AppColors.gray03,
+                  height: AppDimensions.marginOrPadding60,
+                ),
+
+                // Might catch your interest you ads
                 ProviderScope(
                   overrides: [
-                    adSpecsSpecsProvider.overrideWithValue(
-                      viewModel.data.specs!,
+                    adsControllerProvider.overrideWith(
+                      () => AdsController(),
                     ),
                   ],
-                  child: const AdSpecsView(),
+                  child: AdsView(
+                    title: context.localization.adsThatMightCatchYourInterest,
+                    ads: viewModel.data.relevantAds,
+                  ),
+                ),
+
+                // Space
+                const Gap(
+                  AppDimensions.marginOrPadding24,
                 ),
               ],
             ),

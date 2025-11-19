@@ -54,8 +54,10 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   ///region Events
 
   Future<void> afterViewReady({
-    required int categoryId,
-    required AdStatusEnum status,
+    required String title,
+    required int? categoryId,
+    required AdStatusEnum? status,
+    required List<Ad>? ads,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -64,9 +66,31 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       String message,
     ) onSuccess,
   }) async {
+    if (ads != null) {
+      state = state.copyWith(
+        isLoadingAdViewModels: false,
+        title: title,
+        viewModels: ads.map(
+          (
+            Ad ad,
+          ) {
+            return AdViewModel(
+              data: ad,
+            );
+          },
+        ).toList(),
+      );
+
+      await onSuccess(
+        '',
+      );
+      return;
+    }
+
     await _getAllAds(
-      categoryId: categoryId,
-      status: status,
+      categoryId: categoryId!,
+      status: status!,
+      title: title,
       onSuccess: onSuccess,
       onFailure: onFailure,
     );
@@ -83,6 +107,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   Future<void> _getAllAds({
     required int categoryId,
     required AdStatusEnum status,
+    String? title,
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -104,6 +129,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       ) async {
         state = state.copyWith(
           isLoadingAdViewModels: false,
+          title: title,
         );
 
         await onFailure(
@@ -116,6 +142,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       ) async {
         state = state.copyWith(
           isLoadingAdViewModels: false,
+          title: title,
           viewModels: ads.map(
             (
               Ad ad,
@@ -130,6 +157,80 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         await onSuccess(
           '',
         );
+      },
+    );
+  }
+
+  Future<void> toggleAdFavorite({
+    required int userId,
+    required int adId,
+    required int viewModelIndex,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isTogglingFavorite: true,
+      viewModelIndexBeingFavoriteToggled: viewModelIndex,
+    );
+
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+    final result = await adsService.toggleAdAsFavorite(
+      userId: userId,
+      adId: adId,
+    );
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isTogglingFavorite: false,
+          viewModelIndexBeingFavoriteToggled: null,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        if (isSuccess) {
+          final viewModel = state.viewModels[viewModelIndex];
+
+          state = state.copyWith(
+            isTogglingFavorite: false,
+            viewModelIndexBeingFavoriteToggled: null,
+            viewModels: state.viewModels
+              ..[viewModelIndex] = AdViewModel(
+                data: viewModel.data.copyWith(
+                  isFavorited: !viewModel.data.isFavorited!,
+                ),
+              ),
+          );
+
+          await onSuccess(
+            '',
+          );
+        }
+        if (!isSuccess) {
+          state = state.copyWith(
+            isTogglingFavorite: false,
+            viewModelIndexBeingFavoriteToggled: null,
+          );
+
+          await onFailure(
+            'Error toggling favorite',
+            DialogTypeEnum.error,
+          );
+        }
       },
     );
   }

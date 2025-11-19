@@ -6,6 +6,8 @@ import 'package:ads_mah_mobile/app/features/@application/products/presentation/p
 import 'package:ads_mah_mobile/app/features/@application/products/presentation/products_details/providers/product_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/@application/reviews/presentation/reviews/reviews_page.dart';
 import 'package:ads_mah_mobile/app/features/about/presentation/about_page.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/ad_details_controller.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/providers/ad_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/forgot_password/forgot_password_page.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/login_page.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/register/register_page.dart';
@@ -205,19 +207,16 @@ abstract class AppRouterRoutes {
           );
         }
 
-        // return ProviderScope(
-        //   overrides: [
-        //     productDetailsControllerProvider.overrideWith(
-        //       () => ProductDetailsController(),
-        //     ),
-        //   ],
-        //   child: AdDetailsPage(
-        //     id: id,
-        //   ),
-        // );
-        return AdDetailsPage(
-          id: int.parse(
-            adId,
+        return ProviderScope(
+          overrides: [
+            adDetailsControllerProvider.overrideWith(
+              () => AdDetailsController(),
+            ),
+          ],
+          child: AdDetailsPage(
+            id: int.parse(
+              adId,
+            ),
           ),
         );
       },

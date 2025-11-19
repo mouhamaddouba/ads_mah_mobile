@@ -60,13 +60,13 @@ class CategoriesController extends AutoDisposeNotifier<CategoriesUiState> {
       String message,
     ) onSuccess,
   }) async {
-    await _getAllCategories(
+    await _getRootCategories(
       onSuccess: onSuccess,
       onFailure: onFailure,
     );
   }
 
-  Future<void> _getAllCategories({
+  Future<void> _getRootCategories({
     required Future<void> Function(
       String message,
     ) onSuccess,

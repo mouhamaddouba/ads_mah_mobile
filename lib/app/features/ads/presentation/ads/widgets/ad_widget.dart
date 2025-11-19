@@ -6,7 +6,6 @@ import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dar
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_boost_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/domain/entities/ad_boost.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ad_widget_index_provider.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
@@ -15,6 +14,7 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../providers/ads_controller_provider.dart';
+import 'views/ad_widget_favorite_button_view.dart';
 
 class AdWidget extends ConsumerWidget {
   final bool isWithBoostsTags;
@@ -52,8 +52,10 @@ class AdWidget extends ConsumerWidget {
     );
 
     final viewModel = viewModels[index];
-    final userProfilePictureUri = viewModel.data.user!.profilePictureUri;
-    final username = viewModel.data.user!.username;
+
+    final user = viewModel.data.user;
+    final userProfilePictureUri = user?.profilePictureUri;
+    final username = user?.username;
     final adFirstImageUri = viewModel.data.images!.first.uri;
     final boosts = viewModel.data.boosts;
     final title = viewModel.data.title!;
@@ -61,6 +63,8 @@ class AdWidget extends ConsumerWidget {
     final location = viewModel.data.location;
     final formattedPublishedAt = viewModel.data.formattedPublishedAt!;
     final adId = viewModel.data.id!;
+
+    print('ad widget built $title');
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdViewModels,
@@ -70,46 +74,40 @@ class AdWidget extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Publisher user
-            Row(
-              children: [
-                // Avatar
-                if (userProfilePictureUri == null)
-                  AppSkeletonizerWidget(
-                    isLoading: isLoadingAdViewModels,
-                    isShadeWidget: true,
-                    child: AppIconWidget(
-                      iconData: Icons.person,
-                      size: AppDimensions.iconSize24,
-                      color: context.theme.primaryColor,
-                      withBackground: true,
-                      backgroundSize: AppDimensions.iconSize30,
-                      backgroundColor: AppColors.fillingSecondary,
-                    ),
-                  ),
-                if (userProfilePictureUri != null)
+            if (user != null)
+              Row(
+                children: [
+                  // Avatar
                   AppImageWidget(
-                    path: userProfilePictureUri,
+                    path: userProfilePictureUri ?? appAssets.user,
                     width: AppDimensions.width30,
                     height: AppDimensions.height30,
                     radius: AppDimensions.radius30,
+                    backgroundColor: userProfilePictureUri != null ? null : AppColors.gray10,
+                    isPadding: userProfilePictureUri == null,
+                    paddingValue: userProfilePictureUri != null
+                        ? AppDimensions.zero
+                        : AppDimensions.marginOrPadding06,
                     fit: BoxFit.cover,
                     isRounded: true,
+                    isCircle: true,
+                    isCenter: true,
                   ),
 
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding10,
-                ),
-
-                // Username
-                Expanded(
-                  child: AppTextWidget(
-                    username ?? '',
-                    maxLines: 1,
+                  // Space
+                  const Gap(
+                    AppDimensions.marginOrPadding10,
                   ),
-                ),
-              ],
-            ),
+
+                  // Username
+                  Expanded(
+                    child: AppTextWidget(
+                      username ?? '',
+                      maxLines: 1,
+                    ),
+                  ),
+                ],
+              ),
 
             // Space
             const Gap(
@@ -190,22 +188,7 @@ class AdWidget extends ConsumerWidget {
                         ),
 
                       // Favorite button
-                      if (isWithFavorite)
-                        AppSkeletonizerWidget(
-                          isLoading: isLoadingAdViewModels,
-                          isIgnoreWidget: true,
-                          child: AppIconWidget(
-                            // Maybe change to app icon button widget or button widget with icon
-                            iconData: Icons.favorite_outline,
-                            withBackground: true,
-                            backgroundColor: context.theme.colorScheme.surface,
-                            color: context.theme.colorScheme.onSurface,
-                            enableBackgroundColor: true,
-                            size: AppDimensions.iconSize20,
-                            backgroundSize: AppDimensions.iconSize30,
-                            onTap: () {},
-                          ),
-                        ),
+                      if (isWithFavorite) AdWidgetFavoriteButtonView(),
                     ],
                   ),
                 ),

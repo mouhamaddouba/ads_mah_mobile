@@ -78,7 +78,7 @@ class AdDetailsAdImagesView extends HookConsumerWidget {
             ),
           ),
 
-          // Favorite button
+          // Favorite button and count
           PositionedDirectional(
             top: AppDimensions.marginOrPadding16,
             end: AppDimensions.marginOrPadding16,
@@ -102,7 +102,6 @@ class AdDetailsAdImagesView extends HookConsumerWidget {
           ),
 
           // Image index chip
-
           PositionedDirectional(
             bottom: AppDimensions.marginOrPadding16,
             end: AppDimensions.marginOrPadding16,

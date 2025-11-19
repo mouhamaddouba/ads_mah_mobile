@@ -68,4 +68,28 @@ class GraphQLAdsMutations {
       }
     ''';
   }
+
+  static String toggleAdAsFavorite() {
+    // Parameters
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$userId: Int!');
+    arguments.add('userId: \$userId');
+
+    variables.add('\$adId: Int!');
+    arguments.add('adId: \$adId');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation toggleAdAsFavorite($variableString) {
+        toggleAdAsFavorite($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
 }

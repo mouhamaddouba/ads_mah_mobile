@@ -15,6 +15,9 @@ class HomeUiState {
   final List<Category> categories;
   final bool isGuest;
 
+  final bool isLoadingCategoryIdToTitle;
+  final Map<int, String> categoryIdToCategoryTitle;
+
   const HomeUiState({
     required this.isLoading,
     required this.paging,
@@ -23,6 +26,8 @@ class HomeUiState {
     required this.categoryTypes,
     required this.isLoadingCategoryType,
     required this.isGuest,
+    required this.isLoadingCategoryIdToTitle,
+    required this.categoryIdToCategoryTitle,
   });
 
   HomeUiState.defaultObj()
@@ -38,6 +43,8 @@ class HomeUiState {
           categoryTypes: [],
           isLoadingCategoryType: false,
           isGuest: false,
+          isLoadingCategoryIdToTitle: true,
+          categoryIdToCategoryTitle: {},
         );
 
   HomeUiState copyWith({
@@ -48,6 +55,8 @@ class HomeUiState {
     bool? isLoadingCategoryType,
     List<Category>? categories,
     bool? isGuest,
+    bool? isLoadingCategoryTitles,
+    Map<int, String>? categoryIdToCategoryTitle,
   }) =>
       HomeUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -57,5 +66,7 @@ class HomeUiState {
         isLoadingCategoryType: isLoadingCategoryType ?? this.isLoadingCategoryType,
         categories: categories ?? this.categories,
         isGuest: isGuest ?? this.isGuest,
+        isLoadingCategoryIdToTitle: isLoadingCategoryTitles ?? this.isLoadingCategoryIdToTitle,
+        categoryIdToCategoryTitle: categoryIdToCategoryTitle ?? this.categoryIdToCategoryTitle,
       );
 }

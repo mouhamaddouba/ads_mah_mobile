@@ -1053,7 +1053,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categorySpec => 'Category spec';
 
   @override
+  String get specs => 'Specs';
+
+  @override
+  String get mapIsUnderDevelopment => 'Map is under development';
+
+  @override
   String get chooseCategory => 'Choose category';
+
+  @override
+  String get follow => 'Follow';
+
+  @override
+  String get followed => 'Followed';
+
+  @override
+  String get memberSince => 'Member since';
+
+  @override
+  String get lastSeenAt => 'Last seen at';
+
+  @override
+  String get reportThisAd => 'Report this ad';
+
+  @override
+  String get adsThatMightCatchYourInterest => 'Ads that might catch your interest';
+
+  @override
+  String get manageMyClassifiedAd => 'Manage my classified ad';
+
+  @override
+  String get temporarilyPauseAdPublication => 'Temporarily pause ad publication';
+
+  @override
+  String get editAd => 'Edit ad';
+
+  @override
+  String get deleteAd => 'Delete ad';
+
+  @override
+  String get manage => 'Manage';
+
+  @override
+  String get message => 'Message';
 
   @override
   String get valueIsOutOfAllowedRange => 'Value is out of allowed range';

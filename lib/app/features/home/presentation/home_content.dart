@@ -4,21 +4,20 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/ads_controller.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../ads/core/values/enums/ad_status_enum.dart';
 import '../../ads/presentation/ads/ads_view.dart';
-import '../../ads/presentation/ads/providers/ads_category_id_provider.dart';
-import '../../ads/presentation/ads/providers/ads_status_provider.dart';
 import '../../categories/presentation/categories/categories_view.dart';
+import 'providers/home_controller_provider.dart';
 import 'widgets/views/home_app_bar_view.dart';
 import 'widgets/views/home_post_an_ad_view.dart';
 
-class HomeContent extends HookWidget {
+class HomeContent extends HookConsumerWidget {
   final void Function() openDrawer;
 
   const HomeContent({
@@ -29,10 +28,27 @@ class HomeContent extends HookWidget {
   @override
   Widget build(
     BuildContext context,
+    WidgetRef ref,
   ) {
     final scrollController = useScrollController();
 
-    final homeAdsCategoryIds = [10, 6, 5];
+    final categoryIdToCategoryTitle = ref.watch(
+      homeControllerProvider.select(
+        (value) => value.categoryIdToCategoryTitle,
+      ),
+    );
+
+    final isLoadingCategoryIdToTitle = ref.watch(
+      homeControllerProvider.select(
+        (value) => value.isLoadingCategoryIdToTitle,
+      ),
+    );
+
+    if (isLoadingCategoryIdToTitle) {
+      return const Center(
+        child: AppProgressWidget(),
+      );
+    }
 
     return CustomScrollView(
       controller: scrollController,
@@ -110,23 +126,25 @@ class HomeContent extends HookWidget {
                   AppDimensions.marginOrPadding24,
                 ),
 
-                for (final categoryId in homeAdsCategoryIds)
-                  ProviderScope(
-                    overrides: [
-                      adsCategoryIdProvider.overrideWithValue(
-                        categoryId,
+                ...categoryIdToCategoryTitle.entries.map(
+                  (
+                    MapEntry<int, String> categoryIdToTitle,
+                  ) {
+                    return ProviderScope(
+                      overrides: [
+                        adsControllerProvider.overrideWith(
+                          () => AdsController(),
+                        ),
+                      ],
+                      child: AdsView(
+                        title: categoryIdToTitle.value,
+                        categoryId: categoryIdToTitle.key,
+                      ).addMargin(
+                        bottom: AppDimensions.marginOrPadding24,
                       ),
-                      adsStatusProvider.overrideWithValue(
-                        AdStatusEnum.published,
-                      ),
-                      adsControllerProvider.overrideWith(
-                        () => AdsController(),
-                      ),
-                    ],
-                    child: const AdsView().addMargin(
-                      bottom: AppDimensions.marginOrPadding24,
-                    ),
-                  ),
+                    );
+                  },
+                ),
               ],
             ),
           ),

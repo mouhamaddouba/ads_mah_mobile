@@ -26,4 +26,7 @@ class GraphQLAdUserField extends GraphQLField {
   static const postedAdCount = GraphQLAdUserField(
     name: 'postedAdCount',
   );
+  static const isOnline = GraphQLAdUserField(
+    name: 'isOnline',
+  );
 }
