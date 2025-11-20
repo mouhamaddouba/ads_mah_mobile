@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/routing/ads_routing.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -161,10 +162,8 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
   }
 
-  Future<void> toggleAdFavorite({
-    required int userId,
+  Future<void> toggleFavorite({
     required int adId,
-    required int viewModelIndex,
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -173,15 +172,29 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
+    if (state.currentAdIdsBeingFavoriteToggled.contains(
+      adId,
+    )) {
+      return;
+    }
+
     state = state.copyWith(
-      isTogglingFavorite: true,
-      viewModelIndexBeingFavoriteToggled: viewModelIndex,
+      currentAdIdsBeingFavoriteToggled: state.currentAdIdsBeingFavoriteToggled
+        ..add(
+          adId,
+        ),
     );
+
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final authUser = await authService.user;
+    final userId = authUser?.id ?? -1;
 
     final adsService = ref.read(
       adsServiceProvider,
     );
-    final result = await adsService.toggleAdAsFavorite(
+    final result = await adsService.toggleFavorite(
       userId: userId,
       adId: adId,
     );
@@ -190,8 +203,10 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         Failure failure,
       ) async {
         state = state.copyWith(
-          isTogglingFavorite: false,
-          viewModelIndexBeingFavoriteToggled: null,
+          currentAdIdsBeingFavoriteToggled: state.currentAdIdsBeingFavoriteToggled
+            ..remove(
+              adId,
+            ),
         );
 
         await onFailure(
@@ -203,16 +218,10 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         bool isSuccess,
       ) async {
         if (isSuccess) {
-          final viewModel = state.viewModels[viewModelIndex];
-
           state = state.copyWith(
-            isTogglingFavorite: false,
-            viewModelIndexBeingFavoriteToggled: null,
-            viewModels: state.viewModels
-              ..[viewModelIndex] = AdViewModel(
-                data: viewModel.data.copyWith(
-                  isFavorited: !viewModel.data.isFavorited!,
-                ),
+            currentAdIdsBeingFavoriteToggled: state.currentAdIdsBeingFavoriteToggled
+              ..remove(
+                adId,
               ),
           );
 
@@ -222,12 +231,14 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         }
         if (!isSuccess) {
           state = state.copyWith(
-            isTogglingFavorite: false,
-            viewModelIndexBeingFavoriteToggled: null,
+            currentAdIdsBeingFavoriteToggled: state.currentAdIdsBeingFavoriteToggled
+              ..remove(
+                adId,
+              ),
           );
 
           await onFailure(
-            'Error toggling favorite',
+            'Error toggling ad favorite',
             DialogTypeEnum.error,
           );
         }

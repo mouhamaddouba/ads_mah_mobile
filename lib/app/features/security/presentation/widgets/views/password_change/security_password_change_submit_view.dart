@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../providers/security_controller_provider.dart';
+import 'security_password_change_two_factor_authentication_view.dart';
 
 class SecurityPasswordChangeSubmitView extends ConsumerWidget {
   const SecurityPasswordChangeSubmitView({
@@ -81,12 +82,25 @@ class SecurityPasswordChangeSubmitView extends ConsumerWidget {
         );
         await controller.changePassword(
           onSuccess: (
+            bool isTwoFactorAuthenticationRequired,
             String message,
           ) async {
             context.pop();
-            context.showToast(
-              message,
-            );
+
+            if (isTwoFactorAuthenticationRequired) {
+              await context.showAlertDialog(
+                dialogTypeEnum: DialogTypeEnum.neutral,
+                content: SecurityPasswordChangeTwoFactorAuthenticationView(),
+                onClose: () async {
+                  // log out forcefully
+                },
+              );
+            }
+            if (!isTwoFactorAuthenticationRequired) {
+              context.showToast(
+                message,
+              );
+            }
           },
           onFailure: (
             String message,

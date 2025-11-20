@@ -72,7 +72,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       authServiceProvider,
     );
 
-    final user = await authService.getAuthUserData();
+    final user = await authService.user;
 
     state = state.copyWith(
       user: user!.copyWith(),
@@ -105,20 +105,19 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
 
     final mutationDocument = switch (settingsType) {
       SettingsTypeEnum.accountInformation => GraphQLUsersMutations.updateUser(
-          all: true,
-          address: false,
-          isOnline: false,
+          allParameters: true,
+          addressParameter: false,
+          isOnlineParameter: false,
+          mfaRequiredParameter: false,
         ),
       SettingsTypeEnum.email => GraphQLUsersMutations.updateUserEmail(
           all: true,
         ),
       SettingsTypeEnum.residenceLocation => GraphQLUsersMutations.updateUser(
-          id: true,
-          address: true,
+          addressParameter: true,
         ),
       SettingsTypeEnum.onlineStatusVisibility => GraphQLUsersMutations.updateUser(
-          id: true,
-          isOnline: true,
+          isOnlineParameter: true,
         ),
     };
     final mutationVariables = switch (settingsType) {
@@ -191,6 +190,13 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
             SettingsTypeEnum.onlineStatusVisibility =>
               localizations.onlineStatusVisibilityEdittedSuccessfully,
           };
+
+          final authService = ref.read(
+            authServiceProvider,
+          );
+          await authService.saveAuthUserData(
+            authUserData: userWithPotentiallyEditedEmail,
+          );
 
           await onSuccess(
             successMessage,

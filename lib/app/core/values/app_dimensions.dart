@@ -228,6 +228,7 @@ abstract class AppDimensions {
   static const desktopDotSize02 = 4.0;
 
   static const circleSize20 = 20.0;
+  static const circleSize30 = 30.0;
   static const circleSize44 = 44.0;
   static const circleSize45 = 45.0;
   static const circleSize50 = 50.0;

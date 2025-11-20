@@ -1,57 +1,57 @@
 class GraphQLUsersMutations {
   static String updateUser({
-    bool all = false,
-    bool? id,
-    bool? username,
-    bool? personalTitle,
-    bool? firstName,
-    bool? lastName,
-    bool? dateOfBirth,
-    bool? bio,
-    bool? address,
-    bool? isOnline,
-    bool? mfaRequired,
+    bool allParameters = false,
+    // Parameters
+    bool? usernameParameter,
+    bool? personalTitleParameter,
+    bool? firstNameParameter,
+    bool? lastNameParameter,
+    bool? dateOfBirthParameter,
+    bool? bioParameter,
+    bool? addressParameter,
+    bool? isOnlineParameter,
+    bool? mfaRequiredParameter,
   }) {
+    // Parameters
     final variables = <String>[];
     final arguments = <String>[];
 
-    if ((id == true) || (all == true && id != false)) {
-      variables.add('\$id: Int!');
-      arguments.add('id: \$id');
-    }
-    if ((username == true) || (all == true && username != false)) {
+    variables.add('\$id: Int!');
+    arguments.add('id: \$id');
+
+    if ((usernameParameter == true) || (allParameters == true && usernameParameter != false)) {
       variables.add('\$username: String!');
       arguments.add('username: \$username');
     }
-    if ((personalTitle == true) || (all == true && personalTitle != false)) {
+    if ((personalTitleParameter == true) || (allParameters == true && personalTitleParameter != false)) {
       variables.add('\$personalTitle: String!');
       arguments.add('personalTitle: \$personalTitle');
     }
-    if ((firstName == true) || (all == true && firstName != false)) {
+    if ((firstNameParameter == true) || (allParameters == true && firstNameParameter != false)) {
       variables.add('\$firstName: String!');
       arguments.add('firstName: \$firstName');
     }
-    if ((lastName == true) || (all == true && lastName != false)) {
+    if ((lastNameParameter == true) || (allParameters == true && lastNameParameter != false)) {
       variables.add('\$lastName: String!');
       arguments.add('lastName: \$lastName');
     }
-    if ((dateOfBirth == true) || (all == true && dateOfBirth != false)) {
+    if ((dateOfBirthParameter == true) || (allParameters == true && dateOfBirthParameter != false)) {
       variables.add('\$dateOfBirth: String!');
       arguments.add('dateOfBirth: \$dateOfBirth');
     }
-    if ((bio == true) || (all == true && bio != false)) {
+    if ((bioParameter == true) || (allParameters == true && bioParameter != false)) {
       variables.add('\$bio: String!');
       arguments.add('bio: \$bio');
     }
-    if ((address == true) || (all == true && address != false)) {
+    if ((addressParameter == true) || (allParameters == true && addressParameter != false)) {
       variables.add('\$address: String!');
       arguments.add('address: \$address');
     }
-    if ((isOnline == true) || (all == true && isOnline != false)) {
+    if ((isOnlineParameter == true) || (allParameters == true && isOnlineParameter != false)) {
       variables.add('\$isOnline: Boolean!');
       arguments.add('isOnline: \$isOnline');
     }
-    if ((mfaRequired == true) || (all == true && mfaRequired != false)) {
+    if ((mfaRequiredParameter == true) || (allParameters == true && mfaRequiredParameter != false)) {
       variables.add('\$mfaRequired: Boolean!');
       arguments.add('mfaRequired: \$mfaRequired');
     }

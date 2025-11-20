@@ -5,22 +5,6 @@ import 'package:intl/intl.dart';
 
 import '../../core/values/enums/auth_personal_title_enum.dart';
 
-DateTime? _parseStupidDate(
-  String? date,
-) {
-  if (date == null) {
-    return null;
-  }
-
-  final parsed = DateFormat(
-    'dd/MM/yyyy',
-  ).parseStrict(
-    date,
-  );
-
-  return parsed;
-}
-
 class AuthUserData {
   final int id;
   final String email;
@@ -41,40 +25,6 @@ class AuthUserData {
   final bool isOnlineVisible;
   final bool isTwoFactorAuthEnabled;
   final String? profilePictureUri;
-
-  bool get isUsernameValid => AppValidationUtils.isUsernameValid(
-        username: username,
-      );
-
-  bool get isEmailValid => AppValidationUtils.isEmailValid(
-        email: email,
-      );
-
-  bool get isFirstNameValid => AppValidationUtils.isFirstNameValid(
-        firstName: firstName,
-      );
-
-  bool get isLastNameValid => AppValidationUtils.isLastNameValid(
-        lastName: lastName,
-      );
-
-  bool get isDateOfBirthValid => dateOfBirth == null
-      ? false
-      : AppValidationUtils.isDateOfBirthValid(
-          dateOfBirth: dateOfBirth!,
-        );
-
-  bool get isBioValid => AppValidationUtils.isBioValid(
-        bio: bio,
-      );
-
-  bool get isResidenceLocationValid => AppValidationUtils.isResidenceLocationValid(
-        residenceLocation: residenceLocation,
-      );
-
-  String get formattedDateOfBirth => dateOfBirth!.toUtc().toString().toDate(
-        formatType: DateTimeTypeEnum.dateFormat06,
-      );
 
   const AuthUserData({
     required this.id,
@@ -121,6 +71,65 @@ class AuthUserData {
           profilePictureUri: null,
         );
 
+  bool get isUsernameValid => AppValidationUtils.isUsernameValid(
+        username: username,
+      );
+
+  bool get isEmailValid => AppValidationUtils.isEmailValid(
+        email: email,
+      );
+
+  bool get isFirstNameValid => AppValidationUtils.isFirstNameValid(
+        firstName: firstName,
+      );
+
+  bool get isLastNameValid => AppValidationUtils.isLastNameValid(
+        lastName: lastName,
+      );
+
+  bool get isDateOfBirthValid => dateOfBirth == null
+      ? false
+      : AppValidationUtils.isDateOfBirthValid(
+          dateOfBirth: dateOfBirth!,
+        );
+
+  bool get isBioValid => AppValidationUtils.isBioValid(
+        bio: bio,
+      );
+
+  bool get isResidenceLocationValid => AppValidationUtils.isResidenceLocationValid(
+        residenceLocation: residenceLocation,
+      );
+
+  String get formattedDateOfBirth => dateOfBirth!.toUtc().toString().toDate(
+        formatType: DateTimeTypeEnum.dateFormat06,
+      );
+
+  static String passwordUpdatedAtCustomFormatFromNow() {
+    final formatted = DateFormat(
+      'yyyy-MM-dd HH:mm:ss',
+    ).format(
+      DateTime.now(),
+    );
+    return formatted;
+  }
+
+  static DateTime? _parseStupidDate(
+    String? date,
+  ) {
+    if (date == null) {
+      return null;
+    }
+
+    final parsed = DateFormat(
+      'dd/MM/yyyy',
+    ).parseStrict(
+      date,
+    );
+
+    return parsed;
+  }
+
   factory AuthUserData.fromJson(
     Map<String, dynamic> json,
   ) =>
@@ -133,9 +142,12 @@ class AuthUserData {
         firstName: json['first_name'],
         lastName: json['last_name'],
         username: json['username'],
-        dateOfBirth: _parseStupidDate(
-          json['date_of_birth'] as String?,
-        ),
+        dateOfBirth: DateTime.tryParse(
+              json['date_of_birth'] as String? ?? '',
+            ) ??
+            _parseStupidDate(
+              json['date_of_birth'] as String?,
+            ),
         createdAt: json['created_at'],
         deletedAt: json['deleted_at'],
         emailVerifiedAt: json['email_verified_at'],

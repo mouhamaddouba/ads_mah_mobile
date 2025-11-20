@@ -53,11 +53,11 @@ class LoginTwoFactorAuthenticationView extends ConsumerWidget {
           purpose: AuthOneTimePasswordPurposeEnum.twoFactorAuthentication,
           onVerified: (
             String pinCode,
-          ) {
+          ) async {
             final controller = ref.read(
               loginControllerProvider.notifier,
             );
-            controller.login(
+            await controller.login(
               pinCodeForTwoFactorAuthentication: pinCode,
               onSuccess: (
                 bool isTwoFactorAuthenticationRequired,

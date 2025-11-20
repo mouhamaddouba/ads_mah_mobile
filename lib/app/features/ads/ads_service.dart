@@ -107,7 +107,7 @@ class AdsService {
     return eitherResult;
   }
 
-  Future<Either<Failure, bool>> toggleAdAsFavorite({
+  Future<Either<Failure, bool>> toggleFavorite({
     required int userId,
     required int adId,
   }) async {

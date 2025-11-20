@@ -214,7 +214,6 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   }
 
   Future<void> _getAuthUserData({
-    int? parentCategoryId,
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -231,7 +230,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       authServiceProvider,
     );
 
-    final user = await authService.getAuthUserData();
+    final user = await authService.user;
 
     state = state.copyWith(
       isLoadingUser: false,

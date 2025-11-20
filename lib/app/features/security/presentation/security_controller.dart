@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/devices/domain/entities/device.dart';
 import 'package:ads_mah_mobile/app/features/security/presentation/routing/security_routing.dart';
@@ -9,7 +10,6 @@ import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../graph_ql/graph_ql_service_provider.dart';
-import '../../auth/domain/entities/auth_user_data.dart';
 import '../core/values/enums/security_two_factor_authentication_step_enum.dart';
 import 'ui/security_ui_state.dart';
 
@@ -66,7 +66,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       String message,
     ) onSuccess,
   }) async {
-    await refreshAuthUser();
+    await _getAuthUser();
     await getConnectedDevices(
       onSuccess: (
         String message,
@@ -78,12 +78,12 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
     );
   }
 
-  Future<void> refreshAuthUser() async {
+  Future<void> _getAuthUser() async {
     final authService = ref.read(
       authServiceProvider,
     );
 
-    final user = await authService.getAuthUserData();
+    final user = await authService.user;
 
     state = state.copyWith(
       user: user!.copyWith(),
@@ -93,6 +93,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
 
   Future<void> changePassword({
     required Future<void> Function(
+      bool isTwoFactorAuthenticationRequired,
       String message,
     ) onSuccess,
     required Future<void> Function(
@@ -172,6 +173,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
 
   Future<void> _changePasswordHelper({
     required Future<void> Function(
+      bool isTwoFactorAuthenticationRequired,
       String message,
     ) onSuccess,
     required Future<void> Function(
@@ -216,26 +218,35 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
           await authService.login(
             email: state.user.email,
             password: state.newPassword,
-            // TODO: Maybe needs a fix later when api 2FA is fixed
-            pinCodeForTwoFactorAuthentication: '',
             onSuccess: (
               bool isTwoFactorAuthenticationRequired,
               String message,
             ) async {
-              await refreshAuthUser();
+              if (!isTwoFactorAuthenticationRequired) {
+                state = state.copyWith(
+                  user: state.user.copyWith(
+                    // Password updated at might have a slight difference in api and locally here
+                    passwordUpdatedAt: AuthUserData.passwordUpdatedAtCustomFormatFromNow(),
+                  ),
+                  isChangingPassword: false,
+                  currentPassword: '',
+                  newPassword: '',
+                );
 
-              state = state.copyWith(
-                isChangingPassword: false,
-                currentPassword: '',
-                newPassword: '',
-              );
-
-              final localizations = ref.read(
-                appLocalizationsProvider,
-              );
-              await onSuccess(
-                localizations.passwordChangedSuccessfully,
-              );
+                final localizations = ref.read(
+                  appLocalizationsProvider,
+                );
+                await onSuccess(
+                  isTwoFactorAuthenticationRequired,
+                  localizations.passwordChangedSuccessfully,
+                );
+              }
+              if (isTwoFactorAuthenticationRequired) {
+                await onSuccess(
+                  isTwoFactorAuthenticationRequired,
+                  'Two factor authentication required',
+                );
+              }
             },
             onFailure: (
               String message,
@@ -271,6 +282,62 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
         state = state.copyWith(
           isChangingPassword: false,
         );
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
+  Future<void> changePasswordLoginFor2FA({
+    required String pinCodeForTwoFactorAuthentication,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    await authService.login(
+      email: state.user.email,
+      password: state.newPassword,
+      pinCodeForTwoFactorAuthentication: pinCodeForTwoFactorAuthentication,
+      onSuccess: (
+        bool isTwoFactorAuthenticationRequired,
+        String message,
+      ) async {
+        state = state.copyWith(
+          user: state.user.copyWith(
+            // Password updated at might have a slight difference in api and locally here
+            passwordUpdatedAt: AuthUserData.passwordUpdatedAtCustomFormatFromNow(),
+          ),
+          isChangingPassword: false,
+          currentPassword: '',
+          newPassword: '',
+        );
+
+        final localizations = ref.read(
+          appLocalizationsProvider,
+        );
+        await onSuccess(
+          localizations.passwordChangedSuccessfully,
+        );
+      },
+      onFailure: (
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+      ) async {
+        state = state.copyWith(
+          isChangingPassword: false,
+        );
+
+        ref.securityToLogin();
 
         await onFailure(
           message,
@@ -373,8 +440,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
     await graphQLService.mutation(
       path: AppUrls.authorized,
       document: GraphQLUsersMutations.updateUser(
-        id: true,
-        mfaRequired: true,
+        mfaRequiredParameter: true,
       ),
       variables: {
         'id': state.user.id,
@@ -388,10 +454,19 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
         final message = updateUserResponse?['message'] as String?;
 
         if (status == 'success') {
+          final updatedUser = state.user.copyWith(
+            isTwoFactorAuthEnabled: !state.user.isTwoFactorAuthEnabled,
+          );
+
+          final authService = ref.read(
+            authServiceProvider,
+          );
+          await authService.saveAuthUserData(
+            authUserData: updatedUser,
+          );
+
           state = state.copyWith(
-            user: state.user.copyWith(
-              isTwoFactorAuthEnabled: !state.user.isTwoFactorAuthEnabled,
-            ),
+            user: updatedUser,
             isChangingTwoFactorAuthentication: false,
           );
 

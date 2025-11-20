@@ -1,4 +1,3 @@
-import 'package:dartz/dartz.dart';
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/exception_mappers.dart';
 import 'package:ads_mah_mobile/app/core/error/exceptions.dart';
@@ -7,9 +6,7 @@ import 'package:ads_mah_mobile/app/core/log/app_log_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_network_utils.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/mappers/auth_info_data_mappers.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/mappers/auth_info_profile_data_mappers.dart';
-import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/mappers/auth_info_user_mappers.dart';
-import 'package:ads_mah_mobile/app/features/medias/domain/entities/mappers/media_mappers.dart';
-import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
+import 'package:dartz/dartz.dart';
 
 import '../../../auth/application/auth_service.dart';
 import '../../domain/entities/auth_info_data.dart';
@@ -40,7 +37,7 @@ class AuthInfoRepositoryImpl implements AuthInfoRepository {
     try {
       final isConnected = await AppNetworkUtilsImpl.instance.isConnected;
       if (!isConnected) {
-        final localUserData = await _service.getAuthUserData();
+        final localUserData = await _service.user;
 
         if (localUserData == null) {
           return Left(

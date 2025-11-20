@@ -287,7 +287,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       authServiceProvider,
     );
 
-    final localUserData = await service.getAuthUserData();
+    final localUserData = await service.user;
 
     result.fold(
       (Failure failure) async {
@@ -348,7 +348,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       authServiceProvider,
     );
 
-    final user = await authService.getAuthUserData();
+    final user = await authService.user;
 
     state = state.copyWith(
       isLoading: false,

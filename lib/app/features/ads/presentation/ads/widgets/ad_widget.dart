@@ -14,6 +14,7 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../providers/ads_controller_provider.dart';
+import '../view_models/ad_view_model.dart';
 import 'views/ad_widget_favorite_button_view.dart';
 
 class AdWidget extends ConsumerWidget {
@@ -45,26 +46,25 @@ class AdWidget extends ConsumerWidget {
       adWidgetIndexProvider,
     );
 
-    final viewModels = ref.watch(
+    final viewModel = ref.watch(
       adsControllerProvider.select(
-        (value) => value.viewModels,
+        (value) => index < value.viewModels.length ? value.viewModels[index] : AdViewModel.defaultObj(),
       ),
     );
 
-    final viewModel = viewModels[index];
+    // final viewModel = viewModels[index];
 
     final user = viewModel.data.user;
     final userProfilePictureUri = user?.profilePictureUri;
     final username = user?.username;
-    final adFirstImageUri = viewModel.data.images!.first.uri;
+    final adImages = viewModel.data.images;
+    final adFirstImageUri = adImages?.firstOrNull?.uri;
     final boosts = viewModel.data.boosts;
     final title = viewModel.data.title!;
     final price = viewModel.data.price;
     final location = viewModel.data.location;
     final formattedPublishedAt = viewModel.data.formattedPublishedAt!;
     final adId = viewModel.data.id!;
-
-    print('ad widget built $title');
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdViewModels,

@@ -89,6 +89,9 @@ class GraphQLService {
           document,
         ),
         variables: variables ?? {},
+        queryRequestTimeout: Duration(
+          seconds: 30,
+        ),
       );
       final client = await _getClient(
         path: path,
@@ -146,6 +149,9 @@ class GraphQLService {
           document,
         ),
         variables: variables ?? {},
+        queryRequestTimeout: Duration(
+          seconds: 30,
+        ),
       );
       final client = await _getClient(
         path: path,

@@ -42,7 +42,7 @@ class AdDetailsBottomBarView extends ConsumerWidget {
     );
 
     final adImages = viewModel.data.images;
-    // final adFirstImageUri = adImages?.first.uri;
+    final adFirstImageUri = adImages?.firstOrNull?.uri;
     final title = viewModel.data.title!;
 
     // TODO: After fixing user getter not having to call it each time from api
@@ -81,7 +81,7 @@ class AdDetailsBottomBarView extends ConsumerWidget {
             children: [
               // Image
               AppImageWidget(
-                path: adImages == null ? appAssets.ad : adImages.first.uri,
+                path: adFirstImageUri ?? appAssets.ad,
                 width: AppDimensions.width70,
                 height: AppDimensions.height50,
                 fit: BoxFit.cover,
@@ -100,9 +100,6 @@ class AdDetailsBottomBarView extends ConsumerWidget {
                   maxLines: 1,
                 ),
               ),
-
-              // Spacer
-              // const Spacer(),
 
               // Space
               const Gap(

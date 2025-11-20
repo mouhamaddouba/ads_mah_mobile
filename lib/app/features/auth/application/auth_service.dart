@@ -99,28 +99,28 @@ class AuthService {
   }
 
   Future<AuthUserData?> get _authData async {
-    // final encodedData = await appStorage.readSecure<Map<String, dynamic>?>(
-    //   key: AppStorageKeys.authUserData,
-    //   defaultValue: null,
-    // );
-    //
-    // if (encodedData == null) {
-    //   return null;
-    // }
-    //
-    // return AuthUserData.fromJson(
-    //   encodedData,
-    // );
+    final encodedData = await appStorage.readSecure<Map<String, dynamic>?>(
+      key: AppStorageKeys.authUserData,
+      defaultValue: null,
+    );
+
+    if (encodedData != null) {
+      return AuthUserData.fromJson(
+        encodedData,
+      );
+    }
 
     final user = await _getUserFromApi();
+    if (user != null) {
+      await saveAuthUserData(
+        authUserData: user,
+      );
+    }
 
     return user;
   }
 
-  Future<AuthUserData?> get user async {
-    final authUserData = await _authData;
-    return authUserData;
-  }
+  Future<AuthUserData?> get user async => await _authData;
 
   // Future<String> get id async => (await user)?.id ?? '';
   Future<String> get id async => '';
@@ -149,8 +149,6 @@ class AuthService {
         defaultValue: false,
       );
 
-  Future<AuthUserData?> getAuthUserData() async => await _authData;
-
   Future<Failure?> afterLoggedIn({
     required AuthData authData,
   }) async {
@@ -171,6 +169,20 @@ class AuthService {
     }
 
     return null;
+  }
+
+  Future<AuthUserData?> get userFromApi async {
+    final userFromApi = await _getUserFromApi();
+
+    if (userFromApi == null) {
+      return null;
+    }
+
+    await saveAuthUserData(
+      authUserData: userFromApi,
+    );
+
+    return userFromApi;
   }
 
   Future<void> login({
@@ -214,42 +226,48 @@ class AuthService {
           return;
         }
 
-        await afterLoggedIn(
-          authData: AuthData(
-            user: AuthUserData.defaultObj().copyWith(
-              email: email,
-            ),
-            tokens: AuthTokensData.defaultObject().copyWith(
-              token: data as String,
-            ),
-          ),
+        final token = data as String;
+
+        final authUserDataFromApi = await _getUserFromApi(
+          initialToken: token,
         );
 
-        // final authNextStepService = ref.read(
-        //   authNextStepServiceProvider,
-        // );
-        //
-        // await authNextStepService.process(
-        //   onSuccess: () async {
-        //     ref.toDashboard();
-        //   },
-        //   onFailure: (
-        //     Failure failure,
-        //   ) async {
-        //     state = state.copyWith(
-        //       isLoggingIn: false,
-        //     );
-        //
-        //     onFailure(
-        //       failure.message,
-        //       DialogTypeEnum.error,
-        //     );
-        //   },
-        // );
-        await onSuccess(
-          false,
-          '',
-        );
+        if (authUserDataFromApi != null) {
+          await afterLoggedIn(
+            authData: AuthData(
+              user: authUserDataFromApi,
+              tokens: AuthTokensData.defaultObject().copyWith(
+                token: token,
+              ),
+            ),
+          );
+
+          // final authNextStepService = ref.read(
+          //   authNextStepServiceProvider,
+          // );
+          //
+          // await authNextStepService.process(
+          //   onSuccess: () async {
+          //     ref.toDashboard();
+          //   },
+          //   onFailure: (
+          //     Failure failure,
+          //   ) async {
+          //     state = state.copyWith(
+          //       isLoggingIn: false,
+          //     );
+          //
+          //     onFailure(
+          //       failure.message,
+          //       DialogTypeEnum.error,
+          //     );
+          //   },
+          // );
+          await onSuccess(
+            false,
+            '',
+          );
+        }
       },
       onError: (
         String? key,
@@ -384,7 +402,9 @@ class AuthService {
 //       ),
 //     );
 
-  Future<AuthUserData?> _getUserFromApi() async {
+  Future<AuthUserData?> _getUserFromApi({
+    String? initialToken,
+  }) async {
     // final localUserData = await authService.getAuthUserData();
     late final AuthUserData? result;
 
@@ -394,7 +414,7 @@ class AuthService {
 
     await apiCaller.get(
       url: AppUrls.user,
-      token: await token,
+      token: initialToken ?? await token,
       onSuccess: (
         dynamic data,
       ) async {

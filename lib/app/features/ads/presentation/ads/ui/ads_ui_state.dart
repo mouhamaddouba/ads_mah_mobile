@@ -8,8 +8,7 @@ class AdsUiState {
   final List<AdViewModel> viewModels;
   final String title;
 
-  final bool isTogglingFavorite;
-  final int? viewModelIndexBeingFavoriteToggled;
+  final Set<int> currentAdIdsBeingFavoriteToggled;
 
   bool get isDoingOperation => isLoadingAdViewModels;
 
@@ -17,8 +16,7 @@ class AdsUiState {
     required this.isLoadingAdViewModels,
     required this.viewModels,
     required this.title,
-    required this.isTogglingFavorite,
-    required this.viewModelIndexBeingFavoriteToggled,
+    required this.currentAdIdsBeingFavoriteToggled,
   });
 
   AdsUiState.defaultObj()
@@ -26,23 +24,20 @@ class AdsUiState {
           isLoadingAdViewModels: true,
           viewModels: AdViewModel.defaultObj().mockData,
           title: '',
-          isTogglingFavorite: false,
-          viewModelIndexBeingFavoriteToggled: null,
+          currentAdIdsBeingFavoriteToggled: {},
         );
 
   AdsUiState copyWith({
     bool? isLoadingAdViewModels,
     List<AdViewModel>? viewModels,
     String? title,
-    bool? isTogglingFavorite,
-    int? viewModelIndexBeingFavoriteToggled,
+    Set<int>? currentAdIdsBeingFavoriteToggled,
   }) =>
       AdsUiState(
         isLoadingAdViewModels: isLoadingAdViewModels ?? this.isLoadingAdViewModels,
         viewModels: viewModels ?? this.viewModels,
         title: title ?? this.title,
-        isTogglingFavorite: isTogglingFavorite ?? this.isTogglingFavorite,
-        viewModelIndexBeingFavoriteToggled:
-            viewModelIndexBeingFavoriteToggled ?? this.viewModelIndexBeingFavoriteToggled,
+        currentAdIdsBeingFavoriteToggled:
+            currentAdIdsBeingFavoriteToggled ?? this.currentAdIdsBeingFavoriteToggled,
       );
 }
