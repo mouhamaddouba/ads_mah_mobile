@@ -71,26 +71,28 @@ class AdSpecWidget extends ConsumerWidget {
             AppDimensions.marginOrPadding10,
           ),
 
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Category spec title
-              AppTextWidget(
-                categorySpecTitle,
-                textColor: AppColors.gray02,
-              ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Category spec title
+                AppTextWidget(
+                  categorySpecTitle,
+                  textColor: AppColors.gray02,
+                ),
 
-              // Space
-              const Gap(
-                AppDimensions.marginOrPadding10,
-              ),
+                // Space
+                const Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
 
-              // Value
-              AppTextWidget(
-                value,
-                fontWeight: FontWeight.w800,
-              ),
-            ],
+                // Value
+                AppTextWidget(
+                  value,
+                  fontWeight: FontWeight.w800,
+                ),
+              ],
+            ),
           ),
         ],
       ).addMargin(

@@ -41,8 +41,6 @@ class AdWidgetFavoriteButtonView extends HookConsumerWidget {
       ),
     );
 
-    // final viewModel = viewModels[index];
-
     final isFavoritedByCurrentUser = viewModel.data.isFavorited!;
     final adId = viewModel.data.id!;
 

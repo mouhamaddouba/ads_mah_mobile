@@ -45,6 +45,14 @@ class AdDetailsContent extends ConsumerWidget {
       ),
     );
 
+    final currentUser = ref.watch(
+      adDetailsControllerProvider.select(
+        (value) => value.currentUser,
+      ),
+    );
+
+    final isCurrentUserAd = viewModel.data.user?.id! == currentUser?.id;
+
     return ListView(
       children: [
         // Ad images
@@ -85,13 +93,14 @@ class AdDetailsContent extends ConsumerWidget {
                 // Ad location chip
                 const AdDetailsAdLocationChipView(),
 
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding24,
-                ),
+                // Manage my ad space
+                if (isCurrentUserAd)
+                  const Gap(
+                    AppDimensions.marginOrPadding24,
+                  ),
 
                 // Manage my ad
-                const AdDetailsManageMyAdView(),
+                if (isCurrentUserAd) const AdDetailsManageMyAdView(),
 
                 // Divider
                 const AppDividerWidget(
@@ -101,6 +110,7 @@ class AdDetailsContent extends ConsumerWidget {
 
                 // Ad publisher user
                 UserInfoWidget(
+                  isCurrentUserAd: isCurrentUserAd,
                   userInfo: viewModel.data.user!,
                 ),
 
@@ -162,6 +172,7 @@ class AdDetailsContent extends ConsumerWidget {
 
                 // Ad publisher user follow
                 UserInfoWidget(
+                  isCurrentUserAd: isCurrentUserAd,
                   userInfo: viewModel.data.user!,
                   isWithBorder: false,
                   isWithGoToUserProfile: false,

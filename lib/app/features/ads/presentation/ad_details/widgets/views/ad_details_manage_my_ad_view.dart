@@ -27,17 +27,6 @@ class AdDetailsManageMyAdView extends ConsumerWidget {
       ),
     );
 
-    // TODO: After fixing user getter not having to call it each time from api
-    // final authService = ref.read(
-    //   authServiceProvider,
-    // );
-    final isCurrentUserAd = false;
-    // viewModel.data.username! == authService.user.username;
-
-    if (isCurrentUserAd) {
-      return const SizedBox.shrink();
-    }
-
     return AppContainerWidget(
       width: double.infinity,
       padding: EdgeInsetsDirectional.all(

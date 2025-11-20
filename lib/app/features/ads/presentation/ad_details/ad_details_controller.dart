@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -61,6 +62,13 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
       String message,
     ) onSuccess,
   }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    state = state.copyWith(
+      currentUser: await authService.user,
+    );
+
     await _getAd(
       id: id,
       onSuccess: onSuccess,
@@ -105,11 +113,79 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
           viewModel: AdDetailsViewModel(
             data: ad,
           ),
+          isAdFavorited: ad.isFavorited,
         );
 
         await onSuccess(
           '',
         );
+      },
+    );
+  }
+
+  Future<void> toggleFavorite({
+    required int adId,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    if (state.isAdBeingFavoriteToggled) {
+      return;
+    }
+
+    state = state.copyWith(
+      isAdBeingFavoriteToggled: true,
+    );
+
+    final userId = state.currentUser?.id ?? -1;
+
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+    final result = await adsService.toggleFavorite(
+      userId: userId,
+      adId: adId,
+    );
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isAdBeingFavoriteToggled: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        if (isSuccess) {
+          state = state.copyWith(
+            isAdBeingFavoriteToggled: false,
+            isAdFavorited: !state.isAdFavorited,
+          );
+
+          await onSuccess(
+            '',
+          );
+        }
+        if (!isSuccess) {
+          state = state.copyWith(
+            isAdBeingFavoriteToggled: false,
+          );
+
+          await onFailure(
+            'Error toggling ad favorite',
+            DialogTypeEnum.error,
+          );
+        }
       },
     );
   }

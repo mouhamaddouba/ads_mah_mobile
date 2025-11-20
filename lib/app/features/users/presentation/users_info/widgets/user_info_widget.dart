@@ -18,6 +18,7 @@ import '../view_models/user_info_view_model.dart';
 
 class UserInfoWidget extends ConsumerWidget {
   final UserInfo userInfo;
+  final bool isCurrentUserAd;
   final bool isWithBorder;
   final bool isWithGoToUserProfile;
   final bool isWithPostedAdCount;
@@ -27,6 +28,7 @@ class UserInfoWidget extends ConsumerWidget {
 
   const UserInfoWidget({
     super.key,
+    required this.isCurrentUserAd,
     required this.userInfo,
     this.isWithBorder = true,
     this.isWithGoToUserProfile = true,
@@ -55,13 +57,6 @@ class UserInfoWidget extends ConsumerWidget {
     final memberSince = viewModel.data.memberSince!;
     final lastSeenAt = viewModel.data.lastSeenAt!;
     final isOnline = viewModel.data.isOnline!;
-
-    // TODO: After fixing user getter not having to call it each time from api
-    // final authService = ref.read(
-    //   authServiceProvider,
-    // );
-    final isCurrentUserAd = false;
-    // viewModel.data.username! == authService.user.username;
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,

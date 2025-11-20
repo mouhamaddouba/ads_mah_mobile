@@ -12,6 +12,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 
 import '../../../../domain/entities/ad_image.dart';
 import '../../providers/ad_details_controller_provider.dart';
+import 'ad_details_ad_images_favorite_view.dart';
 
 class AdDetailsAdImagesView extends HookConsumerWidget {
   const AdDetailsAdImagesView({
@@ -29,14 +30,13 @@ class AdDetailsAdImagesView extends HookConsumerWidget {
       ),
     );
 
-    final viewModel = ref.read(
+    final viewModel = ref.watch(
       adDetailsControllerProvider.select(
         (value) => value.viewModel,
       ),
     );
 
     final images = viewModel.data.images!;
-    final favoritesCount = viewModel.data.favoritesCount!;
 
     final imagesUrls = images
         .map(
@@ -82,23 +82,7 @@ class AdDetailsAdImagesView extends HookConsumerWidget {
           PositionedDirectional(
             top: AppDimensions.marginOrPadding16,
             end: AppDimensions.marginOrPadding16,
-            child: AppSkeletonizerWidget(
-              isLoading: isLoadingAdDetailsViewModel,
-              isIgnoreWidget: true,
-              child: AppButtonWidget(
-                text: '$favoritesCount',
-                isGradient: false,
-                afterTextIcon: AppIconWidget(
-                  iconData: Icons.favorite_outline,
-                ),
-                padding: EdgeInsetsDirectional.all(
-                  AppDimensions.marginOrPadding10,
-                ),
-                textColor: context.theme.colorScheme.onSurface,
-                color: context.theme.colorScheme.surface,
-                onPressed: () {},
-              ),
-            ),
+            child: const AdDetailsAdImagesFavoriteView(),
           ),
 
           // Image index chip

@@ -58,59 +58,55 @@ class ProfileImageView extends HookConsumerWidget {
           elevation: 0,
           shape: const CircleBorder(),
           clipBehavior: Clip.antiAlias,
-          child: imageState.value == null
-              ? AppIconWidget(
-                  iconData: Icons.person,
-                  size: AppDimensions.iconSize80,
-                  color: context.theme.primaryColor,
-                  withBackground: true,
-                  backgroundSize: AppDimensions.iconSize100,
-                  backgroundColor: AppColors.fillingSecondary,
-                )
-              : AppImageWidget(
-                  path: imageState.value!.path,
-                  height: AppDimensions.height100,
-                  width: AppDimensions.width100,
-                  isCircle: true,
-                  isCenter: true,
-                  fit: BoxFit.cover,
-                  // fileWithPlaceholder: true, // ??
-                  disablePreview: false,
-                  // onPressed: !isEditingMode
-                  //     ? null
-                  //     : () async {
-                  //         await context.showAppModalBottomSheet(
-                  //           isScrollControlled: false,
-                  //           widget: FilePickerSheetView(
-                  //             onFilesSelected: (
-                  //               List<XFile> files,
-                  //             ) {
-                  //               final controller = ref.read(
-                  //                 profileControllerProvider.notifier,
-                  //               );
-                  //               controller.upload(
-                  //                 files: files,
-                  //                 onFailure: (
-                  //                   String message,
-                  //                   DialogTypeEnum dialogTypeEnum,
-                  //                 ) async {
-                  //                   await context.showAlertDialog(
-                  //                     message: message,
-                  //                     dialogTypeEnum: dialogTypeEnum,
-                  //                     onOk: () {
-                  //                       context.pop();
-                  //                     },
-                  //                   );
-                  //                 },
-                  //                 onSuccess: (Media media) {
-                  //                   imageState.value = media;
-                  //                 },
-                  //               );
-                  //             },
-                  //           ),
-                  //         );
-                  //       },
-                ),
+          child: AppImageWidget(
+            path: imageState.value?.path ?? appAssets.user,
+            backgroundColor: imageState.value?.path != null ? null : AppColors.gray10,
+            isPadding: imageState.value?.path == null,
+            paddingValue:
+                imageState.value?.path != null ? AppDimensions.zero : AppDimensions.marginOrPadding20,
+            fit: BoxFit.cover,
+            isRounded: true,
+            isCircle: true,
+            isCenter: true,
+            height: AppDimensions.height100,
+            width: AppDimensions.width100,
+            // fileWithPlaceholder: true, // ??
+            disablePreview: false,
+            // onPressed: !isEditingMode
+            //     ? null
+            //     : () async {
+            //         await context.showAppModalBottomSheet(
+            //           isScrollControlled: false,
+            //           widget: FilePickerSheetView(
+            //             onFilesSelected: (
+            //               List<XFile> files,
+            //             ) {
+            //               final controller = ref.read(
+            //                 profileControllerProvider.notifier,
+            //               );
+            //               controller.upload(
+            //                 files: files,
+            //                 onFailure: (
+            //                   String message,
+            //                   DialogTypeEnum dialogTypeEnum,
+            //                 ) async {
+            //                   await context.showAlertDialog(
+            //                     message: message,
+            //                     dialogTypeEnum: dialogTypeEnum,
+            //                     onOk: () {
+            //                       context.pop();
+            //                     },
+            //                   );
+            //                 },
+            //                 onSuccess: (Media media) {
+            //                   imageState.value = media;
+            //                 },
+            //               );
+            //             },
+            //           ),
+            //         );
+            //       },
+          ),
         ),
 
         // Choose image

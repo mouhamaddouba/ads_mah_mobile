@@ -122,6 +122,20 @@ class AuthService {
 
   Future<AuthUserData?> get user async => await _authData;
 
+  Future<AuthUserData?> get userFromApiOnly async {
+    final userFromApi = await _getUserFromApi();
+
+    if (userFromApi == null) {
+      return null;
+    }
+
+    await saveAuthUserData(
+      authUserData: userFromApi,
+    );
+
+    return userFromApi;
+  }
+
   // Future<String> get id async => (await user)?.id ?? '';
   Future<String> get id async => '';
 
@@ -169,20 +183,6 @@ class AuthService {
     }
 
     return null;
-  }
-
-  Future<AuthUserData?> get userFromApi async {
-    final userFromApi = await _getUserFromApi();
-
-    if (userFromApi == null) {
-      return null;
-    }
-
-    await saveAuthUserData(
-      authUserData: userFromApi,
-    );
-
-    return userFromApi;
   }
 
   Future<void> login({

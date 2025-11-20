@@ -26,7 +26,7 @@ class AdsService {
       graphQLServiceProvider,
     );
     await graphQLService.query(
-      customPath: '${AppUrls.serverUrl}/api',
+      path: AppUrls.authorized,
       document: GraphQLAdsQueries.ads(
         allFields: true,
       ),
@@ -75,7 +75,7 @@ class AdsService {
       graphQLServiceProvider,
     );
     await graphQLService.query(
-      customPath: '${AppUrls.serverUrl}/api',
+      path: AppUrls.authorized,
       document: GraphQLAdsQueries.ad(
         allFields: true,
       ),
