@@ -6,6 +6,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/values/enums/ad_status_enum.dart';
 import '../../domain/entities/ad.dart';
+import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ads_service_provider.dart';
 import 'ui/ads_ui_state.dart';
 import 'view_models/ad_view_model.dart';
@@ -97,12 +98,22 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
   }
 
-  void goToAdDetails({
+  void homeOrAdDetailsToAdDetails({
     required int adId,
-  }) {
-    ref.adsToAdDetails(
+  }) async {
+    final result = await ref.homeOrAdDetailsToAdDetails(
       adId: adId,
     );
+
+    final adsFavoriteChangesTrackingNotifier = ref.read(
+      adsFavoriteChangesTrackingProvider.notifier,
+    );
+
+    if (result != null) {
+      adsFavoriteChangesTrackingNotifier.state = {
+        ...result,
+      };
+    }
   }
 
   Future<void> _getAllAds({
@@ -164,6 +175,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
 
   Future<void> toggleFavorite({
     required int adId,
+    required bool currentIsFavorited,
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -218,6 +230,14 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         bool isSuccess,
       ) async {
         if (isSuccess) {
+          final adsFavoriteChangesTrackingNotifier = ref.read(
+            adsFavoriteChangesTrackingProvider.notifier,
+          );
+          adsFavoriteChangesTrackingNotifier.state = {
+            ...adsFavoriteChangesTrackingNotifier.state,
+            adId: !currentIsFavorited,
+          };
+
           state = state.copyWith(
             currentAdIdsBeingFavoriteToggled: state.currentAdIdsBeingFavoriteToggled
               ..remove(

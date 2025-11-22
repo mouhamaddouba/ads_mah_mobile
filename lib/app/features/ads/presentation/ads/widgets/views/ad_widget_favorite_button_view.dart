@@ -11,6 +11,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ad_widget_index_provider.dart';
 import '../../providers/ads_controller_provider.dart';
 import '../../view_models/ad_view_model.dart';
@@ -44,12 +45,32 @@ class AdWidgetFavoriteButtonView extends HookConsumerWidget {
     final isFavoritedByCurrentUser = viewModel.data.isFavorited!;
     final adId = viewModel.data.id!;
 
+    final adFavoriteChangeValueFromAnotherUi = ref.watch(
+      adsFavoriteChangesTrackingProvider.select(
+        (value) => value[adId],
+      ),
+    );
+
+    print(
+      'built ad favorite button of id $adId and value ($adFavoriteChangeValueFromAnotherUi)',
+    );
+
     final isTogglingState = useState<bool>(
       false,
     );
 
     final isFavoritedState = useState<bool>(
-      isFavoritedByCurrentUser,
+      adFavoriteChangeValueFromAnotherUi ?? isFavoritedByCurrentUser,
+    );
+
+    useEffect(
+      () {
+        isFavoritedState.value = adFavoriteChangeValueFromAnotherUi ?? isFavoritedState.value;
+        return;
+      },
+      [
+        adFavoriteChangeValueFromAnotherUi,
+      ],
     );
 
     return AppSkeletonizerWidget(
@@ -85,6 +106,7 @@ class AdWidgetFavoriteButtonView extends HookConsumerWidget {
               );
               await controller.toggleFavorite(
                 adId: adId,
+                currentIsFavorited: isFavoritedState.value,
                 onSuccess: (
                   String message,
                 ) async {

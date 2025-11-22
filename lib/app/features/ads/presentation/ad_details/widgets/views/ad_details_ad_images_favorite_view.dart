@@ -12,6 +12,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ad_details_controller_provider.dart';
 
 class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
@@ -24,6 +25,10 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    // final adsFavoriteChangesTracking = ref.watch(
+    //   adsFavoriteChangesTrackingProvider,
+    // );
+
     final isLoadingAdDetailsViewModel = ref.watch(
       adDetailsControllerProvider.select(
         (value) => value.isLoadingAdDetailsViewModel,
@@ -36,9 +41,17 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
       ),
     );
 
+    final adId = viewModel.data.id!;
+
+    final adFavoriteChangeValueFromAnotherUi = ref.watch(
+      adsFavoriteChangesTrackingProvider.select(
+        (value) => value[adId],
+      ),
+    );
+
     final isAdFavorited = ref.watch(
       adDetailsControllerProvider.select(
-        (value) => value.isAdFavorited,
+        (value) => adFavoriteChangeValueFromAnotherUi ?? value.isAdFavorited,
       ),
     );
 
@@ -53,8 +66,6 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
     final favoritesCount =
         viewModel.data.favoritesCount! + (isAdFavorited ? 1 : 0) - (isAdFavoritedByUserFromApi ? 1 : 0);
 
-    final adId = viewModel.data.id!;
-
     // final isTogglingState = useState<bool>(
     //   false,
     // );
@@ -62,6 +73,10 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
     // final isFavoritedState = useState<bool>(
     //   isFavoritedByCurrentUser,
     // );
+
+    print(
+      'built ad details images favorite button of id $adId and value ($adFavoriteChangeValueFromAnotherUi)',
+    );
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdDetailsViewModel,

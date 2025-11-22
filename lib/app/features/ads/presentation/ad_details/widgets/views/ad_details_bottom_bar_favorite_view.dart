@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../providers/ads_favorite_changes_tracking_provider.dart';
+
 class AdDetailsBottomBarFavoriteView extends HookConsumerWidget {
   const AdDetailsBottomBarFavoriteView({
     super.key,
@@ -33,9 +35,17 @@ class AdDetailsBottomBarFavoriteView extends HookConsumerWidget {
       ),
     );
 
+    final adId = viewModel.data.id!;
+
+    final adFavoriteChangeValueFromAnotherUi = ref.watch(
+      adsFavoriteChangesTrackingProvider.select(
+        (value) => value[adId],
+      ),
+    );
+
     final isAdFavorited = ref.watch(
       adDetailsControllerProvider.select(
-        (value) => value.isAdFavorited,
+        (value) => adFavoriteChangeValueFromAnotherUi ?? value.isAdFavorited,
       ),
     );
 
@@ -45,7 +55,9 @@ class AdDetailsBottomBarFavoriteView extends HookConsumerWidget {
       ),
     );
 
-    final adId = viewModel.data.id!;
+    print(
+      'built ad details bottom favorite button of id $adId and value ($adFavoriteChangeValueFromAnotherUi)',
+    );
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdDetailsViewModel,

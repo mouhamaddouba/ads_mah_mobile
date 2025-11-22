@@ -128,7 +128,7 @@ class AdWidget extends ConsumerWidget {
                     final controller = ref.read(
                       adsControllerProvider.notifier,
                     );
-                    controller.goToAdDetails(
+                    controller.homeOrAdDetailsToAdDetails(
                       adId: adId,
                     );
                   },
@@ -165,6 +165,7 @@ class AdWidget extends ConsumerWidget {
                                           },
                                           backgroundRadius: AppDimensions.radius05,
                                           fontWeight: FontWeight.w800,
+                                          fontSize: AppDimensions.fontSize14,
                                           textAlign: TextAlign.center,
                                           isChip: true,
                                           withBackground: true,
@@ -188,7 +189,7 @@ class AdWidget extends ConsumerWidget {
                         ),
 
                       // Favorite button
-                      if (isWithFavorite) AdWidgetFavoriteButtonView(),
+                      if (isWithFavorite) const AdWidgetFavoriteButtonView(),
                     ],
                   ),
                 ),

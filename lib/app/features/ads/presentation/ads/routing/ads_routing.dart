@@ -5,28 +5,32 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-extension PublishAdRouting on BuildContext {
-  void adsToAdDetails({
+extension AdsRouting on BuildContext {
+  Future<Map<int, bool>?> homeOrAdDetailsToAdDetails({
     required int adId,
-  }) {
-    pushNamed(
+  }) async {
+    final result = await pushNamed<Map<int, bool>>(
       AppRouterEnum.adDetails.name,
       pathParameters: {
         AppRouterKeys.adId: adId.toString(),
       },
     );
+
+    return result;
   }
 }
 
-extension PublishAdRoutingRef on Ref {
-  void adsToAdDetails({
+extension AdsRoutingRef on Ref {
+  Future<Map<int, bool>?> homeOrAdDetailsToAdDetails({
     required int adId,
-  }) {
-    router.pushNamed(
+  }) async {
+    final result = await router.pushNamed<Map<int, bool>>(
       AppRouterEnum.adDetails.name,
       pathParameters: {
         AppRouterKeys.adId: adId.toString(),
       },
     );
+
+    return result;
   }
 }

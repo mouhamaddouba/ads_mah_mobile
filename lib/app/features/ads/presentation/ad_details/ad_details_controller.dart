@@ -4,6 +4,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../domain/entities/ad.dart';
+import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ads_service_provider.dart';
 import 'ui/ad_details_ui_state.dart';
 import 'view_models/ad_details_view_model.dart';
@@ -167,6 +168,14 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
         bool isSuccess,
       ) async {
         if (isSuccess) {
+          final adsFavoriteChangesTrackingNotifier = ref.read(
+            adsFavoriteChangesTrackingProvider.notifier,
+          );
+          adsFavoriteChangesTrackingNotifier.state = {
+            ...adsFavoriteChangesTrackingNotifier.state,
+            adId: !state.isAdFavorited,
+          };
+
           state = state.copyWith(
             isAdBeingFavoriteToggled: false,
             isAdFavorited: !state.isAdFavorited,
