@@ -57,6 +57,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
 
   Future<void> afterViewReady({
     required String title,
+    required bool isWithGoToSearch,
     required int? categoryId,
     required AdStatusEnum? status,
     required List<Ad>? ads,
@@ -72,6 +73,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       state = state.copyWith(
         isLoadingAdViewModels: false,
         title: title,
+        isWithGoToSearch: isWithGoToSearch,
         viewModels: ads.map(
           (
             Ad ad,
@@ -93,6 +95,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       categoryId: categoryId!,
       status: status!,
       title: title,
+      isWithGoToSearch: isWithGoToSearch,
       onSuccess: onSuccess,
       onFailure: onFailure,
     );
@@ -119,7 +122,8 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   Future<void> _getAllAds({
     required int categoryId,
     required AdStatusEnum status,
-    String? title,
+    required String title,
+    required bool isWithGoToSearch,
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -155,6 +159,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         state = state.copyWith(
           isLoadingAdViewModels: false,
           title: title,
+          isWithGoToSearch: isWithGoToSearch,
           viewModels: ads.map(
             (
               Ad ad,

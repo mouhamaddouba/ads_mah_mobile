@@ -2213,6 +2213,12 @@ abstract class AppLocalizations {
   /// **'Followed'**
   String get followed;
 
+  /// No description provided for @youAreFollowingThisUser.
+  ///
+  /// In en, this message translates to:
+  /// **'You are following this user now, you will be notified whenever they publish a new classified ad, you can also view their ads on favorites page'**
+  String get youAreFollowingThisUser;
+
   /// No description provided for @memberSince.
   ///
   /// In en, this message translates to:

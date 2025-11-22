@@ -25,10 +25,6 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    // final adsFavoriteChangesTracking = ref.watch(
-    //   adsFavoriteChangesTrackingProvider,
-    // );
-
     final isLoadingAdDetailsViewModel = ref.watch(
       adDetailsControllerProvider.select(
         (value) => value.isLoadingAdDetailsViewModel,
@@ -61,22 +57,9 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
       ),
     );
 
-    // final isFavoritedByCurrentUser = viewModel.data.isFavorited!;
     final isAdFavoritedByUserFromApi = viewModel.data.isFavorited!;
     final favoritesCount =
         viewModel.data.favoritesCount! + (isAdFavorited ? 1 : 0) - (isAdFavoritedByUserFromApi ? 1 : 0);
-
-    // final isTogglingState = useState<bool>(
-    //   false,
-    // );
-
-    // final isFavoritedState = useState<bool>(
-    //   isFavoritedByCurrentUser,
-    // );
-
-    print(
-      'built ad details images favorite button of id $adId and value ($adFavoriteChangeValueFromAnotherUi)',
-    );
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdDetailsViewModel,
@@ -113,8 +96,6 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
                     ],
                   ),
         onTap: () async {
-          // isTogglingState.value = true;
-
           final controller = ref.read(
             adDetailsControllerProvider.notifier,
           );
@@ -122,16 +103,11 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
             adId: adId,
             onSuccess: (
               String message,
-            ) async {
-              // isTogglingState.value = false;
-              // isFavoritedState.value = !isFavoritedState.value;
-            },
+            ) async {},
             onFailure: (
               String message,
               DialogTypeEnum dialogTypeEnum,
             ) async {
-              // isTogglingState.value = false;
-
               await context.showAlertDialog(
                 message: message,
                 dialogTypeEnum: dialogTypeEnum,

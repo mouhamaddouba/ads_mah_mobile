@@ -15,6 +15,8 @@ abstract class AppAlertUtils {
     BuildContext context, {
     bool isSuccess = false,
     bool isError = false,
+    bool isFlexible = true,
+    bool isExpanded = false,
     Color? backgroundColor,
     Color? textColor,
     int durationSeconds = 4,
@@ -92,7 +94,21 @@ abstract class AppAlertUtils {
           ),
 
           // Text
-          appTextWidget,
+          () {
+            if (isExpanded) {
+              return Expanded(
+                child: appTextWidget,
+              );
+            }
+
+            if (isFlexible) {
+              return Flexible(
+                child: appTextWidget,
+              );
+            }
+
+            return appTextWidget;
+          }()
         ],
       ),
     );

@@ -1,0 +1,159 @@
+import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
+import 'package:ads_mah_mobile/app/features/users/providers/users_info_follow_changes_tracking_provider.dart';
+import 'package:ads_mah_mobile/app/features/users/providers/users_info_service_provider.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import 'ui/users_info_ui_state.dart';
+
+class UsersInfoController extends AutoDisposeNotifier<UsersInfoUiState> {
+  @override
+  UsersInfoUiState build() {
+    ///region Lifecycle
+
+    final state = _onInit();
+
+    ref.onResume(
+      () {
+        _onResume();
+      },
+    );
+
+    ref.onCancel(
+      () {
+        _onCancel();
+      },
+    );
+
+    ref.onDispose(
+      () {
+        _onDispose();
+      },
+    );
+
+    ///endregion Lifecycle
+
+    return state;
+  }
+
+  ///region Lifecycle
+
+  UsersInfoUiState _onInit() => UsersInfoUiState.defaultObj();
+
+  void _onDispose() {}
+
+  void _onResume() {}
+
+  void _onCancel() {}
+
+  ///endregion Lifecycle
+
+  ///region Events
+
+  Future<void> afterViewReady({
+    required int id,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+  }) async {}
+
+  Future<void> toggleFollow({
+    required int followedUserId,
+    required bool currentIsFollowed,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    if (state.currentFollowedUserIdsBeingFollowToggled.contains(
+      followedUserId,
+    )) {
+      return;
+    }
+
+    state = state.copyWith(
+      currentFollowedUserIdsBeingFollowToggled: state.currentFollowedUserIdsBeingFollowToggled
+        ..add(
+          followedUserId,
+        ),
+    );
+
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final authUser = await authService.user;
+    final userId = authUser?.id ?? -1;
+
+    final usersInfoService = ref.read(
+      usersInfoServiceProvider,
+    );
+    final result = await usersInfoService.toggleFollow(
+      userId: userId,
+      followedUserId: followedUserId,
+    );
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          currentFollowedUserIdsBeingFollowToggled: state.currentFollowedUserIdsBeingFollowToggled
+            ..remove(
+              followedUserId,
+            ),
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        if (isSuccess) {
+          final usersInfoFollowChangesTrackingNotifier = ref.read(
+            usersInfoFollowChangesTrackingProvider.notifier,
+          );
+          usersInfoFollowChangesTrackingNotifier.state = {
+            ...usersInfoFollowChangesTrackingNotifier.state,
+            followedUserId: !currentIsFollowed,
+          };
+
+          state = state.copyWith(
+            currentFollowedUserIdsBeingFollowToggled: state.currentFollowedUserIdsBeingFollowToggled
+              ..remove(
+                followedUserId,
+              ),
+          );
+
+          await onSuccess(
+            '',
+          );
+        }
+        if (!isSuccess) {
+          state = state.copyWith(
+            currentFollowedUserIdsBeingFollowToggled: state.currentFollowedUserIdsBeingFollowToggled
+              ..remove(
+                followedUserId,
+              ),
+          );
+
+          await onFailure(
+            'Error toggling user follow',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+    );
+  }
+
+  ///endregion Events
+}

@@ -15,11 +15,11 @@ import '../ads/ads_controller.dart';
 import '../ads/ads_view.dart';
 import '../ads/providers/ads_controller_provider.dart';
 import 'providers/ad_details_controller_provider.dart';
+import 'widgets/views/ad_details_ad_complaint_view.dart';
 import 'widgets/views/ad_details_ad_description_view.dart';
 import 'widgets/views/ad_details_ad_images_view.dart';
 import 'widgets/views/ad_details_ad_location_chip_view.dart';
 import 'widgets/views/ad_details_ad_price_view.dart';
-import 'widgets/views/ad_details_ad_report_view.dart';
 import 'widgets/views/ad_details_ad_title_view.dart';
 import 'widgets/views/ad_details_manage_my_ad_view.dart';
 
@@ -112,6 +112,7 @@ class AdDetailsContent extends ConsumerWidget {
                 UserInfoWidget(
                   isCurrentUserAd: isCurrentUserAd,
                   userInfo: viewModel.data.user!,
+                  currentUserId: currentUser?.id ?? -1,
                 ),
 
                 // Space
@@ -180,6 +181,7 @@ class AdDetailsContent extends ConsumerWidget {
                   isWithFollow: true,
                   isWithMemberSince: true,
                   isWithLastSeenAt: true,
+                  currentUserId: currentUser?.id ?? -1,
                 ),
 
                 // Divider
@@ -188,8 +190,8 @@ class AdDetailsContent extends ConsumerWidget {
                   height: AppDimensions.marginOrPadding60,
                 ),
 
-                // Ad report
-                const AdDetailsAdReportView(),
+                // Ad complaint
+                const AdDetailsAdComplaintView(),
 
                 // Divider
                 const AppDividerWidget(

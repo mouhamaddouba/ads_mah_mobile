@@ -3,7 +3,6 @@ import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
@@ -15,6 +14,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../domain/entities/user_info.dart';
 import '../view_models/user_info_view_model.dart';
+import 'views/user_info_follow_button_view.dart';
 
 class UserInfoWidget extends ConsumerWidget {
   final UserInfo userInfo;
@@ -25,6 +25,7 @@ class UserInfoWidget extends ConsumerWidget {
   final bool isWithFollow;
   final bool isWithMemberSince;
   final bool isWithLastSeenAt;
+  final int currentUserId;
 
   const UserInfoWidget({
     super.key,
@@ -36,6 +37,7 @@ class UserInfoWidget extends ConsumerWidget {
     this.isWithFollow = false,
     this.isWithMemberSince = false,
     this.isWithLastSeenAt = false,
+    required this.currentUserId,
   });
 
   @override
@@ -132,7 +134,7 @@ class UserInfoWidget extends ConsumerWidget {
                         color: AppColors.gold,
                       ),
 
-                      // Rating?
+                      // TODO: Rating?
                       AppTextWidget(
                         '5',
                         fontWeight: FontWeight.w800,
@@ -165,25 +167,19 @@ class UserInfoWidget extends ConsumerWidget {
             if (isWithGoToUserProfile)
               AppIconButtonWidget(
                 iconData: Icons.arrow_forward_ios,
-                onTap: () {},
+                color: context.theme.colorScheme.onSurface,
+                onTap: () {
+                  // TODO: go to user profile page
+                },
                 isCircular: true,
               ),
 
             // Follow
             if (isWithFollow && !isCurrentUserAd)
-              AppButtonWidget(
-                text: context.localization.follow,
-                onPressed: () {},
-                isGradient: false,
-                isBordered: true,
-                borderColor: context.theme.colorScheme.onSurface,
-                color: AppColors.transparent,
-                textColor: context.theme.colorScheme.onSurface,
-                fontWeight: FontWeight.w400,
-                padding: EdgeInsetsDirectional.symmetric(
-                  horizontal: AppDimensions.marginOrPadding10,
-                ),
-              )
+              UserInfoFollowButtonView(
+                userInfo: userInfo,
+                currentUserId: currentUserId,
+              ),
           ],
         ),
 

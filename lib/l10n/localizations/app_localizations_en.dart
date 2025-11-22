@@ -1068,6 +1068,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get followed => 'Followed';
 
   @override
+  String get youAreFollowingThisUser => 'You are following this user now, you will be notified whenever they publish a new classified ad, you can also view their ads on favorites page';
+
+  @override
   String get memberSince => 'Member since';
 
   @override

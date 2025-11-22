@@ -12,6 +12,7 @@ import 'providers/ads_controller_provider.dart';
 
 class AdsView extends ConsumerStatefulWidget {
   final String title;
+  final bool isWithGoToSearch;
   final int? categoryId;
   final AdStatusEnum? status;
   final List<Ad>? ads;
@@ -19,6 +20,7 @@ class AdsView extends ConsumerStatefulWidget {
   const AdsView({
     super.key,
     required this.title,
+    this.isWithGoToSearch = true,
     this.categoryId,
     this.status = AdStatusEnum.published,
     this.ads,
@@ -40,6 +42,7 @@ class _AdsViewState extends ConsumerState<AdsView> {
         );
         await controller.afterViewReady(
           title: widget.title,
+          isWithGoToSearch: widget.isWithGoToSearch,
           categoryId: widget.categoryId,
           status: widget.status,
           ads: widget.ads,

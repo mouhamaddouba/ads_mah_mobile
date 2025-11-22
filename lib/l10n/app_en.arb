@@ -353,6 +353,7 @@
   "chooseCategory": "Choose category",
   "follow": "Follow",
   "followed": "Followed",
+  "youAreFollowingThisUser": "You are following this user now, you will be notified whenever they publish a new classified ad, you can also view their ads on favorites page",
   "memberSince": "Member since",
   "lastSeenAt": "Last seen at",
   "reportThisAd": "Report this ad",

@@ -206,4 +206,28 @@ class GraphQLUsersMutations {
       }
     ''';
   }
+
+  static String toggleFollowUser() {
+    // Parameters
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$followerId: Int!');
+    arguments.add('followerId: \$followerId');
+
+    variables.add('\$followeeId: Int!');
+    arguments.add('followeeId: \$followeeId');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation toggleFollowUser($variableString) {
+        toggleFollowUser($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
 }

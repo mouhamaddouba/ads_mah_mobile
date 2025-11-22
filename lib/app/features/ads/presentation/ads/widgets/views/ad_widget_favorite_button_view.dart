@@ -51,10 +51,6 @@ class AdWidgetFavoriteButtonView extends HookConsumerWidget {
       ),
     );
 
-    print(
-      'built ad favorite button of id $adId and value ($adFavoriteChangeValueFromAnotherUi)',
-    );
-
     final isTogglingState = useState<bool>(
       false,
     );

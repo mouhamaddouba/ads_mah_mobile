@@ -1068,6 +1068,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get followed => 'أتابعه';
 
   @override
+  String get youAreFollowingThisUser => 'أنت تتابع الآن هذا المستخدم، سوف تصلك إشعارات حينما يقوم بنشر أي إعلان مبوب جديد، كما يمكنك مراجعة إعلاناته المنشورة عبر صفحة المفضلات';
+
+  @override
   String get memberSince => 'عضو منذ';
 
   @override

@@ -1,13 +1,16 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class AdDetailsAdReportView extends ConsumerWidget {
-  const AdDetailsAdReportView({
+import 'complaint/ad_details_complaint_steps_container_view.dart';
+
+class AdDetailsAdComplaintView extends ConsumerWidget {
+  const AdDetailsAdComplaintView({
     super.key,
   });
 
@@ -41,10 +44,16 @@ class AdDetailsAdReportView extends ConsumerWidget {
         AppButtonWidget(
           text: context.localization.reportThisAd,
           isGradient: false,
-          onPressed: () {},
           padding: EdgeInsetsDirectional.symmetric(
             horizontal: AppDimensions.marginOrPadding10,
           ),
+          onPressed: () async {
+            await context.showAlertDialog(
+              dialogTypeEnum: DialogTypeEnum.neutral,
+              onClose: () {},
+              content: const AdDetailsComplaintStepsContainerView(),
+            );
+          },
         ),
       ],
     );

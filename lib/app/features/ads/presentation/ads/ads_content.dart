@@ -1,6 +1,8 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_icon_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +40,12 @@ class AdsContent extends ConsumerWidget {
       ),
     );
 
+    final isWithGoToSearch = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.isWithGoToSearch,
+      ),
+    );
+
     // if (isLoadingAdViewModels) {
     //   return const Center(
     //     child: AppProgressWidget(),
@@ -47,13 +55,39 @@ class AdsContent extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Title
-        AppSkeletonizerWidget(
-          isLoading: isLoadingAdViewModels,
-          child: AppTextWidget(
-            title,
-            fontSize: AppDimensions.fontSize24,
-          ),
+        Row(
+          children: [
+            // Title
+            Expanded(
+              child: AppSkeletonizerWidget(
+                isLoading: isLoadingAdViewModels,
+                child: AppTextWidget(
+                  title,
+                  fontSize: AppDimensions.fontSize24,
+                ),
+              ),
+            ),
+
+            // Space
+            if (isWithGoToSearch)
+              const Gap(
+                AppDimensions.marginOrPadding24,
+              ),
+
+            // Go to search button
+            if (isWithGoToSearch)
+              AppIconButtonWidget(
+                iconData: Icons.arrow_forward,
+                iconSize: AppDimensions.iconSize30,
+                width: AppDimensions.width30,
+                height: AppDimensions.height30,
+                color: context.theme.colorScheme.onSurface,
+                isCircular: true,
+                onTap: () {
+                  // TODO: Go to search page
+                },
+              ),
+          ],
         ),
 
         // Space

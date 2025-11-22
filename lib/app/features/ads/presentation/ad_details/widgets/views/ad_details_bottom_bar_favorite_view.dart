@@ -55,10 +55,6 @@ class AdDetailsBottomBarFavoriteView extends HookConsumerWidget {
       ),
     );
 
-    print(
-      'built ad details bottom favorite button of id $adId and value ($adFavoriteChangeValueFromAnotherUi)',
-    );
-
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdDetailsViewModel,
       isIgnoreWidget: true,

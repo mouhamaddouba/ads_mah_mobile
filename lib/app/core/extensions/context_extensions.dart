@@ -169,6 +169,8 @@ extension ContextExtensions on BuildContext {
     String message, {
     bool isSuccess = false,
     bool isError = false,
+    bool isFlexible = true,
+    bool isExpanded = false,
     Color? backgroundColor,
     Color? textColor,
     int durationSeconds = 4,
@@ -179,6 +181,8 @@ extension ContextExtensions on BuildContext {
       this,
       isSuccess: isSuccess,
       isError: isError,
+      isFlexible: isFlexible,
+      isExpanded: isExpanded,
       backgroundColor: backgroundColor ?? theme.scaffoldBackgroundColor,
       textColor: textColor ?? theme.textTheme.bodySmall!.color,
       durationSeconds: durationSeconds,

@@ -3,6 +3,7 @@ import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../core/values/enums/ad_details/ad_details_complaint_step_enum.dart';
 import '../../domain/entities/ad.dart';
 import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ads_service_provider.dart';
@@ -198,6 +199,47 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
       },
     );
   }
+
+  /// region Complaint steps
+  Future<void> step01Next() async {
+    goToNextStep();
+  }
+
+  void goToStep({
+    required int order,
+  }) {
+    state = state.copyWith(
+      complaintStep: AdDetailsComplaintStepEnum.values[order - 1],
+    );
+  }
+
+  void goToNextStep() {
+    final currentStepOrder = AdDetailsComplaintStepEnum.values.indexOf(
+          state.complaintStep,
+        ) +
+        1;
+
+    if (currentStepOrder < AdDetailsComplaintStepEnum.values.length) {
+      goToStep(
+        order: currentStepOrder + 1,
+      );
+    }
+  }
+
+  void goToPreviousStep() {
+    final currentStepOrder = AdDetailsComplaintStepEnum.values.indexOf(
+          state.complaintStep,
+        ) +
+        1;
+
+    if (currentStepOrder > 1) {
+      goToStep(
+        order: currentStepOrder - 1,
+      );
+    }
+  }
+
+  /// endregion Complaint steps
 
   ///endregion Events
 }
