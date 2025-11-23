@@ -11,6 +11,9 @@ class GraphQLCategoryDescendantCategoryField extends GraphQLField {
   static const id = GraphQLCategoryDescendantCategoryField(
     name: 'id',
   );
+  static const parentCategoryId = GraphQLCategoryDescendantCategoryField(
+    name: 'parentCategoryId',
+  );
   static const title = GraphQLCategoryDescendantCategoryField(
     name: 'title',
   );

@@ -63,8 +63,9 @@ class UserInfoFollowButtonView extends HookConsumerWidget {
     );
 
     return AppContainerWidget(
-      width: AppDimensions.width100,
-      height: AppDimensions.height50,
+      width: AppDimensions.width80,
+      height: AppDimensions.height40,
+      padding: EdgeInsetsDirectional.zero,
       border: Border.all(
         color: context.theme.colorScheme.onSurface,
       ),
@@ -75,6 +76,7 @@ class UserInfoFollowButtonView extends HookConsumerWidget {
               )
             : AppTextWidget(
                 !isFollowedState.value ? context.localization.follow : context.localization.followed,
+                isFlexible: true,
                 prefix: !isFollowedState.value
                     ? null
                     : AppIconWidget(

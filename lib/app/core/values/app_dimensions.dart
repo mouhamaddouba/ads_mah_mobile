@@ -125,7 +125,9 @@ abstract class AppDimensions {
   static const radius30 = 30.0;
   static const radius40 = 40.0;
   static const radius50 = 50.0;
+  static const radius60 = 60.0;
   static const radius70 = 70.0;
+  static const radius80 = 80.0;
   static const radius100 = 100.0;
 
   static const iconSize04 = 04.0;
@@ -354,6 +356,7 @@ abstract class AppDimensions {
   static const height330 = 330.0;
   static const width400 = 400.0;
 
+  static const offset02 = 02.0;
   static const offset03 = 03.0;
   static const offset05 = 05.0;
   static const offset08 = 08.0;

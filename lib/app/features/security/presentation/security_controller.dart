@@ -116,7 +116,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
     );
     await graphQLService.query(
       path: AppUrls.authorized,
-      document: GraphQLUserQueries.checkUserPassword(
+      document: GraphQLUsersQueries.checkUserPassword(
         all: true,
       ),
       variables: {
@@ -370,8 +370,12 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
     );
     await graphQLService.query(
       path: AppUrls.authorized,
-      document: GraphQLUserQueries.user(
-        all: true,
+      document: GraphQLUsersQueries.user(
+        allParameters: true,
+        deviceIdField: true,
+        deviceSessionTitleField: true,
+        deviceAdditionalInfoField: true,
+        deviceIsCurrentField: true,
       ),
       variables: {
         'id': state.user.id,

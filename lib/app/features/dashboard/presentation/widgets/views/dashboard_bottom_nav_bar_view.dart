@@ -22,10 +22,10 @@ class DashboardBottomNavBarView extends ConsumerWidget {
       ),
     );
 
-    return AppAsyncValueWidget<List<AppTabBarItem>>(
+    return AppAsyncValueWidget<Map<String, AppTabBarItem>>(
       value: itemsAsyncValue,
       data: (
-        List<AppTabBarItem> data,
+        Map<String, AppTabBarItem> data,
       ) {
         return Consumer(
           builder: (
@@ -39,18 +39,12 @@ class DashboardBottomNavBarView extends ConsumerWidget {
                 )
                 .selectedPageKey;
 
-            final selectedIndex = data.indexWhere(
-              (element) => element.key == selectedPageKey,
-            );
-
             return AppTabBarWidget(
               selectedKey: selectedPageKey,
               items: data,
-              selectedIndex: selectedIndex,
               isBottomIndicator: false,
               onTap: (
                 String key,
-                int index,
               ) {
                 final controller = ref.read(
                   dashboardControllerProvider.notifier,

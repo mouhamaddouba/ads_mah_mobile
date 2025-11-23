@@ -19,19 +19,19 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     final state = _onInit();
 
     ref.onResume(
-      () {
+          () {
         _onResume();
       },
     );
 
     ref.onCancel(
-      () {
+          () {
         _onCancel();
       },
     );
 
     ref.onDispose(
-      () {
+          () {
         _onDispose();
       },
     );
@@ -62,12 +62,12 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     required AdStatusEnum? status,
     required List<Ad>? ads,
     required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+        ) onFailure,
     required Future<void> Function(
-      String message,
-    ) onSuccess,
+        String message,
+        ) onSuccess,
   }) async {
     if (ads != null) {
       state = state.copyWith(
@@ -75,9 +75,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         title: title,
         isWithGoToSearch: isWithGoToSearch,
         viewModels: ads.map(
-          (
-            Ad ad,
-          ) {
+              (Ad ad,) {
             return AdViewModel(
               data: ad,
             );
@@ -101,10 +99,10 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
   }
 
-  void homeOrAdDetailsToAdDetails({
+  void toAdDetails({
     required int adId,
   }) async {
-    final result = await ref.homeOrAdDetailsToAdDetails(
+    final result = await ref.toAdDetails(
       adId: adId,
     );
 
@@ -125,12 +123,12 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     required String title,
     required bool isWithGoToSearch,
     required Future<void> Function(
-      String message,
-    ) onSuccess,
+        String message,
+        ) onSuccess,
     required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+        ) onFailure,
   }) async {
     final adsService = ref.read(
       adsServiceProvider,
@@ -140,9 +138,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       statusParameter: status,
     );
     result.fold(
-      (
-        Failure failure,
-      ) async {
+          (Failure failure,) async {
         state = state.copyWith(
           isLoadingAdViewModels: false,
           title: title,
@@ -153,17 +149,13 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
           DialogTypeEnum.error,
         );
       },
-      (
-        List<Ad> ads,
-      ) async {
+          (List<Ad> ads,) async {
         state = state.copyWith(
           isLoadingAdViewModels: false,
           title: title,
           isWithGoToSearch: isWithGoToSearch,
           viewModels: ads.map(
-            (
-              Ad ad,
-            ) {
+                (Ad ad,) {
               return AdViewModel(
                 data: ad,
               );
@@ -182,12 +174,12 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     required int adId,
     required bool currentIsFavorited,
     required Future<void> Function(
-      String message,
-    ) onSuccess,
+        String message,
+        ) onSuccess,
     required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+        ) onFailure,
   }) async {
     if (state.currentAdIdsBeingFavoriteToggled.contains(
       adId,
@@ -216,9 +208,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       adId: adId,
     );
     result.fold(
-      (
-        Failure failure,
-      ) async {
+          (Failure failure,) async {
         state = state.copyWith(
           currentAdIdsBeingFavoriteToggled: state.currentAdIdsBeingFavoriteToggled
             ..remove(
@@ -231,9 +221,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
           DialogTypeEnum.error,
         );
       },
-      (
-        bool isSuccess,
-      ) async {
+          (bool isSuccess,) async {
         if (isSuccess) {
           final adsFavoriteChangesTrackingNotifier = ref.read(
             adsFavoriteChangesTrackingProvider.notifier,
@@ -271,5 +259,5 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
   }
 
-  ///endregion Events
+///endregion Events
 }

@@ -1,12 +1,68 @@
-class GraphQLUserQueries {
+import '../graph_ql_field.dart';
+import 'fields/graph_ql_user_connected_device_field.dart';
+import 'fields/graph_ql_user_field.dart';
+import 'fields/graph_ql_user_follower_field.dart';
+import 'fields/graph_ql_user_posted_ad_boost_field.dart';
+import 'fields/graph_ql_user_posted_ad_category_field.dart';
+import 'fields/graph_ql_user_posted_ad_field.dart';
+import 'fields/graph_ql_user_posted_ad_image_field.dart';
+
+class GraphQLUsersQueries {
   static String user({
-    bool all = false,
-    bool? id,
+    bool allParameters = false,
+    bool allFields = false,
+
+    // Parameters
+    bool? idParameter,
+
+    // User fields
+    bool? userIdField,
+    bool? userUsernameField,
+    bool? userBioField,
+    bool? userProfilePicField,
+    bool? userAddressField,
+    bool? userIsOnlineField,
+    bool? userLastSeenAtField,
+    bool? userMemberSinceField,
+    bool? userPostedAdCountField,
+
+    // Followers fields
+    bool? followerIdField,
+
+    // Connected devices fields
+    bool? deviceIdField,
+    bool? deviceSessionTitleField,
+    bool? deviceAdditionalInfoField,
+    bool? deviceIsCurrentField,
+
+    // Posted Ads fields
+    bool? postedAdIdField,
+    bool? postedAdCategoryField,
+    bool? postedAdTitleField,
+    bool? postedAdPriceField,
+    bool? postedAdBoostsField,
+    bool? postedAdImageField,
+    bool? postedAdLocationField,
+    bool? postedAdIsFavoritedField,
+    bool? postedAdPublishedAtField,
+    bool? postedAdFormattedPublishedAtField,
+
+    // Posted ad category fields
+    bool? postedAdCategoryIdField,
+    bool? postedAdCategoryParentCategoryIdField,
+    bool? postedAdCategoryTitleField,
+
+    // Posted ad boosts fields
+    bool? postedAdBoostTypeField,
+
+    // Posted ad image fields
+    bool? postedAdImageUriField,
   }) {
+    // Parameters
     final variables = <String>[];
     final arguments = <String>[];
 
-    if ((id == true) || (all == true && id != false)) {
+    if ((idParameter == true) || (allParameters == true && idParameter != false)) {
       variables.add('\$id: Int!');
       arguments.add('id: \$id');
     }
@@ -14,18 +70,115 @@ class GraphQLUserQueries {
     final variableString = variables.join(', ');
     final argumentString = arguments.join(', ');
 
+    // Fields
+    final fields = <GraphQLField>[];
+
+    // User
+    if ((userIdField == true) || (allFields == true && userIdField != false)) {
+      fields.add(GraphQLUserField.id);
+    }
+    if ((userUsernameField == true) || (allFields == true && userUsernameField != false)) {
+      fields.add(GraphQLUserField.username);
+    }
+    if ((userBioField == true) || (allFields == true && userBioField != false)) {
+      fields.add(GraphQLUserField.bio);
+    }
+    if ((userProfilePicField == true) || (allFields == true && userProfilePicField != false)) {
+      fields.add(GraphQLUserField.profilePic);
+    }
+    if ((userAddressField == true) || (allFields == true && userAddressField != false)) {
+      fields.add(GraphQLUserField.address);
+    }
+    if ((userIsOnlineField == true) || (allFields == true && userIsOnlineField != false)) {
+      fields.add(GraphQLUserField.isOnline);
+    }
+    if ((userLastSeenAtField == true) || (allFields == true && userLastSeenAtField != false)) {
+      fields.add(GraphQLUserField.lastSeenAt);
+    }
+    if ((userMemberSinceField == true) || (allFields == true && userMemberSinceField != false)) {
+      fields.add(GraphQLUserField.memberSince);
+    }
+    if ((userPostedAdCountField == true) || (allFields == true && userPostedAdCountField != false)) {
+      fields.add(GraphQLUserField.postedAdCount);
+    }
+
+    // Posted ads
+    if ((postedAdIdField == true) || (allFields == true && postedAdIdField != false)) {
+      fields.add(GraphQLUserPostedAdField.id);
+    }
+    if ((postedAdTitleField == true) || (allFields == true && postedAdTitleField != false)) {
+      fields.add(GraphQLUserPostedAdField.title);
+    }
+    if ((postedAdPriceField == true) || (allFields == true && postedAdPriceField != false)) {
+      fields.add(GraphQLUserPostedAdField.price);
+    }
+    if ((postedAdLocationField == true) || (allFields == true && postedAdLocationField != false)) {
+      fields.add(GraphQLUserPostedAdField.location);
+    }
+    if ((postedAdIsFavoritedField == true) || (allFields == true && postedAdIsFavoritedField != false)) {
+      fields.add(GraphQLUserPostedAdField.isFavorited);
+    }
+    if ((postedAdPublishedAtField == true) || (allFields == true && postedAdPublishedAtField != false)) {
+      fields.add(GraphQLUserPostedAdField.publishedAt);
+    }
+    if ((postedAdFormattedPublishedAtField == true) ||
+        (allFields == true && postedAdFormattedPublishedAtField != false)) {
+      fields.add(GraphQLUserPostedAdField.formattedPublishedAt);
+    }
+
+    // Posted ad category
+    if ((postedAdCategoryIdField == true) || (allFields == true && postedAdCategoryIdField != false)) {
+      fields.add(GraphQLUserPostedAdCategoryField.id);
+    }
+    if ((postedAdCategoryParentCategoryIdField == true) ||
+        (allFields == true && postedAdCategoryParentCategoryIdField != false)) {
+      fields.add(GraphQLUserPostedAdCategoryField.parentCategoryId);
+    }
+    if ((postedAdCategoryTitleField == true) ||
+        (allFields == true && postedAdCategoryTitleField != false)) {
+      fields.add(GraphQLUserPostedAdCategoryField.title);
+    }
+
+    // Posted ad boosts
+    if ((postedAdBoostTypeField == true) || (allFields == true && postedAdBoostTypeField != false)) {
+      fields.add(GraphQLUserPostedAdBoostField.type);
+    }
+
+    // Posted ad boosts
+    if ((postedAdImageUriField == true) || (allFields == true && postedAdImageUriField != false)) {
+      fields.add(GraphQLUserPostedAdImageField.uri);
+    }
+
+    // Followers
+    if ((followerIdField == true) || (allFields == true && followerIdField != false)) {
+      fields.add(GraphQLUserFollowerField.id);
+    }
+
+    // Connected devices
+    if ((deviceIdField == true) || (allFields == true && deviceIdField != false)) {
+      fields.add(GraphQLUserConnectedDeviceField.id);
+    }
+    if ((deviceSessionTitleField == true) || (allFields == true && deviceSessionTitleField != false)) {
+      fields.add(GraphQLUserConnectedDeviceField.sessionTitle);
+    }
+    if ((deviceAdditionalInfoField == true) ||
+        (allFields == true && deviceAdditionalInfoField != false)) {
+      fields.add(GraphQLUserConnectedDeviceField.additionalInfo);
+    }
+    if ((deviceIsCurrentField == true) || (allFields == true && deviceIsCurrentField != false)) {
+      fields.add(GraphQLUserConnectedDeviceField.isCurrent);
+    }
+
+    final selectedFields = GraphQLField.buildSelectionSet(
+      fields: fields,
+    );
+
     return '''
-      query user($variableString) {
-        user($argumentString) {
-          connectedDevices {
-            id
-            sessionTitle
-            additionalInfo
-            isCurrent
-          }
-        }
-      }
-    ''';
+query user($variableString) {
+  user($argumentString) {
+$selectedFields
+  }
+}''';
   }
 
   static String checkUserPassword({

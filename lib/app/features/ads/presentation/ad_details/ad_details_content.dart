@@ -56,7 +56,9 @@ class AdDetailsContent extends ConsumerWidget {
     return ListView(
       children: [
         // Ad images
-        const AdDetailsAdImagesView(), // Needs skeletonizer inside
+        AdDetailsAdImagesView(
+          isCurrentUser: isCurrentUserAd,
+        ), // Needs skeletonizer inside
 
         // Space
         const Gap(
@@ -110,7 +112,7 @@ class AdDetailsContent extends ConsumerWidget {
 
                 // Ad publisher user
                 UserInfoWidget(
-                  isCurrentUserAd: isCurrentUserAd,
+                  isCurrentUser: isCurrentUserAd,
                   userInfo: viewModel.data.user!,
                   currentUserId: currentUser?.id ?? -1,
                 ),
@@ -173,7 +175,7 @@ class AdDetailsContent extends ConsumerWidget {
 
                 // Ad publisher user follow
                 UserInfoWidget(
-                  isCurrentUserAd: isCurrentUserAd,
+                  isCurrentUser: isCurrentUserAd,
                   userInfo: viewModel.data.user!,
                   isWithBorder: false,
                   isWithGoToUserProfile: false,

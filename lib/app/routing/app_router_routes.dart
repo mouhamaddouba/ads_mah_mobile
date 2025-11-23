@@ -18,6 +18,9 @@ import 'package:ads_mah_mobile/app/features/notifications/presentation/notificat
 import 'package:ads_mah_mobile/app/features/notifications/presentation/notifications_details/notification_details_page.dart';
 import 'package:ads_mah_mobile/app/features/profile/presentation/profile_page.dart';
 import 'package:ads_mah_mobile/app/features/splash/presentation/splash_page.dart';
+import 'package:ads_mah_mobile/app/features/users/presentation/user_info_details/providers/user_info_details_controller_provider.dart';
+import 'package:ads_mah_mobile/app/features/users/presentation/user_info_details/user_info_details_controller.dart';
+import 'package:ads_mah_mobile/app/features/users/presentation/user_info_details/user_info_details_page.dart';
 import 'package:ads_mah_mobile/app/global_pages/app_security_error_page.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_error_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
@@ -214,6 +217,37 @@ abstract class AppRouterRoutes {
             ),
           ],
           child: AdDetailsPage(
+            id: int.parse(
+              adId,
+            ),
+          ),
+        );
+      },
+    ),
+
+    // User details
+    GoRoute(
+      path: AppRouterEnum.userDetails.path,
+      name: AppRouterEnum.userDetails.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        final adId = state.pathParameters[AppRouterKeys.userId];
+
+        if (adId == null) {
+          return const AppErrorWidget(
+            message: 'Path parameter error, user ID needed',
+          );
+        }
+
+        return ProviderScope(
+          overrides: [
+            userInfoDetailsControllerProvider.overrideWith(
+              () => UserInfoDetailsController(),
+            ),
+          ],
+          child: UserInfoDetailsPage(
             id: int.parse(
               adId,
             ),

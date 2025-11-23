@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/features/ads/domain/entities/ad.dart';
 
 class UserInfo {
   final int? id;
@@ -7,8 +8,11 @@ class UserInfo {
   final String? memberSince;
   final String? lastSeenAt;
   final int? postedAdCount;
-  final List<UserInfo>? followers;
   final bool? isOnline;
+  final String? bio;
+  final String? address;
+  final List<Ad>? postedAds;
+  final List<UserInfo>? followers;
 
   const UserInfo({
     this.id,
@@ -17,8 +21,11 @@ class UserInfo {
     this.memberSince,
     this.lastSeenAt,
     this.postedAdCount,
-    this.followers,
     this.isOnline,
+    this.bio,
+    this.address,
+    this.postedAds,
+    this.followers,
   });
 
   const UserInfo.defaultObj()
@@ -29,13 +36,31 @@ class UserInfo {
           memberSince: '',
           lastSeenAt: '',
           postedAdCount: -1,
-          followers: const [],
           isOnline: false,
+          bio: '',
+          address: '',
+          postedAds: const [],
+          followers: const [],
         );
 
   factory UserInfo.fromJson(
     Map<String, dynamic> json,
   ) {
+    final postedAdsMaps = (json['postedAds'] as List?)?.cast<Map<String, dynamic>>();
+    List<Ad>? postedAds;
+    if (postedAdsMaps != null && postedAdsMaps.isNotEmpty) {
+      postedAds = postedAdsMaps.map(
+        (
+          Map<String, dynamic> postedAdMap,
+        ) {
+          final postedAd = Ad.fromJson(
+            postedAdMap,
+          );
+          return postedAd;
+        },
+      ).toList();
+    }
+
     final followersMaps = (json['followers'] as List?)?.cast<Map<String, dynamic>>();
     List<UserInfo>? followers;
     if (followersMaps != null && followersMaps.isNotEmpty) {
@@ -60,8 +85,11 @@ class UserInfo {
       memberSince: json['memberSince'] as String?,
       lastSeenAt: json['lastSeenAt'] as String?,
       postedAdCount: json['postedAdCount'] as int?,
-      followers: followers,
       isOnline: (json['isOnline'] as String?) == null ? null : (json['isOnline'] as String) == '1',
+      bio: json['bio'] as String?,
+      address: json['address'] as String?,
+      postedAds: postedAds,
+      followers: followers,
     );
   }
 

@@ -1,5 +1,7 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/features/ads/providers/ads_favorite_changes_tracking_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
+import 'package:ads_mah_mobile/app/features/users/presentation/users_info/routing/users_info_routing.dart';
 import 'package:ads_mah_mobile/app/features/users/providers/users_info_follow_changes_tracking_provider.dart';
 import 'package:ads_mah_mobile/app/features/users/providers/users_info_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
@@ -61,6 +63,24 @@ class UsersInfoController extends AutoDisposeNotifier<UsersInfoUiState> {
       String message,
     ) onSuccess,
   }) async {}
+
+  void toUserDetails({
+    required int userId,
+  }) async {
+    final result = await ref.toUserDetails(
+      userId: userId,
+    );
+
+    final adsFavoriteChangesTrackingNotifier = ref.read(
+      adsFavoriteChangesTrackingProvider.notifier,
+    );
+
+    if (result != null) {
+      adsFavoriteChangesTrackingNotifier.state = {
+        ...result,
+      };
+    }
+  }
 
   Future<void> toggleFollow({
     required int followedUserId,

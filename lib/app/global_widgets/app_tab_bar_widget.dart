@@ -1,115 +1,137 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 
-import '../core/values/app_colors.dart';
-import '../core/values/app_dimensions.dart';
-import 'app_icon_widget.dart';
 import 'app_ripple_widget.dart';
 import 'app_text_widget.dart';
 
 class AppTabBarWidget extends StatelessWidget {
   final Color? backgroundColor;
-  final List<AppTabBarItem> items;
-  final int selectedIndex;
+  final Map<String, AppTabBarItem> items;
   final String selectedKey;
   final void Function(
     String key,
-    int index,
   ) onTap;
   final bool isBottomIndicator;
+  final double bottomIndicatorThickness;
+  final Color? selectedItemColor;
+  final Color? unselectedItemColor;
+  final double? selectedItemSize;
+  final double? unselectedItemSize;
 
   const AppTabBarWidget({
     super.key,
     this.backgroundColor,
     required this.items,
-    required this.selectedIndex,
     required this.selectedKey,
     required this.onTap,
     this.isBottomIndicator = false,
+    this.bottomIndicatorThickness = AppDimensions.borderWidth,
+    this.selectedItemColor,
+    this.unselectedItemColor,
+    this.selectedItemSize,
+    this.unselectedItemSize,
   }) : assert(
           items.length <= 5,
           'Items count must be <= 5',
         );
 
   @override
-  Widget build(
-    BuildContext context,
-  ) {
+  Widget build(BuildContext context) {
     return Container(
       color: backgroundColor ?? context.theme.bottomNavigationBarTheme.backgroundColor,
       height: AppDimensions.height60,
-      padding: const EdgeInsets.all(
-        AppDimensions.marginOrPadding08,
-      ),
       child: Row(
         children: [
-          for (int index = 0; index < items.length; index++)
-            Expanded(
-              flex: index == selectedIndex ? 2 : 1,
-              child: Container(
-                height: double.infinity,
-                margin: EdgeInsets.symmetric(
-                  horizontal: AppDimensions.marginOrPadding04,
-                ),
-                decoration: BoxDecoration(
-                  color: index == selectedIndex ? context.theme.bottomNavigationBarTheme.selectedItemColor : null,
-                  borderRadius: BorderRadius.circular(
-                    AppDimensions.radius08,
+          ...items.map(
+            (
+              String key,
+              AppTabBarItem item,
+            ) {
+              return MapEntry(
+                key, // Important
+                Expanded(
+                  child: Container(
+                    height: double.infinity,
+                    width: key == selectedKey ? context.width : double.infinity,
+                    margin: const EdgeInsets.all(
+                      AppDimensions.marginOrPadding08,
+                    ),
+                    decoration: isBottomIndicator
+                        ? BoxDecoration(
+                            border: Border(
+                            bottom: BorderSide(
+                              style: key == selectedKey ? BorderStyle.solid : BorderStyle.none,
+                              width: bottomIndicatorThickness,
+                              color: context.theme.bottomNavigationBarTheme.selectedItemColor ??
+                                  context.theme.primaryColor,
+                            ),
+                          ))
+                        : BoxDecoration(
+                            color: key == selectedKey
+                                ? context.theme.bottomNavigationBarTheme.selectedItemColor
+                                : null,
+                            borderRadius: BorderRadius.circular(
+                              AppDimensions.radius08,
+                            ),
+                          ),
+                    child: AppRippleWidget(
+                      highlightColor: AppColors.transparent,
+                      onTap: () {
+                        onTap(
+                          key,
+                        );
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          // Icon
+                          if (item.icon != null)
+                            Flexible(
+                              child: Icon(
+                                item.icon,
+                                color: key == selectedKey
+                                    ? selectedItemColor ??
+                                        context.theme.bottomNavigationBarTheme.selectedIconTheme!.color
+                                    : unselectedItemColor ??
+                                        context
+                                            .theme.bottomNavigationBarTheme.unselectedIconTheme!.color,
+                                size: key == selectedKey
+                                    ? selectedItemSize ??
+                                        context.theme.bottomNavigationBarTheme.selectedIconTheme!.size
+                                    : unselectedItemSize ??
+                                        context.theme.bottomNavigationBarTheme.unselectedIconTheme!.size,
+                              ),
+                            ),
+
+                          // Space
+                          const SizedBox(
+                            width: AppDimensions.width04,
+                          ),
+
+                          // // Text
+                          if (item.text != null)
+                            Flexible(
+                              child: AppTextWidget(
+                                item.text ?? '',
+                                maxLines: 1,
+                                textColor: key == selectedKey
+                                    ? selectedItemColor ??
+                                        context.theme.bottomNavigationBarTheme.selectedIconTheme!.color
+                                    : unselectedItemColor ??
+                                        context
+                                            .theme.bottomNavigationBarTheme.unselectedIconTheme!.color,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-                child: AppRippleWidget(
-                  color: AppColors.transparent,
-                  onTap: () {
-                    onTap(
-                      items[index].key,
-                      index,
-                    );
-                  },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // Icon
-                      // Icon
-                      if (items[index].iconData != null || items[index].iconPath != null)
-                        Flexible(
-                          child: AppIconWidget(
-                            iconData: items[index].iconData,
-                            iconPath: items[index].iconPath,
-                            color: index == selectedIndex
-                                ? context.theme.bottomNavigationBarTheme.selectedIconTheme!.color
-                                : context.theme.bottomNavigationBarTheme.unselectedIconTheme!.color,
-                            size: index == selectedIndex
-                                ? context.theme.bottomNavigationBarTheme.selectedIconTheme!.size!
-                                : context.theme.bottomNavigationBarTheme.unselectedIconTheme!.size!,
-                          ),
-                        ),
-
-                      if (items[index].text != null && index == selectedIndex) ...[
-                        // Space
-                        const Gap(
-                          AppDimensions.marginOrPadding06,
-                        ),
-
-                        // Text
-                        Flexible(
-                          child: AppTextWidget(
-                            items[index].text ?? '',
-                            maxLines: 1,
-                            textColor: index == selectedIndex
-                                ? context.theme.bottomNavigationBarTheme.selectedIconTheme!.color
-                                : context.theme.bottomNavigationBarTheme.unselectedIconTheme!.color,
-                            fontSize: AppDimensions.fontSize14,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-            ),
+              );
+            },
+          ).values,
         ],
       ),
     );
@@ -117,18 +139,11 @@ class AppTabBarWidget extends StatelessWidget {
 }
 
 class AppTabBarItem {
-  final String key;
   final String? text;
-  final IconData? iconData;
-  final String? iconPath;
+  final IconData? icon;
 
-  AppTabBarItem({
-    required this.key,
+  const AppTabBarItem({
     this.text,
-    this.iconData,
-    this.iconPath,
-  }) : assert(
-          iconData == null || iconPath == null,
-          'iconData and iconPath cannot be not null at the same time',
-        );
+    this.icon,
+  });
 }

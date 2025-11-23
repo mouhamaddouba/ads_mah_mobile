@@ -1,0 +1,50 @@
+import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
+import 'package:ads_mah_mobile/app/features/users/domain/entities/user_info.dart';
+import 'package:flutter/material.dart';
+
+@immutable
+class UserInfoDetailsUiState {
+  final AuthUserData currentUser;
+  final UserInfo user;
+  final List<Category> categories;
+  final bool isLoadingCurrentUser;
+  final bool isLoadingUser;
+  final bool isLoadingCategories;
+
+  const UserInfoDetailsUiState({
+    required this.currentUser,
+    required this.user,
+    required this.categories,
+    required this.isLoadingCurrentUser,
+    required this.isLoadingUser,
+    required this.isLoadingCategories,
+  });
+
+  UserInfoDetailsUiState.defaultObj()
+      : this(
+          currentUser: AuthUserData.defaultObj(),
+          user: UserInfo.defaultObj(),
+          categories: const [],
+          isLoadingCurrentUser: true,
+          isLoadingUser: true,
+          isLoadingCategories: true,
+        );
+
+  UserInfoDetailsUiState copyWith({
+    AuthUserData? currentUser,
+    UserInfo? user,
+    List<Category>? categories,
+    bool? isLoadingCurrentUser,
+    bool? isLoadingUser,
+    bool? isLoadingCategories,
+  }) =>
+      UserInfoDetailsUiState(
+        currentUser: currentUser ?? this.currentUser,
+        user: user ?? this.user,
+        categories: categories ?? this.categories,
+        isLoadingCurrentUser: isLoadingCurrentUser ?? this.isLoadingCurrentUser,
+        isLoadingUser: isLoadingUser ?? this.isLoadingUser,
+        isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
+      );
+}

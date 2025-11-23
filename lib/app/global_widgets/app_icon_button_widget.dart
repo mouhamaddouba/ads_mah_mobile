@@ -9,24 +9,30 @@ class AppIconButtonWidget extends StatelessWidget {
   final IconData iconData;
   final Color? color;
   final Color? backgroundColor;
+  final Color? borderColor;
   final void Function()? onTap;
   final double iconSize;
   final double width;
   final double height;
   final double radius;
+  final double borderWidth;
   final bool isCircular;
+  final bool isWithBorder;
 
   const AppIconButtonWidget({
     super.key,
     required this.iconData,
     this.color,
     this.backgroundColor,
+    this.borderColor,
     required this.onTap,
     this.iconSize = AppDimensions.iconSize24,
     this.width = AppDimensions.width40,
     this.height = AppDimensions.height40,
     this.radius = AppDimensions.radius08,
+    this.borderWidth = AppDimensions.borderWidth,
     this.isCircular = false,
+    this.isWithBorder = false,
   });
 
   @override
@@ -63,6 +69,9 @@ class AppIconButtonWidget extends StatelessWidget {
           backgroundSize: AppDimensions.iconSize24,
           onTap: onTap,
           size: iconSize,
+          withBorder: isWithBorder,
+          borderColor: borderColor ?? context.theme.colorScheme.onSurface,
+          borderWidth: borderWidth,
         ),
       ),
     );

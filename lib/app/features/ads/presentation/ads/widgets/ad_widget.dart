@@ -128,7 +128,7 @@ class AdWidget extends ConsumerWidget {
                     final controller = ref.read(
                       adsControllerProvider.notifier,
                     );
-                    controller.homeOrAdDetailsToAdDetails(
+                    controller.toAdDetails(
                       adId: adId,
                     );
                   },

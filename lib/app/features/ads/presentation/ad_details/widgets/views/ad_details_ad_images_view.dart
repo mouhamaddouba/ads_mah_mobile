@@ -1,6 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_slider_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -15,8 +14,11 @@ import '../../providers/ad_details_controller_provider.dart';
 import 'ad_details_ad_images_favorite_view.dart';
 
 class AdDetailsAdImagesView extends HookConsumerWidget {
+  final bool isCurrentUser;
+
   const AdDetailsAdImagesView({
     super.key,
+    required this.isCurrentUser,
   });
 
   @override
@@ -79,11 +81,12 @@ class AdDetailsAdImagesView extends HookConsumerWidget {
           ),
 
           // Favorite button and count
-          PositionedDirectional(
-            top: AppDimensions.marginOrPadding16,
-            end: AppDimensions.marginOrPadding16,
-            child: const AdDetailsAdImagesFavoriteView(),
-          ),
+          if (!isCurrentUser)
+            PositionedDirectional(
+              top: AppDimensions.marginOrPadding16,
+              end: AppDimensions.marginOrPadding16,
+              child: const AdDetailsAdImagesFavoriteView(),
+            ),
 
           // Image index chip
           PositionedDirectional(

@@ -18,6 +18,7 @@ class GraphQLCategoriesQueries {
     bool? categoryHierarchyRankField,
     bool? categoryDescendantCategoriesField,
     bool? descendantCategoryIdField,
+    bool? descendantCategoryParentCategoryIdField,
     bool? descendantCategoryTitleField,
     bool? descendantCategoryImageUrlField,
     bool? descendantCategoryHierarchyRankField,
@@ -73,6 +74,10 @@ class GraphQLCategoriesQueries {
     if ((descendantCategoryIdField == true) ||
         (allFields == true && descendantCategoryIdField != false)) {
       fields.add(GraphQLCategoryDescendantCategoryField.id);
+    }
+    if ((descendantCategoryParentCategoryIdField == true) ||
+        (allFields == true && descendantCategoryParentCategoryIdField != false)) {
+      fields.add(GraphQLCategoryDescendantCategoryField.parentCategoryId);
     }
     if ((descendantCategoryTitleField == true) ||
         (allFields == true && descendantCategoryTitleField != false)) {

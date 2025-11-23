@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
@@ -13,30 +14,39 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../domain/entities/user_info.dart';
+import '../providers/users_info_controller_provider.dart';
 import '../view_models/user_info_view_model.dart';
 import 'views/user_info_follow_button_view.dart';
 
 class UserInfoWidget extends ConsumerWidget {
   final UserInfo userInfo;
-  final bool isCurrentUserAd;
+  final bool isCurrentUser;
   final bool isWithBorder;
   final bool isWithGoToUserProfile;
   final bool isWithPostedAdCount;
+  final bool isWithComplaint;
   final bool isWithFollow;
+  final bool isWithBio;
   final bool isWithMemberSince;
+  final bool isWithLastSeenAtForced;
   final bool isWithLastSeenAt;
+  final bool isWithAddress;
   final int currentUserId;
 
   const UserInfoWidget({
     super.key,
-    required this.isCurrentUserAd,
+    required this.isCurrentUser,
     required this.userInfo,
     this.isWithBorder = true,
     this.isWithGoToUserProfile = true,
     this.isWithPostedAdCount = true,
+    this.isWithComplaint = false,
     this.isWithFollow = false,
+    this.isWithBio = false,
     this.isWithMemberSince = false,
+    this.isWithLastSeenAtForced = false,
     this.isWithLastSeenAt = false,
+    this.isWithAddress = false,
     required this.currentUserId,
   });
 
@@ -56,9 +66,12 @@ class UserInfoWidget extends ConsumerWidget {
     final profilePictureUri = viewModel.data.profilePictureUri;
     final username = viewModel.data.username!;
     final postedAdCount = viewModel.data.postedAdCount!;
+    final bio = viewModel.data.bio;
     final memberSince = viewModel.data.memberSince!;
     final lastSeenAt = viewModel.data.lastSeenAt!;
+    final address = viewModel.data.address;
     final isOnline = viewModel.data.isOnline!;
+    final id = viewModel.data.id!;
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,31 +86,39 @@ class UserInfoWidget extends ConsumerWidget {
                   backgroundColor: profilePictureUri != null ? null : AppColors.gray10,
                   isPadding: profilePictureUri == null,
                   paddingValue:
-                      profilePictureUri != null ? AppDimensions.zero : AppDimensions.marginOrPadding20,
-                  height: AppDimensions.height100,
-                  width: AppDimensions.width100,
-                  radius: AppDimensions.radius100,
+                      profilePictureUri != null ? AppDimensions.zero : AppDimensions.marginOrPadding12,
+                  height: AppDimensions.height60,
+                  width: AppDimensions.width60,
+                  radius: AppDimensions.radius60,
                   isRounded: true,
                   isCircle: true,
                   isCenter: true,
                   fit: BoxFit.cover,
                   disablePreview: false,
+                  onPressed: () {
+                    final controller = ref.read(
+                      usersInfoControllerProvider.notifier,
+                    );
+                    controller.toUserDetails(
+                      userId: id,
+                    );
+                  },
                 ),
 
                 // Online indicator
                 // TODO: Online status management
-                if (isCurrentUserAd || isOnline)
+                if (isCurrentUser || isOnline)
                   PositionedDirectional(
                     bottom: AppDimensions.zero,
                     end: AppDimensions.zero,
                     child: AppContainerWidget(
-                      width: AppDimensions.width28,
-                      height: AppDimensions.height28,
-                      borderRadius: AppDimensions.radius28,
+                      width: AppDimensions.width20,
+                      height: AppDimensions.height20,
+                      borderRadius: AppDimensions.radius20,
                       color: AppColors.green07,
                       border: Border.all(
                         color: context.theme.colorScheme.surface,
-                        width: AppDimensions.thickness04,
+                        width: AppDimensions.thickness03,
                       ),
                     ),
                   ),
@@ -106,7 +127,7 @@ class UserInfoWidget extends ConsumerWidget {
 
             // Space
             const Gap(
-              AppDimensions.marginOrPadding24,
+              AppDimensions.marginOrPadding10,
             ),
 
             Expanded(
@@ -118,6 +139,14 @@ class UserInfoWidget extends ConsumerWidget {
                     username,
                     fontWeight: FontWeight.w800,
                     maxLines: 1,
+                    onTap: () {
+                      final controller = ref.read(
+                        usersInfoControllerProvider.notifier,
+                      );
+                      controller.toUserDetails(
+                        userId: id,
+                      );
+                    },
                   ),
 
                   // Space
@@ -163,19 +192,43 @@ class UserInfoWidget extends ConsumerWidget {
               ),
             ),
 
-            // Go to user profile
+            // Complaint
+            if (isWithComplaint && !isCurrentUser)
+              AppIconButtonWidget(
+                iconData: Icons.flag_outlined,
+                width: AppDimensions.width40,
+                height: AppDimensions.height40,
+                color: context.theme.colorScheme.onSurface,
+                isCircular: true,
+                isWithBorder: true,
+                onTap: () {
+                  // TODO: Complaint
+                },
+              ),
+
+            // Complaint space
+            if (isWithComplaint && !isCurrentUser)
+              const Gap(
+                AppDimensions.marginOrPadding10,
+              ),
+
             if (isWithGoToUserProfile)
               AppIconButtonWidget(
                 iconData: Icons.arrow_forward_ios,
                 color: context.theme.colorScheme.onSurface,
                 onTap: () {
-                  // TODO: go to user profile page
+                  final controller = ref.read(
+                    usersInfoControllerProvider.notifier,
+                  );
+                  controller.toUserDetails(
+                    userId: id,
+                  );
                 },
                 isCircular: true,
               ),
 
             // Follow
-            if (isWithFollow && !isCurrentUserAd)
+            if (isWithFollow && !isCurrentUser)
               UserInfoFollowButtonView(
                 userInfo: userInfo,
                 currentUserId: currentUserId,
@@ -183,34 +236,59 @@ class UserInfoWidget extends ConsumerWidget {
           ],
         ),
 
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding14,
+        ),
+
+        // Bio
+        if (isWithBio)
+          AppTextWidget(
+            bio ?? context.localization.bio,
+          ).addMargin(
+            top: AppDimensions.marginOrPadding10,
+          ),
+
         // Member since
         if (isWithMemberSince)
           AppTextWidget(
             '${context.localization.memberSince} $memberSince',
             textColor: AppColors.gray02,
-            backgroundColor: context.theme.colorScheme.primary,
             prefix: AppIconWidget(
               iconData: Icons.event_available,
               size: AppDimensions.iconSize20,
               color: AppColors.gray02,
             ),
           ).addMargin(
-            top: AppDimensions.marginOrPadding24,
+            top: AppDimensions.marginOrPadding10,
           ),
 
         // Last seen at
-        if (isWithLastSeenAt && !isCurrentUserAd)
+        if (isWithLastSeenAtForced || (isWithLastSeenAt && !isCurrentUser))
           AppTextWidget(
             '${context.localization.lastSeenAt} $lastSeenAt',
             textColor: AppColors.gray02,
-            backgroundColor: context.theme.colorScheme.primary,
             prefix: AppIconWidget(
               iconData: Icons.history,
               size: AppDimensions.iconSize20,
               color: AppColors.gray02,
             ),
           ).addMargin(
-            top: isWithMemberSince ? AppDimensions.marginOrPadding10 : AppDimensions.marginOrPadding24,
+            top: AppDimensions.marginOrPadding10,
+          ),
+
+        // Address
+        if (isWithAddress && (address?.isNotNullOrEmpty ?? false))
+          AppTextWidget(
+            address ?? context.localization.address,
+            textColor: AppColors.gray02,
+            prefix: AppIconWidget(
+              iconData: Icons.location_on_outlined,
+              size: AppDimensions.iconSize20,
+              color: AppColors.gray02,
+            ),
+          ).addMargin(
+            top: AppDimensions.marginOrPadding10,
           ),
       ],
     );

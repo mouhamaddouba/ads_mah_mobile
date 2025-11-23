@@ -51,6 +51,12 @@ enum AppRouterEnum {
     name: 'adDetails',
   ),
 
+  // Users
+  userDetails(
+    path: '/user/:userId',
+    name: 'userDetails',
+  ),
+
   // Dashboard
   dashboard(
     path: '/dashboard',

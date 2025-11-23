@@ -5,40 +5,37 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/enum/dashboard_page_enum.dart';
 
-final dashboardBottomNavBarItemsListProvider = FutureProvider.autoDispose.family<List<AppTabBarItem>, BuildContext>(
+final dashboardBottomNavBarItemsListProvider =
+    FutureProvider.autoDispose.family<Map<String, AppTabBarItem>, BuildContext>(
   (ref, context) async {
     final localizations = ref.read(
       appLocalizationsProvider,
     );
 
-    return [
+    return {
       // Home
-      AppTabBarItem(
-        key: DashboardPageEnum.home.key,
+      DashboardPageEnum.home.key: AppTabBarItem(
         text: localizations.home,
-        iconData: Icons.home_outlined,
+        icon: Icons.home_outlined,
       ),
 
       // Products
-      AppTabBarItem(
-        key: DashboardPageEnum.products.key,
+      DashboardPageEnum.products.key: AppTabBarItem(
         text: localizations.search,
-        iconData: Icons.search_rounded,
+        icon: Icons.search_rounded,
       ),
 
       // Favorites
-      AppTabBarItem(
-        key: DashboardPageEnum.favorites.key,
+      DashboardPageEnum.favorites.key: AppTabBarItem(
         text: localizations.favorites,
-        iconData: Icons.bookmark_border_rounded,
+        icon: Icons.bookmark_border_rounded,
       ),
 
       // Settings
-      AppTabBarItem(
-        key: DashboardPageEnum.settings.key,
+      DashboardPageEnum.settings.key: AppTabBarItem(
         text: localizations.settings,
-        iconData: Icons.settings_outlined,
+        icon: Icons.settings_outlined,
       ),
-    ];
+    };
   },
 );

@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 extension AdsRouting on BuildContext {
-  Future<Map<int, bool>?> homeOrAdDetailsToAdDetails({
+  Future<Map<int, bool>?> toAdDetails({
     required int adId,
   }) async {
     final result = await pushNamed<Map<int, bool>>(
@@ -21,7 +21,7 @@ extension AdsRouting on BuildContext {
 }
 
 extension AdsRoutingRef on Ref {
-  Future<Map<int, bool>?> homeOrAdDetailsToAdDetails({
+  Future<Map<int, bool>?> toAdDetails({
     required int adId,
   }) async {
     final result = await router.pushNamed<Map<int, bool>>(
