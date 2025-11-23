@@ -5,7 +5,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../core/values/enums/ad_details/ad_details_complaint_step_enum.dart';
 import '../../../providers/ad_details_controller_provider.dart';
-import 'steps/ad_details_complaint_step_01_view.dart';
+import 'steps/step_01/ad_details_complaint_step_01_view.dart';
+import 'steps/step_02/ad_details_complaint_step_02_view.dart';
+import 'steps/step_03/ad_details_complaint_step_03_view.dart';
 
 class AdDetailsComplaintStepsContainerView extends HookConsumerWidget {
   const AdDetailsComplaintStepsContainerView({
@@ -42,7 +44,8 @@ class AdDetailsComplaintStepsContainerView extends HookConsumerWidget {
 
     return switch (complaintStep) {
       AdDetailsComplaintStepEnum.step01 => const AdDetailsComplaintStep01View(),
-      // AdDetailsComplaintStepEnum.step02 => const AdDetailsComplaintStep02View(),
+      AdDetailsComplaintStepEnum.step02 => const AdDetailsComplaintStep02View(),
+      AdDetailsComplaintStepEnum.step03 => const AdDetailsComplaintStep03View(),
     };
   }
 }

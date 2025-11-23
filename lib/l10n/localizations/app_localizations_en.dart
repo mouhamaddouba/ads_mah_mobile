@@ -1074,7 +1074,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberSince => 'Member since';
 
   @override
+  String get chooseAReason => 'Choose a reason';
+
+  @override
+  String get chooseAMoreSpecificReason => 'Choose a more specific reason';
+
+  @override
+  String get illegalProduct => 'Illegal product';
+
+  @override
+  String get thisAdViolatesTheCountrysLaw => 'This ad violates the country\'s law';
+
+  @override
+  String get lastStep => 'Last step';
+
+  @override
+  String get additionalInfo => 'Additional info';
+
+  @override
+  String get provideUsWithMoreDetailsToHelpUsSolveTheProblemTheBestWay => 'Provide us with more details to help us solve the problem the best way';
+
+  @override
+  String get reason => 'Reason';
+
+  @override
+  String get mistakeInThisAd => 'Mistake in this ad';
+
+  @override
   String get lastSeenAt => 'Last seen at';
+
+  @override
+  String get invalidInfo => 'Invalid info';
+
+  @override
+  String get complaintSentSuccessfully => 'Complaint sent successfully';
+
+  @override
+  String get someErrorHappened => 'Some error happened';
 
   @override
   String get reportThisAd => 'Report this ad';

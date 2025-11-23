@@ -135,7 +135,8 @@ class AppTextFieldWidget extends HookWidget {
             : hintText;
 
     const extraForCharsLengthValidation = 17.4;
-    final calculatedHeight = height != null ? (height! + (maxLength == null ? 0.0 : extraForCharsLengthValidation)) : null;
+    final calculatedHeight =
+        height != null ? (height! + (maxLength == null ? 0.0 : extraForCharsLengthValidation)) : null;
 
     return SizedBox(
       height: (maxLines ?? 1) > 1 ? null : calculatedHeight,
@@ -164,18 +165,21 @@ class AppTextFieldWidget extends HookWidget {
         inputFormatters: inputFormatters,
         style: TextStyle(
           fontSize: fontSize ?? context.theme.textTheme.bodyLarge!.fontSize!,
-          color: isEnabled ? (textColor ?? context.theme.textTheme.bodyLarge!.color) : context.disabledColor,
+          color: isEnabled
+              ? (textColor ?? context.theme.textTheme.bodyLarge!.color)
+              : context.disabledColor,
           fontFamily: AppFonts.family,
         ),
         decoration: InputDecoration(
           hintText: isEnabled ? hintText : '',
           hintStyle: TextStyle(
-            color: AppColors.gray00,
+            color: AppColors.gray02,
             fontSize: fontSize ?? context.theme.textTheme.bodyLarge!.fontSize!,
           ),
           enabled: isEnabled,
           filled: true,
-          fillColor: isEnabled ? backgroundColor ?? AppColors.fillingSecondary : AppColors.fillingSecondary,
+          fillColor:
+              isEnabled ? backgroundColor ?? AppColors.fillingSecondary : AppColors.fillingSecondary,
           contentPadding: EdgeInsets.symmetric(
             horizontal: horizontalPadding,
             vertical: (minLines ?? 1) != 1 ? AppDimensions.marginOrPadding08 : verticalPadding,

@@ -1074,7 +1074,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String get memberSince => 'عضو منذ';
 
   @override
+  String get chooseAReason => 'اختر سببا';
+
+  @override
+  String get chooseAMoreSpecificReason => 'اختر سببا أكثر تحديدا';
+
+  @override
+  String get illegalProduct => 'منتج ممنوع';
+
+  @override
+  String get thisAdViolatesTheCountrysLaw => 'هذا الإعلان يخرق القوانين النافذة في البلاد بشكل صارخ';
+
+  @override
+  String get lastStep => 'الخطوة الأخيرة';
+
+  @override
+  String get additionalInfo => 'معلومات إضافية';
+
+  @override
+  String get provideUsWithMoreDetailsToHelpUsSolveTheProblemTheBestWay => 'زودنا بتفاصيل أكثر حول المشكلة لنتمكن من معالجتها بالشكل الأنسب';
+
+  @override
+  String get reason => 'السبب';
+
+  @override
+  String get mistakeInThisAd => 'خطأ في الإعلان';
+
+  @override
   String get lastSeenAt => 'آخر نشاط عند';
+
+  @override
+  String get invalidInfo => 'التفاصيل غير صالحة';
+
+  @override
+  String get complaintSentSuccessfully => 'تم إرسال الإبلاغ بنجاح';
+
+  @override
+  String get someErrorHappened => 'حصل خطأ ما';
 
   @override
   String get reportThisAd => 'إبلاغ عن هذا الإعلان';

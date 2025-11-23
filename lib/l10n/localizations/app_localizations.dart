@@ -2225,11 +2225,83 @@ abstract class AppLocalizations {
   /// **'Member since'**
   String get memberSince;
 
+  /// No description provided for @chooseAReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason'**
+  String get chooseAReason;
+
+  /// No description provided for @chooseAMoreSpecificReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a more specific reason'**
+  String get chooseAMoreSpecificReason;
+
+  /// No description provided for @illegalProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Illegal product'**
+  String get illegalProduct;
+
+  /// No description provided for @thisAdViolatesTheCountrysLaw.
+  ///
+  /// In en, this message translates to:
+  /// **'This ad violates the country\'s law'**
+  String get thisAdViolatesTheCountrysLaw;
+
+  /// No description provided for @lastStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Last step'**
+  String get lastStep;
+
+  /// No description provided for @additionalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional info'**
+  String get additionalInfo;
+
+  /// No description provided for @provideUsWithMoreDetailsToHelpUsSolveTheProblemTheBestWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide us with more details to help us solve the problem the best way'**
+  String get provideUsWithMoreDetailsToHelpUsSolveTheProblemTheBestWay;
+
+  /// No description provided for @reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get reason;
+
+  /// No description provided for @mistakeInThisAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistake in this ad'**
+  String get mistakeInThisAd;
+
   /// No description provided for @lastSeenAt.
   ///
   /// In en, this message translates to:
   /// **'Last seen at'**
   String get lastSeenAt;
+
+  /// No description provided for @invalidInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid info'**
+  String get invalidInfo;
+
+  /// No description provided for @complaintSentSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint sent successfully'**
+  String get complaintSentSuccessfully;
+
+  /// No description provided for @someErrorHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'Some error happened'**
+  String get someErrorHappened;
 
   /// No description provided for @reportThisAd.
   ///

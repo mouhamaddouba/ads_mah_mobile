@@ -1,8 +1,12 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
+import 'package:ads_mah_mobile/app/features/complaints/providers/complaints_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../core/values/enums/ad_complaint_reason_enum.dart';
+import '../../core/values/enums/ad_complaint_specific_reason_enum.dart';
 import '../../core/values/enums/ad_details/ad_details_complaint_step_enum.dart';
 import '../../domain/entities/ad.dart';
 import '../../providers/ads_favorite_changes_tracking_provider.dart';
@@ -201,8 +205,89 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
   }
 
   /// region Complaint steps
+
   Future<void> step01Next() async {
     goToNextStep();
+  }
+
+  Future<void> step02Back() async {
+    goToPreviousStep();
+  }
+
+  Future<void> step02Next() async {
+    goToNextStep();
+  }
+
+  Future<void> step03Back() async {
+    goToPreviousStep();
+  }
+
+  Future<void> submitComplaint({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isSendingComplaint: true,
+    );
+
+    final userId = state.currentUser?.id ?? -1;
+
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    final complaintsService = ref.read(
+      complaintsServiceProvider,
+    );
+    final result = await complaintsService.submitComplaint(
+      isAdComplaint: true,
+      userId: userId,
+      text: state.complaintAdditionalInfo,
+      reasonId: state.complaintSpecificReason.id,
+      adId: state.viewModel.data.id,
+    );
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isSendingComplaint: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        if (isSuccess) {
+          state = state.copyWith(
+            isSendingComplaint: false,
+          );
+
+          await onSuccess(
+            localizations.complaintSentSuccessfully,
+          );
+        }
+        if (!isSuccess) {
+          state = state.copyWith(
+            isSendingComplaint: false,
+          );
+
+          await onFailure(
+            localizations.someErrorHappened,
+            DialogTypeEnum.error,
+          );
+        }
+      },
+    );
   }
 
   void goToStep({
@@ -240,6 +325,42 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
   }
 
   /// endregion Complaint steps
+
+  void updateComplaintReason({
+    required AdComplaintReasonEnum complaintReason,
+  }) {
+    if (complaintReason == state.complaintReason) {
+      return;
+    }
+
+    state = state.copyWith(
+      complaintReason: complaintReason,
+    );
+  }
+
+  void updateComplaintSpecificReason({
+    required AdComplaintSpecificReasonEnum complaintSpecificReason,
+  }) {
+    if (complaintSpecificReason == state.complaintSpecificReason) {
+      return;
+    }
+
+    state = state.copyWith(
+      complaintSpecificReason: complaintSpecificReason,
+    );
+  }
+
+  void updateComplaintAdditionalInfo({
+    required String complaintAdditionalInfo,
+  }) {
+    if (complaintAdditionalInfo == state.complaintAdditionalInfo) {
+      return;
+    }
+
+    state = state.copyWith(
+      complaintAdditionalInfo: complaintAdditionalInfo,
+    );
+  }
 
   ///endregion Events
 }
