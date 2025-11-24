@@ -3,6 +3,8 @@ import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.
 import 'package:ads_mah_mobile/app/features/users/domain/entities/user_info.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/values/enums/user_info_details_tab_view_tab_bar_item_enum.dart';
+
 @immutable
 class UserInfoDetailsUiState {
   final AuthUserData currentUser;
@@ -11,6 +13,8 @@ class UserInfoDetailsUiState {
   final bool isLoadingCurrentUser;
   final bool isLoadingUser;
   final bool isLoadingCategories;
+  final String tabViewSelectedTabKey;
+  final String publishedAdsSearchText;
 
   const UserInfoDetailsUiState({
     required this.currentUser,
@@ -19,6 +23,8 @@ class UserInfoDetailsUiState {
     required this.isLoadingCurrentUser,
     required this.isLoadingUser,
     required this.isLoadingCategories,
+    required this.tabViewSelectedTabKey,
+    required this.publishedAdsSearchText,
   });
 
   UserInfoDetailsUiState.defaultObj()
@@ -29,6 +35,8 @@ class UserInfoDetailsUiState {
           isLoadingCurrentUser: true,
           isLoadingUser: true,
           isLoadingCategories: true,
+          tabViewSelectedTabKey: UserInfoDetailsTabViewTabBarItemEnum.values.first.key,
+          publishedAdsSearchText: '',
         );
 
   UserInfoDetailsUiState copyWith({
@@ -38,6 +46,8 @@ class UserInfoDetailsUiState {
     bool? isLoadingCurrentUser,
     bool? isLoadingUser,
     bool? isLoadingCategories,
+    String? tabViewSelectedTabKey,
+    String? publishedAdsSearchText,
   }) =>
       UserInfoDetailsUiState(
         currentUser: currentUser ?? this.currentUser,
@@ -46,5 +56,7 @@ class UserInfoDetailsUiState {
         isLoadingCurrentUser: isLoadingCurrentUser ?? this.isLoadingCurrentUser,
         isLoadingUser: isLoadingUser ?? this.isLoadingUser,
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
+        tabViewSelectedTabKey: tabViewSelectedTabKey ?? this.tabViewSelectedTabKey,
+        publishedAdsSearchText: publishedAdsSearchText ?? this.publishedAdsSearchText,
       );
 }

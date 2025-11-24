@@ -1113,6 +1113,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get someErrorHappened => 'Some error happened';
 
   @override
+  String get publishedAds => 'Published ads';
+
+  @override
+  String get reviews => 'Reviews';
+
+  @override
+  String get whatAreYouLookingFor => 'What are you looking for?';
+
+  @override
+  String get filter => 'Filter';
+
+  @override
+  String get sort => 'Sort';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get latest => 'Latest';
+
+  @override
+  String get priceAscending => 'Price ascending';
+
+  @override
+  String get priceDescending => 'Price descending';
+
+  @override
   String get reportThisAd => 'Report this ad';
 
   @override

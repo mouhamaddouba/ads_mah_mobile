@@ -1,4 +1,4 @@
-enum UserInfoDetailsTabBarItemEnum {
+enum UserInfoDetailsTabViewTabBarItemEnum {
   item01(
     key: 'item01',
   ),
@@ -9,7 +9,7 @@ enum UserInfoDetailsTabBarItemEnum {
 
   final String key;
 
-  const UserInfoDetailsTabBarItemEnum({
+  const UserInfoDetailsTabViewTabBarItemEnum({
     required this.key,
   });
 }

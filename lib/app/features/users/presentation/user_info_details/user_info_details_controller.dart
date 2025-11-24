@@ -231,5 +231,29 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
     );
   }
 
+  void updateTabViewSelectedTab({
+    required String key,
+  }) {
+    if (state.tabViewSelectedTabKey == key) {
+      return;
+    }
+
+    state = state.copyWith(
+      tabViewSelectedTabKey: key,
+    );
+  }
+
+  void updatePublishedAdsSearchText({
+    required String searchText,
+  }) {
+    if (state.publishedAdsSearchText == searchText) {
+      return;
+    }
+
+    state = state.copyWith(
+      publishedAdsSearchText: searchText,
+    );
+  }
+
   ///endregion Events
 }

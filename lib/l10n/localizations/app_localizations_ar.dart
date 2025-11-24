@@ -1113,6 +1113,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get someErrorHappened => 'حصل خطأ ما';
 
   @override
+  String get publishedAds => 'الإعلانات المنشورة';
+
+  @override
+  String get reviews => 'المراجعات';
+
+  @override
+  String get whatAreYouLookingFor => 'عما تبحث؟';
+
+  @override
+  String get filter => 'تصفية';
+
+  @override
+  String get sort => 'ترتيب';
+
+  @override
+  String get sortBy => 'ترتيب حسب';
+
+  @override
+  String get latest => 'الأحدث';
+
+  @override
+  String get priceAscending => 'السعر تصاعديا';
+
+  @override
+  String get priceDescending => 'السعر تنازليا';
+
+  @override
   String get reportThisAd => 'إبلاغ عن هذا الإعلان';
 
   @override

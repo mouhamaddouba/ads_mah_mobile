@@ -6,8 +6,11 @@ import '../view_models/ad_view_model.dart';
 class AdsUiState {
   final bool isLoadingAdViewModels;
   final List<AdViewModel> viewModels;
-  final String title;
+  final bool isVertical;
+  final bool isWithBoostsTags;
+  final bool isWithFavorite;
   final bool isWithGoToSearch;
+  final String title;
 
   final Set<int> currentAdIdsBeingFavoriteToggled;
 
@@ -16,8 +19,11 @@ class AdsUiState {
   const AdsUiState({
     required this.isLoadingAdViewModels,
     required this.viewModels,
-    required this.title,
+    required this.isVertical,
+    required this.isWithBoostsTags,
+    required this.isWithFavorite,
     required this.isWithGoToSearch,
+    required this.title,
     required this.currentAdIdsBeingFavoriteToggled,
   });
 
@@ -25,23 +31,32 @@ class AdsUiState {
       : this(
           isLoadingAdViewModels: true,
           viewModels: AdViewModel.defaultObj().mockData,
-          title: '',
+          isVertical: false,
+          isWithBoostsTags: false,
+          isWithFavorite: false,
           isWithGoToSearch: true,
+          title: '',
           currentAdIdsBeingFavoriteToggled: {},
         );
 
   AdsUiState copyWith({
     bool? isLoadingAdViewModels,
     List<AdViewModel>? viewModels,
-    String? title,
+    bool? isVertical,
+    bool? isWithBoostsTags,
+    bool? isWithFavorite,
     bool? isWithGoToSearch,
+    String? title,
     Set<int>? currentAdIdsBeingFavoriteToggled,
   }) =>
       AdsUiState(
         isLoadingAdViewModels: isLoadingAdViewModels ?? this.isLoadingAdViewModels,
         viewModels: viewModels ?? this.viewModels,
-        title: title ?? this.title,
+        isVertical: isVertical ?? this.isVertical,
+        isWithBoostsTags: isWithBoostsTags ?? this.isWithBoostsTags,
+        isWithFavorite: isWithFavorite ?? this.isWithFavorite,
         isWithGoToSearch: isWithGoToSearch ?? this.isWithGoToSearch,
+        title: title ?? this.title,
         currentAdIdsBeingFavoriteToggled:
             currentAdIdsBeingFavoriteToggled ?? this.currentAdIdsBeingFavoriteToggled,
       );

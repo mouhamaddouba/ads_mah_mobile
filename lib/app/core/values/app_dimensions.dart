@@ -331,6 +331,7 @@ abstract class AppDimensions {
   static const width60 = 60.0;
   static const width64 = 64.0;
   static const width70 = 70.0;
+  static const width75 = 75.0;
   static const width80 = 80.0;
   static const width90 = 90.0;
   static const width100 = 100.0;
@@ -338,6 +339,7 @@ abstract class AppDimensions {
   static const width115 = 115.0;
   static const width116 = 116.0;
   static const width120 = 120.0;
+  static const width125 = 125.0;
   static const width140 = 140.0;
   static const width150 = 150.0;
   static const width156 = 156.0;

@@ -11,7 +11,10 @@ import 'ads_content.dart';
 import 'providers/ads_controller_provider.dart';
 
 class AdsView extends ConsumerStatefulWidget {
-  final String title;
+  final bool isVertical;
+  final bool isWithBoostsTags;
+  final bool isWithFavorite;
+  final String? title;
   final bool isWithGoToSearch;
   final int? categoryId;
   final AdStatusEnum? status;
@@ -19,8 +22,11 @@ class AdsView extends ConsumerStatefulWidget {
 
   const AdsView({
     super.key,
-    required this.title,
+    this.isVertical = false,
+    this.isWithBoostsTags = true,
+    this.isWithFavorite = true,
     this.isWithGoToSearch = true,
+    this.title,
     this.categoryId,
     this.status = AdStatusEnum.published,
     this.ads,
@@ -40,9 +46,13 @@ class _AdsViewState extends ConsumerState<AdsView> {
         final controller = ref.read(
           adsControllerProvider.notifier,
         );
+
         await controller.afterViewReady(
-          title: widget.title,
+          isVertical: widget.isVertical,
+          isWithBoostsTags: widget.isWithBoostsTags,
+          isWithFavorite: widget.isWithFavorite,
           isWithGoToSearch: widget.isWithGoToSearch,
+          title: widget.title,
           categoryId: widget.categoryId,
           status: widget.status,
           ads: widget.ads,

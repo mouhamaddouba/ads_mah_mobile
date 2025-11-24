@@ -2303,6 +2303,60 @@ abstract class AppLocalizations {
   /// **'Some error happened'**
   String get someErrorHappened;
 
+  /// No description provided for @publishedAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Published ads'**
+  String get publishedAds;
+
+  /// No description provided for @reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviews;
+
+  /// No description provided for @whatAreYouLookingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you looking for?'**
+  String get whatAreYouLookingFor;
+
+  /// No description provided for @filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
+
+  /// No description provided for @sort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get sort;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @latest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get latest;
+
+  /// No description provided for @priceAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Price ascending'**
+  String get priceAscending;
+
+  /// No description provided for @priceDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'Price descending'**
+  String get priceDescending;
+
   /// No description provided for @reportThisAd.
   ///
   /// In en, this message translates to:

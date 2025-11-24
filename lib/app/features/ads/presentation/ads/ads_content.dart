@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
@@ -10,6 +11,9 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'providers/ad_widget_index_provider.dart';
+import 'providers/ad_widget_is_vertical_provider.dart';
+import 'providers/ad_widget_is_with_boosts_tags_provider.dart';
+import 'providers/ad_widget_is_with_favorite_provider.dart';
 import 'widgets/ad_widget.dart';
 
 class AdsContent extends ConsumerWidget {
@@ -34,9 +38,21 @@ class AdsContent extends ConsumerWidget {
       ),
     );
 
-    final title = ref.watch(
+    final isVertical = ref.watch(
       adsControllerProvider.select(
-        (value) => value.title,
+        (value) => value.isVertical,
+      ),
+    );
+
+    final isWithFavorite = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.isWithFavorite,
+      ),
+    );
+
+    final isWithBoostsTags = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.isWithBoostsTags,
       ),
     );
 
@@ -46,11 +62,52 @@ class AdsContent extends ConsumerWidget {
       ),
     );
 
+    final title = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.title,
+      ),
+    );
+
     // if (isLoadingAdViewModels) {
     //   return const Center(
     //     child: AppProgressWidget(),
     //   );
     // }
+
+    final adsList = List.generate(
+      viewModels.length,
+      (
+        int index,
+      ) =>
+          ProviderScope(
+        overrides: [
+          adWidgetIndexProvider.overrideWithValue(
+            index,
+          ),
+          adWidgetIsVerticalProvider.overrideWithValue(
+            isVertical,
+          ),
+          adWidgetIsWithFavoriteProvider.overrideWithValue(
+            isWithFavorite,
+          ),
+          adWidgetIsWithBoostsTagsProvider.overrideWithValue(
+            isWithBoostsTags,
+          ),
+        ],
+        child: const AdWidget().addMargin(
+          start: isVertical
+              ? AppDimensions.zero
+              : index == 0
+                  ? AppDimensions.zero
+                  : AppDimensions.marginOrPadding10,
+          top: !isVertical
+              ? AppDimensions.zero
+              : index == 0
+                  ? AppDimensions.zero
+                  : AppDimensions.marginOrPadding10,
+        ),
+      ),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,21 +115,19 @@ class AdsContent extends ConsumerWidget {
         Row(
           children: [
             // Title
-            Expanded(
-              child: AppSkeletonizerWidget(
-                isLoading: isLoadingAdViewModels,
-                child: AppTextWidget(
-                  title,
-                  fontSize: AppDimensions.fontSize24,
+            if (title.isNotNullOrEmpty)
+              Expanded(
+                child: AppSkeletonizerWidget(
+                  isLoading: isLoadingAdViewModels,
+                  child: AppTextWidget(
+                    title,
+                    fontSize: AppDimensions.fontSize24,
+                  ),
                 ),
               ),
-            ),
 
-            // Space
-            if (isWithGoToSearch)
-              const Gap(
-                AppDimensions.marginOrPadding24,
-              ),
+            // Spacer
+            const Spacer(),
 
             // Go to search button
             if (isWithGoToSearch)
@@ -86,6 +141,8 @@ class AdsContent extends ConsumerWidget {
                 onTap: () {
                   // TODO: Go to search page
                 },
+              ).addMargin(
+                start: AppDimensions.marginOrPadding24,
               ),
           ],
         ),
@@ -96,28 +153,19 @@ class AdsContent extends ConsumerWidget {
         ),
 
         // Ads list
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: List.generate(
-              viewModels.length,
-              (
-                int index,
-              ) =>
-                  ProviderScope(
-                overrides: [
-                  adWidgetIndexProvider.overrideWithValue(
-                    index,
-                  ),
+        isVertical
+            ? Column(
+                children: [
+                  ...adsList,
                 ],
-                child: const AdWidget().addMargin(
-                  start: index == 0 ? AppDimensions.zero : AppDimensions.marginOrPadding10,
+              )
+            : SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: adsList,
                 ),
               ),
-            ),
-          ),
-        ),
 
         // SizedBox(
         //   height: 500,

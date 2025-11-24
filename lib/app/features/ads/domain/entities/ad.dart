@@ -133,19 +133,32 @@ class Ad {
         );
     }
 
-    final imagesMaps = (json['images'] as List?)?.cast<Map<String, dynamic>>();
     List<AdImage>? images;
+
+    if (json['image'] != null) {
+      images = [
+        AdImage.fromJson(
+          json['image'] as Map<String, dynamic>,
+        ),
+      ];
+    }
+
+    final imagesMaps = (json['images'] as List?)?.cast<Map<String, dynamic>>();
     if (imagesMaps != null && imagesMaps.isNotEmpty) {
-      images = imagesMaps.map(
-        (
-          Map<String, dynamic> imageMap,
-        ) {
-          final image = AdImage.fromJson(
-            imageMap,
-          );
-          return image;
-        },
-      ).toList();
+      images ??= [];
+
+      images.addAll(
+        imagesMaps.map(
+          (
+            Map<String, dynamic> imageMap,
+          ) {
+            final image = AdImage.fromJson(
+              imageMap,
+            );
+            return image;
+          },
+        ).toList(),
+      );
     }
 
     final specsMaps = (json['specs'] as List?)?.cast<Map<String, dynamic>>();
@@ -264,4 +277,9 @@ class Ad {
 //
 // @override
 // int get hashCode => id.hashCode;
+
+  @override
+  String toString() {
+    return '${id ?? 'no id'} ${title ?? 'no title'}';
+  }
 }

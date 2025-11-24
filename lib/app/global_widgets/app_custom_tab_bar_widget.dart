@@ -7,8 +7,8 @@ import '../core/values/app_dimensions.dart';
 import 'app_icon_widget.dart';
 import 'app_text_widget.dart';
 
-class AppTabBarWidget extends StatelessWidget {
-  final List<AppTabBarTab> tabs;
+class AppCustomTabBarWidget extends StatelessWidget {
+  final List<AppCustomTabBarTab> tabs;
   final void Function({
     required int pressedTabIndex,
   }) onTabPressed;
@@ -35,7 +35,7 @@ class AppTabBarWidget extends StatelessWidget {
   /// Only used if scrollable = true
   final double? tabWidth;
 
-  const AppTabBarWidget({
+  const AppCustomTabBarWidget({
     super.key,
     required this.tabs,
     required this.onTabPressed,
@@ -127,7 +127,7 @@ class AppTabBarWidget extends StatelessWidget {
                 context,
                 index,
               ) =>
-                  _AppTabBarTabWidget(
+                  _AppCustomTabBarTabWidget(
                 tabBar: this,
                 index: index,
               ),
@@ -145,7 +145,7 @@ class AppTabBarWidget extends StatelessWidget {
                       return MapEntry(
                         index,
                         Expanded(
-                          child: _AppTabBarTabWidget(
+                          child: _AppCustomTabBarTabWidget(
                             tabBar: this,
                             index: index,
                           ),
@@ -162,11 +162,11 @@ class AppTabBarWidget extends StatelessWidget {
   }
 }
 
-class _AppTabBarTabWidget extends StatelessWidget {
-  final AppTabBarWidget tabBar;
+class _AppCustomTabBarTabWidget extends StatelessWidget {
+  final AppCustomTabBarWidget tabBar;
   final int index;
 
-  const _AppTabBarTabWidget({
+  const _AppCustomTabBarTabWidget({
     super.key,
     required this.tabBar,
     required this.index,
@@ -259,14 +259,14 @@ class _AppTabBarTabWidget extends StatelessWidget {
   }
 }
 
-class AppTabBarTab {
+class AppCustomTabBarTab {
   // Allowed: icon, customWidget, text, icon + text, customWidget + text
   final IconData? iconData;
   final IconData? iconDataSelected;
   final Widget? customWidget;
   final String? text;
 
-  const AppTabBarTab({
+  const AppCustomTabBarTab({
     this.iconData,
     this.iconDataSelected,
     this.customWidget,
