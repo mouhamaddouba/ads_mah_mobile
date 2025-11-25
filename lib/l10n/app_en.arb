@@ -375,6 +375,7 @@
   "sort": "Sort",
   "sortBy": "Sort by",
   "latest": "Latest",
+  "oldest": "Oldest",
   "priceAscending": "Price ascending",
   "priceDescending": "Price descending",
   "reportThisAd": "Report this ad",

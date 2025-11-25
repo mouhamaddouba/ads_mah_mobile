@@ -1134,6 +1134,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get latest => 'الأحدث';
 
   @override
+  String get oldest => 'الأقدم';
+
+  @override
   String get priceAscending => 'السعر تصاعديا';
 
   @override

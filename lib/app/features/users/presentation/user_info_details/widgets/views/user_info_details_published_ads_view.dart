@@ -24,7 +24,7 @@ class UserInfoDetailsPublishedAdsView extends StatelessWidget {
         Row(
           children: [
             // Search input
-            Expanded(
+            const Expanded(
               flex: 3,
               child: UserInfoDetailsPublishedAdsSearchInputView(),
             ),
@@ -74,8 +74,8 @@ class UserInfoDetailsPublishedAdsView extends StatelessWidget {
             ),
 
             // Input
-            Expanded(
-              child: const UserInfoDetailsPublishedAdsSortInputView(),
+            const Expanded(
+              child: UserInfoDetailsPublishedAdsSortInputView(),
             ),
           ],
         ),

@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/values/enums/ad_sort_type_enum.dart';
 import '../view_models/ad_view_model.dart';
 
 @immutable
 class AdsUiState {
   final bool isLoadingAdViewModels;
+  final AdSortTypeEnum sortType;
+  final String searchText;
   final List<AdViewModel> viewModels;
+  final List<AdViewModel> filteredViewModels;
   final bool isVertical;
   final bool isWithBoostsTags;
   final bool isWithFavorite;
@@ -18,7 +22,10 @@ class AdsUiState {
 
   const AdsUiState({
     required this.isLoadingAdViewModels,
+    required this.sortType,
+    required this.searchText,
     required this.viewModels,
+    required this.filteredViewModels,
     required this.isVertical,
     required this.isWithBoostsTags,
     required this.isWithFavorite,
@@ -30,7 +37,10 @@ class AdsUiState {
   AdsUiState.defaultObj()
       : this(
           isLoadingAdViewModels: true,
+          sortType: AdSortTypeEnum.values.first,
+          searchText: '',
           viewModels: AdViewModel.defaultObj().mockData,
+          filteredViewModels: AdViewModel.defaultObj().mockData,
           isVertical: false,
           isWithBoostsTags: false,
           isWithFavorite: false,
@@ -41,7 +51,10 @@ class AdsUiState {
 
   AdsUiState copyWith({
     bool? isLoadingAdViewModels,
+    AdSortTypeEnum? sortType,
+    String? searchText,
     List<AdViewModel>? viewModels,
+    List<AdViewModel>? filteredViewModels,
     bool? isVertical,
     bool? isWithBoostsTags,
     bool? isWithFavorite,
@@ -51,7 +64,10 @@ class AdsUiState {
   }) =>
       AdsUiState(
         isLoadingAdViewModels: isLoadingAdViewModels ?? this.isLoadingAdViewModels,
+        sortType: sortType ?? this.sortType,
+        searchText: searchText ?? this.searchText,
         viewModels: viewModels ?? this.viewModels,
+        filteredViewModels: filteredViewModels ?? this.filteredViewModels,
         isVertical: isVertical ?? this.isVertical,
         isWithBoostsTags: isWithBoostsTags ?? this.isWithBoostsTags,
         isWithFavorite: isWithFavorite ?? this.isWithFavorite,

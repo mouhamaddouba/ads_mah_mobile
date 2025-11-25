@@ -14,7 +14,7 @@ import 'providers/ad_widget_index_provider.dart';
 import 'providers/ad_widget_is_vertical_provider.dart';
 import 'providers/ad_widget_is_with_boosts_tags_provider.dart';
 import 'providers/ad_widget_is_with_favorite_provider.dart';
-import 'widgets/ad_widget.dart';
+import 'widgets/ad/ad_widget.dart';
 
 class AdsContent extends ConsumerWidget {
   const AdsContent({
@@ -34,7 +34,7 @@ class AdsContent extends ConsumerWidget {
 
     final viewModels = ref.watch(
       adsControllerProvider.select(
-        (value) => value.viewModels,
+        (value) => value.filteredViewModels,
       ),
     );
 

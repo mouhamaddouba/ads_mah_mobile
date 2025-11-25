@@ -83,17 +83,29 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
 
     if (ads != null) {
+      final adViewModels = ads.map(
+        (
+          Ad ad,
+        ) {
+          return AdViewModel(
+            data: ad,
+          );
+        },
+      ).toList();
+
+      final sortedViewModels = _getSortedViewModels(
+        sortType: state.sortType,
+        viewModels: adViewModels,
+      );
+
       state = state.copyWith(
         isLoadingAdViewModels: false,
-        viewModels: ads.map(
-          (
-            Ad ad,
-          ) {
-            return AdViewModel(
-              data: ad,
-            );
-          },
-        ).toList(),
+        viewModels: [
+          ...sortedViewModels,
+        ],
+        filteredViewModels: [
+          ...sortedViewModels,
+        ],
       );
 
       await onSuccess(
@@ -162,17 +174,31 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       (
         List<Ad> ads,
       ) async {
+        final adViewModels = ads.map(
+          (
+            Ad ad,
+          ) {
+            return AdViewModel(
+              data: ad,
+            );
+          },
+        ).toList();
+
         state = state.copyWith(
           isLoadingAdViewModels: false,
-          viewModels: ads.map(
-            (
-              Ad ad,
-            ) {
-              return AdViewModel(
-                data: ad,
-              );
-            },
-          ).toList(),
+          viewModels: [
+            ...adViewModels,
+          ],
+          filteredViewModels: [
+            ..._getSortedViewModels(
+              sortType: state.sortType,
+              viewModels: adViewModels,
+            ),
+          ],
+        );
+
+        updateSortType(
+          sortType: state.sortType,
         );
 
         await onSuccess(
@@ -275,17 +301,150 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
   }
 
-  void sort({
+  void updateSortType({
     required AdSortTypeEnum sortType,
   }) {
     state = state.copyWith(
-      viewModels: state.viewModels
-        ..sort(
-          (a, b) {
-            return 0;
-          },
-        ),
+      sortType: sortType,
     );
+    _filter();
+  }
+
+  void updateSearchText({
+    required String searchText,
+  }) {
+    state = state.copyWith(
+      searchText: searchText,
+    );
+    _filter();
+  }
+
+  void _filter() {
+    final sorted = _getSortedViewModels(
+      sortType: state.sortType,
+      viewModels: state.viewModels,
+    );
+    final searchedAndSorted = _getSearchedViewModels(
+      searchText: state.searchText,
+      viewModels: sorted,
+    );
+
+    state = state.copyWith(
+      filteredViewModels: searchedAndSorted,
+    );
+  }
+
+  List<AdViewModel> _getSortedViewModels({
+    required AdSortTypeEnum sortType,
+    required List<AdViewModel> viewModels,
+  }) {
+    return viewModels
+      ..sort(
+        (a, b) {
+          if (sortType == AdSortTypeEnum.latest) {
+            final aPublishedAt = a.data.publishedAt;
+            final bPublishedAt = b.data.publishedAt;
+
+            if (aPublishedAt == null && bPublishedAt == null) {
+              return 0;
+            }
+            if (aPublishedAt != null && bPublishedAt == null) {
+              return 1;
+            }
+            if (bPublishedAt != null && aPublishedAt == null) {
+              return -1;
+            }
+
+            return bPublishedAt!.compareTo(
+              aPublishedAt!,
+            );
+          }
+
+          if (sortType == AdSortTypeEnum.oldest) {
+            final aPublishedAt = a.data.publishedAt;
+            final bPublishedAt = b.data.publishedAt;
+
+            if (aPublishedAt == null && bPublishedAt == null) {
+              return 0;
+            }
+            if (aPublishedAt != null && bPublishedAt == null) {
+              return -1;
+            }
+            if (bPublishedAt != null && aPublishedAt == null) {
+              return 1;
+            }
+
+            return aPublishedAt!.compareTo(
+              bPublishedAt!,
+            );
+          }
+
+          if (sortType == AdSortTypeEnum.priceAscending) {
+            final aPrice = a.data.price;
+            final bPrice = b.data.price;
+
+            if (aPrice == null && bPrice == null) {
+              return 0;
+            }
+            if (aPrice != null && bPrice == null) {
+              return 1;
+            }
+            if (bPrice != null && aPrice == null) {
+              return -1;
+            }
+
+            return aPrice!.compareTo(
+              bPrice!,
+            );
+          }
+
+          if (sortType == AdSortTypeEnum.priceDescending) {
+            final aPrice = a.data.price;
+            final bPrice = b.data.price;
+
+            if (aPrice == null && bPrice == null) {
+              return 0;
+            }
+            if (aPrice != null && bPrice == null) {
+              return -1;
+            }
+            if (bPrice != null && aPrice == null) {
+              return 1;
+            }
+
+            return bPrice!.compareTo(
+              aPrice!,
+            );
+          }
+
+          return 0;
+        },
+      );
+  }
+
+  List<AdViewModel> _getSearchedViewModels({
+    required String searchText,
+    required List<AdViewModel> viewModels,
+  }) {
+    final text = searchText.trim().toLowerCase();
+
+    if (text.isEmpty) {
+      return viewModels;
+    }
+
+    final searched = viewModels.where(
+      (
+        AdViewModel viewModel,
+      ) {
+        final title = viewModel.data.title?.toLowerCase() ?? '';
+
+        return title.contains(
+          text,
+        );
+      },
+    ).toList();
+
+    return searched;
   }
 
   ///endregion Events

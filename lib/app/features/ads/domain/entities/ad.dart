@@ -22,6 +22,7 @@ class Ad {
   final String? location;
   final AdStatusEnum? status;
   final bool? isFavorited;
+  final DateTime? publishedAt;
   final String? formattedPublishedAt;
   final int? existingChatId;
   final int? favoritesCount;
@@ -53,6 +54,7 @@ class Ad {
     this.location,
     this.status,
     this.isFavorited,
+    this.publishedAt,
     this.formattedPublishedAt,
     this.existingChatId,
     this.favoritesCount,
@@ -74,6 +76,7 @@ class Ad {
           location: '',
           status: AdStatusEnum.values.first,
           isFavorited: false,
+          publishedAt: DateTime.now(),
           formattedPublishedAt: '',
           existingChatId: -1,
           favoritesCount: -1,
@@ -218,6 +221,9 @@ class Ad {
                   status.key == json['status'] as String,
             ),
       isFavorited: json['isFavorited'] as bool?,
+      publishedAt: _parseStupidDate(
+        json['publishedAt'] as String?,
+      ),
       formattedPublishedAt: json['formattedPublishedAt'] as String?,
       existingChatId: json['existingChatId'] as int?,
       favoritesCount: json['favoritesCount'] as int?,
@@ -239,6 +245,7 @@ class Ad {
     String? location,
     AdStatusEnum? status,
     bool? isFavorited,
+    DateTime? publishedAt,
     String? formattedPublishedAt,
     int? existingChatId,
     int? favoritesCount,
@@ -258,6 +265,7 @@ class Ad {
         location: location ?? this.location,
         status: status ?? this.status,
         isFavorited: isFavorited ?? this.isFavorited,
+        publishedAt: publishedAt ?? this.publishedAt,
         formattedPublishedAt: formattedPublishedAt ?? this.formattedPublishedAt,
         existingChatId: existingChatId ?? this.existingChatId,
         favoritesCount: favoritesCount ?? this.favoritesCount,
@@ -265,7 +273,24 @@ class Ad {
         relevantAds: relevantAds ?? this.relevantAds,
       );
 
-// @override
+  static DateTime? _parseStupidDate(
+    String? date,
+  ) {
+    if (date == null) {
+      return null;
+    }
+
+    final parsed = DateTime.parse(
+      date.replaceFirst(
+        " ",
+        "T",
+      ),
+    );
+
+    return parsed;
+  }
+
+  // @override
 // bool operator ==(
 //   Object other,
 // ) =>

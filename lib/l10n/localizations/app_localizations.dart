@@ -2345,6 +2345,12 @@ abstract class AppLocalizations {
   /// **'Latest'**
   String get latest;
 
+  /// No description provided for @oldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest'**
+  String get oldest;
+
   /// No description provided for @priceAscending.
   ///
   /// In en, this message translates to:

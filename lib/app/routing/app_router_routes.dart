@@ -8,6 +8,8 @@ import 'package:ads_mah_mobile/app/features/@application/reviews/presentation/re
 import 'package:ads_mah_mobile/app/features/about/presentation/about_page.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/ad_details_controller.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/providers/ad_details_controller_provider.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ads/ads_controller.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/forgot_password/forgot_password_page.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/login_page.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/register/register_page.dart';
@@ -245,6 +247,9 @@ abstract class AppRouterRoutes {
           overrides: [
             userInfoDetailsControllerProvider.overrideWith(
               () => UserInfoDetailsController(),
+            ),
+            adsControllerProvider.overrideWith(
+              () => AdsController(),
             ),
           ],
           child: UserInfoDetailsPage(

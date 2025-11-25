@@ -1134,6 +1134,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get latest => 'Latest';
 
   @override
+  String get oldest => 'Oldest';
+
+  @override
   String get priceAscending => 'Price ascending';
 
   @override

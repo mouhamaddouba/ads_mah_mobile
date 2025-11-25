@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_sort_type_enum.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_custom_drop_down_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -22,7 +23,9 @@ class UserInfoDetailsPublishedAdsSortInputView extends HookConsumerWidget {
           ) =>
               switch (value) {
             AdSortTypeEnum.latest => context.localization.latest,
+            AdSortTypeEnum.oldest => context.localization.oldest,
             AdSortTypeEnum.priceAscending => context.localization.priceAscending,
+            AdSortTypeEnum.priceDescending => context.localization.priceDescending,
           },
         )
         .toList();
@@ -39,18 +42,15 @@ class UserInfoDetailsPublishedAdsSortInputView extends HookConsumerWidget {
       onChanged: (
         AdSortTypeEnum value,
       ) {
-        // _updateDropDowns(
-        //   category: value,
-        //   ref: ref,
-        //   dropDowns: dropDowns,
+        // final publishedAdsController = ref.read(
+        //   userInfoDetailsPublishedAdsControllerProvider,
         // );
-        //
-        // final controller = ref.read(
-        //   publishAdControllerProvider.notifier,
-        // );
-        // controller.updateSelectedCategory(
-        //   category: value,
-        // );
+        final adsController = ref.read(
+          adsControllerProvider.notifier,
+        );
+        adsController.updateSortType(
+          sortType: value,
+        );
       },
     );
   }
