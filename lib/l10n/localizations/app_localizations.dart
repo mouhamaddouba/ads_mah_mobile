@@ -2309,12 +2309,6 @@ abstract class AppLocalizations {
   /// **'Published ads'**
   String get publishedAds;
 
-  /// No description provided for @reviews.
-  ///
-  /// In en, this message translates to:
-  /// **'Reviews'**
-  String get reviews;
-
   /// No description provided for @whatAreYouLookingFor.
   ///
   /// In en, this message translates to:
@@ -2350,6 +2344,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Oldest'**
   String get oldest;
+
+  /// No description provided for @ratingsArePublishedAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings are published after 15 days of transaction, and are sorted by date from oldest to latest'**
+  String get ratingsArePublishedAfter;
+
+  /// No description provided for @membersRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Members ratings'**
+  String get membersRatings;
+
+  /// No description provided for @automaticRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic ratings'**
+  String get automaticRatings;
+
+  /// No description provided for @whatDoAutomaticRatingsMean.
+  ///
+  /// In en, this message translates to:
+  /// **'What do automatic ratings mean?'**
+  String get whatDoAutomaticRatingsMean;
+
+  /// No description provided for @membersOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Members only'**
+  String get membersOnly;
+
+  /// No description provided for @ratingWithComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating with comment'**
+  String get ratingWithComment;
 
   /// No description provided for @priceAscending.
   ///

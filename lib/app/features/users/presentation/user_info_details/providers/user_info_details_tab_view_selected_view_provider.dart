@@ -4,7 +4,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/values/enums/user_info_details_tab_view_tab_bar_item_enum.dart';
 import '../widgets/views/user_info_details_published_ads_view.dart';
-import '../widgets/views/user_info_details_reviews_view.dart';
+import '../widgets/views/ratings/user_info_details_ratings_view.dart';
 import 'user_info_details_controller_provider.dart';
 
 final userInfoDetailsTabViewSelectedViewProvider = Provider.autoDispose<Widget>(
@@ -15,8 +15,8 @@ final userInfoDetailsTabViewSelectedViewProvider = Provider.autoDispose<Widget>(
       // Published ads
       UserInfoDetailsTabViewTabBarItemEnum.item01.key: const UserInfoDetailsPublishedAdsView(),
 
-      // Reviews
-      UserInfoDetailsTabViewTabBarItemEnum.item02.key: const UserInfoDetailsReviewsView(),
+      // Ratings
+      UserInfoDetailsTabViewTabBarItemEnum.item02.key: const UserInfoDetailsRatingsView(),
     };
 
     final tabViewSelectedTabKey = ref.watch(

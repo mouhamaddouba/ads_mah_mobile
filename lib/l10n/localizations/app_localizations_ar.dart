@@ -1116,9 +1116,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get publishedAds => 'الإعلانات المنشورة';
 
   @override
-  String get reviews => 'المراجعات';
-
-  @override
   String get whatAreYouLookingFor => 'عما تبحث؟';
 
   @override
@@ -1135,6 +1132,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get oldest => 'الأقدم';
+
+  @override
+  String get ratingsArePublishedAfter => 'تنشر التقييمات عقب 15 يوما من إتمام عملية البيع أو الشراء، وتم ترتيبها حسب التاريخ من الأقدم إلى الأحدث';
+
+  @override
+  String get membersRatings => 'تقييمات الأعضاء';
+
+  @override
+  String get automaticRatings => 'تقييمات آلية';
+
+  @override
+  String get whatDoAutomaticRatingsMean => 'ماذا تعني التقييمات الآلية؟';
+
+  @override
+  String get membersOnly => 'الأعضاء فقط';
+
+  @override
+  String get ratingWithComment => 'تقييم مع تعليق';
 
   @override
   String get priceAscending => 'السعر تصاعديا';

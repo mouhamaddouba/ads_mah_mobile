@@ -1116,9 +1116,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publishedAds => 'Published ads';
 
   @override
-  String get reviews => 'Reviews';
-
-  @override
   String get whatAreYouLookingFor => 'What are you looking for?';
 
   @override
@@ -1135,6 +1132,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oldest => 'Oldest';
+
+  @override
+  String get ratingsArePublishedAfter => 'Ratings are published after 15 days of transaction, and are sorted by date from oldest to latest';
+
+  @override
+  String get membersRatings => 'Members ratings';
+
+  @override
+  String get automaticRatings => 'Automatic ratings';
+
+  @override
+  String get whatDoAutomaticRatingsMean => 'What do automatic ratings mean?';
+
+  @override
+  String get membersOnly => 'Members only';
+
+  @override
+  String get ratingWithComment => 'Rating with comment';
 
   @override
   String get priceAscending => 'Price ascending';

@@ -157,18 +157,21 @@ class UserInfoWidget extends ConsumerWidget {
                   // Info
                   Row(
                     children: [
-                      // Star icon
+                      // TODO: Ratings?
+                      // Ratings star icon
                       AppIconWidget(
                         iconData: Icons.star,
-                        color: AppColors.gold,
+                        color: AppColors.yellow01,
                       ),
 
-                      // TODO: Rating?
+                      // Ratings number
                       AppTextWidget(
                         '5',
                         fontWeight: FontWeight.w800,
                         children: [
-                          AppTextWidget(' (10)'),
+                          AppTextWidget(
+                            ' (10)',
+                          ),
                         ],
                       ),
 
