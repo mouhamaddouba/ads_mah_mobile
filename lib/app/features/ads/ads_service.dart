@@ -66,6 +66,54 @@ class AdsService {
     return eitherResult;
   }
 
+  Future<Either<Failure, List<Ad>>> getAllFavorited({
+    required int userId,
+  }) async {
+    late final Either<Failure, List<Ad>> eitherResult;
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.query(
+      path: AppUrls.authorized,
+      document: GraphQLAdsQueries.favoritedAds(
+        allFields: true,
+      ),
+      variables: {
+        'userId': userId,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final favoritedAdsResponse = (result['favoritedAds'] as List).cast<Map<String, dynamic>>();
+
+        eitherResult = Right(
+          favoritedAdsResponse.map(
+            (
+              Map<String, dynamic> adMap,
+            ) {
+              final ad = Ad.fromJson(
+                adMap,
+              );
+              return ad;
+            },
+          ).toList(),
+        );
+      },
+      onFailure: (
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    return eitherResult;
+  }
+
   Future<Either<Failure, Ad>> get({
     required int idParameter,
   }) async {

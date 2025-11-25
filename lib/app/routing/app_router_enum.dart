@@ -50,6 +50,10 @@ enum AppRouterEnum {
     path: '/ad/:adId',
     name: 'adDetails',
   ),
+  favoriteAds(
+    path: '/favoriteAds',
+    name: 'favoriteAds',
+  ),
 
   // Users
   userDetails(

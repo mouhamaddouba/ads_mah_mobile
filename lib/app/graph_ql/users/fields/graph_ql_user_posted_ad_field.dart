@@ -29,4 +29,10 @@ class GraphQLUserPostedAdField extends GraphQLField {
   static const formattedPublishedAt = GraphQLUserPostedAdField(
     name: 'formattedPublishedAt',
   );
+  static const status = GraphQLUserPostedAdField(
+    name: 'status',
+  );
+  static const createdAt = GraphQLUserPostedAdField(
+    name: 'createdAt',
+  );
 }

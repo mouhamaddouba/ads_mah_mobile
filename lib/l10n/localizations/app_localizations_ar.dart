@@ -1047,6 +1047,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get choose => 'اختر';
 
   @override
+  String get savedAds => 'الإعلانات المحفوظة';
+
+  @override
+  String get followedUsersAds => 'إعلانات المستخدمين المتابعين';
+
+  @override
+  String get youCanSeeAllYourFavoritedClassifiedAdsAcrossAllConnectedDevices => 'هنا تجد كل إعلاناتك المبوبة المحفوظة على كافة الأجهزة المتصلة';
+
+  @override
+  String get ifAnAdIsNoLongerActiveItWillAutomaticallyDisappearFromYourFavorites => 'إذا لم يعد الإعلان نشطا على الموقع، سوف يختفي تلقائيا من قائمة مفضلاتك';
+
+  @override
+  String get classifiedAdsByUsersIFollow => 'الإعلانات المبوبة للمستخدمين الذين أتابعهم';
+
+  @override
+  String get showFollowedUsers => 'عرض المستخدمين المتابعين';
+
+  @override
+  String get followedUsers => 'المستخدمين المتابعين';
+
+  @override
+  String get filterBy => 'تصفية حسب';
+
+  @override
   String get category => 'الصنف';
 
   @override

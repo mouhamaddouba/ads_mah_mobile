@@ -319,6 +319,22 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     _filter();
   }
 
+  void updateCategoryFilter({
+    required String categoryTitle,
+  }) {
+    if (state.categoryFilter == categoryTitle) {
+      state = state.copyWith(
+        categoryFilter: '',
+      );
+    } else {
+      state = state.copyWith(
+        categoryFilter: categoryTitle,
+      );
+    }
+
+    _filter();
+  }
+
   void _filter() {
     final sorted = _getSortedViewModels(
       sortType: state.sortType,
@@ -328,9 +344,13 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       searchText: state.searchText,
       viewModels: sorted,
     );
+    final searchedAndSortedAndFilteredByCategory = _getFilteredViewModelsByCategory(
+      categoryTitle: state.categoryFilter,
+      viewModels: searchedAndSorted,
+    );
 
     state = state.copyWith(
-      filteredViewModels: searchedAndSorted,
+      filteredViewModels: searchedAndSortedAndFilteredByCategory,
     );
   }
 
@@ -445,6 +465,27 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     ).toList();
 
     return searched;
+  }
+
+  List<AdViewModel> _getFilteredViewModelsByCategory({
+    required String categoryTitle,
+    required List<AdViewModel> viewModels,
+  }) {
+    if (categoryTitle.isEmpty) {
+      return viewModels;
+    }
+
+    final filteredByCategory = viewModels.where(
+      (
+        AdViewModel viewModel,
+      ) {
+        final viewModelCategoryTitle = viewModel.data.category?.title;
+
+        return viewModelCategoryTitle == categoryTitle;
+      },
+    ).toList();
+
+    return filteredByCategory;
   }
 
   ///endregion Events

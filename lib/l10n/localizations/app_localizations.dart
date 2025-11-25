@@ -2171,6 +2171,54 @@ abstract class AppLocalizations {
   /// **'Choose'**
   String get choose;
 
+  /// No description provided for @savedAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved ads'**
+  String get savedAds;
+
+  /// No description provided for @followedUsersAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Followed users ads'**
+  String get followedUsersAds;
+
+  /// No description provided for @youCanSeeAllYourFavoritedClassifiedAdsAcrossAllConnectedDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'You can see all your favorited classified ads across all your connected devices'**
+  String get youCanSeeAllYourFavoritedClassifiedAdsAcrossAllConnectedDevices;
+
+  /// No description provided for @ifAnAdIsNoLongerActiveItWillAutomaticallyDisappearFromYourFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'If an ad is no longer active, it will automatically disappear from your favorites'**
+  String get ifAnAdIsNoLongerActiveItWillAutomaticallyDisappearFromYourFavorites;
+
+  /// No description provided for @classifiedAdsByUsersIFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Classified ads by users I follow'**
+  String get classifiedAdsByUsersIFollow;
+
+  /// No description provided for @showFollowedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Show followed users'**
+  String get showFollowedUsers;
+
+  /// No description provided for @followedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Followed users'**
+  String get followedUsers;
+
+  /// No description provided for @filterBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by'**
+  String get filterBy;
+
   /// No description provided for @category.
   ///
   /// In en, this message translates to:

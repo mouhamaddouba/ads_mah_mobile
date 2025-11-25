@@ -35,4 +35,7 @@ class GraphQLAdField extends GraphQLField {
   static const formattedPublishedAt = GraphQLAdField(
     name: 'formattedPublishedAt',
   );
+  static const createdAt = GraphQLAdField(
+    name: 'createdAt',
+  );
 }

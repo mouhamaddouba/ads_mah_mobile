@@ -343,4 +343,83 @@ $selectedFields
   }
 }''';
   }
+
+  static String favoritedAds({
+    bool allFields = false,
+
+    // Fields
+    // Ad
+    bool? adIdField,
+    bool? adTitleField,
+    bool? adPriceField,
+    bool? adLocationField,
+    bool? adStatusField,
+    bool? adIsFavoritedField,
+    bool? adCreatedAtField,
+    bool? adFormattedPublishedAtField,
+
+    // Ad category
+    bool? categoryTitleField,
+
+    // Ad images
+    bool? imagesUriField,
+  }) {
+    // Parameters
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$userId: Int!');
+    arguments.add('userId: \$userId');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    // Fields
+    final fields = <GraphQLField>[];
+
+    // Ad
+    if ((adIdField == true) || (allFields && adIdField != false)) {
+      fields.add(GraphQLAdField.id);
+    }
+    if ((adTitleField == true) || (allFields && adTitleField != false)) {
+      fields.add(GraphQLAdField.title);
+    }
+    if ((adPriceField == true) || (allFields && adPriceField != false)) {
+      fields.add(GraphQLAdField.price);
+    }
+    if ((adLocationField == true) || (allFields && adLocationField != false)) {
+      fields.add(GraphQLAdField.location);
+    }
+    if ((adStatusField == true) || (allFields && adStatusField != false)) {
+      fields.add(GraphQLAdField.status);
+    }
+    if ((adIsFavoritedField == true) || (allFields && adIsFavoritedField != false)) {
+      fields.add(GraphQLAdField.isFavorited);
+    }
+    if ((adCreatedAtField == true) || (allFields && adCreatedAtField != false)) {
+      fields.add(GraphQLAdField.createdAt);
+    }
+    if ((adFormattedPublishedAtField == true) || (allFields && adFormattedPublishedAtField != false)) {
+      fields.add(GraphQLAdField.formattedPublishedAt);
+    }
+
+    // Ad category
+    if ((categoryTitleField == true) || (allFields && categoryTitleField != false)) {
+      fields.add(GraphQLAdCategoryField.title);
+    }
+
+    // Ad images
+    if ((imagesUriField == true) || (allFields && imagesUriField != false)) {
+      fields.add(GraphQLAdImageField.uri);
+    }
+
+    final selectedFields = GraphQLField.buildSelectionSet(fields: fields);
+
+    return '''
+query favoritedAds($variableString) {
+  favoritedAds($argumentString) {
+$selectedFields
+  }
+}''';
+  }
 }

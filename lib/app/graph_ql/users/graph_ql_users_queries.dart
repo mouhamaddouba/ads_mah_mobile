@@ -15,6 +15,7 @@ class GraphQLUsersQueries {
     // Parameters
     bool? idParameter,
 
+    // Fields
     // User fields
     bool? userIdField,
     bool? userUsernameField,
@@ -37,11 +38,8 @@ class GraphQLUsersQueries {
 
     // Posted Ads fields
     bool? postedAdIdField,
-    bool? postedAdCategoryField,
     bool? postedAdTitleField,
     bool? postedAdPriceField,
-    bool? postedAdBoostsField,
-    bool? postedAdImageField,
     bool? postedAdLocationField,
     bool? postedAdIsFavoritedField,
     bool? postedAdPublishedAtField,
@@ -144,7 +142,7 @@ class GraphQLUsersQueries {
       fields.add(GraphQLUserPostedAdBoostField.type);
     }
 
-    // Posted ad boosts
+    // Posted ad images
     if ((postedAdImageUriField == true) || (allFields == true && postedAdImageUriField != false)) {
       fields.add(GraphQLUserPostedAdImageField.uri);
     }
@@ -176,6 +174,113 @@ class GraphQLUsersQueries {
     return '''
 query user($variableString) {
   user($argumentString) {
+$selectedFields
+  }
+}''';
+  }
+
+  static String followedUsers({
+    bool allFields = false,
+
+    // Fields
+    // User fields
+    bool? userIdField,
+    bool? userUsernameField,
+    bool? userProfilePicField,
+    bool? userLastSeenAtField,
+    bool? userPostedAdCountField,
+
+    // Posted Ads fields
+    bool? postedAdIdField,
+    bool? postedAdTitleField,
+    bool? postedAdPriceField,
+    bool? postedAdLocationField,
+    bool? postedAdStatusField,
+    bool? postedAdIsFavoritedField,
+    bool? postedAdCreatedAtField,
+    bool? postedAdFormattedPublishedAtField,
+
+    // Posted ad category fields
+    bool? postedAdCategoryTitleField,
+
+    // Posted ad image fields
+    bool? postedAdImageUriField,
+  }) {
+    // Parameters
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$followerId: Int!');
+    arguments.add('followerId: \$followerId');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    // Fields
+    final fields = <GraphQLField>[];
+
+    // User
+    if ((userIdField == true) || (allFields == true && userIdField != false)) {
+      fields.add(GraphQLUserField.id);
+    }
+    if ((userUsernameField == true) || (allFields == true && userUsernameField != false)) {
+      fields.add(GraphQLUserField.username);
+    }
+    if ((userProfilePicField == true) || (allFields == true && userProfilePicField != false)) {
+      fields.add(GraphQLUserField.profilePic);
+    }
+    if ((userLastSeenAtField == true) || (allFields == true && userLastSeenAtField != false)) {
+      fields.add(GraphQLUserField.lastSeenAt);
+    }
+    if ((userPostedAdCountField == true) || (allFields == true && userPostedAdCountField != false)) {
+      fields.add(GraphQLUserField.postedAdCount);
+    }
+
+    // Posted ads
+    if ((postedAdIdField == true) || (allFields == true && postedAdIdField != false)) {
+      fields.add(GraphQLUserPostedAdField.id);
+    }
+    if ((postedAdTitleField == true) || (allFields == true && postedAdTitleField != false)) {
+      fields.add(GraphQLUserPostedAdField.title);
+    }
+    if ((postedAdPriceField == true) || (allFields == true && postedAdPriceField != false)) {
+      fields.add(GraphQLUserPostedAdField.price);
+    }
+    if ((postedAdLocationField == true) || (allFields == true && postedAdLocationField != false)) {
+      fields.add(GraphQLUserPostedAdField.location);
+    }
+    if ((postedAdStatusField == true) || (allFields == true && postedAdStatusField != false)) {
+      fields.add(GraphQLUserPostedAdField.status);
+    }
+    if ((postedAdIsFavoritedField == true) || (allFields == true && postedAdIsFavoritedField != false)) {
+      fields.add(GraphQLUserPostedAdField.isFavorited);
+    }
+    if ((postedAdCreatedAtField == true) || (allFields == true && postedAdCreatedAtField != false)) {
+      fields.add(GraphQLUserPostedAdField.createdAt);
+    }
+    if ((postedAdFormattedPublishedAtField == true) ||
+        (allFields == true && postedAdFormattedPublishedAtField != false)) {
+      fields.add(GraphQLUserPostedAdField.formattedPublishedAt);
+    }
+
+    // Posted ad category
+    if ((postedAdCategoryTitleField == true) ||
+        (allFields == true && postedAdCategoryTitleField != false)) {
+      fields.add(GraphQLUserPostedAdCategoryField.title);
+    }
+
+    // Posted ad images
+    if ((postedAdImageUriField == true) || (allFields == true && postedAdImageUriField != false)) {
+      fields.add(GraphQLUserPostedAdImageField.uri);
+    }
+
+    final selectedFields = GraphQLField.buildSelectionSet(
+      fields: fields,
+    );
+
+    return '''
+query followedUsers($variableString) {
+  followedUsers($argumentString) {
 $selectedFields
   }
 }''';

@@ -8,6 +8,7 @@ class AdsUiState {
   final bool isLoadingAdViewModels;
   final AdSortTypeEnum sortType;
   final String searchText;
+  final String categoryFilter;
   final List<AdViewModel> viewModels;
   final List<AdViewModel> filteredViewModels;
   final bool isVertical;
@@ -24,6 +25,7 @@ class AdsUiState {
     required this.isLoadingAdViewModels,
     required this.sortType,
     required this.searchText,
+    required this.categoryFilter,
     required this.viewModels,
     required this.filteredViewModels,
     required this.isVertical,
@@ -39,6 +41,7 @@ class AdsUiState {
           isLoadingAdViewModels: true,
           sortType: AdSortTypeEnum.values.first,
           searchText: '',
+          categoryFilter: '',
           viewModels: AdViewModel.defaultObj().mockData,
           filteredViewModels: AdViewModel.defaultObj().mockData,
           isVertical: false,
@@ -53,6 +56,7 @@ class AdsUiState {
     bool? isLoadingAdViewModels,
     AdSortTypeEnum? sortType,
     String? searchText,
+    String? categoryFilter,
     List<AdViewModel>? viewModels,
     List<AdViewModel>? filteredViewModels,
     bool? isVertical,
@@ -66,6 +70,7 @@ class AdsUiState {
         isLoadingAdViewModels: isLoadingAdViewModels ?? this.isLoadingAdViewModels,
         sortType: sortType ?? this.sortType,
         searchText: searchText ?? this.searchText,
+        categoryFilter: categoryFilter ?? this.categoryFilter,
         viewModels: viewModels ?? this.viewModels,
         filteredViewModels: filteredViewModels ?? this.filteredViewModels,
         isVertical: isVertical ?? this.isVertical,

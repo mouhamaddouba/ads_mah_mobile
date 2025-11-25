@@ -1047,6 +1047,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get choose => 'Choose';
 
   @override
+  String get savedAds => 'Saved ads';
+
+  @override
+  String get followedUsersAds => 'Followed users ads';
+
+  @override
+  String get youCanSeeAllYourFavoritedClassifiedAdsAcrossAllConnectedDevices => 'You can see all your favorited classified ads across all your connected devices';
+
+  @override
+  String get ifAnAdIsNoLongerActiveItWillAutomaticallyDisappearFromYourFavorites => 'If an ad is no longer active, it will automatically disappear from your favorites';
+
+  @override
+  String get classifiedAdsByUsersIFollow => 'Classified ads by users I follow';
+
+  @override
+  String get showFollowedUsers => 'Show followed users';
+
+  @override
+  String get followedUsers => 'Followed users';
+
+  @override
+  String get filterBy => 'Filter by';
+
+  @override
   String get category => 'Category';
 
   @override

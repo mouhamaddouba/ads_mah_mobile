@@ -35,11 +35,8 @@ class UsersInfoService {
 
     // Posted Ads fields
     bool? postedAdIdField,
-    bool? postedAdCategoryField,
     bool? postedAdTitleField,
     bool? postedAdPriceField,
-    bool? postedAdBoostsField,
-    bool? postedAdImageField,
     bool? postedAdLocationField,
     bool? postedAdIsFavoritedField,
     bool? postedAdPublishedAtField,
@@ -91,11 +88,8 @@ class UsersInfoService {
 
         // Posted Ads fields
         postedAdIdField: postedAdIdField,
-        postedAdCategoryField: postedAdCategoryField,
         postedAdTitleField: postedAdTitleField,
         postedAdPriceField: postedAdPriceField,
-        postedAdBoostsField: postedAdBoostsField,
-        postedAdImageField: postedAdImageField,
         postedAdLocationField: postedAdLocationField,
         postedAdIsFavoritedField: postedAdIsFavoritedField,
         postedAdPublishedAtField: postedAdPublishedAtField,
@@ -135,6 +129,54 @@ class UsersInfoService {
 
         eitherResult = Right(
           userInfo,
+        );
+      },
+      onFailure: (
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    return eitherResult;
+  }
+
+  Future<Either<Failure, List<UserInfo>>> getAllFollowed({
+    required int followerId,
+  }) async {
+    late final Either<Failure, List<UserInfo>> eitherResult;
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.query(
+      path: AppUrls.authorized,
+      document: GraphQLUsersQueries.followedUsers(
+        allFields: true,
+      ),
+      variables: {
+        'followerId': followerId,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final followedUsersResponse = (result['followedUsers'] as List).cast<Map<String, dynamic>>();
+
+        eitherResult = Right(
+          followedUsersResponse.map(
+            (
+              Map<String, dynamic> userInfoMap,
+            ) {
+              final userInfo = UserInfo.fromJson(
+                userInfoMap,
+              );
+              return userInfo;
+            },
+          ).toList(),
         );
       },
       onFailure: (

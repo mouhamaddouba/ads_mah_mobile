@@ -15,7 +15,8 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 
 import '../../../generic/share_sheet/share_sheet_view.dart';
 
-final dashboardDrawerItemsListProvider = FutureProvider.autoDispose.family<List<DrawerItem>, BuildContext>(
+final dashboardDrawerItemsListProvider =
+    FutureProvider.autoDispose.family<List<DrawerItem>, BuildContext>(
   (ref, context) async {
     final localizations = ref.read(
       appLocalizationsProvider,
@@ -36,6 +37,17 @@ final dashboardDrawerItemsListProvider = FutureProvider.autoDispose.family<List<
     final isGuest = false;
 
     return [
+      // Favorite ads
+      DrawerItem(
+        iconData: Icons.favorite_outline,
+        title: localizations.favorites,
+        onTap: () async {
+          ref.router.pushNamed(
+            AppRouterEnum.favoriteAds.name,
+          );
+        },
+      ),
+
       // Profile
       if (!isGuest)
         DrawerItem(

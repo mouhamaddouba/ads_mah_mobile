@@ -22,6 +22,7 @@ class Ad {
   final String? location;
   final AdStatusEnum? status;
   final bool? isFavorited;
+  final DateTime? createdAt;
   final DateTime? publishedAt;
   final String? formattedPublishedAt;
   final int? existingChatId;
@@ -54,6 +55,7 @@ class Ad {
     this.location,
     this.status,
     this.isFavorited,
+    this.createdAt,
     this.publishedAt,
     this.formattedPublishedAt,
     this.existingChatId,
@@ -76,6 +78,7 @@ class Ad {
           location: '',
           status: AdStatusEnum.values.first,
           isFavorited: false,
+          createdAt: DateTime.now(),
           publishedAt: DateTime.now(),
           formattedPublishedAt: '',
           existingChatId: -1,
@@ -221,6 +224,9 @@ class Ad {
                   status.key == json['status'] as String,
             ),
       isFavorited: json['isFavorited'] as bool?,
+      createdAt: _parseStupidDate(
+        json['createdAt'] as String?,
+      ),
       publishedAt: _parseStupidDate(
         json['publishedAt'] as String?,
       ),
@@ -245,6 +251,7 @@ class Ad {
     String? location,
     AdStatusEnum? status,
     bool? isFavorited,
+    DateTime? createdAt,
     DateTime? publishedAt,
     String? formattedPublishedAt,
     int? existingChatId,
@@ -265,6 +272,7 @@ class Ad {
         location: location ?? this.location,
         status: status ?? this.status,
         isFavorited: isFavorited ?? this.isFavorited,
+        createdAt: createdAt ?? this.createdAt,
         publishedAt: publishedAt ?? this.publishedAt,
         formattedPublishedAt: formattedPublishedAt ?? this.formattedPublishedAt,
         existingChatId: existingChatId ?? this.existingChatId,
