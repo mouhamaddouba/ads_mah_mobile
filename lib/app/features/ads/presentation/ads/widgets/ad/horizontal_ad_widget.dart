@@ -2,18 +2,18 @@ import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ad_widget_index_provider.dart';
-import 'package:ads_mah_mobile/app/features/ads/presentation/ads/widgets/ad/views/ad_widget_publisher_user_view.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ads/widgets/ad/ad_publisher_user_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/ads_controller_provider.dart';
 import '../../view_models/ad_view_model.dart';
-import 'views/ad_widget_image_view.dart';
-import 'views/ad_widget_location_view.dart';
-import 'views/ad_widget_price_view.dart';
-import 'views/ad_widget_published_time_view.dart';
-import 'views/ad_widget_title_view.dart';
+import 'ad_image_widget.dart';
+import 'ad_location_widget.dart';
+import 'ad_price_widget.dart';
+import 'ad_published_time_widget.dart';
+import 'ad_title_widget.dart';
 
 class HorizontalAdWidget extends ConsumerWidget {
   const HorizontalAdWidget({
@@ -56,7 +56,7 @@ class HorizontalAdWidget extends ConsumerWidget {
         children: [
           // Publisher user
           if (user != null)
-            AdWidgetPublisherUserView(
+            AdPublisherUserWidget(
               userProfilePictureUri: userProfilePictureUri,
               username: username,
               userDefaultImage: appAssets.user,
@@ -68,7 +68,7 @@ class HorizontalAdWidget extends ConsumerWidget {
           ),
 
           // Ad image
-          const AdWidgetImageView(),
+          const AdImageWidget(),
 
           // Space
           const Gap(
@@ -76,12 +76,12 @@ class HorizontalAdWidget extends ConsumerWidget {
           ),
 
           // Title
-          AdWidgetTitleView(
+          AdTitleWidget(
             title: title,
           ),
 
           // Price
-          AdWidgetPriceView(
+          AdPriceWidget(
             price: price,
           ).addMargin(
             top: AppDimensions.marginOrPadding04,
@@ -89,14 +89,14 @@ class HorizontalAdWidget extends ConsumerWidget {
 
           // Location
           if (location != null)
-            AdWidgetLocationView(
+            AdLocationWidget(
               location: location,
             ).addMargin(
               bottom: AppDimensions.marginOrPadding04,
             ),
 
           // Publish time
-          AdWidgetPublishedTimeView(
+          AdPublishedTimeWidget(
             formattedPublishedAt: formattedPublishedAt,
           ).addMargin(
             bottom: AppDimensions.marginOrPadding04,

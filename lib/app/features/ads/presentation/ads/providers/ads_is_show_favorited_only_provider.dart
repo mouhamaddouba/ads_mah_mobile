@@ -1,5 +1,5 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-final adWidgetIsVerticalProvider = Provider.autoDispose<bool>(
+final adsIsShowOnlyFavoritedProvider = Provider.autoDispose<bool>(
   (ref) => false,
 );

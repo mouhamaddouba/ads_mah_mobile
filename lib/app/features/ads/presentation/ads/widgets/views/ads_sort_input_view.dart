@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class UserInfoDetailsPublishedAdsSortInputView extends HookConsumerWidget {
-  const UserInfoDetailsPublishedAdsSortInputView({
+class AdsSortInputView extends HookConsumerWidget {
+  const AdsSortInputView({
     super.key,
   });
 

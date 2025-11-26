@@ -9,11 +9,11 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/ads_controller_provider.dart';
 import '../../view_models/ad_view_model.dart';
-import 'views/ad_widget_image_view.dart';
-import 'views/ad_widget_location_view.dart';
-import 'views/ad_widget_price_view.dart';
-import 'views/ad_widget_published_time_view.dart';
-import 'views/ad_widget_title_view.dart';
+import 'ad_image_widget.dart';
+import 'ad_location_widget.dart';
+import 'ad_price_widget.dart';
+import 'ad_published_time_widget.dart';
+import 'ad_title_widget.dart';
 
 class VerticalAdWidget extends ConsumerWidget {
   const VerticalAdWidget({
@@ -52,7 +52,7 @@ class VerticalAdWidget extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Ad image
-          AdWidgetImageView(),
+          AdImageWidget(),
 
           // Space
           const Gap(
@@ -69,12 +69,12 @@ class VerticalAdWidget extends ConsumerWidget {
                 ),
 
                 // Title
-                AdWidgetTitleView(
+                AdTitleWidget(
                   title: title,
                 ),
 
                 // Price
-                AdWidgetPriceView(
+                AdPriceWidget(
                   price: price,
                 ).addMargin(
                   top: AppDimensions.marginOrPadding04,
@@ -85,14 +85,14 @@ class VerticalAdWidget extends ConsumerWidget {
 
                 // Location
                 if (location != null)
-                  AdWidgetLocationView(
+                  AdLocationWidget(
                     location: location,
                   ).addMargin(
                     bottom: AppDimensions.marginOrPadding04,
                   ),
 
                 // Publish time
-                AdWidgetPublishedTimeView(
+                AdPublishedTimeWidget(
                   formattedPublishedAt: formattedPublishedAt,
                 ).addMargin(
                   bottom: AppDimensions.marginOrPadding04,

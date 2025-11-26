@@ -6,26 +6,39 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/values/enums/ad_status_enum.dart';
+import '../../core/values/enums/ad_widget_variation_enum.dart';
 import '../../domain/entities/ad.dart';
 import 'ads_content.dart';
 import 'providers/ads_controller_provider.dart';
 
 class AdsView extends ConsumerStatefulWidget {
-  final bool isVertical;
+  final AdWidgetVariationEnum widgetVariation;
+  final bool isWithAdTitleSearch;
+  final bool isWithSort;
+  final bool isWithFilter;
+  final bool isWithCategoryTitleFilter;
+  final bool isWithLocationFilter;
   final bool isWithBoostsTags;
   final bool isWithFavorite;
   final String? title;
   final bool isWithGoToSearch;
+  final bool isShowOnlyFavorited;
   final int? categoryId;
   final AdStatusEnum? status;
   final List<Ad>? ads;
 
   const AdsView({
     super.key,
-    this.isVertical = false,
+    this.widgetVariation = AdWidgetVariationEnum.horizontal,
+    this.isWithAdTitleSearch = false,
+    this.isWithSort = false,
+    this.isWithFilter = false,
+    this.isWithCategoryTitleFilter = false,
+    this.isWithLocationFilter = false,
     this.isWithBoostsTags = true,
     this.isWithFavorite = true,
     this.isWithGoToSearch = true,
+    this.isShowOnlyFavorited = false,
     this.title,
     this.categoryId,
     this.status = AdStatusEnum.published,
@@ -48,10 +61,16 @@ class _AdsViewState extends ConsumerState<AdsView> {
         );
 
         await controller.afterViewReady(
-          isVertical: widget.isVertical,
+          widgetVariation: widget.widgetVariation,
+          isWithAdTitleSearch: widget.isWithAdTitleSearch,
+          isWithSort: widget.isWithSort,
+          isWithFilter: widget.isWithFilter,
+          isWithCategoryTitleFilter: widget.isWithCategoryTitleFilter,
+          isWithLocationFilter: widget.isWithLocationFilter,
           isWithBoostsTags: widget.isWithBoostsTags,
           isWithFavorite: widget.isWithFavorite,
           isWithGoToSearch: widget.isWithGoToSearch,
+          isShowOnlyFavorited: widget.isShowOnlyFavorited,
           title: widget.title,
           categoryId: widget.categoryId,
           status: widget.status,

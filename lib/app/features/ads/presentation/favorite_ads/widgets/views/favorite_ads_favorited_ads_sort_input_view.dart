@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../providers/favorite_ads_favorited_ads_controller_provider.dart';
+import '../../../ads/providers/ads_controller_provider.dart';
 
 class FavoriteAdsFavoritedAdsSortInputView extends HookConsumerWidget {
   const FavoriteAdsFavoritedAdsSortInputView({
@@ -45,13 +45,10 @@ class FavoriteAdsFavoritedAdsSortInputView extends HookConsumerWidget {
       onChanged: (
         AdSortTypeEnum value,
       ) {
-        // final publishedAdsController = ref.read(
-        //   userInfoDetailsPublishedAdsControllerProvider,
-        // );
-        final favoriteAdsFavoritedAdsController = ref.read(
-          favoriteAdsFavoritedAdsControllerProvider,
+        final adsController = ref.read(
+          adsControllerProvider.notifier,
         );
-        favoriteAdsFavoritedAdsController.updateSortType(
+        adsController.updateSortType(
           sortType: value,
         );
       },

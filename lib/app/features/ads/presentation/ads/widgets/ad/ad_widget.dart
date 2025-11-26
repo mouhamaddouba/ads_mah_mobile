@@ -2,7 +2,7 @@ import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../providers/ad_widget_is_vertical_provider.dart';
+import '../../providers/ad_widget_variation_provider.dart';
 import '../../providers/ads_controller_provider.dart';
 import 'horizontal_ad_widget.dart';
 import 'vertical_ad_widget.dart';
@@ -23,13 +23,13 @@ class AdWidget extends ConsumerWidget {
       ),
     );
 
-    final isVertical = ref.watch(
-      adWidgetIsVerticalProvider,
+    final widgetVariation = ref.watch(
+      adWidgetVariationProvider,
     );
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdViewModels,
-      child: isVertical ? const VerticalAdWidget() : const HorizontalAdWidget(),
+      child: widgetVariation.isVertical ? const VerticalAdWidget() : const HorizontalAdWidget(),
     );
   }
 }

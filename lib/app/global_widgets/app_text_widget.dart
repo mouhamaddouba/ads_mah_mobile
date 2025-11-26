@@ -222,7 +222,8 @@ class AppTextWidget extends StatelessWidget {
   }) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: !isExpanded && !isFlexible ? MainAxisAlignment.start : MainAxisAlignment.spaceBetween,
+      mainAxisAlignment:
+          !isExpanded && !isFlexible ? MainAxisAlignment.start : MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         // Prefix Icon
@@ -273,7 +274,8 @@ class AppTextWidget extends StatelessWidget {
     return TextStyle(
       color: appTextWidget?.textColor ?? textColor ?? context.theme.textTheme.bodyLarge!.color,
       fontSize: appTextWidget?.fontSize ?? fontSize ?? context.theme.textTheme.bodyLarge!.fontSize,
-      fontWeight: appTextWidget?.fontWeight ?? fontWeight ?? context.theme.textTheme.bodyLarge!.fontWeight,
+      fontWeight:
+          appTextWidget?.fontWeight ?? fontWeight ?? context.theme.textTheme.bodyLarge!.fontWeight,
       letterSpacing: letterSpacing,
       fontFamily: AppFonts.family,
       decoration: appTextWidget?.isUnderlineShown ?? isUnderlineShown ?? false

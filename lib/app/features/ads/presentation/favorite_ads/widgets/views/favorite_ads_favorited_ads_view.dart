@@ -18,6 +18,7 @@ class FavoriteAdsFavoritedAdsView extends StatelessWidget {
     BuildContext context,
   ) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // You can see all your favorited tip
         AppTextWidget(
@@ -65,26 +66,18 @@ class FavoriteAdsFavoritedAdsView extends StatelessWidget {
           AppDimensions.marginOrPadding24,
         ),
 
-        // Filter
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Title
-            AppTextWidget(
-              context.localization.filterBy,
-            ),
-
-            // Space
-            const Gap(
-              AppDimensions.marginOrPadding10,
-            ),
-
-            // Input
-            const Expanded(
-              child: FavoriteAdsFavoritedAdsFilterView(),
-            ),
-          ],
+        // Filter title
+        AppTextWidget(
+          context.localization.filterBy,
         ),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding10,
+        ),
+
+        // Filter input
+        FavoriteAdsFavoritedAdsFilterView(),
 
         // Space
         const Gap(

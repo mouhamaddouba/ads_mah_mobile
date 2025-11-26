@@ -3,10 +3,10 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 
-class AdWidgetPublishedTimeView extends StatelessWidget {
+class AdPublishedTimeWidget extends StatelessWidget {
   final String? formattedPublishedAt;
 
-  const AdWidgetPublishedTimeView({
+  const AdPublishedTimeWidget({
     super.key,
     required this.formattedPublishedAt,
   });

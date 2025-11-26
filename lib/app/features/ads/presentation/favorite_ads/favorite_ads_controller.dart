@@ -114,9 +114,29 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
       (
         List<Ad> favoritedAds,
       ) async {
+        final adCategoryTitleToAdOccurrences = <String, int>{};
+
+        for (final ad in favoritedAds) {
+          final title = ad.category?.title;
+
+          if (title == null) {
+            continue;
+          }
+
+          adCategoryTitleToAdOccurrences.update(
+            title,
+            (
+              int count,
+            ) =>
+                count + 1,
+            ifAbsent: () => 1,
+          );
+        }
+
         state = state.copyWith(
           isLoadingFavoritedAds: false,
           favoritedAds: favoritedAds,
+          adCategoryTitleToAdOccurrences: adCategoryTitleToAdOccurrences,
         );
 
         await onSuccess(

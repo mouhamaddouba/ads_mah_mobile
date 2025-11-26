@@ -3,10 +3,10 @@ import 'package:ads_mah_mobile/app/core/utils/app_format_utils.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 
-class AdWidgetPriceView extends StatelessWidget {
+class AdPriceWidget extends StatelessWidget {
   final double? price;
 
-  const AdWidgetPriceView({
+  const AdPriceWidget({
     super.key,
     required this.price,
   });

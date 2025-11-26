@@ -6,6 +6,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/values/enums/ad_sort_type_enum.dart';
 import '../../core/values/enums/ad_status_enum.dart';
+import '../../core/values/enums/ad_widget_variation_enum.dart';
 import '../../domain/entities/ad.dart';
 import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ads_service_provider.dart';
@@ -57,10 +58,16 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   ///region Events
 
   Future<void> afterViewReady({
-    required bool isVertical,
+    required AdWidgetVariationEnum widgetVariation,
+    required bool isWithAdTitleSearch,
+    required bool isWithSort,
+    required bool isWithFilter,
+    required bool isWithCategoryTitleFilter,
+    required bool isWithLocationFilter,
     required bool isWithBoostsTags,
     required bool isWithFavorite,
     required bool isWithGoToSearch,
+    required bool isShowOnlyFavorited,
     required String? title,
     required int? categoryId,
     required AdStatusEnum? status,
@@ -75,10 +82,16 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   }) async {
     // Could merge it into copyWith of ads array case and getAd by id case
     state = state.copyWith(
-      isVertical: isVertical,
+      widgetVariation: widgetVariation,
+      isWithAdTitleSearch: isWithAdTitleSearch,
+      isWithSort: isWithSort,
+      isWithFilter: isWithFilter,
+      isWithCategoryTitleFilter: isWithCategoryTitleFilter,
+      isWithLocationFilter: isWithLocationFilter,
       isWithBoostsTags: isWithBoostsTags,
       isWithFavorite: isWithFavorite,
       isWithGoToSearch: isWithGoToSearch,
+      isShowOnlyFavorited: isShowOnlyFavorited,
       title: title,
     );
 

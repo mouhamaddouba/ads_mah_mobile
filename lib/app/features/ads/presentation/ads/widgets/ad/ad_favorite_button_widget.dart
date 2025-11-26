@@ -11,13 +11,13 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../providers/ads_favorite_changes_tracking_provider.dart';
-import '../../../providers/ad_widget_index_provider.dart';
-import '../../../providers/ads_controller_provider.dart';
-import '../../../view_models/ad_view_model.dart';
+import '../../../../providers/ads_favorite_changes_tracking_provider.dart';
+import '../../providers/ad_widget_index_provider.dart';
+import '../../providers/ads_controller_provider.dart';
+import '../../view_models/ad_view_model.dart';
 
-class AdWidgetFavoriteButtonView extends HookConsumerWidget {
-  const AdWidgetFavoriteButtonView({
+class AdFavoriteButtonWidget extends HookConsumerWidget {
+  const AdFavoriteButtonWidget({
     super.key,
   });
 

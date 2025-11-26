@@ -10,18 +10,18 @@ import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../core/values/enums/ad_boost_enum.dart';
-import '../../../../../domain/entities/ad_boost.dart';
-import '../../../providers/ad_widget_index_provider.dart';
-import '../../../providers/ad_widget_is_vertical_provider.dart';
-import '../../../providers/ad_widget_is_with_boosts_tags_provider.dart';
-import '../../../providers/ad_widget_is_with_favorite_provider.dart';
-import '../../../providers/ads_controller_provider.dart';
-import '../../../view_models/ad_view_model.dart';
-import 'ad_widget_favorite_button_view.dart';
+import '../../../../core/values/enums/ad_boost_enum.dart';
+import '../../../../domain/entities/ad_boost.dart';
+import '../../providers/ad_widget_index_provider.dart';
+import '../../providers/ad_widget_is_with_boosts_tags_provider.dart';
+import '../../providers/ad_widget_is_with_favorite_provider.dart';
+import '../../providers/ad_widget_variation_provider.dart';
+import '../../providers/ads_controller_provider.dart';
+import '../../view_models/ad_view_model.dart';
+import 'ad_favorite_button_widget.dart';
 
-class AdWidgetImageView extends ConsumerWidget {
-  const AdWidgetImageView({
+class AdImageWidget extends ConsumerWidget {
+  const AdImageWidget({
     super.key,
   });
 
@@ -52,8 +52,8 @@ class AdWidgetImageView extends ConsumerWidget {
       ),
     );
 
-    final isVertical = ref.watch(
-      adWidgetIsVerticalProvider,
+    final widgetVariation = ref.watch(
+      adWidgetVariationProvider,
     );
 
     final isWithFavorite = ref.watch(
@@ -74,11 +74,11 @@ class AdWidgetImageView extends ConsumerWidget {
         // Image
         AppImageWidget(
           path: adFirstImageUri ?? appAssets.ad,
-          width: isVertical ? AppDimensions.width125 : AppDimensions.width225,
-          height: isVertical ? AppDimensions.height200 : AppDimensions.height300,
+          width: widgetVariation.isVertical ? AppDimensions.width125 : AppDimensions.width225,
+          height: widgetVariation.isVertical ? AppDimensions.height200 : AppDimensions.height300,
           fit: BoxFit.cover,
           isRounded: true,
-          radius: isVertical ? AppDimensions.zero : AppDimensions.radius08,
+          radius: widgetVariation.isVertical ? AppDimensions.zero : AppDimensions.radius08,
           onPressed: () async {
             final controller = ref.read(
               adsControllerProvider.notifier,
@@ -139,7 +139,7 @@ class AdWidgetImageView extends ConsumerWidget {
 
               // Favorite button
               if (isWithFavorite)
-                const AdWidgetFavoriteButtonView().addMargin(
+                const AdFavoriteButtonWidget().addMargin(
                   start: AppDimensions.marginOrPadding10,
                 ),
             ],
