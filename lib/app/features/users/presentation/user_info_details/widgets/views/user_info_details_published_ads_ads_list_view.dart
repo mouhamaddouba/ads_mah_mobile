@@ -43,6 +43,9 @@ class UserInfoDetailsPublishedAdsAdsListView extends ConsumerWidget {
         // child:
         AdsView(
       widgetVariation: AdWidgetVariationEnum.vertical,
+      isWithSort: true,
+      isWithAdTitleSearch: true,
+      isWithFilter: true,
       isWithGoToSearch: false,
       isWithFavorite: true,
       ads: publishedAds,

@@ -119,6 +119,9 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         filteredViewModels: [
           ...sortedViewModels,
         ],
+        adCategoryTitleToAdOccurrences: _getAdCategoryTitleToAdOccurrences(
+          ads: ads,
+        ),
       );
 
       await onSuccess(
@@ -208,6 +211,9 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
               viewModels: adViewModels,
             ),
           ],
+          adCategoryTitleToAdOccurrences: _getAdCategoryTitleToAdOccurrences(
+            ads: ads,
+          ),
         );
 
         updateSortType(
@@ -219,6 +225,30 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         );
       },
     );
+  }
+
+  Map<String, int> _getAdCategoryTitleToAdOccurrences({
+    required List<Ad> ads,
+  }) {
+    final adCategoryTitleToAdOccurrences = <String, int>{};
+
+    for (final ad in ads) {
+      final title = ad.category?.title;
+
+      if (title == null) {
+        continue;
+      }
+
+      adCategoryTitleToAdOccurrences.update(
+        title,
+        (
+          int count,
+        ) =>
+            count + 1,
+        ifAbsent: () => 1,
+      );
+    }
+    return adCategoryTitleToAdOccurrences;
   }
 
   Future<void> toggleFavorite({
@@ -332,16 +362,16 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     _filter();
   }
 
-  void updateCategoryFilter({
+  void updateSelectedCategoryTitleFilter({
     required String categoryTitle,
   }) {
-    if (state.categoryFilter == categoryTitle) {
+    if (state.selectedCategoryTitleFilter == categoryTitle) {
       state = state.copyWith(
-        categoryFilter: '',
+        selectedCategoryTitleFilter: '',
       );
     } else {
       state = state.copyWith(
-        categoryFilter: categoryTitle,
+        selectedCategoryTitleFilter: categoryTitle,
       );
     }
 
@@ -358,7 +388,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       viewModels: sorted,
     );
     final searchedAndSortedAndFilteredByCategory = _getFilteredViewModelsByCategory(
-      categoryTitle: state.categoryFilter,
+      categoryTitle: state.selectedCategoryTitleFilter,
       viewModels: searchedAndSorted,
     );
 

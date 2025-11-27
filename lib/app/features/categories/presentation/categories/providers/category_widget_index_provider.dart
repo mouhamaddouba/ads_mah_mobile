@@ -1,5 +1,7 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-final categoryWidgetIndexProvider = Provider.autoDispose<int>(
+import '../view_models/category_view_model.dart';
+
+final categoryWidgetViewModelProvider = Provider.autoDispose<CategoryViewModel>(
   (ref) => throw UnimplementedError(),
 );

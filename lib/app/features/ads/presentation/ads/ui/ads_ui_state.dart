@@ -9,7 +9,6 @@ class AdsUiState {
   final bool isLoadingAdViewModels;
   final AdSortTypeEnum sortType;
   final String searchText;
-  final String categoryFilter;
   final List<AdViewModel> viewModels;
   final List<AdViewModel> filteredViewModels;
   final AdWidgetVariationEnum widgetVariation;
@@ -24,6 +23,9 @@ class AdsUiState {
   final String title;
   final bool isShowOnlyFavorited;
 
+  final Map<String, int> adCategoryTitleToAdOccurrences;
+  final String selectedCategoryTitleFilter;
+
   final Set<int> currentAdIdsBeingFavoriteToggled;
 
   bool get isDoingOperation => isLoadingAdViewModels;
@@ -32,7 +34,6 @@ class AdsUiState {
     required this.isLoadingAdViewModels,
     required this.sortType,
     required this.searchText,
-    required this.categoryFilter,
     required this.viewModels,
     required this.filteredViewModels,
     required this.widgetVariation,
@@ -46,40 +47,38 @@ class AdsUiState {
     required this.isWithGoToSearch,
     required this.title,
     required this.isShowOnlyFavorited,
+    required this.adCategoryTitleToAdOccurrences,
+    required this.selectedCategoryTitleFilter,
     required this.currentAdIdsBeingFavoriteToggled,
   });
 
   AdsUiState.defaultObj()
       : this(
-    isLoadingAdViewModels: true,
-    sortType: AdSortTypeEnum.values.first,
-    searchText: '',
-    categoryFilter: '',
-    viewModels: AdViewModel
-        .defaultObj()
-        .mockData,
-    filteredViewModels: AdViewModel
-        .defaultObj()
-        .mockData,
-    widgetVariation: AdWidgetVariationEnum.horizontal,
-    isWithAdTitleSearch: false,
-    isWithSort: false,
-    isWithFilter: false,
-    isWithCategoryTitleFilter: false,
-    isWithLocationFilter: false,
-    isWithBoostsTags: false,
-    isWithFavorite: false,
-    isWithGoToSearch: true,
-    title: '',
-    isShowOnlyFavorited: false,
-    currentAdIdsBeingFavoriteToggled: {},
-  );
+          isLoadingAdViewModels: true,
+          sortType: AdSortTypeEnum.values.first,
+          searchText: '',
+          viewModels: AdViewModel.defaultObj().mockData,
+          filteredViewModels: AdViewModel.defaultObj().mockData,
+          widgetVariation: AdWidgetVariationEnum.horizontal,
+          isWithAdTitleSearch: false,
+          isWithSort: false,
+          isWithFilter: false,
+          isWithCategoryTitleFilter: false,
+          isWithLocationFilter: false,
+          isWithBoostsTags: false,
+          isWithFavorite: false,
+          isWithGoToSearch: true,
+          title: '',
+          isShowOnlyFavorited: false,
+          adCategoryTitleToAdOccurrences: const {},
+          selectedCategoryTitleFilter: '',
+          currentAdIdsBeingFavoriteToggled: {},
+        );
 
   AdsUiState copyWith({
     bool? isLoadingAdViewModels,
     AdSortTypeEnum? sortType,
     String? searchText,
-    String? categoryFilter,
     List<AdViewModel>? viewModels,
     List<AdViewModel>? filteredViewModels,
     AdWidgetVariationEnum? widgetVariation,
@@ -93,13 +92,14 @@ class AdsUiState {
     bool? isWithGoToSearch,
     String? title,
     bool? isShowOnlyFavorited,
+    Map<String, int>? adCategoryTitleToAdOccurrences,
+    String? selectedCategoryTitleFilter,
     Set<int>? currentAdIdsBeingFavoriteToggled,
   }) =>
       AdsUiState(
         isLoadingAdViewModels: isLoadingAdViewModels ?? this.isLoadingAdViewModels,
         sortType: sortType ?? this.sortType,
         searchText: searchText ?? this.searchText,
-        categoryFilter: categoryFilter ?? this.categoryFilter,
         viewModels: viewModels ?? this.viewModels,
         filteredViewModels: filteredViewModels ?? this.filteredViewModels,
         widgetVariation: widgetVariation ?? this.widgetVariation,
@@ -113,7 +113,10 @@ class AdsUiState {
         isWithGoToSearch: isWithGoToSearch ?? this.isWithGoToSearch,
         title: title ?? this.title,
         isShowOnlyFavorited: isShowOnlyFavorited ?? this.isShowOnlyFavorited,
+        adCategoryTitleToAdOccurrences:
+            adCategoryTitleToAdOccurrences ?? this.adCategoryTitleToAdOccurrences,
+        selectedCategoryTitleFilter: selectedCategoryTitleFilter ?? this.selectedCategoryTitleFilter,
         currentAdIdsBeingFavoriteToggled:
-        currentAdIdsBeingFavoriteToggled ?? this.currentAdIdsBeingFavoriteToggled,
+            currentAdIdsBeingFavoriteToggled ?? this.currentAdIdsBeingFavoriteToggled,
       );
 }

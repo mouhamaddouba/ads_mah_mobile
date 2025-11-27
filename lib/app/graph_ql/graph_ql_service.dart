@@ -102,8 +102,11 @@ class GraphQLService {
         options,
       );
 
-      document.log();
-      result.log();
+      // document.log();
+      // result.log();
+      print(variables);
+      print(document);
+      print(result);
 
       if (result.hasException) {
         result.exception.toString().log();
@@ -162,8 +165,12 @@ class GraphQLService {
         options,
       );
 
-      document.log();
-      result.log();
+      // document.log();
+      // result.log();
+      // print(document);
+      print(variables);
+      print(document);
+      print(result);
 
       if (result.hasException) {
         result.exception.toString().log();

@@ -5,13 +5,12 @@ import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../ads/providers/ads_controller_provider.dart';
-import '../providers/favorite_ads_controller_provider.dart';
+import '../providers/ads_controller_provider.dart';
 
-class FavoriteAdsFavoritedAdsFilterChipWidget extends ConsumerWidget {
+class AdsCategoryTitleFilterChipWidget extends ConsumerWidget {
   final String categoryTitle;
 
-  const FavoriteAdsFavoritedAdsFilterChipWidget({
+  const AdsCategoryTitleFilterChipWidget({
     super.key,
     required this.categoryTitle,
   });
@@ -21,24 +20,20 @@ class FavoriteAdsFavoritedAdsFilterChipWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isLoadingFavoritedAds = ref.watch(
-      favoriteAdsControllerProvider.select(
-        (value) => value.isLoadingFavoritedAds,
+    final isLoadingAdViewModels = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.isLoadingAdViewModels,
       ),
     );
 
     final isFilterSelected = ref.watch(
-      favoriteAdsControllerProvider.select(
-        (value) => value.selectedFavoritedAdsCategoryFilter == categoryTitle,
+      adsControllerProvider.select(
+        (value) => value.selectedCategoryTitleFilter == categoryTitle,
       ),
     );
 
-    print(
-      '$categoryTitle changed',
-    );
-
     return AppSkeletonizerWidget(
-      isLoading: isLoadingFavoritedAds,
+      isLoading: isLoadingAdViewModels,
       isIgnoreWidget: true,
       child: AppTextWidget(
         categoryTitle,
@@ -56,16 +51,9 @@ class FavoriteAdsFavoritedAdsFilterChipWidget extends ConsumerWidget {
         backgroundRadius: AppDimensions.radius06,
         onWidgetTap: () {
           final controller = ref.read(
-            favoriteAdsControllerProvider.notifier,
-          );
-          controller.updateSelectedFavoritedAdsCategoryFilter(
-            categoryTitle: categoryTitle,
-          );
-
-          final adsController = ref.read(
             adsControllerProvider.notifier,
           );
-          adsController.updateCategoryFilter(
+          controller.updateSelectedCategoryTitleFilter(
             categoryTitle: categoryTitle,
           );
         },

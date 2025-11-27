@@ -243,17 +243,5 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
     );
   }
 
-  void updatePublishedAdsSearchText({
-    required String searchText,
-  }) {
-    if (state.publishedAdsSearchText == searchText) {
-      return;
-    }
-
-    state = state.copyWith(
-      publishedAdsSearchText: searchText,
-    );
-  }
-
   ///endregion Events
 }

@@ -12,10 +12,10 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/values/enums/ad_boost_enum.dart';
 import '../../../../domain/entities/ad_boost.dart';
-import '../../providers/ad_widget_index_provider.dart';
 import '../../providers/ad_widget_is_with_boosts_tags_provider.dart';
 import '../../providers/ad_widget_is_with_favorite_provider.dart';
 import '../../providers/ad_widget_variation_provider.dart';
+import '../../providers/ad_widget_view_model_provider.dart';
 import '../../providers/ads_controller_provider.dart';
 import '../../view_models/ad_view_model.dart';
 import 'ad_favorite_button_widget.dart';
@@ -40,16 +40,8 @@ class AdImageWidget extends ConsumerWidget {
       ),
     );
 
-    final index = ref.watch(
-      adWidgetIndexProvider,
-    );
-
     final viewModel = ref.watch(
-      adsControllerProvider.select(
-        (value) => index < value.filteredViewModels.length
-            ? value.filteredViewModels[index]
-            : AdViewModel.defaultObj(),
-      ),
+      adWidgetViewModelProvider,
     );
 
     final widgetVariation = ref.watch(

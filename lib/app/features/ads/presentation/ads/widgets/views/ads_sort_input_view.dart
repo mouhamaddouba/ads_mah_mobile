@@ -26,8 +26,8 @@ class AdsSortInputView extends HookConsumerWidget {
             AdSortTypeEnum.oldest => context.localization.oldest,
             AdSortTypeEnum.priceAscending => context.localization.priceAscending,
             AdSortTypeEnum.priceDescending => context.localization.priceDescending,
-            AdSortTypeEnum.saveLatest => '',
-            AdSortTypeEnum.saveOldest => '',
+            AdSortTypeEnum.saveLatest => context.localization.latestSaved,
+            AdSortTypeEnum.saveOldest => context.localization.oldestSaved,
           },
         )
         .toList();
@@ -44,9 +44,6 @@ class AdsSortInputView extends HookConsumerWidget {
       onChanged: (
         AdSortTypeEnum value,
       ) {
-        // final publishedAdsController = ref.read(
-        //   userInfoDetailsPublishedAdsControllerProvider,
-        // );
         final adsController = ref.read(
           adsControllerProvider.notifier,
         );

@@ -1179,6 +1179,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get priceAscending => 'السعر تصاعديا';
 
   @override
+  String get latestSaved => 'تاريخ الحفظ الأحدث';
+
+  @override
+  String get oldestSaved => 'تاريخ الحفظ الأقدم';
+
+  @override
   String get priceDescending => 'السعر تنازليا';
 
   @override

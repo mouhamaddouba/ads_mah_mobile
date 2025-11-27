@@ -389,6 +389,8 @@
   "membersOnly": "الأعضاء فقط",
   "ratingWithComment": "تقييم مع تعليق",
   "priceAscending": "السعر تصاعديا",
+  "latestSaved": "تاريخ الحفظ الأحدث",
+  "oldestSaved": "تاريخ الحفظ الأقدم",
   "priceDescending": "السعر تنازليا",
   "reportThisAd": "إبلاغ عن هذا الإعلان",
   "adsThatMightCatchYourInterest": "إعلانات قد تثير اهتمامك",

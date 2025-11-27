@@ -1,14 +1,12 @@
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ad_widget_index_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../providers/ads_controller_provider.dart';
-import '../../view_models/ad_view_model.dart';
+import '../../providers/ad_widget_view_model_provider.dart';
 import 'ad_image_widget.dart';
 import 'ad_location_widget.dart';
 import 'ad_price_widget.dart';
@@ -25,16 +23,8 @@ class VerticalAdWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final index = ref.watch(
-      adWidgetIndexProvider,
-    );
-
     final viewModel = ref.watch(
-      adsControllerProvider.select(
-        (value) => index < value.filteredViewModels.length
-            ? value.filteredViewModels[index]
-            : AdViewModel.defaultObj(),
-      ),
+      adWidgetViewModelProvider,
     );
 
     final title = viewModel.data.title;

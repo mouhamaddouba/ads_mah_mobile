@@ -31,17 +31,10 @@ class CategoryWidget extends ConsumerWidget {
       ),
     );
 
-    final index = ref.watch(
-      categoryWidgetIndexProvider,
+    final viewModel = ref.watch(
+      categoryWidgetViewModelProvider,
     );
 
-    final viewModels = ref.watch(
-      categoriesControllerProvider.select(
-        (value) => value.viewModels,
-      ),
-    );
-
-    final viewModel = viewModels[index];
     final imageUrl = viewModel.data.imageUrl;
     final title = viewModel.data.title;
 

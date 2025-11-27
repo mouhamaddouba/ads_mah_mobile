@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -29,6 +30,7 @@ class AppBasePage extends ConsumerWidget {
 
   final bool withForcedSafeArea;
   final bool overlapSystemBars;
+  final bool bottomSafeArea;
   final Color? statusBarColor;
   final Color? systemNavigationBarColor;
 
@@ -50,6 +52,7 @@ class AppBasePage extends ConsumerWidget {
     this.unFocusOnVerticalDragDown = true,
     this.withForcedSafeArea = false,
     this.overlapSystemBars = false,
+    this.bottomSafeArea = true,
     this.statusBarColor,
     this.systemNavigationBarColor,
   });
@@ -113,20 +116,19 @@ class AppBasePage extends ConsumerWidget {
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: systemUiOverlayStyle.copyWith(
-        statusBarColor: statusBarColor ?? (overlapSystemBars ? Colors.transparent : context.theme.scaffoldBackgroundColor),
-        systemNavigationBarColor: overlapSystemBars ? systemNavigationBarColor ?? context.theme.colorScheme.primary : null,
-        systemNavigationBarDividerColor: systemNavigationBarColor ?? context.theme.colorScheme.primary,
+        statusBarColor: statusBarColor ??
+            (overlapSystemBars ? Colors.transparent : context.theme.scaffoldBackgroundColor),
+        systemNavigationBarColor: systemNavigationBarColor ?? AppColors.black87,
+        systemNavigationBarDividerColor: systemNavigationBarColor ?? AppColors.black87,
       ),
       child: SafeArea(
         top: !overlapSystemBars,
-        bottom: !overlapSystemBars,
+        bottom: bottomSafeArea,
         child: Scaffold(
           key: key,
-          // backgroundColor: backgroundColor ?? context.theme.scaffoldBackgroundColor,
           backgroundColor: backgroundColor ?? context.theme.scaffoldBackgroundColor,
           extendBodyBehindAppBar: overlapSystemBars,
           extendBody: overlapSystemBars,
-          // resizeToAvoidBottomInset: true,
           appBar: appBar == null
               ? null
               : PreferredSize(
@@ -134,10 +136,16 @@ class AppBasePage extends ConsumerWidget {
                     100.0,
                   ),
                   child: appBar!.addMargin(
-                    start: withAppBarHorizontalPadding ? AppDimensions.marginOrPadding16 : AppDimensions.zero,
-                    top: withAppBarVerticalPadding ? AppDimensions.marginOrPadding08 : AppDimensions.zero,
-                    end: withAppBarHorizontalPadding ? AppDimensions.marginOrPadding16 : AppDimensions.zero,
-                    bottom: withAppBarVerticalPadding ? AppDimensions.marginOrPadding16 : AppDimensions.zero,
+                    start: withAppBarHorizontalPadding
+                        ? AppDimensions.marginOrPadding16
+                        : AppDimensions.zero,
+                    top:
+                        withAppBarVerticalPadding ? AppDimensions.marginOrPadding08 : AppDimensions.zero,
+                    end: withAppBarHorizontalPadding
+                        ? AppDimensions.marginOrPadding16
+                        : AppDimensions.zero,
+                    bottom:
+                        withAppBarVerticalPadding ? AppDimensions.marginOrPadding16 : AppDimensions.zero,
                   ),
                 ),
           body: Stack(
@@ -180,7 +188,8 @@ class AppBasePage extends ConsumerWidget {
                   Expanded(
                     child: Padding(
                       padding: EdgeInsetsDirectional.symmetric(
-                        horizontal: withHorizontalPadding ? AppDimensions.marginOrPadding16 : AppDimensions.zero,
+                        horizontal:
+                            withHorizontalPadding ? AppDimensions.marginOrPadding16 : AppDimensions.zero,
                       ),
                       child: content,
                     ),

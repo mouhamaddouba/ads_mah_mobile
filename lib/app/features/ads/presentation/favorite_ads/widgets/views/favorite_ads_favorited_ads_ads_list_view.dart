@@ -35,6 +35,8 @@ class FavoriteAdsFavoritedAdsAdsListView extends ConsumerWidget {
     return AdsView(
       isShowOnlyFavorited: true,
       widgetVariation: AdWidgetVariationEnum.vertical,
+      isWithSort: true,
+      isWithCategoryTitleFilter: true,
       isWithGoToSearch: false,
       isWithFavorite: true,
       ads: favoritedAds,

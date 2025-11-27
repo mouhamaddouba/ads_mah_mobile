@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/values/app_dimensions.dart';
-import 'providers/category_widget_index_provider.dart';
 import 'providers/categories_controller_provider.dart';
+import 'providers/category_widget_index_provider.dart';
 import 'widgets/category_widget.dart';
 
 class CategoriesContent extends ConsumerWidget {
@@ -33,8 +33,8 @@ class CategoriesContent extends ConsumerWidget {
           ) =>
               ProviderScope(
             overrides: [
-              categoryWidgetIndexProvider.overrideWithValue(
-                index,
+              categoryWidgetViewModelProvider.overrideWithValue(
+                viewModels[index],
               ),
             ],
             child: const CategoryWidget().addMargin(

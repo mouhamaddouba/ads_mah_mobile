@@ -1,4 +1,3 @@
-import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
@@ -9,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../providers/ad_spec_widget_index_provider.dart';
+import '../providers/ad_spec_widget_view_model_provider.dart';
 import '../providers/ad_specs_controller_provider.dart';
 
 class AdSpecWidget extends ConsumerWidget {
@@ -32,17 +31,9 @@ class AdSpecWidget extends ConsumerWidget {
       ),
     );
 
-    final index = ref.watch(
-      adSpecWidgetIndexProvider,
+    final viewModel = ref.watch(
+      adSpecWidgetViewModelProvider,
     );
-
-    final viewModels = ref.watch(
-      adSpecsControllerProvider.select(
-        (value) => value.viewModels,
-      ),
-    );
-
-    final viewModel = viewModels[index];
 
     final categorySpecTitle = viewModel.data.categorySpec.title!;
     final value = viewModel.data.value;
@@ -95,8 +86,6 @@ class AdSpecWidget extends ConsumerWidget {
             ),
           ),
         ],
-      ).addMargin(
-        top: index == 0 ? AppDimensions.zero : AppDimensions.marginOrPadding10,
       ),
     );
   }

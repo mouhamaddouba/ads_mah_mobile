@@ -79,7 +79,10 @@ class CategoriesController extends AutoDisposeNotifier<CategoriesUiState> {
       categoriesServiceProvider,
     );
     final result = await categoriesService.getAll(
-      parentCategoryIdParameter: null,
+      parentCategoryIdParameter: true,
+      parentCategoryIdParameterValue: null,
+      enabledParameter: true,
+      enabledParameterValue: true,
       categoryIdField: true,
       categoryTitleField: true,
       categoryImageUrlField: true,

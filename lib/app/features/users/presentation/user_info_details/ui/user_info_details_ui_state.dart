@@ -14,7 +14,6 @@ class UserInfoDetailsUiState {
   final bool isLoadingUser;
   final bool isLoadingCategories;
   final String tabViewSelectedTabKey;
-  final String publishedAdsSearchText;
 
   const UserInfoDetailsUiState({
     required this.currentUser,
@@ -24,7 +23,6 @@ class UserInfoDetailsUiState {
     required this.isLoadingUser,
     required this.isLoadingCategories,
     required this.tabViewSelectedTabKey,
-    required this.publishedAdsSearchText,
   });
 
   UserInfoDetailsUiState.defaultObj()
@@ -36,7 +34,6 @@ class UserInfoDetailsUiState {
           isLoadingUser: true,
           isLoadingCategories: true,
           tabViewSelectedTabKey: UserInfoDetailsTabViewTabBarItemEnum.values.first.key,
-          publishedAdsSearchText: '',
         );
 
   UserInfoDetailsUiState copyWith({
@@ -47,7 +44,6 @@ class UserInfoDetailsUiState {
     bool? isLoadingUser,
     bool? isLoadingCategories,
     String? tabViewSelectedTabKey,
-    String? publishedAdsSearchText,
   }) =>
       UserInfoDetailsUiState(
         currentUser: currentUser ?? this.currentUser,
@@ -57,6 +53,5 @@ class UserInfoDetailsUiState {
         isLoadingUser: isLoadingUser ?? this.isLoadingUser,
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
         tabViewSelectedTabKey: tabViewSelectedTabKey ?? this.tabViewSelectedTabKey,
-        publishedAdsSearchText: publishedAdsSearchText ?? this.publishedAdsSearchText,
       );
 }

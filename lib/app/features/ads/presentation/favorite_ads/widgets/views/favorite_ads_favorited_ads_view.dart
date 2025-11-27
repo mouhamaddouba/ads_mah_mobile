@@ -5,8 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 import 'favorite_ads_favorited_ads_ads_list_view.dart';
-import 'favorite_ads_favorited_ads_filter_view.dart';
-import 'favorite_ads_favorited_ads_sort_input_view.dart';
 
 class FavoriteAdsFavoritedAdsView extends StatelessWidget {
   const FavoriteAdsFavoritedAdsView({
@@ -35,49 +33,6 @@ class FavoriteAdsFavoritedAdsView extends StatelessWidget {
         AppTextWidget(
           context.localization.ifAnAdIsNoLongerActiveItWillAutomaticallyDisappearFromYourFavorites,
         ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
-        ),
-
-        // Sort
-        Row(
-          children: [
-            // Title
-            AppTextWidget(
-              context.localization.sortBy,
-            ),
-
-            // Space
-            const Gap(
-              AppDimensions.marginOrPadding10,
-            ),
-
-            // Input
-            const Expanded(
-              child: FavoriteAdsFavoritedAdsSortInputView(),
-            ),
-          ],
-        ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
-        ),
-
-        // Filter title
-        AppTextWidget(
-          context.localization.filterBy,
-        ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding10,
-        ),
-
-        // Filter input
-        FavoriteAdsFavoritedAdsFilterView(),
 
         // Space
         const Gap(

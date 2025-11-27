@@ -390,6 +390,8 @@
   "membersOnly": "Members only",
   "ratingWithComment": "Rating with comment",
   "priceAscending": "Price ascending",
+  "latestSaved": "Latest saved",
+  "oldestSaved": "Oldest saved",
   "priceDescending": "Price descending",
   "reportThisAd": "Report this ad",
   "adsThatMightCatchYourInterest": "Ads that might catch your interest",

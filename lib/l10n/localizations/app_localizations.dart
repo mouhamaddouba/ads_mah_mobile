@@ -2435,6 +2435,18 @@ abstract class AppLocalizations {
   /// **'Price ascending'**
   String get priceAscending;
 
+  /// No description provided for @latestSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest saved'**
+  String get latestSaved;
+
+  /// No description provided for @oldestSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest saved'**
+  String get oldestSaved;
+
   /// No description provided for @priceDescending.
   ///
   /// In en, this message translates to:
