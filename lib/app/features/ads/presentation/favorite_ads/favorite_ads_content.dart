@@ -20,7 +20,7 @@ class FavoriteAdsContent extends StatelessWidget {
       child: ListView(
         children: [
           // Tab view
-          FavoriteAdsTabView(),
+          const FavoriteAdsTabView(),
         ],
       ),
     );

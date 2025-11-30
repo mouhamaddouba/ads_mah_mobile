@@ -3,17 +3,9 @@ enum AdSortTypeEnum {
   oldest,
   priceAscending,
   priceDescending,
-  saveLatest(
-    isFavoritedAdExclusive: true,
-  ),
-  saveOldest(
-    isFavoritedAdExclusive: true,
-  ),
+  saveLatest,
+  saveOldest,
   ;
 
-  final bool isFavoritedAdExclusive;
-
-  const AdSortTypeEnum({
-    this.isFavoritedAdExclusive = false,
-  });
+  const AdSortTypeEnum();
 }

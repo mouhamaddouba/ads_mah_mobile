@@ -13,7 +13,6 @@ class AdDetailsUiState {
   final bool isLoadingAdDetailsViewModel;
   final AdDetailsViewModel viewModel;
   final bool isAdBeingFavoriteToggled;
-  final bool isAdFavorited;
 
   final AdDetailsComplaintStepEnum complaintStep;
   final AdComplaintReasonEnum complaintReason;
@@ -28,7 +27,6 @@ class AdDetailsUiState {
     required this.isLoadingAdDetailsViewModel,
     required this.viewModel,
     required this.isAdBeingFavoriteToggled,
-    required this.isAdFavorited,
     required this.complaintStep,
     required this.complaintReason,
     required this.complaintSpecificReason,
@@ -42,7 +40,6 @@ class AdDetailsUiState {
           isLoadingAdDetailsViewModel: true,
           viewModel: AdDetailsViewModel.defaultObj(),
           isAdBeingFavoriteToggled: false,
-          isAdFavorited: false,
           complaintStep: AdDetailsComplaintStepEnum.values.first,
           complaintReason: AdComplaintReasonEnum.values.first,
           complaintSpecificReason: AdComplaintSpecificReasonEnum.values.first,
@@ -55,7 +52,6 @@ class AdDetailsUiState {
     bool? isLoadingAdDetailsViewModel,
     AdDetailsViewModel? viewModel,
     bool? isAdBeingFavoriteToggled,
-    bool? isAdFavorited,
     AdDetailsComplaintStepEnum? complaintStep,
     AdComplaintReasonEnum? complaintReason,
     AdComplaintSpecificReasonEnum? complaintSpecificReason,
@@ -67,7 +63,6 @@ class AdDetailsUiState {
         isLoadingAdDetailsViewModel: isLoadingAdDetailsViewModel ?? this.isLoadingAdDetailsViewModel,
         viewModel: viewModel ?? this.viewModel,
         isAdBeingFavoriteToggled: isAdBeingFavoriteToggled ?? this.isAdBeingFavoriteToggled,
-        isAdFavorited: isAdFavorited ?? this.isAdFavorited,
         complaintStep: complaintStep ?? this.complaintStep,
         complaintReason: complaintReason ?? this.complaintReason,
         complaintSpecificReason: complaintSpecificReason ?? this.complaintSpecificReason,

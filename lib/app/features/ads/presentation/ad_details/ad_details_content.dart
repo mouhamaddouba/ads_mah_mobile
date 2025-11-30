@@ -207,6 +207,9 @@ class AdDetailsContent extends ConsumerWidget {
                     adsControllerProvider.overrideWith(
                       () => AdsController(),
                     ),
+                    // adsAdsProvider.overrideWithValue(
+                    //   viewModel.data.relevantAds,
+                    // ),
                   ],
                   child: AdsView(
                     title: context.localization.adsThatMightCatchYourInterest,

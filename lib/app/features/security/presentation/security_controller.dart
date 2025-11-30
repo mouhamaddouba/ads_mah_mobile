@@ -226,7 +226,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
                 state = state.copyWith(
                   user: state.user.copyWith(
                     // Password updated at might have a slight difference in api and locally here
-                    passwordUpdatedAt: AuthUserData.passwordUpdatedAtCustomFormatFromNow(),
+                    passwordUpdatedAt: DateTime.now(),
                   ),
                   isChangingPassword: false,
                   currentPassword: '',
@@ -315,7 +315,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
         state = state.copyWith(
           user: state.user.copyWith(
             // Password updated at might have a slight difference in api and locally here
-            passwordUpdatedAt: AuthUserData.passwordUpdatedAtCustomFormatFromNow(),
+            passwordUpdatedAt: DateTime.now(),
           ),
           isChangingPassword: false,
           currentPassword: '',

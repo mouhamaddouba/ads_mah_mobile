@@ -66,6 +66,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get password => 'كلمة المرور';
 
   @override
+  String get itsADesertHere => 'إنها صحراء هنا...';
+
+  @override
+  String get youDontHaveAnyFavoritedAdsYet => 'لا يوجد لديك إعلانات محفوظة بعد';
+
+  @override
+  String get youDontHaveAnyFollowedUsersYet => 'لا يوجد لديك مستخدمين تتابعهم بعد';
+
+  @override
+  String get youDontHaveFollowedUsers => 'ليس لديك مستخدمين تتابعهم';
+
+  @override
+  String get pressTheFollowButtonInAUsersProfileToNeverMissTheirAds => 'اضغط على زر المتابعة في الملف الشخصي للمستخدم حتى لا تفوتك إعلاناته!';
+
+  @override
   String get forgotPassword => 'نسيت كلمة المرور؟';
 
   @override

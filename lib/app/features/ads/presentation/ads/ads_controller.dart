@@ -61,6 +61,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     required AdWidgetVariationEnum widgetVariation,
     required bool isWithAdTitleSearch,
     required bool isWithSort,
+    required List<AdSortTypeEnum> allowedSortTypes,
     required bool isWithFilter,
     required bool isWithCategoryTitleFilter,
     required bool isWithLocationFilter,
@@ -71,6 +72,10 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     required String? title,
     required int? categoryId,
     required AdStatusEnum? status,
+    required void Function(
+      int adId,
+      bool newIsFavorited,
+    )? onAdFavoriteToggled,
     required List<Ad>? ads,
     required Future<void> Function(
       String message,
@@ -85,6 +90,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       widgetVariation: widgetVariation,
       isWithAdTitleSearch: isWithAdTitleSearch,
       isWithSort: isWithSort,
+      allowedSortTypes: allowedSortTypes,
       isWithFilter: isWithFilter,
       isWithCategoryTitleFilter: isWithCategoryTitleFilter,
       isWithLocationFilter: isWithLocationFilter,
@@ -93,37 +99,13 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       isWithGoToSearch: isWithGoToSearch,
       isShowOnlyFavorited: isShowOnlyFavorited,
       title: title,
+      onAdFavoriteToggled: onAdFavoriteToggled,
     );
 
     if (ads != null) {
-      final adViewModels = ads.map(
-        (
-          Ad ad,
-        ) {
-          return AdViewModel(
-            data: ad,
-          );
-        },
-      ).toList();
-
-      final sortedViewModels = _getSortedViewModels(
-        sortType: state.sortType,
-        viewModels: adViewModels,
+      updateAds(
+        ads: ads,
       );
-
-      state = state.copyWith(
-        isLoadingAdViewModels: false,
-        viewModels: [
-          ...sortedViewModels,
-        ],
-        filteredViewModels: [
-          ...sortedViewModels,
-        ],
-        adCategoryTitleToAdOccurrences: _getAdCategoryTitleToAdOccurrences(
-          ads: ads,
-        ),
-      );
-
       await onSuccess(
         '',
       );
@@ -154,6 +136,162 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         ...result,
       };
     }
+  }
+
+  void updateAds({
+    required List<Ad> ads,
+  }) {
+    final adViewModels = ads.map(
+      (
+        Ad ad,
+      ) {
+        return AdViewModel(
+          data: ad,
+        );
+      },
+    ).toList();
+
+    final sortedViewModels = _getSortedViewModels(
+      sortType: state.sortType,
+      viewModels: adViewModels,
+    );
+
+    state = state.copyWith(
+      isLoadingAdViewModels: false,
+      viewModels: [
+        ...sortedViewModels,
+      ],
+      filteredViewModels: [
+        ...sortedViewModels,
+      ],
+      adCategoryTitleToAdOccurrences: _getAdCategoryTitleToAdOccurrences(
+        ads: ads,
+      ),
+    );
+  }
+
+  void updateIsLoadingAdViewModels({
+    required bool isLoadingAdViewModels,
+  }) {
+    if (state.isLoadingAdViewModels == isLoadingAdViewModels) {
+      return;
+    }
+
+    state = state.copyWith(
+      isLoadingAdViewModels: isLoadingAdViewModels,
+    );
+  }
+
+  void removeAds({
+    required List<Ad> ads,
+  }) {
+    final updatedOccurrences = {
+      ...state.adCategoryTitleToAdOccurrences,
+    };
+
+    bool isCategorySelectedAndEmpty = false;
+
+    for (final ad in ads) {
+      final adCategory = ad.category?.title;
+
+      if (adCategory != null) {
+        updatedOccurrences.update(
+          adCategory,
+          (
+            int currentCategoryOccurrences,
+          ) {
+            return currentCategoryOccurrences - 1;
+          },
+          ifAbsent: () => 0,
+        );
+
+        if (updatedOccurrences[adCategory] == 0) {
+          if (state.selectedCategoryTitleFilter == adCategory) {
+            isCategorySelectedAndEmpty = true;
+          }
+
+          updatedOccurrences.remove(
+            adCategory,
+          );
+        }
+      }
+    }
+
+    final removedIds = ads
+        .map(
+          (
+            Ad ad,
+          ) =>
+              ad.id ?? -2,
+        )
+        .toList();
+
+    state = state.copyWith(
+      adCategoryTitleToAdOccurrences: updatedOccurrences,
+      viewModels: [
+        ...state.viewModels
+          ..removeWhere(
+            (
+              AdViewModel viewModel,
+            ) {
+              return removedIds.contains(
+                viewModel.data.id,
+              );
+            },
+          ),
+      ],
+    );
+
+    if (isCategorySelectedAndEmpty) {
+      // Filter is included in this method
+      updateSelectedCategoryTitleFilter(
+        categoryTitle: '',
+      );
+    } else {
+      _filter();
+    }
+  }
+
+  void addAds({
+    required List<Ad> ads,
+  }) {
+    final updatedOccurrences = {
+      ...state.adCategoryTitleToAdOccurrences,
+    };
+
+    for (final ad in ads) {
+      final adCategory = ad.category?.title;
+
+      if (adCategory != null) {
+        updatedOccurrences.update(
+          adCategory,
+          (
+            int currentCategoryOccurrences,
+          ) {
+            return currentCategoryOccurrences + 1;
+          },
+          ifAbsent: () => 1,
+        );
+      }
+    }
+
+    state = state.copyWith(
+      adCategoryTitleToAdOccurrences: updatedOccurrences,
+      viewModels: [
+        ...state.viewModels,
+        ...ads.map(
+          (
+            Ad ad,
+          ) {
+            return AdViewModel(
+              data: ad,
+            );
+          },
+        ),
+      ],
+    );
+
+    _filter();
   }
 
   Future<void> _getAllAds({
@@ -252,7 +390,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   }
 
   Future<void> toggleFavorite({
-    required int adId,
+    required Ad ad,
     required bool currentIsFavorited,
     required Future<void> Function(
       String message,
@@ -263,7 +401,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     ) onFailure,
   }) async {
     if (state.currentAdIdsBeingFavoriteToggled.contains(
-      adId,
+      ad.id!,
     )) {
       return;
     }
@@ -271,7 +409,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     state = state.copyWith(
       currentAdIdsBeingFavoriteToggled: state.currentAdIdsBeingFavoriteToggled
         ..add(
-          adId,
+          ad.id!,
         ),
     );
 
@@ -286,7 +424,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
     final result = await adsService.toggleFavorite(
       userId: userId,
-      adId: adId,
+      adId: ad.id!,
     );
     result.fold(
       (
@@ -295,7 +433,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         state = state.copyWith(
           currentAdIdsBeingFavoriteToggled: state.currentAdIdsBeingFavoriteToggled
             ..remove(
-              adId,
+              ad.id!,
             ),
         );
 
@@ -313,25 +451,51 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
           );
           adsFavoriteChangesTrackingNotifier.state = {
             ...adsFavoriteChangesTrackingNotifier.state,
-            adId: !currentIsFavorited,
+            ad.id!: !currentIsFavorited,
           };
+
+          final viewModel = state.viewModels.firstWhere(
+            (
+              AdViewModel viewModel,
+            ) {
+              return viewModel.data.id == ad.id;
+            },
+          );
+
+          final viewModelIndex = state.viewModels.indexWhere(
+            (
+              AdViewModel viewModel,
+            ) {
+              return viewModel.data.id == ad.id;
+            },
+          );
 
           state = state.copyWith(
             currentAdIdsBeingFavoriteToggled: state.currentAdIdsBeingFavoriteToggled
               ..remove(
-                adId,
+                ad.id!,
+              ),
+            viewModels: [...state.viewModels]..[viewModelIndex] = AdViewModel(
+                data: viewModel.data.copyWith(
+                  isFavorited: !currentIsFavorited,
+                ),
               ),
           );
 
           await onSuccess(
             '',
           );
+
+          state.onAdFavoriteToggled?.call(
+            ad.id!,
+            !currentIsFavorited,
+          );
         }
         if (!isSuccess) {
           state = state.copyWith(
             currentAdIdsBeingFavoriteToggled: state.currentAdIdsBeingFavoriteToggled
               ..remove(
-                adId,
+                ad.id!,
               ),
           );
 
@@ -350,6 +514,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     state = state.copyWith(
       sortType: sortType,
     );
+
     _filter();
   }
 
@@ -393,7 +558,9 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
 
     state = state.copyWith(
-      filteredViewModels: searchedAndSortedAndFilteredByCategory,
+      filteredViewModels: [
+        ...searchedAndSortedAndFilteredByCategory,
+      ],
     );
   }
 
@@ -439,6 +606,44 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
 
             return aPublishedAt!.compareTo(
               bPublishedAt!,
+            );
+          }
+
+          if (sortType == AdSortTypeEnum.saveLatest) {
+            final aCreatedAt = a.data.createdAt;
+            final bCreatedAt = b.data.createdAt;
+
+            if (aCreatedAt == null && bCreatedAt == null) {
+              return 0;
+            }
+            if (aCreatedAt != null && bCreatedAt == null) {
+              return 1;
+            }
+            if (bCreatedAt != null && aCreatedAt == null) {
+              return -1;
+            }
+
+            return bCreatedAt!.compareTo(
+              aCreatedAt!,
+            );
+          }
+
+          if (sortType == AdSortTypeEnum.saveOldest) {
+            final aCreatedAt = a.data.createdAt;
+            final bCreatedAt = b.data.createdAt;
+
+            if (aCreatedAt == null && bCreatedAt == null) {
+              return 0;
+            }
+            if (aCreatedAt != null && bCreatedAt == null) {
+              return -1;
+            }
+            if (bCreatedAt != null && aCreatedAt == null) {
+              return 1;
+            }
+
+            return aCreatedAt!.compareTo(
+              bCreatedAt!,
             );
           }
 

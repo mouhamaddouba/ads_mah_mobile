@@ -3,6 +3,7 @@ import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
 import 'package:ads_mah_mobile/app/features/devices/domain/entities/device.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/values/enums/security_two_factor_authentication_step_enum.dart';
 
@@ -24,10 +25,8 @@ class SecurityUiState {
   final int? connectedDeviceIdBeingDeleted;
   final List<Device> connectedDevices;
 
-  // TODO: Change later when api dates format are fixed to handle dates properly
   Color get passwordLastUpdatedSinceColor => AppColors.green02;
 
-  // TODO: Change later when api dates format are fixed to handle dates properly
   IconData get passwordLastUpdatedSinceIcon => Icons.verified_user;
 
   Color get twoFactorAuthenticationEnabledColor =>
@@ -68,6 +67,17 @@ class SecurityUiState {
 
   bool get isDoingOperation =>
       isChangingPassword || isChangingTwoFactorAuthentication || isLoadingConnectedDevices;
+
+  String get formattedPasswordUpdatedAt {
+    final passwordUpdatedAt = user.passwordUpdatedAt;
+    final formatted = DateFormat(
+      'yyyy-MM-dd',
+    ).format(
+      passwordUpdatedAt,
+    );
+
+    return formatted;
+  }
 
   const SecurityUiState({
     // required this.userBeforeUpdate,

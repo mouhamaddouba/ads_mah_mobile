@@ -1,5 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/features/ads/core/values/constants/ad_constants.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/constants/ads_constants.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/providers/ad_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
@@ -42,7 +42,7 @@ class AdDetailsComplaintStep03AdditionalInfoInputView extends HookConsumerWidget
       valueWidget: AppTextFieldWidget(
         text: complaintAdditionalInfo,
         textController: complaintAdditionalInfoTextEditingController,
-        maxLength: AdConstants.adComplaintAdditionalInfoMaxLength,
+        maxLength: AdsConstants.adComplaintAdditionalInfoMaxLength,
         minLines: 5,
         maxLines: 5,
         keyboardType: TextInputType.multiline,

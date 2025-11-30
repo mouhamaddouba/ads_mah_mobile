@@ -356,6 +356,7 @@ $selectedFields
     bool? adStatusField,
     bool? adIsFavoritedField,
     bool? adCreatedAtField,
+    bool? adPublishedAtField,
     bool? adFormattedPublishedAtField,
 
     // Ad category
@@ -398,6 +399,9 @@ $selectedFields
     }
     if ((adCreatedAtField == true) || (allFields && adCreatedAtField != false)) {
       fields.add(GraphQLAdField.createdAt);
+    }
+    if ((adPublishedAtField == true) || (allFields && adPublishedAtField != false)) {
+      fields.add(GraphQLAdField.publishedAt);
     }
     if ((adFormattedPublishedAtField == true) || (allFields && adFormattedPublishedAtField != false)) {
       fields.add(GraphQLAdField.formattedPublishedAt);

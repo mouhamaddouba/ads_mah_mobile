@@ -102,6 +102,10 @@ class AppAssets {
 
   String get contactUs => '$_assetsCommon/images/img_contact_us.png';
 
+  String get noData => '$_imagesFlavors/img_no_data.png';
+
+  String get noDataDesert => '$_imagesFlavors/img_no_data_desert.png';
+
   String noversLogo({
     required String themeModeName,
   }) =>

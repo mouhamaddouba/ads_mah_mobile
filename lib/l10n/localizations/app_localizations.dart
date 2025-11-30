@@ -209,6 +209,36 @@ abstract class AppLocalizations {
   /// **'Password'**
   String get password;
 
+  /// No description provided for @itsADesertHere.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s a desert here...'**
+  String get itsADesertHere;
+
+  /// No description provided for @youDontHaveAnyFavoritedAdsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any favorited ads yet'**
+  String get youDontHaveAnyFavoritedAdsYet;
+
+  /// No description provided for @youDontHaveAnyFollowedUsersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any followed users yet'**
+  String get youDontHaveAnyFollowedUsersYet;
+
+  /// No description provided for @youDontHaveFollowedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have followed users'**
+  String get youDontHaveFollowedUsers;
+
+  /// No description provided for @pressTheFollowButtonInAUsersProfileToNeverMissTheirAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the follow button in a user\'s profile to never miss their ads!'**
+  String get pressTheFollowButtonInAUsersProfileToNeverMissTheirAds;
+
   /// No description provided for @forgotPassword.
   ///
   /// In en, this message translates to:

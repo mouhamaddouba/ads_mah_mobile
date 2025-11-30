@@ -14,14 +14,19 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../../domain/entities/user_info.dart';
 import '../../providers/users_info_controller_provider.dart';
 
-class UserInfoFollowButtonView extends HookConsumerWidget {
+class UserInfoFollowButtonWidget extends HookConsumerWidget {
   final UserInfo userInfo;
   final int currentUserId;
+  final void Function(
+    int userId,
+    bool newIsFollowed,
+  )? onUserFollowToggled;
 
-  const UserInfoFollowButtonView({
+  const UserInfoFollowButtonWidget({
     super.key,
     required this.userInfo,
     required this.currentUserId,
+    this.onUserFollowToggled,
   });
 
   @override
@@ -38,9 +43,10 @@ class UserInfoFollowButtonView extends HookConsumerWidget {
         ).isNotEmpty ??
         false;
 
+    // TODO: See ad widget favorite button, similar case, needs to flip watch only value[userInfo.id!]
     final userFollowChangeValueFromAnotherUi = ref.watch(
       usersInfoFollowChangesTrackingProvider.select(
-        (value) => value[userInfo.id!],
+        (value) => value,
       ),
     );
 
@@ -49,12 +55,13 @@ class UserInfoFollowButtonView extends HookConsumerWidget {
     );
 
     final isFollowedState = useState<bool>(
-      userFollowChangeValueFromAnotherUi ?? isFollowedByCurrentUserFromApi,
+      userFollowChangeValueFromAnotherUi[userInfo.id!] ?? isFollowedByCurrentUserFromApi,
     );
 
     useEffect(
       () {
-        isFollowedState.value = userFollowChangeValueFromAnotherUi ?? isFollowedState.value;
+        isFollowedState.value =
+            userFollowChangeValueFromAnotherUi[userInfo.id!] ?? isFollowedState.value;
         return;
       },
       [
@@ -107,6 +114,11 @@ class UserInfoFollowButtonView extends HookConsumerWidget {
                           context.localization.youAreFollowingThisUser,
                         );
                       }
+
+                      onUserFollowToggled?.call(
+                        userInfo.id!,
+                        isFollowedState.value,
+                      );
                     },
                     onFailure: (
                       String message,

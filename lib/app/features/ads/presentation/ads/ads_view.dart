@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../core/values/enums/ad_sort_type_enum.dart';
 import '../../core/values/enums/ad_status_enum.dart';
 import '../../core/values/enums/ad_widget_variation_enum.dart';
 import '../../domain/entities/ad.dart';
@@ -15,6 +16,7 @@ class AdsView extends ConsumerStatefulWidget {
   final AdWidgetVariationEnum widgetVariation;
   final bool isWithAdTitleSearch;
   final bool isWithSort;
+  final List<AdSortTypeEnum> allowedSortTypes;
   final bool isWithFilter;
   final bool isWithCategoryTitleFilter;
   final bool isWithLocationFilter;
@@ -26,12 +28,17 @@ class AdsView extends ConsumerStatefulWidget {
   final int? categoryId;
   final AdStatusEnum? status;
   final List<Ad>? ads;
+  final void Function(
+    int adId,
+    bool newIsFavorited,
+  )? onAdFavoriteToggled;
 
   const AdsView({
     super.key,
     this.widgetVariation = AdWidgetVariationEnum.horizontal,
     this.isWithAdTitleSearch = false,
     this.isWithSort = false,
+    this.allowedSortTypes = AdSortTypeEnum.values,
     this.isWithFilter = false,
     this.isWithCategoryTitleFilter = false,
     this.isWithLocationFilter = false,
@@ -43,6 +50,7 @@ class AdsView extends ConsumerStatefulWidget {
     this.categoryId,
     this.status = AdStatusEnum.published,
     this.ads,
+    this.onAdFavoriteToggled,
   });
 
   @override
@@ -56,6 +64,10 @@ class _AdsViewState extends ConsumerState<AdsView> {
 
     AppFunctionUtils.delay(
       callback: () async {
+        // final ads = ref.read(
+        //   adsAdsProvider,
+        // );
+
         final controller = ref.read(
           adsControllerProvider.notifier,
         );
@@ -64,6 +76,7 @@ class _AdsViewState extends ConsumerState<AdsView> {
           widgetVariation: widget.widgetVariation,
           isWithAdTitleSearch: widget.isWithAdTitleSearch,
           isWithSort: widget.isWithSort,
+          allowedSortTypes: widget.allowedSortTypes,
           isWithFilter: widget.isWithFilter,
           isWithCategoryTitleFilter: widget.isWithCategoryTitleFilter,
           isWithLocationFilter: widget.isWithLocationFilter,
@@ -74,6 +87,7 @@ class _AdsViewState extends ConsumerState<AdsView> {
           title: widget.title,
           categoryId: widget.categoryId,
           status: widget.status,
+          onAdFavoriteToggled: widget.onAdFavoriteToggled,
           ads: widget.ads,
           onFailure: (
             String message,
@@ -99,6 +113,32 @@ class _AdsViewState extends ConsumerState<AdsView> {
   Widget build(
     BuildContext context,
   ) {
-    return AdsContent();
+    // ref.listen<List<Ad>?>(
+    //   adsAdsProvider,
+    //   (
+    //     List<Ad>? previous,
+    //     List<Ad>? next,
+    //   ) {
+    //     if (previous == next) {
+    //       return;
+    //     }
+    //
+    //     AppFunctionUtils.delay(
+    //       callback: () {
+    //         final controller = ref.read(
+    //           adsControllerProvider.notifier,
+    //         );
+    //         controller.updateAds(
+    //           ads: next,
+    //           onSuccess: (
+    //             String message,
+    //           ) async {},
+    //         );
+    //       },
+    //     );
+    //   },
+    // );
+
+    return const AdsContent();
   }
 }

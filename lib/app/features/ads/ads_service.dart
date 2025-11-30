@@ -8,6 +8,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../graph_ql/ads/graph_ql_ads_queries.dart';
 import 'core/values/enums/ad_status_enum.dart';
 import 'domain/entities/ad.dart';
+import 'providers/ads_favorite_changes_tracking_provider.dart';
 
 class AdsService {
   final Ref ref;
@@ -87,17 +88,28 @@ class AdsService {
       ) async {
         final favoritedAdsResponse = (result['favoritedAds'] as List).cast<Map<String, dynamic>>();
 
+        final favoritedAds = favoritedAdsResponse.map(
+          (
+            Map<String, dynamic> adMap,
+          ) {
+            final ad = Ad.fromJson(
+              adMap,
+            );
+            return ad;
+          },
+        ).toList();
+
+        final adsFavoriteChangesTrackingNotifier = ref.read(
+          adsFavoriteChangesTrackingProvider.notifier,
+        );
+
+        adsFavoriteChangesTrackingNotifier.state = {
+          ...adsFavoriteChangesTrackingNotifier.state,
+          for (final favoritedAd in favoritedAds) favoritedAd.id!: true,
+        };
+
         eitherResult = Right(
-          favoritedAdsResponse.map(
-            (
-              Map<String, dynamic> adMap,
-            ) {
-              final ad = Ad.fromJson(
-                adMap,
-              );
-              return ad;
-            },
-          ).toList(),
+          favoritedAds,
         );
       },
       onFailure: (

@@ -66,6 +66,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get password => 'Password';
 
   @override
+  String get itsADesertHere => 'It\'s a desert here...';
+
+  @override
+  String get youDontHaveAnyFavoritedAdsYet => 'You don\'t have any favorited ads yet';
+
+  @override
+  String get youDontHaveAnyFollowedUsersYet => 'You don\'t have any followed users yet';
+
+  @override
+  String get youDontHaveFollowedUsers => 'You don\'t have followed users';
+
+  @override
+  String get pressTheFollowButtonInAUsersProfileToNeverMissTheirAds => 'Press the follow button in a user\'s profile to never miss their ads!';
+
+  @override
   String get forgotPassword => 'Forgot password?';
 
   @override

@@ -16,7 +16,13 @@ class AdsSortInputView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final sortTypeLocalizations = AdSortTypeEnum.values
+    final allowedSortTypes = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.allowedSortTypes,
+      ),
+    );
+
+    final sortTypeLocalizations = allowedSortTypes
         .map(
           (
             AdSortTypeEnum value,
@@ -33,12 +39,12 @@ class AdsSortInputView extends HookConsumerWidget {
         .toList();
 
     final sortTypeState = useState<AdSortTypeEnum>(
-      AdSortTypeEnum.values.first,
+      allowedSortTypes.first,
     );
 
     return AppCustomDropDownWidget<AdSortTypeEnum>(
       // isEditingMode: !isSavingUserAccountInformation,
-      values: AdSortTypeEnum.values,
+      values: allowedSortTypes,
       value: sortTypeState.value,
       valuesTitles: sortTypeLocalizations,
       onChanged: (

@@ -17,7 +17,7 @@ class AuthUserData {
   final String? deletedAt;
   final String? emailVerifiedAt;
   final String lastSeenAt;
-  final String passwordUpdatedAt;
+  final DateTime passwordUpdatedAt;
   final String updatedAt;
   final int unreadMessagesCount;
   final String bio;
@@ -61,7 +61,7 @@ class AuthUserData {
           deletedAt: null,
           emailVerifiedAt: null,
           lastSeenAt: '',
-          passwordUpdatedAt: '',
+          passwordUpdatedAt: DateTime.now(),
           updatedAt: '',
           unreadMessagesCount: 0,
           bio: '',
@@ -130,6 +130,23 @@ class AuthUserData {
     return parsed;
   }
 
+  static DateTime? _parseStupidDateTime(
+    String? date,
+  ) {
+    if (date == null) {
+      return null;
+    }
+
+    final format = DateFormat(
+      "yyyy-MM-dd HH:mm:ss",
+    );
+    final parsed = format.parse(
+      date,
+    );
+
+    return parsed;
+  }
+
   factory AuthUserData.fromJson(
     Map<String, dynamic> json,
   ) =>
@@ -152,7 +169,13 @@ class AuthUserData {
         deletedAt: json['deleted_at'],
         emailVerifiedAt: json['email_verified_at'],
         lastSeenAt: json['last_seen_at'],
-        passwordUpdatedAt: json['pwd_updated_at'],
+        passwordUpdatedAt: DateTime.tryParse(
+              json['pwd_updated_at'] as String? ?? '',
+            ) ??
+            _parseStupidDateTime(
+              json['pwd_updated_at'] as String?,
+            ) ??
+            DateTime.now(),
         updatedAt: json['updated_at'],
         unreadMessagesCount: json['unread_messages_count'],
         bio: json['bio'] ?? '',
@@ -174,7 +197,7 @@ class AuthUserData {
         'deleted_at': deletedAt,
         'email_verified_at': emailVerifiedAt,
         'last_seen_at': lastSeenAt,
-        'pwd_updated_at': passwordUpdatedAt,
+        'pwd_updated_at': passwordUpdatedAt.toString(),
         'updated_at': updatedAt,
         'unread_messages_count': unreadMessagesCount,
         'bio': bio,
@@ -196,7 +219,7 @@ class AuthUserData {
     String? deletedAt,
     String? emailVerifiedAt,
     String? lastSeenAt,
-    String? passwordUpdatedAt,
+    DateTime? passwordUpdatedAt,
     String? updatedAt,
     int? unreadMessagesCount,
     String? bio,

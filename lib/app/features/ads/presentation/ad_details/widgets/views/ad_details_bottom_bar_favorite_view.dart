@@ -37,15 +37,16 @@ class AdDetailsBottomBarFavoriteView extends HookConsumerWidget {
 
     final adId = viewModel.data.id!;
 
+    // TODO: Save favorite optimization
     final adFavoriteChangeValueFromAnotherUi = ref.watch(
       adsFavoriteChangesTrackingProvider.select(
-        (value) => value[adId],
+        (value) => value,
       ),
     );
 
     final isAdFavorited = ref.watch(
       adDetailsControllerProvider.select(
-        (value) => adFavoriteChangeValueFromAnotherUi ?? value.isAdFavorited,
+        (value) => adFavoriteChangeValueFromAnotherUi[adId] ?? value.viewModel.data.isFavorited!,
       ),
     );
 

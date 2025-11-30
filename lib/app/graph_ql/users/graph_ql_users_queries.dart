@@ -6,6 +6,7 @@ import 'fields/graph_ql_user_posted_ad_boost_field.dart';
 import 'fields/graph_ql_user_posted_ad_category_field.dart';
 import 'fields/graph_ql_user_posted_ad_field.dart';
 import 'fields/graph_ql_user_posted_ad_image_field.dart';
+import 'fields/graph_ql_user_posted_ad_user_field.dart';
 
 class GraphQLUsersQueries {
   static String user({
@@ -200,6 +201,9 @@ $selectedFields
     bool? postedAdCreatedAtField,
     bool? postedAdFormattedPublishedAtField,
 
+    // Posted ads user fields
+    bool? postedAdUserIdField,
+
     // Posted ad category fields
     bool? postedAdCategoryTitleField,
 
@@ -261,6 +265,11 @@ $selectedFields
     if ((postedAdFormattedPublishedAtField == true) ||
         (allFields == true && postedAdFormattedPublishedAtField != false)) {
       fields.add(GraphQLUserPostedAdField.formattedPublishedAt);
+    }
+
+    // Posted ad user
+    if ((postedAdUserIdField == true) || (allFields == true && postedAdUserIdField != false)) {
+      fields.add(GraphQLUserPostedAdUserField.id);
     }
 
     // Posted ad category

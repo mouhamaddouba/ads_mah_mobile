@@ -39,15 +39,16 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
 
     final adId = viewModel.data.id!;
 
+    // TODO: Same optimization as favorite button
     final adFavoriteChangeValueFromAnotherUi = ref.watch(
       adsFavoriteChangesTrackingProvider.select(
-        (value) => value[adId],
+        (value) => value,
       ),
     );
 
     final isAdFavorited = ref.watch(
       adDetailsControllerProvider.select(
-        (value) => adFavoriteChangeValueFromAnotherUi ?? value.isAdFavorited,
+        (value) => adFavoriteChangeValueFromAnotherUi[adId] ?? value.viewModel.data.isFavorited!,
       ),
     );
 
@@ -57,9 +58,7 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
       ),
     );
 
-    final isAdFavoritedByUserFromApi = viewModel.data.isFavorited!;
-    final favoritesCount =
-        viewModel.data.favoritesCount! + (isAdFavorited ? 1 : 0) - (isAdFavoritedByUserFromApi ? 1 : 0);
+    final favoritesCount = viewModel.data.favoritesCount!;
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdDetailsViewModel,

@@ -7,6 +7,7 @@ import 'package:dartz/dartz.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'domain/entities/user_info.dart';
+import 'providers/users_info_follow_changes_tracking_provider.dart';
 
 class UsersInfoService {
   final Ref ref;
@@ -166,17 +167,28 @@ class UsersInfoService {
       ) async {
         final followedUsersResponse = (result['followedUsers'] as List).cast<Map<String, dynamic>>();
 
+        final followedUsers = followedUsersResponse.map(
+          (
+            Map<String, dynamic> userInfoMap,
+          ) {
+            final userInfo = UserInfo.fromJson(
+              userInfoMap,
+            );
+            return userInfo;
+          },
+        ).toList();
+
+        final usersInfoFollowChangesTrackingNotifier = ref.read(
+          usersInfoFollowChangesTrackingProvider.notifier,
+        );
+
+        usersInfoFollowChangesTrackingNotifier.state = {
+          ...usersInfoFollowChangesTrackingNotifier.state,
+          for (final followedUser in followedUsers) followedUser.id!: true,
+        };
+
         eitherResult = Right(
-          followedUsersResponse.map(
-            (
-              Map<String, dynamic> userInfoMap,
-            ) {
-              final userInfo = UserInfo.fromJson(
-                userInfoMap,
-              );
-              return userInfo;
-            },
-          ).toList(),
+          followedUsers,
         );
       },
       onFailure: (

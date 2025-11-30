@@ -5,7 +5,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../core/values/constants/ad_constants.dart';
+import '../../../../../core/values/constants/ads_constants.dart';
 import '../../../hooks/publish_ad_description_hook.dart';
 
 class PublishAdStep05DescriptionInputView extends HookConsumerWidget {
@@ -42,7 +42,7 @@ class PublishAdStep05DescriptionInputView extends HookConsumerWidget {
       valueWidget: AppTextFieldWidget(
         text: description,
         textController: descriptionTextEditingController,
-        maxLength: AdConstants.adDescriptionMaxLength,
+        maxLength: AdsConstants.adDescriptionMaxLength,
         minLines: 5,
         maxLines: 5,
         keyboardType: TextInputType.multiline,

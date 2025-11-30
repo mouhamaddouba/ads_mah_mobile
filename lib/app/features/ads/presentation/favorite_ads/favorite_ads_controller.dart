@@ -65,7 +65,11 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
   }) async {
     await Future.wait(
       [
-        _getFavoritedAds(
+        _getCurrentUser(
+          onSuccess: onSuccess,
+          onFailure: onFailure,
+        ),
+        getFavoritedAds(
           onSuccess: onSuccess,
           onFailure: onFailure,
         ),
@@ -77,7 +81,39 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     );
   }
 
-  Future<void> _getFavoritedAds({
+  Future<void> _getCurrentUser({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final user = await authService.user;
+
+    if (user == null) {
+      await onFailure(
+        '',
+        DialogTypeEnum.error,
+      );
+
+      return;
+    }
+
+    state = state.copyWith(
+      isLoadingCurrentUser: false,
+      currentUser: user,
+    );
+    await onSuccess(
+      '',
+    );
+  }
+
+  Future<void> getFavoritedAds({
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -123,6 +159,18 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
           '',
         );
       },
+    );
+  }
+
+  void updateIsLoadingFavoritedAds({
+    required bool isLoadingFavoritedAds,
+  }) {
+    if (state.isLoadingFavoritedAds == isLoadingFavoritedAds) {
+      return;
+    }
+
+    state = state.copyWith(
+      isLoadingFavoritedAds: isLoadingFavoritedAds,
     );
   }
 
@@ -191,6 +239,62 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
 
     state = state.copyWith(
       tabViewSelectedTab: selectedTab,
+    );
+  }
+
+  void removeFavoritedAds({
+    required List<Ad> ads,
+  }) {
+    final removedIds = ads
+        .map(
+          (
+            Ad ad,
+          ) =>
+              ad.id ?? -2,
+        )
+        .toList();
+
+    state = state.copyWith(
+      favoritedAds: [
+        ...state.favoritedAds
+          ..removeWhere(
+            (
+              Ad ad,
+            ) {
+              return removedIds.contains(
+                ad.id,
+              );
+            },
+          ),
+      ],
+    );
+  }
+
+  void removeFollowedUsers({
+    required List<UserInfo> users,
+  }) {
+    final removedIds = users
+        .map(
+          (
+            UserInfo user,
+          ) =>
+              user.id ?? -2,
+        )
+        .toList();
+
+    state = state.copyWith(
+      followedUsers: [
+        ...state.followedUsers
+          ..removeWhere(
+            (
+              UserInfo user,
+            ) {
+              return removedIds.contains(
+                user.id,
+              );
+            },
+          ),
+      ],
     );
   }
 

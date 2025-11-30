@@ -38,11 +38,11 @@ class AdsContent extends ConsumerWidget {
       ),
     );
 
-    final isShowOnlyFavorited = ref.watch(
-      adsControllerProvider.select(
-        (value) => value.isShowOnlyFavorited,
-      ),
-    );
+    // final isShowOnlyFavorited = ref.watch(
+    //   adsControllerProvider.select(
+    //     (value) => value.isShowOnlyFavorited,
+    //   ),
+    // );
 
     final adsFavoriteChangesTracking = ref.watch(
       adsFavoriteChangesTrackingProvider,
@@ -113,20 +113,20 @@ class AdsContent extends ConsumerWidget {
       (
         int index,
       ) {
-        if (isShowOnlyFavorited) {
-          final ad = viewModels[index].data;
-          final adFavoriteChange = adsFavoriteChangesTracking[ad.id ?? -1];
-
-          final isAdFavoriteChangeNull = adFavoriteChange == null;
-          final isAdFavoritedNull = ad.isFavorited == null;
-
-          if (!isAdFavoriteChangeNull && adFavoriteChange == false) {
-            return const SizedBox.shrink();
-          }
-          if (!isAdFavoritedNull && ad.isFavorited == false) {
-            return const SizedBox.shrink();
-          }
-        }
+        // if (isShowOnlyFavorited) {
+        //   final ad = viewModels[index].data;
+        //   final adFavoriteChange = adsFavoriteChangesTracking[ad.id ?? -1];
+        //
+        //   final isAdFavoriteChangeNull = adFavoriteChange == null;
+        //   final isAdFavoritedNull = ad.isFavorited == null;
+        //
+        //   if (!isAdFavoriteChangeNull && adFavoriteChange == false) {
+        //     return const SizedBox.shrink();
+        //   }
+        //   if (!isAdFavoritedNull && ad.isFavorited == false) {
+        //     return const SizedBox.shrink();
+        //   }
+        // }
 
         return ProviderScope(
           overrides: [

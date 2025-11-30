@@ -20,9 +20,9 @@ class SecurityPasswordSectionView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final passwordUpdatedAt = ref.watch(
+    final formattedPasswordUpdatedAt = ref.watch(
       securityControllerProvider.select(
-        (value) => value.user.passwordUpdatedAt,
+        (value) => value.formattedPasswordUpdatedAt,
       ),
     );
 
@@ -58,7 +58,7 @@ class SecurityPasswordSectionView extends ConsumerWidget {
         fontSize: AppDimensions.fontSize16,
         children: [
           AppTextWidget(
-            '  $passwordUpdatedAt',
+            '  $formattedPasswordUpdatedAt',
             // textColor: context.theme.colorScheme.primary,
             fontWeight: FontWeight.w800,
             fontSize: AppDimensions.fontSize16,

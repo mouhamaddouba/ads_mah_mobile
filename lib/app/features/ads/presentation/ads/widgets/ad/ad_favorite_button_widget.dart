@@ -36,31 +36,25 @@ class AdFavoriteButtonWidget extends HookConsumerWidget {
     );
 
     final isFavoritedByCurrentUser = viewModel.data.isFavorited!;
-    final adId = viewModel.data.id!;
+    final ad = viewModel.data;
 
+    // TODO: Fix later, should only watch value[ad.id!] but I needed to go with this solution to fix favorite ads page
+    // Another way to solve: in ads view we could pass another parameter to make ad widgets not const but use ValueKey
     final adFavoriteChangeValueFromAnotherUi = ref.watch(
       adsFavoriteChangesTrackingProvider.select(
-        (value) => value[adId],
+        (value) => value,
       ),
     );
+
+    final isFavorited = adFavoriteChangeValueFromAnotherUi[ad.id!] ?? isFavoritedByCurrentUser;
 
     final isTogglingState = useState<bool>(
       false,
     );
 
-    final isFavoritedState = useState<bool>(
-      adFavoriteChangeValueFromAnotherUi ?? isFavoritedByCurrentUser,
-    );
-
-    useEffect(
-      () {
-        isFavoritedState.value = adFavoriteChangeValueFromAnotherUi ?? isFavoritedState.value;
-        return;
-      },
-      [
-        adFavoriteChangeValueFromAnotherUi,
-      ],
-    );
+    // print(
+    //   '${viewModel.data.id!} favorite button ${isFavoritedState.value} - $adFavoriteChangeValueFromAnotherUi',
+    // );
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdViewModels,
@@ -84,8 +78,8 @@ class AdFavoriteButtonWidget extends HookConsumerWidget {
 
           // Heart
           AppIconWidget(
-            iconData: isFavoritedState.value ? Icons.favorite : Icons.favorite_outline,
-            color: isFavoritedState.value ? AppColors.red01 : context.theme.colorScheme.onSurface,
+            iconData: isFavorited ? Icons.favorite : Icons.favorite_outline,
+            color: isFavorited ? AppColors.red01 : context.theme.colorScheme.onSurface,
             size: AppDimensions.iconSize20,
             onTap: () async {
               isTogglingState.value = true;
@@ -94,13 +88,12 @@ class AdFavoriteButtonWidget extends HookConsumerWidget {
                 adsControllerProvider.notifier,
               );
               await controller.toggleFavorite(
-                adId: adId,
-                currentIsFavorited: isFavoritedState.value,
+                ad: ad,
+                currentIsFavorited: isFavorited,
                 onSuccess: (
                   String message,
                 ) async {
                   isTogglingState.value = false;
-                  isFavoritedState.value = !isFavoritedState.value;
                 },
                 onFailure: (
                   String message,

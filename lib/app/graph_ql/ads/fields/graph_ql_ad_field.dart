@@ -32,6 +32,9 @@ class GraphQLAdField extends GraphQLField {
   static const favoritesCount = GraphQLAdField(
     name: 'favoritesCount',
   );
+  static const publishedAt = GraphQLAdField(
+    name: 'publishedAt',
+  );
   static const formattedPublishedAt = GraphQLAdField(
     name: 'formattedPublishedAt',
   );

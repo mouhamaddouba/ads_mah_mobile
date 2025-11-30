@@ -119,7 +119,6 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
           viewModel: AdDetailsViewModel(
             data: ad,
           ),
-          isAdFavorited: ad.isFavorited,
         );
 
         await onSuccess(
@@ -178,12 +177,18 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
           );
           adsFavoriteChangesTrackingNotifier.state = {
             ...adsFavoriteChangesTrackingNotifier.state,
-            adId: !state.isAdFavorited,
+            adId: !state.viewModel.data.isFavorited!,
           };
 
           state = state.copyWith(
             isAdBeingFavoriteToggled: false,
-            isAdFavorited: !state.isAdFavorited,
+            viewModel: AdDetailsViewModel(
+              data: state.viewModel.data.copyWith(
+                isFavorited: !state.viewModel.data.isFavorited!,
+                favoritesCount:
+                    state.viewModel.data.favoritesCount! + (state.viewModel.data.isFavorited! ? -1 : 1),
+              ),
+            ),
           );
 
           await onSuccess(

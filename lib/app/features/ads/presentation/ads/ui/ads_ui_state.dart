@@ -14,6 +14,7 @@ class AdsUiState {
   final AdWidgetVariationEnum widgetVariation;
   final bool isWithAdTitleSearch;
   final bool isWithSort;
+  final List<AdSortTypeEnum> allowedSortTypes;
   final bool isWithFilter;
   final bool isWithCategoryTitleFilter;
   final bool isWithLocationFilter;
@@ -22,6 +23,10 @@ class AdsUiState {
   final bool isWithGoToSearch;
   final String title;
   final bool isShowOnlyFavorited;
+  final void Function(
+    int adId,
+    bool newIsFavorited,
+  )? onAdFavoriteToggled;
 
   final Map<String, int> adCategoryTitleToAdOccurrences;
   final String selectedCategoryTitleFilter;
@@ -39,6 +44,7 @@ class AdsUiState {
     required this.widgetVariation,
     required this.isWithAdTitleSearch,
     required this.isWithSort,
+    required this.allowedSortTypes,
     required this.isWithFilter,
     required this.isWithCategoryTitleFilter,
     required this.isWithLocationFilter,
@@ -50,6 +56,7 @@ class AdsUiState {
     required this.adCategoryTitleToAdOccurrences,
     required this.selectedCategoryTitleFilter,
     required this.currentAdIdsBeingFavoriteToggled,
+    required this.onAdFavoriteToggled,
   });
 
   AdsUiState.defaultObj()
@@ -62,6 +69,7 @@ class AdsUiState {
           widgetVariation: AdWidgetVariationEnum.horizontal,
           isWithAdTitleSearch: false,
           isWithSort: false,
+          allowedSortTypes: AdSortTypeEnum.values,
           isWithFilter: false,
           isWithCategoryTitleFilter: false,
           isWithLocationFilter: false,
@@ -73,6 +81,7 @@ class AdsUiState {
           adCategoryTitleToAdOccurrences: const {},
           selectedCategoryTitleFilter: '',
           currentAdIdsBeingFavoriteToggled: {},
+          onAdFavoriteToggled: null,
         );
 
   AdsUiState copyWith({
@@ -84,6 +93,7 @@ class AdsUiState {
     AdWidgetVariationEnum? widgetVariation,
     bool? isWithAdTitleSearch,
     bool? isWithSort,
+    List<AdSortTypeEnum>? allowedSortTypes,
     bool? isWithFilter,
     bool? isWithCategoryTitleFilter,
     bool? isWithLocationFilter,
@@ -95,6 +105,10 @@ class AdsUiState {
     Map<String, int>? adCategoryTitleToAdOccurrences,
     String? selectedCategoryTitleFilter,
     Set<int>? currentAdIdsBeingFavoriteToggled,
+    void Function(
+      int adId,
+      bool newIsFavorited,
+    )? onAdFavoriteToggled,
   }) =>
       AdsUiState(
         isLoadingAdViewModels: isLoadingAdViewModels ?? this.isLoadingAdViewModels,
@@ -105,6 +119,7 @@ class AdsUiState {
         widgetVariation: widgetVariation ?? this.widgetVariation,
         isWithAdTitleSearch: isWithAdTitleSearch ?? this.isWithAdTitleSearch,
         isWithSort: isWithSort ?? this.isWithSort,
+        allowedSortTypes: allowedSortTypes ?? this.allowedSortTypes,
         isWithFilter: isWithFilter ?? this.isWithFilter,
         isWithCategoryTitleFilter: isWithCategoryTitleFilter ?? this.isWithCategoryTitleFilter,
         isWithLocationFilter: isWithLocationFilter ?? this.isWithLocationFilter,
@@ -118,5 +133,6 @@ class AdsUiState {
         selectedCategoryTitleFilter: selectedCategoryTitleFilter ?? this.selectedCategoryTitleFilter,
         currentAdIdsBeingFavoriteToggled:
             currentAdIdsBeingFavoriteToggled ?? this.currentAdIdsBeingFavoriteToggled,
+        onAdFavoriteToggled: onAdFavoriteToggled ?? this.onAdFavoriteToggled,
       );
 }

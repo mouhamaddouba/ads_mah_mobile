@@ -16,7 +16,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../domain/entities/user_info.dart';
 import '../providers/users_info_controller_provider.dart';
 import '../view_models/user_info_view_model.dart';
-import 'views/user_info_follow_button_view.dart';
+import 'views/user_info_follow_button_widget.dart';
 
 class UserInfoWidget extends ConsumerWidget {
   final UserInfo userInfo;
@@ -32,6 +32,10 @@ class UserInfoWidget extends ConsumerWidget {
   final bool isWithLastSeenAt;
   final bool isWithAddress;
   final int currentUserId;
+  final void Function(
+    int userId,
+    bool newIsFollowed,
+  )? onUserFollowToggled;
 
   const UserInfoWidget({
     super.key,
@@ -48,6 +52,7 @@ class UserInfoWidget extends ConsumerWidget {
     this.isWithLastSeenAt = false,
     this.isWithAddress = false,
     required this.currentUserId,
+    this.onUserFollowToggled,
   });
 
   @override
@@ -64,14 +69,25 @@ class UserInfoWidget extends ConsumerWidget {
     );
 
     final profilePictureUri = viewModel.data.profilePictureUri;
-    final username = viewModel.data.username!;
-    final postedAdCount = viewModel.data.postedAdCount!;
+    final username = viewModel.data.username;
+    final postedAdCount = viewModel.data.postedAdCount;
     final bio = viewModel.data.bio;
-    final memberSince = viewModel.data.memberSince!;
-    final lastSeenAt = viewModel.data.lastSeenAt!;
+    final memberSince = viewModel.data.memberSince;
+    final lastSeenAt = viewModel.data.lastSeenAt;
     final address = viewModel.data.address;
-    final isOnline = viewModel.data.isOnline!;
-    final id = viewModel.data.id!;
+    final isOnline = viewModel.data.isOnlineByLastSeenAt;
+    final id = viewModel.data.id;
+
+    final isOnlineIndicatorVisible = isCurrentUser || (isOnline ?? false);
+    final isPostedAdsCountVisible = isWithPostedAdCount;
+    final isComplaintVisible = isWithComplaint && !isCurrentUser;
+    final isGoToUserProfileVisible = isWithGoToUserProfile;
+    final isFollowVisible = isWithFollow && !isCurrentUser;
+    final isBioVisible = isWithBio;
+    final isMemberSinceVisible = isWithMemberSince;
+    final isLastSeenAtVisible =
+        isWithLastSeenAtForced || (isWithLastSeenAt && !isOnlineIndicatorVisible);
+    final isAddressVisible = isWithAddress && (address?.isNotNullOrEmpty ?? false);
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,14 +116,13 @@ class UserInfoWidget extends ConsumerWidget {
                       usersInfoControllerProvider.notifier,
                     );
                     controller.toUserDetails(
-                      userId: id,
+                      userId: id ?? -1,
                     );
                   },
                 ),
 
                 // Online indicator
-                // TODO: Online status management
-                if (isCurrentUser || isOnline)
+                if (isOnlineIndicatorVisible)
                   PositionedDirectional(
                     bottom: AppDimensions.zero,
                     end: AppDimensions.zero,
@@ -136,7 +151,7 @@ class UserInfoWidget extends ConsumerWidget {
                 children: [
                   // Username
                   AppTextWidget(
-                    username,
+                    username ?? context.localization.username,
                     fontWeight: FontWeight.w800,
                     maxLines: 1,
                     onTap: () {
@@ -144,7 +159,7 @@ class UserInfoWidget extends ConsumerWidget {
                         usersInfoControllerProvider.notifier,
                       );
                       controller.toUserDetails(
-                        userId: id,
+                        userId: id ?? -1,
                       );
                     },
                   ),
@@ -181,7 +196,7 @@ class UserInfoWidget extends ConsumerWidget {
                       ),
 
                       // Posted ads count
-                      if (isWithPostedAdCount)
+                      if (isPostedAdsCountVisible)
                         Expanded(
                           child: AppTextWidget(
                             '$postedAdCount ${context.localization.classifiedAdsCount}',
@@ -196,7 +211,7 @@ class UserInfoWidget extends ConsumerWidget {
             ),
 
             // Complaint
-            if (isWithComplaint && !isCurrentUser)
+            if (isComplaintVisible)
               AppIconButtonWidget(
                 iconData: Icons.flag_outlined,
                 width: AppDimensions.width40,
@@ -210,12 +225,12 @@ class UserInfoWidget extends ConsumerWidget {
               ),
 
             // Complaint space
-            if (isWithComplaint && !isCurrentUser)
+            if (isComplaintVisible)
               const Gap(
                 AppDimensions.marginOrPadding10,
               ),
 
-            if (isWithGoToUserProfile)
+            if (isGoToUserProfileVisible)
               AppIconButtonWidget(
                 iconData: Icons.arrow_forward_ios,
                 color: context.theme.colorScheme.onSurface,
@@ -224,28 +239,29 @@ class UserInfoWidget extends ConsumerWidget {
                     usersInfoControllerProvider.notifier,
                   );
                   controller.toUserDetails(
-                    userId: id,
+                    userId: id ?? -1,
                   );
                 },
                 isCircular: true,
               ),
 
             // Follow
-            if (isWithFollow && !isCurrentUser)
-              UserInfoFollowButtonView(
+            if (isFollowVisible)
+              UserInfoFollowButtonWidget(
                 userInfo: userInfo,
                 currentUserId: currentUserId,
+                onUserFollowToggled: onUserFollowToggled,
               ),
           ],
         ),
 
         // Space
-        const Gap(
-          AppDimensions.marginOrPadding14,
-        ),
+        // const Gap(
+        //   AppDimensions.marginOrPadding14,
+        // ),
 
         // Bio
-        if (isWithBio)
+        if (isBioVisible)
           AppTextWidget(
             bio ?? context.localization.bio,
           ).addMargin(
@@ -253,7 +269,7 @@ class UserInfoWidget extends ConsumerWidget {
           ),
 
         // Member since
-        if (isWithMemberSince)
+        if (isMemberSinceVisible)
           AppTextWidget(
             '${context.localization.memberSince} $memberSince',
             textColor: AppColors.gray02,
@@ -267,7 +283,7 @@ class UserInfoWidget extends ConsumerWidget {
           ),
 
         // Last seen at
-        if (isWithLastSeenAtForced || (isWithLastSeenAt && !isCurrentUser))
+        if (isLastSeenAtVisible)
           AppTextWidget(
             '${context.localization.lastSeenAt} $lastSeenAt',
             textColor: AppColors.gray02,
@@ -281,7 +297,7 @@ class UserInfoWidget extends ConsumerWidget {
           ),
 
         // Address
-        if (isWithAddress && (address?.isNotNullOrEmpty ?? false))
+        if (isAddressVisible)
           AppTextWidget(
             address ?? context.localization.address,
             textColor: AppColors.gray02,
