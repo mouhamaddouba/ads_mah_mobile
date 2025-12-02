@@ -1,6 +1,5 @@
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_widget_variation_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/ads_view.dart';
-import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_ads_provider.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/user_info_details/providers/user_info_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
@@ -32,20 +31,14 @@ class UserInfoDetailsPublishedAdsAdsListView extends ConsumerWidget {
       return const AppProgressWidget();
     }
 
-    return ProviderScope(
-      overrides: [
-        adsAdsProvider.overrideWithValue(
-          publishedAds,
-        ),
-      ],
-      child: AdsView(
-        widgetVariation: AdWidgetVariationEnum.vertical,
-        isWithSort: true,
-        isWithAdTitleSearch: true,
-        isWithFilter: true,
-        isWithGoToSearch: false,
-        isWithFavorite: true,
-      ),
+    return AdsView(
+      widgetVariation: AdWidgetVariationEnum.vertical,
+      isWithSort: true,
+      isWithAdTitleSearch: true,
+      isWithFilter: true,
+      isWithGoToSearch: false,
+      isWithFavorite: true,
+      ads: publishedAds,
     );
   }
 }

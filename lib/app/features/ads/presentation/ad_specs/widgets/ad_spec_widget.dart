@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
@@ -38,8 +39,7 @@ class AdSpecWidget extends ConsumerWidget {
     final categorySpecTitle = viewModel.data.categorySpec.title!;
     final value = viewModel.data.value;
 
-    // TODO: isNullOrEmpty extension
-    if (value == null || value.isEmpty) {
+    if (value.isNullOrEmpty) {
       return const SizedBox.shrink();
     }
 

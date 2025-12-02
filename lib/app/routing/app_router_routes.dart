@@ -10,6 +10,7 @@ import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/ad_detai
 import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/providers/ad_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/ads_controller.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ads_search/ads_search_page.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/favorite_ads/favorite_ads_page.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/forgot_password/forgot_password_page.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/login_page.dart';
@@ -228,6 +229,38 @@ abstract class AppRouterRoutes {
       },
     ),
 
+    // Favorite ads
+    GoRoute(
+      path: AppRouterEnum.favoriteAds.path,
+      name: AppRouterEnum.favoriteAds.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const FavoriteAdsPage();
+      },
+    ),
+
+    // Ads search
+    GoRoute(
+      path: AppRouterEnum.adsSearch.path,
+      name: AppRouterEnum.adsSearch.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return ProviderScope(
+          overrides: [
+            adsControllerProvider.overrideWith(
+              () => AdsController(),
+            ),
+          ],
+          child:
+              const AdsSearchPage(), // Might pass parameters later because of coming from different places
+        );
+      },
+    ),
+
     // User details
     GoRoute(
       path: AppRouterEnum.userDetails.path,
@@ -259,18 +292,6 @@ abstract class AppRouterRoutes {
             ),
           ),
         );
-      },
-    ),
-
-    // Favorite ads
-    GoRoute(
-      path: AppRouterEnum.favoriteAds.path,
-      name: AppRouterEnum.favoriteAds.name,
-      builder: (
-        BuildContext context,
-        GoRouterState state,
-      ) {
-        return const FavoriteAdsPage();
       },
     ),
 

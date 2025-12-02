@@ -2399,6 +2399,18 @@ abstract class AppLocalizations {
   /// **'Filter'**
   String get filter;
 
+  /// No description provided for @filterOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter options'**
+  String get filterOptions;
+
+  /// No description provided for @popular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get popular;
+
   /// No description provided for @sort.
   ///
   /// In en, this message translates to:
@@ -3226,6 +3238,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Price'**
   String get price;
+
+  /// No description provided for @minimumPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum price'**
+  String get minimumPrice;
+
+  /// No description provided for @maximumPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum price'**
+  String get maximumPrice;
 
   /// No description provided for @priceOverride.
   ///

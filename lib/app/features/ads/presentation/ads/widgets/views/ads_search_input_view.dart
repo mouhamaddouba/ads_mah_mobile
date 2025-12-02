@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../hooks/user_info_details_published_ads_search_hook.dart';
+import '../../hooks/ads_search_hook.dart';
 import '../../providers/ads_controller_provider.dart';
 
 class AdsSearchInputView extends HookConsumerWidget {

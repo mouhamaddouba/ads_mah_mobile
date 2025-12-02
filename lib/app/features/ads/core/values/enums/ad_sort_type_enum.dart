@@ -1,4 +1,5 @@
 enum AdSortTypeEnum {
+  popular,
   latest,
   oldest,
   priceAscending,

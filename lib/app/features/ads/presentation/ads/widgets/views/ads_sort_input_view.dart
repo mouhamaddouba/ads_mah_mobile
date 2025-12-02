@@ -28,6 +28,7 @@ class AdsSortInputView extends HookConsumerWidget {
             AdSortTypeEnum value,
           ) =>
               switch (value) {
+            AdSortTypeEnum.popular => context.localization.popular,
             AdSortTypeEnum.latest => context.localization.latest,
             AdSortTypeEnum.oldest => context.localization.oldest,
             AdSortTypeEnum.priceAscending => context.localization.priceAscending,

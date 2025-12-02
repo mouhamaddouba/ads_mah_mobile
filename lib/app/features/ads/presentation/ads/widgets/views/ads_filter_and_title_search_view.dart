@@ -62,7 +62,16 @@ class AdsFilterAndTitleSearchView extends ConsumerWidget {
                 iconData: Icons.tune_outlined,
                 size: AppDimensions.iconSize20,
               ),
-              onPressed: () {},
+              onPressed: () {
+                final isLoadingCategories = ref.read(
+                  adsControllerProvider.select(
+                    (value) => value.isLoadingCategories,
+                  ),
+                );
+                if (!isLoadingCategories) {
+                  context.openEndDrawer();
+                }
+              },
             ),
           ),
       ],

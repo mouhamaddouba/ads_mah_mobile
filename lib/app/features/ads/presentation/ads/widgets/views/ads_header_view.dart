@@ -11,25 +11,30 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../providers/ads_controller_provider.dart';
 
 class AdsHeaderView extends ConsumerWidget {
-  const AdsHeaderView({super.key,});
+  const AdsHeaderView({
+    super.key,
+  });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref,) {
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
     final isLoadingAdViewModels = ref.watch(
       adsControllerProvider.select(
-            (value) => value.isLoadingAdViewModels,
+        (value) => value.isLoadingAdViewModels,
       ),
     );
 
     final isWithGoToSearch = ref.watch(
       adsControllerProvider.select(
-            (value) => value.isWithGoToSearch,
+        (value) => value.isWithGoToSearch,
       ),
     );
 
     final title = ref.watch(
       adsControllerProvider.select(
-            (value) => value.title,
+        (value) => value.title,
       ),
     );
 
@@ -37,9 +42,9 @@ class AdsHeaderView extends ConsumerWidget {
       children: [
         // Title
         if (title.isNotNullOrEmpty)
-          Expanded(
-            child: AppSkeletonizerWidget(
-              isLoading: isLoadingAdViewModels,
+          AppSkeletonizerWidget(
+            isLoading: isLoadingAdViewModels,
+            child: Expanded(
               child: AppTextWidget(
                 title,
                 fontSize: AppDimensions.fontSize24,
@@ -48,7 +53,7 @@ class AdsHeaderView extends ConsumerWidget {
           ),
 
         // Spacer
-        const Spacer(),
+        if (!title.isNotNullOrEmpty && isWithGoToSearch) const Spacer(),
 
         // Go to search button
         if (isWithGoToSearch)

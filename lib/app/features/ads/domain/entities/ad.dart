@@ -39,7 +39,7 @@ class Ad {
       );
 
   bool get isPriceValid => AdValidationUtils.isPriceValid(
-        price: price,
+        price: price.toString(),
       );
 
   const Ad({

@@ -45,6 +45,18 @@ extension ContextExtensions on BuildContext {
         this,
       ).openDrawer();
 
+  void closeDrawer() => Scaffold.of(
+        this,
+      ).closeDrawer();
+
+  void openEndDrawer() => Scaffold.of(
+        this,
+      ).openEndDrawer();
+
+  void closeEndDrawer() => Scaffold.of(
+        this,
+      ).closeEndDrawer();
+
   Future<T?> showAppModalBottomSheet<T>({
     required Widget widget,
     String? barrierLabel,

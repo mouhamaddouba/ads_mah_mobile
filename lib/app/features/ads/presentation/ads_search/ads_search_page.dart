@@ -1,0 +1,68 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
+import 'package:ads_mah_mobile/app/global_pages/app_base_page.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../ads/widgets/views/filter/ads_filter_drawer_view.dart';
+import 'ads_search_content.dart';
+import 'providers/ads_search_controller_provider.dart';
+
+class AdsSearchPage extends ConsumerStatefulWidget {
+  const AdsSearchPage({
+    super.key,
+  });
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() => _AdsSearchViewState();
+}
+
+class _AdsSearchViewState extends ConsumerState<AdsSearchPage> {
+  @override
+  void initState() {
+    super.initState();
+
+    AppFunctionUtils.delay(
+      callback: () async {
+        final controller = ref.read(
+          adsSearchControllerProvider.notifier,
+        );
+        await controller.afterViewReady(
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                context.pop();
+              },
+            );
+          },
+          onSuccess: (
+            String message,
+          ) async {},
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(
+    BuildContext context,
+  ) {
+    return AppBasePage(
+      // appBar: const AdsSearchAppBarView(),
+      endDrawer: const AdsFilterDrawerView(),
+      content: const AdsSearchContent(),
+      withHorizontalPadding: false,
+      withForcedSafeArea: false,
+      overlapSystemBars: true,
+      backgroundColor: context.backgroundForSplashAndAuthPages,
+      statusBarColor: context.backgroundForSplashAndAuthPages,
+    );
+  }
+}

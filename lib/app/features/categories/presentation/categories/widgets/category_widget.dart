@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_overlay_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -76,6 +77,23 @@ class CategoryWidget extends ConsumerWidget {
               textAlign: TextAlign.center,
               textColor: AppColors.white01,
               fontWeight: FontWeight.w800,
+            ),
+          ),
+
+          // Container (Image overlay prevents pressing)
+          AppSkeletonizerWidget(
+            isLoading: isLoadingCategoryViewModels,
+            isIgnoreWidget: true,
+            child: AppContainerWidget(
+              width: AppDimensions.width200,
+              height: AppDimensions.height120,
+              color: AppColors.transparent,
+              onTap: () {
+                final controller = ref.read(
+                  categoriesControllerProvider.notifier,
+                );
+                controller.toAdsSearch();
+              },
             ),
           ),
         ],

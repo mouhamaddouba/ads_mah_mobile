@@ -1161,6 +1161,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filter => 'تصفية';
 
   @override
+  String get filterOptions => 'خيارات التصفية';
+
+  @override
+  String get popular => 'الأكثر رواجا';
+
+  @override
   String get sort => 'ترتيب';
 
   @override
@@ -1573,6 +1579,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get price => 'السعر';
+
+  @override
+  String get minimumPrice => 'السعر الأدنى';
+
+  @override
+  String get maximumPrice => 'السعر الأعلى';
 
   @override
   String get priceOverride => 'السعر الجديد';

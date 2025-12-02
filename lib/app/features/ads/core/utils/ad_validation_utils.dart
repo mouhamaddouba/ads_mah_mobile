@@ -17,12 +17,16 @@ final class AdValidationUtils {
       description != null && description.isNotEmpty && description.length > 3;
 
   static bool isPriceValid({
-    required double? price,
+    required String? price,
   }) {
     if (price == null) {
       return false;
     }
 
-    return price > 0;
+    final parsedPrice = double.tryParse(
+      price,
+    );
+
+    return parsedPrice != null && parsedPrice > 0;
   }
 }

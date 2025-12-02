@@ -1161,6 +1161,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filter => 'Filter';
 
   @override
+  String get filterOptions => 'Filter options';
+
+  @override
+  String get popular => 'Popular';
+
+  @override
   String get sort => 'Sort';
 
   @override
@@ -1573,6 +1579,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get price => 'Price';
+
+  @override
+  String get minimumPrice => 'Minimum price';
+
+  @override
+  String get maximumPrice => 'Maximum price';
 
   @override
   String get priceOverride => 'Price Override';

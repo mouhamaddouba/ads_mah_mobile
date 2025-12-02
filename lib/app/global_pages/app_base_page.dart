@@ -15,6 +15,7 @@ import '../global_widgets/app_image_widget.dart';
 class AppBasePage extends ConsumerWidget {
   final Widget? appBar;
   final Widget? drawer;
+  final Widget? endDrawer;
   final Widget content;
   final bool withAppBarHorizontalPadding;
   final bool withAppBarVerticalPadding;
@@ -38,6 +39,7 @@ class AppBasePage extends ConsumerWidget {
     super.key,
     this.appBar,
     this.drawer,
+    this.endDrawer,
     required this.content,
     this.withAppBarHorizontalPadding = true,
     this.withAppBarVerticalPadding = true,
@@ -199,6 +201,7 @@ class AppBasePage extends ConsumerWidget {
             ],
           ),
           drawer: drawer,
+          endDrawer: endDrawer,
           bottomNavigationBar: bottomNavigationBar,
           floatingActionButton: floatingActionButton,
         ),
