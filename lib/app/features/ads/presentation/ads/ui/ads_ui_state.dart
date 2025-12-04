@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/values/enums/ad_sort_type_enum.dart';
 import '../../../core/values/enums/ad_widget_variation_enum.dart';
+import '../../../core/values/enums/ads_sort_type_enum.dart';
 import '../view_models/ad_view_model.dart';
 
 @immutable
 class AdsUiState {
   final bool isLoadingAdViewModels;
-  final AdSortTypeEnum sortType;
+  final AdsSortTypeEnum sortType;
   final String searchText;
   final List<AdViewModel> viewModels;
   final List<AdViewModel> filteredViewModels;
   final AdWidgetVariationEnum widgetVariation;
   final bool isWithAdTitleSearch;
   final bool isWithSort;
-  final List<AdSortTypeEnum> allowedSortTypes;
+  final List<AdsSortTypeEnum> allowedSortTypes;
   final bool isWithFilter;
   final bool isWithCategoryTitleFilter;
   final bool isWithLocationFilter;
@@ -62,14 +62,14 @@ class AdsUiState {
   AdsUiState.defaultObj()
       : this(
           isLoadingAdViewModels: true,
-          sortType: AdSortTypeEnum.values.first,
+          sortType: AdsSortTypeEnum.values.first,
           searchText: '',
           viewModels: AdViewModel.defaultObj().mockData,
           filteredViewModels: AdViewModel.defaultObj().mockData,
           widgetVariation: AdWidgetVariationEnum.horizontal,
           isWithAdTitleSearch: false,
           isWithSort: false,
-          allowedSortTypes: AdSortTypeEnum.values,
+          allowedSortTypes: AdsSortTypeEnum.values,
           isWithFilter: false,
           isWithCategoryTitleFilter: false,
           isWithLocationFilter: false,
@@ -86,14 +86,14 @@ class AdsUiState {
 
   AdsUiState copyWith({
     bool? isLoadingAdViewModels,
-    AdSortTypeEnum? sortType,
+    AdsSortTypeEnum? sortType,
     String? searchText,
     List<AdViewModel>? viewModels,
     List<AdViewModel>? filteredViewModels,
     AdWidgetVariationEnum? widgetVariation,
     bool? isWithAdTitleSearch,
     bool? isWithSort,
-    List<AdSortTypeEnum>? allowedSortTypes,
+    List<AdsSortTypeEnum>? allowedSortTypes,
     bool? isWithFilter,
     bool? isWithCategoryTitleFilter,
     bool? isWithLocationFilter,

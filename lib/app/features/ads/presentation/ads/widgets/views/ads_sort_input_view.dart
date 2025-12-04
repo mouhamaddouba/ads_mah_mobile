@@ -1,5 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_sort_type_enum.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ads_sort_type_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_custom_drop_down_widget.dart';
 import 'package:flutter/material.dart';
@@ -25,31 +25,31 @@ class AdsSortInputView extends HookConsumerWidget {
     final sortTypeLocalizations = allowedSortTypes
         .map(
           (
-            AdSortTypeEnum value,
+            AdsSortTypeEnum value,
           ) =>
               switch (value) {
-            AdSortTypeEnum.popular => context.localization.popular,
-            AdSortTypeEnum.latest => context.localization.latest,
-            AdSortTypeEnum.oldest => context.localization.oldest,
-            AdSortTypeEnum.priceAscending => context.localization.priceAscending,
-            AdSortTypeEnum.priceDescending => context.localization.priceDescending,
-            AdSortTypeEnum.saveLatest => context.localization.latestSaved,
-            AdSortTypeEnum.saveOldest => context.localization.oldestSaved,
+            AdsSortTypeEnum.popular => context.localization.popular,
+            AdsSortTypeEnum.latest => context.localization.latest,
+            AdsSortTypeEnum.oldest => context.localization.oldest,
+            AdsSortTypeEnum.priceAscending => context.localization.priceAscending,
+            AdsSortTypeEnum.priceDescending => context.localization.priceDescending,
+            AdsSortTypeEnum.saveLatest => context.localization.latestSaved,
+            AdsSortTypeEnum.saveOldest => context.localization.oldestSaved,
           },
         )
         .toList();
 
-    final sortTypeState = useState<AdSortTypeEnum>(
+    final sortTypeState = useState<AdsSortTypeEnum>(
       allowedSortTypes.first,
     );
 
-    return AppCustomDropDownWidget<AdSortTypeEnum>(
+    return AppCustomDropDownWidget<AdsSortTypeEnum>(
       // isEditingMode: !isSavingUserAccountInformation,
       values: allowedSortTypes,
       value: sortTypeState.value,
       valuesTitles: sortTypeLocalizations,
       onChanged: (
-        AdSortTypeEnum value,
+        AdsSortTypeEnum value,
       ) {
         final adsController = ref.read(
           adsControllerProvider.notifier,

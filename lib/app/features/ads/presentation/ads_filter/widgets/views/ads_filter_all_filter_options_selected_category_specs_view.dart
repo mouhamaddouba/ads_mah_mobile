@@ -1,5 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -29,6 +31,14 @@ class AdsFilterAllFilterOptionsSelectedCategorySpecsView extends ConsumerWidget 
     return Column(
       spacing: AppDimensions.marginOrPadding10,
       children: [
+        // Divider
+        if (selectedCategoryFilter.specs.isNotNullOrEmpty)
+          const AppDividerWidget(
+            color: AppColors.gray03,
+            height: AppDimensions.marginOrPadding24,
+          ),
+
+        // Specs
         if (selectedCategoryFilter.specs.isNotNullOrEmpty)
           for (final spec in selectedCategoryFilter.specs!)
             AdsFilterCategorySpecWidget(

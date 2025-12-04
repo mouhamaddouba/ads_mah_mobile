@@ -5,6 +5,9 @@ class GraphQLAdField extends GraphQLField {
     required super.name,
   });
 
+  static const totalCount = GraphQLAdField(
+    name: 'totalCount',
+  );
   static const id = GraphQLAdField(
     name: 'id',
   );

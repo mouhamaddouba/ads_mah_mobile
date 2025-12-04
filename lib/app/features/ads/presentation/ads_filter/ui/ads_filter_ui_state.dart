@@ -7,9 +7,9 @@ import '../../../../categories/domain/entities/category_spec.dart';
 import '../../../../categories/domain/entities/selectable_category_spec.dart';
 import '../../../../categories/domain/entities/selectable_category_spec_value.dart';
 import '../../../core/utils/ad_validation_utils.dart';
-import '../../../core/values/enums/ad_sort_type_enum.dart';
 import '../../../core/values/enums/ad_type_enum.dart';
 import '../../../core/values/enums/ads_filter_options_type_enum.dart';
+import '../../../core/values/enums/ads_sort_type_enum.dart';
 
 @immutable
 class AdsFilterUiState {
@@ -21,8 +21,10 @@ class AdsFilterUiState {
   final Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue;
   final Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues;
   final Map<int, Tuple2<String, String>> quantitativeCategorySpecIdToMinAndMaxValues;
-  final Set<AdTypeEnum> selectedAdTypesFilter;
-  final AdSortTypeEnum selectedAdSortTypeFilter;
+
+  // final Set<AdTypeEnum> selectedAdTypesFilter;
+  final AdTypeEnum selectedAdTypeFilter;
+  final AdsSortTypeEnum selectedAdSortTypeFilter;
   final String selectedAdMinPriceFilter;
   final String selectedAdMaxPriceFilter;
   final Category selectedCategoryFilter;
@@ -116,7 +118,7 @@ class AdsFilterUiState {
     required this.selectableCategorySpecIdToValue,
     required this.multipleCategorySpecIdToValues,
     required this.quantitativeCategorySpecIdToMinAndMaxValues,
-    required this.selectedAdTypesFilter,
+    required this.selectedAdTypeFilter,
     required this.selectedAdSortTypeFilter,
     required this.selectedAdMinPriceFilter,
     required this.selectedAdMaxPriceFilter,
@@ -135,10 +137,8 @@ class AdsFilterUiState {
           selectableCategorySpecIdToValue: const {},
           multipleCategorySpecIdToValues: const {},
           quantitativeCategorySpecIdToMinAndMaxValues: const {},
-          selectedAdTypesFilter: {
-            AdTypeEnum.values.first,
-          },
-          selectedAdSortTypeFilter: AdSortTypeEnum.popular,
+          selectedAdTypeFilter: AdTypeEnum.values.first,
+          selectedAdSortTypeFilter: AdsSortTypeEnum.popular,
           selectedAdMinPriceFilter: '',
           selectedAdMaxPriceFilter: '',
           selectedCategoryFilter: Category.defaultObj().copyWith(
@@ -159,8 +159,8 @@ class AdsFilterUiState {
     Map<int, SelectableCategorySpecValue>? selectableCategorySpecIdToValue,
     Map<int, Set<SelectableCategorySpecValue>>? multipleCategorySpecIdToValues,
     Map<int, Tuple2<String, String>>? quantitativeCategorySpecIdToMinAndMaxValues,
-    Set<AdTypeEnum>? selectedAdTypesFilter,
-    AdSortTypeEnum? selectedAdSortTypeFilter,
+    AdTypeEnum? selectedAdTypeFilter,
+    AdsSortTypeEnum? selectedAdSortTypeFilter,
     String? selectedAdMinPriceFilter,
     String? selectedAdMaxPriceFilter,
     Category? selectedCategoryFilter,
@@ -181,7 +181,7 @@ class AdsFilterUiState {
             multipleCategorySpecIdToValues ?? this.multipleCategorySpecIdToValues,
         quantitativeCategorySpecIdToMinAndMaxValues: quantitativeCategorySpecIdToMinAndMaxValues ??
             this.quantitativeCategorySpecIdToMinAndMaxValues,
-        selectedAdTypesFilter: selectedAdTypesFilter ?? this.selectedAdTypesFilter,
+        selectedAdTypeFilter: selectedAdTypeFilter ?? this.selectedAdTypeFilter,
         selectedAdSortTypeFilter: selectedAdSortTypeFilter ?? this.selectedAdSortTypeFilter,
         selectedAdMinPriceFilter: selectedAdMinPriceFilter ?? this.selectedAdMinPriceFilter,
         selectedAdMaxPriceFilter: selectedAdMaxPriceFilter ?? this.selectedAdMaxPriceFilter,

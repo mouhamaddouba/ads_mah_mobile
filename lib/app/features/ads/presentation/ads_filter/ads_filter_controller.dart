@@ -9,7 +9,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../categories/domain/entities/category_spec.dart';
 import '../../../categories/domain/entities/selectable_category_spec_value.dart';
-import '../../core/values/enums/ad_sort_type_enum.dart';
+import '../../core/values/enums/ads_sort_type_enum.dart';
 import '../../core/values/enums/ad_type_enum.dart';
 import '../../core/values/enums/ads_filter_options_type_enum.dart';
 import 'ui/ads_filter_ui_state.dart';
@@ -252,7 +252,7 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
           selectedCategoryFilterSpecIdToChildrenDependencySpecIds,
     );
 
-    print('spec id to children ids: $selectedCategoryFilterSpecIdToChildrenDependencySpecIds');
+    // print('spec id to children ids: $selectedCategoryFilterSpecIdToChildrenDependencySpecIds');
   }
 
   void _clearDependencySpecs({
@@ -384,30 +384,34 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
   void updateSelectedAdTypesFilter({
     required AdTypeEnum adType,
   }) {
-    if (state.selectedAdTypesFilter.contains(
-      adType,
-    )) {
-      state = state.copyWith(
-        selectedAdTypesFilter: {
-          ...state.selectedAdTypesFilter,
-        }..remove(
-            adType,
-          ),
-      );
-      return;
-    }
+    // if (state.selectedAdTypesFilter.contains(
+    //   adType,
+    // )) {
+    //   state = state.copyWith(
+    //     selectedAdTypesFilter: {
+    //       ...state.selectedAdTypesFilter,
+    //     }..remove(
+    //         adType,
+    //       ),
+    //   );
+    //   return;
+    // }
+    //
+    // state = state.copyWith(
+    //   selectedAdTypesFilter: {
+    //     ...state.selectedAdTypesFilter,
+    //   }..add(
+    //       adType,
+    //     ),
+    // );
 
     state = state.copyWith(
-      selectedAdTypesFilter: {
-        ...state.selectedAdTypesFilter,
-      }..add(
-          adType,
-        ),
+      selectedAdTypeFilter: adType,
     );
   }
 
   void updateSelectedAdSortTypeFilter({
-    required AdSortTypeEnum adSortType,
+    required AdsSortTypeEnum adSortType,
   }) {
     state = state.copyWith(
       selectedAdSortTypeFilter: adSortType,

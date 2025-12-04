@@ -1,6 +1,11 @@
 import 'package:ads_mah_mobile/app/graph_ql/ads/fields/graph_ql_ad_user_follower_field.dart';
 
 import '../graph_ql_field.dart';
+import 'fields/graph_ql_ad_ad_boost_field.dart';
+import 'fields/graph_ql_ad_ad_category_field.dart';
+import 'fields/graph_ql_ad_ad_field.dart';
+import 'fields/graph_ql_ad_ad_image_field.dart';
+import 'fields/graph_ql_ad_ad_user_field.dart';
 import 'fields/graph_ql_ad_boost_field.dart';
 import 'fields/graph_ql_ad_category_field.dart';
 import 'fields/graph_ql_ad_category_parent_category_field.dart';
@@ -422,6 +427,116 @@ $selectedFields
     return '''
 query favoritedAds($variableString) {
   favoritedAds($argumentString) {
+$selectedFields
+  }
+}''';
+  }
+
+  static String filteredAds({
+    bool allFields = false,
+
+    // Fields
+    // ads
+    bool? adsTotalCountField,
+
+    // ads ad
+    bool? adsAdIdField,
+    bool? adsAdTitleField,
+    bool? adsAdPriceField,
+    bool? adsAdLocationField,
+    bool? adsAdStatusField,
+    bool? adsAdIsFavoritedField,
+    bool? adsAdFormattedPublishedAtField,
+
+    // ads ad user
+    bool? adsAdUserUsernameField,
+    bool? adsAdUserProfilePicField,
+
+    // ads ad category
+    bool? adsAdCategoryTitleField,
+
+    // ads ad boosts
+    bool? adsAdBoostsTypeField,
+
+    // ads ad images
+    bool? adsAdImagesUriField,
+  }) {
+    // Parameters
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$categoryId: Int');
+    arguments.add('categoryId: \$categoryId');
+
+    variables.add('\$defaultFilters: String');
+    arguments.add('defaultFilters: \$defaultFilters');
+
+    variables.add('\$customFilters: String');
+    arguments.add('customFilters: \$customFilters');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    // Fields
+    final fields = <GraphQLField>[];
+
+    // Ads
+    if ((adsTotalCountField == true) || (allFields && adsTotalCountField != false)) {
+      fields.add(GraphQLAdField.totalCount);
+    }
+
+    // Ads ad
+    if ((adsAdIdField == true) || (allFields && adsAdIdField != false)) {
+      fields.add(GraphQLAdAdField.id);
+    }
+    if ((adsAdTitleField == true) || (allFields && adsAdTitleField != false)) {
+      fields.add(GraphQLAdAdField.title);
+    }
+    if ((adsAdPriceField == true) || (allFields && adsAdPriceField != false)) {
+      fields.add(GraphQLAdAdField.price);
+    }
+    if ((adsAdLocationField == true) || (allFields && adsAdLocationField != false)) {
+      fields.add(GraphQLAdAdField.location);
+    }
+    if ((adsAdStatusField == true) || (allFields && adsAdStatusField != false)) {
+      fields.add(GraphQLAdAdField.status);
+    }
+    if ((adsAdIsFavoritedField == true) || (allFields && adsAdIsFavoritedField != false)) {
+      fields.add(GraphQLAdAdField.isFavorited);
+    }
+    if ((adsAdFormattedPublishedAtField == true) ||
+        (allFields && adsAdFormattedPublishedAtField != false)) {
+      fields.add(GraphQLAdAdField.formattedPublishedAt);
+    }
+
+    // Ads ad user
+    if ((adsAdUserUsernameField == true) || (allFields && adsAdUserUsernameField != false)) {
+      fields.add(GraphQLAdAdUserField.username);
+    }
+    if ((adsAdUserProfilePicField == true) || (allFields && adsAdUserProfilePicField != false)) {
+      fields.add(GraphQLAdAdUserField.profilePic);
+    }
+
+    // Ads ad category
+    if ((adsAdCategoryTitleField == true) || (allFields && adsAdCategoryTitleField != false)) {
+      fields.add(GraphQLAdAdCategoryField.title);
+    }
+
+    // Ads ad boosts
+    if ((adsAdBoostsTypeField == true) || (allFields && adsAdBoostsTypeField != false)) {
+      fields.add(GraphQLAdAdBoostField.type);
+    }
+
+    // Ads ad images
+    if ((adsAdImagesUriField == true) || (allFields && adsAdImagesUriField != false)) {
+      fields.add(GraphQLAdAdImageField.uri);
+    }
+
+    final selectedFields = GraphQLField.buildSelectionSet(fields: fields);
+
+    return '''
+query filteredAds($variableString) {
+  filteredAds($argumentString) {
 $selectedFields
   }
 }''';

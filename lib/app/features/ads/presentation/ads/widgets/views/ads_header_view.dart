@@ -42,9 +42,9 @@ class AdsHeaderView extends ConsumerWidget {
       children: [
         // Title
         if (title.isNotNullOrEmpty)
-          AppSkeletonizerWidget(
-            isLoading: isLoadingAdViewModels,
-            child: Expanded(
+          Expanded(
+            child: AppSkeletonizerWidget(
+              isLoading: isLoadingAdViewModels,
               child: AppTextWidget(
                 title,
                 fontSize: AppDimensions.fontSize24,

@@ -7,6 +7,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../graph_ql/ads/graph_ql_ads_queries.dart';
 import 'core/values/enums/ad_status_enum.dart';
+import 'core/values/enums/ad_type_enum.dart';
+import 'core/values/enums/ads_sort_type_enum.dart';
 import 'domain/entities/ad.dart';
 import 'providers/ads_favorite_changes_tracking_provider.dart';
 
@@ -110,6 +112,73 @@ class AdsService {
 
         eitherResult = Right(
           favoritedAds,
+        );
+      },
+      onFailure: (
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    return eitherResult;
+  }
+
+  Future<Either<Failure, List<Ad>>> getAllFiltered({
+    int? categoryId,
+    required AdTypeEnum adType,
+    required AdsSortTypeEnum sortType,
+    double? minPrice,
+    double? maxPrice,
+  }) async {
+    late final Either<Failure, List<Ad>> eitherResult;
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.query(
+      path: AppUrls.authorized,
+      document: GraphQLAdsQueries.filteredAds(
+        allFields: true,
+      ),
+      variables: {
+        if (categoryId != null) 'categoryId': categoryId,
+        // TODO: Continue here (Generating default filters and filters)
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        // We will not use totalCount (Useless)
+
+        final filteredAdsResponse = result['filteredAds'] as Map<String, dynamic>;
+        final adsResponse = (filteredAdsResponse['ads'] as List).cast<Map<String, dynamic>>();
+
+        final filteredAds = adsResponse.map(
+          (
+            Map<String, dynamic> adMap,
+          ) {
+            final ad = Ad.fromJson(
+              adMap,
+            );
+            return ad;
+          },
+        ).toList();
+
+        final adsFavoriteChangesTrackingNotifier = ref.read(
+          adsFavoriteChangesTrackingProvider.notifier,
+        );
+
+        adsFavoriteChangesTrackingNotifier.state = {
+          ...adsFavoriteChangesTrackingNotifier.state,
+          for (final filteredAd in filteredAds) filteredAd.id!: true,
+        };
+
+        eitherResult = Right(
+          filteredAds,
         );
       },
       onFailure: (

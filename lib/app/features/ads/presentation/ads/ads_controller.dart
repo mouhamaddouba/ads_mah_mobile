@@ -4,7 +4,7 @@ import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../core/values/enums/ad_sort_type_enum.dart';
+import '../../core/values/enums/ads_sort_type_enum.dart';
 import '../../core/values/enums/ad_status_enum.dart';
 import '../../core/values/enums/ad_widget_variation_enum.dart';
 import '../../domain/entities/ad.dart';
@@ -61,7 +61,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     required AdWidgetVariationEnum widgetVariation,
     required bool isWithAdTitleSearch,
     required bool isWithSort,
-    required List<AdSortTypeEnum> allowedSortTypes,
+    required List<AdsSortTypeEnum> allowedSortTypes,
     required bool isWithFilter,
     required bool isWithCategoryTitleFilter,
     required bool isWithLocationFilter,
@@ -122,17 +122,17 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
 
     await Future.wait(
       [
-        if (state.isWithFilter)
-          // _getAllCategories(
-          //   onSuccess: onSuccess,
-          //   onFailure: onFailure,
-          // ),
-          _getAllAds(
-            categoryId: categoryId!,
-            status: status!,
-            onSuccess: onSuccess,
-            onFailure: onFailure,
-          ),
+        // if (state.isWithFilter)
+        // _getAllCategories(
+        //   onSuccess: onSuccess,
+        //   onFailure: onFailure,
+        // ),
+        _getAllAds(
+          categoryId: categoryId!,
+          status: status!,
+          onSuccess: onSuccess,
+          onFailure: onFailure,
+        ),
       ],
     );
   }
@@ -526,7 +526,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   }
 
   void updateSortType({
-    required AdSortTypeEnum sortType,
+    required AdsSortTypeEnum sortType,
   }) {
     state = state.copyWith(
       sortType: sortType,
@@ -582,13 +582,13 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   }
 
   List<AdViewModel> _getSortedViewModels({
-    required AdSortTypeEnum sortType,
+    required AdsSortTypeEnum sortType,
     required List<AdViewModel> viewModels,
   }) {
     return viewModels
       ..sort(
         (a, b) {
-          if (sortType == AdSortTypeEnum.latest) {
+          if (sortType == AdsSortTypeEnum.latest) {
             final aPublishedAt = a.data.publishedAt;
             final bPublishedAt = b.data.publishedAt;
 
@@ -607,7 +607,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
             );
           }
 
-          if (sortType == AdSortTypeEnum.oldest) {
+          if (sortType == AdsSortTypeEnum.oldest) {
             final aPublishedAt = a.data.publishedAt;
             final bPublishedAt = b.data.publishedAt;
 
@@ -626,7 +626,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
             );
           }
 
-          if (sortType == AdSortTypeEnum.saveLatest) {
+          if (sortType == AdsSortTypeEnum.saveLatest) {
             final aCreatedAt = a.data.createdAt;
             final bCreatedAt = b.data.createdAt;
 
@@ -645,7 +645,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
             );
           }
 
-          if (sortType == AdSortTypeEnum.saveOldest) {
+          if (sortType == AdsSortTypeEnum.saveOldest) {
             final aCreatedAt = a.data.createdAt;
             final bCreatedAt = b.data.createdAt;
 
@@ -664,7 +664,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
             );
           }
 
-          if (sortType == AdSortTypeEnum.priceAscending) {
+          if (sortType == AdsSortTypeEnum.priceAscending) {
             final aPrice = a.data.price;
             final bPrice = b.data.price;
 
@@ -683,7 +683,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
             );
           }
 
-          if (sortType == AdSortTypeEnum.priceDescending) {
+          if (sortType == AdsSortTypeEnum.priceDescending) {
             final aPrice = a.data.price;
             final bPrice = b.data.price;
 

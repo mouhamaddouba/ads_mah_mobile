@@ -70,12 +70,6 @@ class AdsFilterAllFilterOptionsView extends StatelessWidget {
           // Category
           const AdsFilterCategoryView(),
 
-          // Divider
-          const AppDividerWidget(
-            color: AppColors.gray03,
-            height: AppDimensions.marginOrPadding24,
-          ),
-
           // Selected category specs
           const AdsFilterAllFilterOptionsSelectedCategorySpecsView(),
         ],

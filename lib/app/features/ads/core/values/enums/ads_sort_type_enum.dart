@@ -1,4 +1,4 @@
-enum AdSortTypeEnum {
+enum AdsSortTypeEnum {
   popular,
   latest,
   oldest,
@@ -8,5 +8,5 @@ enum AdSortTypeEnum {
   saveOldest,
   ;
 
-  const AdSortTypeEnum();
+  const AdsSortTypeEnum();
 }

@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../core/values/enums/ad_sort_type_enum.dart';
 import '../../core/values/enums/ad_status_enum.dart';
 import '../../core/values/enums/ad_widget_variation_enum.dart';
+import '../../core/values/enums/ads_sort_type_enum.dart';
 import '../../domain/entities/ad.dart';
 import 'ads_content.dart';
 import 'providers/ads_controller_provider.dart';
@@ -16,7 +16,7 @@ class AdsView extends ConsumerStatefulWidget {
   final AdWidgetVariationEnum widgetVariation;
   final bool isWithAdTitleSearch;
   final bool isWithSort;
-  final List<AdSortTypeEnum> allowedSortTypes;
+  final List<AdsSortTypeEnum> allowedSortTypes;
   final bool isWithFilter;
   final bool isWithCategoryTitleFilter;
   final bool isWithLocationFilter;
@@ -38,7 +38,7 @@ class AdsView extends ConsumerStatefulWidget {
     this.widgetVariation = AdWidgetVariationEnum.horizontal,
     this.isWithAdTitleSearch = false,
     this.isWithSort = false,
-    this.allowedSortTypes = AdSortTypeEnum.values,
+    this.allowedSortTypes = AdsSortTypeEnum.values,
     this.isWithFilter = false,
     this.isWithCategoryTitleFilter = false,
     this.isWithLocationFilter = false,

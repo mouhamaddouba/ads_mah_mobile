@@ -16,15 +16,17 @@ class AdsFilterAdTypeInputView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final selectedAdTypesFilter = ref.watch(
+    final selectedAdTypeFilter = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.selectedAdTypesFilter,
+        (value) => value.selectedAdTypeFilter,
       ),
     );
 
     return AppCustomSelectableOptionsWidget<AdTypeEnum>(
       values: AdTypeEnum.values.toSet(),
-      selectedValues: selectedAdTypesFilter,
+      selectedValues: {
+        selectedAdTypeFilter,
+      },
       valueTitles: [
         context.localization.supply,
         context.localization.demand,
