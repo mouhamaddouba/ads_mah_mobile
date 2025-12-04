@@ -1874,6 +1874,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidPrice => 'Invalid price';
 
   @override
+  String get invalidValue => 'Invalid value';
+
+  @override
+  String get invalidValues => 'Invalid values';
+
+  @override
   String get commercialRegistrationNumber => 'Commercial registration number';
 
   @override
@@ -1905,6 +1911,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderTime => 'Order time';
+
+  @override
+  String get measurementUnit => 'Measurement unit';
 
   @override
   String get estimatedDeliveryTime => 'Estimated delivery time';

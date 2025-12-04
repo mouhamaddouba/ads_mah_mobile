@@ -3,7 +3,7 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
-import '../../ads_filter_header_widget.dart';
+import '../ads_filter_header_widget.dart';
 import 'ads_filter_ad_max_price_input_view.dart';
 import 'ads_filter_ad_min_price_input_view.dart';
 

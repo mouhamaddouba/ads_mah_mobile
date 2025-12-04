@@ -1,11 +1,13 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ads_filter_options_type_enum.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../ads_filter/providers/ads_filter_controller_provider.dart';
 import '../../providers/ads_controller_provider.dart';
 import 'ads_search_input_view.dart';
 
@@ -63,14 +65,14 @@ class AdsFilterAndTitleSearchView extends ConsumerWidget {
                 size: AppDimensions.iconSize20,
               ),
               onPressed: () {
-                final isLoadingCategories = ref.read(
-                  adsControllerProvider.select(
-                    (value) => value.isLoadingCategories,
-                  ),
+                final adsFilterController = ref.read(
+                  adsFilterControllerProvider.notifier,
                 );
-                if (!isLoadingCategories) {
-                  context.openEndDrawer();
-                }
+                adsFilterController.updateCurrentFilterOptions(
+                  currentFilterOptions: AdsFilterOptionsTypeEnum.root,
+                );
+
+                context.openEndDrawer();
               },
             ),
           ),

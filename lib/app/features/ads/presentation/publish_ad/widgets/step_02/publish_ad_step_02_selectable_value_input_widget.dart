@@ -48,7 +48,7 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
       ),
       ...spec.dependencyOnValueValidValues(
         selectableCategorySpecIdToValue: selectableCategorySpecIdToValue,
-        multipleCategorySpecIdToValue: multipleCategorySpecIdToValues,
+        multipleCategorySpecIdToValues: multipleCategorySpecIdToValues,
       ),
     ];
 
@@ -88,7 +88,7 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
 
     final isSpecDependencyValid = spec.isSpecDependencyValid(
       selectableCategorySpecIdToValue: selectableCategorySpecIdToValue,
-      multipleCategorySpecIdToValue: multipleCategorySpecIdToValues,
+      multipleCategorySpecIdToValues: multipleCategorySpecIdToValues,
     );
 
     final isSpecAbleToSelect = isSpecDependencyValid;

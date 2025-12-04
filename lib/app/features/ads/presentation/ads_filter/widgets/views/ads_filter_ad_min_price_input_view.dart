@@ -1,6 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -8,7 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../hooks/ads_selected_ad_min_price_filter_hook.dart';
+import '../../hooks/ads_filter_selected_ad_min_price_filter_hook.dart';
+import '../../providers/ads_filter_controller_provider.dart';
 
 class AdsFilterAdMinPriceInputView extends HookConsumerWidget {
   const AdsFilterAdMinPriceInputView({
@@ -21,18 +21,18 @@ class AdsFilterAdMinPriceInputView extends HookConsumerWidget {
     WidgetRef ref,
   ) {
     final selectedAdMinPriceFilter = ref.watch(
-      adsControllerProvider.select(
+      adsFilterControllerProvider.select(
         (value) => value.selectedAdMinPriceFilter,
       ),
     );
 
     final isSelectedAdMinPriceFilterValid = ref.watch(
-      adsControllerProvider.select(
+      adsFilterControllerProvider.select(
         (value) => value.isSelectedAdMinPriceFilterValid,
       ),
     );
 
-    final selectedAdMinPriceFilterTextEditingController = useAdsSelectedAdMinPriceFilter(
+    final selectedAdMinPriceFilterTextEditingController = useAdsFilterSelectedAdMinPriceFilter(
       ref: ref,
       initialText: selectedAdMinPriceFilter,
     );

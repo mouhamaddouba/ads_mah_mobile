@@ -4,7 +4,8 @@ import 'package:ads_mah_mobile/app/global_widgets/app_custom_selectable_options_
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../core/values/enums/ad_sort_type_enum.dart';
+import '../../../../core/values/enums/ad_sort_type_enum.dart';
+import '../../providers/ads_filter_controller_provider.dart';
 
 class AdsFilterSortTypeInputView extends ConsumerWidget {
   const AdsFilterSortTypeInputView({
@@ -17,7 +18,7 @@ class AdsFilterSortTypeInputView extends ConsumerWidget {
     WidgetRef ref,
   ) {
     final selectedAdSortTypeFilter = ref.watch(
-      adsControllerProvider.select(
+      adsFilterControllerProvider.select(
         (value) => value.selectedAdSortTypeFilter,
       ),
     );
@@ -44,7 +45,7 @@ class AdsFilterSortTypeInputView extends ConsumerWidget {
         AdSortTypeEnum value,
       ) {
         final controller = ref.read(
-          adsControllerProvider.notifier,
+          adsFilterControllerProvider.notifier,
         );
         controller.updateSelectedAdSortTypeFilter(
           adSortType: value,

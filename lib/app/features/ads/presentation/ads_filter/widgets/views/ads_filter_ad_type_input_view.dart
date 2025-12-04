@@ -1,9 +1,10 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_type_enum.dart';
-import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_custom_selectable_options_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../providers/ads_filter_controller_provider.dart';
 
 class AdsFilterAdTypeInputView extends ConsumerWidget {
   const AdsFilterAdTypeInputView({
@@ -16,7 +17,7 @@ class AdsFilterAdTypeInputView extends ConsumerWidget {
     WidgetRef ref,
   ) {
     final selectedAdTypesFilter = ref.watch(
-      adsControllerProvider.select(
+      adsFilterControllerProvider.select(
         (value) => value.selectedAdTypesFilter,
       ),
     );
@@ -32,7 +33,7 @@ class AdsFilterAdTypeInputView extends ConsumerWidget {
         AdTypeEnum value,
       ) {
         final controller = ref.read(
-          adsControllerProvider.notifier,
+          adsFilterControllerProvider.notifier,
         );
         controller.updateSelectedAdTypesFilter(
           adType: value,

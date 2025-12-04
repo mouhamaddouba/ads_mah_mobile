@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import 'ads_filter_ad_price_range_view.dart';
 import 'ads_filter_ad_type_view.dart';
+import 'ads_filter_all_filter_options_selected_category_specs_view.dart';
 import 'ads_filter_category_view.dart';
 import 'ads_filter_sort_type_view.dart';
 
@@ -36,7 +37,7 @@ class AdsFilterAllFilterOptionsView extends StatelessWidget {
           // Divider
           const AppDividerWidget(
             color: AppColors.gray03,
-            height: AppDimensions.marginOrPadding10,
+            height: AppDimensions.marginOrPadding24,
           ),
 
           // Ad type
@@ -45,7 +46,7 @@ class AdsFilterAllFilterOptionsView extends StatelessWidget {
           // Divider
           const AppDividerWidget(
             color: AppColors.gray03,
-            height: AppDimensions.marginOrPadding10,
+            height: AppDimensions.marginOrPadding24,
           ),
 
           // Sort type
@@ -54,7 +55,7 @@ class AdsFilterAllFilterOptionsView extends StatelessWidget {
           // Divider
           const AppDividerWidget(
             color: AppColors.gray03,
-            height: AppDimensions.marginOrPadding10,
+            height: AppDimensions.marginOrPadding24,
           ),
 
           // Price range
@@ -63,7 +64,7 @@ class AdsFilterAllFilterOptionsView extends StatelessWidget {
           // Divider
           const AppDividerWidget(
             color: AppColors.gray03,
-            height: AppDimensions.marginOrPadding10,
+            height: AppDimensions.marginOrPadding24,
           ),
 
           // Category
@@ -72,8 +73,11 @@ class AdsFilterAllFilterOptionsView extends StatelessWidget {
           // Divider
           const AppDividerWidget(
             color: AppColors.gray03,
-            height: AppDimensions.marginOrPadding10,
+            height: AppDimensions.marginOrPadding24,
           ),
+
+          // Selected category specs
+          const AdsFilterAllFilterOptionsSelectedCategorySpecsView(),
         ],
       ),
     );

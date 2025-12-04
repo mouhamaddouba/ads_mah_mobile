@@ -38,7 +38,7 @@ class SelectableCategorySpec extends CategorySpec {
 
   List<SelectableCategorySpecValue> dependencyOnValueValidValues({
     required Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue,
-    required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValue,
+    required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues,
   }) {
     return [
       ...values!,
@@ -57,7 +57,7 @@ class SelectableCategorySpec extends CategorySpec {
           }
 
           final singleParent = selectableCategorySpecIdToValue[parentId];
-          final multipleParent = multipleCategorySpecIdToValue[parentId];
+          final multipleParent = multipleCategorySpecIdToValues[parentId];
 
           final noParentSelected =
               singleParent == null && (multipleParent == null || multipleParent.isEmpty);
@@ -81,7 +81,7 @@ class SelectableCategorySpec extends CategorySpec {
 
   bool isSpecDependencyValid({
     required Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue,
-    required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValue,
+    required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues,
   }) {
     final noParentSpec = parentDependencyCategorySpecId == null;
 
@@ -92,7 +92,7 @@ class SelectableCategorySpec extends CategorySpec {
     final isParentSpecSelectedFromSingle =
         selectableCategorySpecIdToValue[parentDependencyCategorySpecId] != null;
     final isParentSpecSelectedFromMultiple =
-        multipleCategorySpecIdToValue[parentDependencyCategorySpecId] != null;
+        multipleCategorySpecIdToValues[parentDependencyCategorySpecId] != null;
 
     return isParentSpecSelectedFromSingle || isParentSpecSelectedFromMultiple;
   }

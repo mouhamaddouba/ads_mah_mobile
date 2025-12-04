@@ -66,8 +66,11 @@ class AppCustomSelectableOptionsWidget<T> extends StatelessWidget {
             ),
 
             // Title
-            AppTextWidget(
-              valueTitles[index],
+            Expanded(
+              child: AppTextWidget(
+                valueTitles[index],
+                maxLines: 1,
+              ),
             ),
           ],
         ).addMargin(

@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../ads/widgets/views/filter/ads_filter_drawer_view.dart';
 import 'ads_search_content.dart';
 import 'providers/ads_search_controller_provider.dart';
+import 'widgets/views/ads_search_ads_filter_drawer_view.dart';
 
 class AdsSearchPage extends ConsumerStatefulWidget {
   const AdsSearchPage({
@@ -56,7 +56,7 @@ class _AdsSearchViewState extends ConsumerState<AdsSearchPage> {
   ) {
     return AppBasePage(
       // appBar: const AdsSearchAppBarView(),
-      endDrawer: const AdsFilterDrawerView(),
+      endDrawer: const AdsSearchAdsFilterDrawerView(),
       content: const AdsSearchContent(),
       withHorizontalPadding: false,
       withForcedSafeArea: false,

@@ -3821,6 +3821,18 @@ abstract class AppLocalizations {
   /// **'Invalid price'**
   String get invalidPrice;
 
+  /// No description provided for @invalidValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid value'**
+  String get invalidValue;
+
+  /// No description provided for @invalidValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid values'**
+  String get invalidValues;
+
   /// No description provided for @commercialRegistrationNumber.
   ///
   /// In en, this message translates to:
@@ -3886,6 +3898,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Order time'**
   String get orderTime;
+
+  /// No description provided for @measurementUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement unit'**
+  String get measurementUnit;
 
   /// No description provided for @estimatedDeliveryTime.
   ///

@@ -38,8 +38,8 @@ class Ad {
         description: description,
       );
 
-  bool get isPriceValid => AdValidationUtils.isPriceValid(
-        price: price.toString(),
+  bool get isPriceValid => AdValidationUtils.isQuantitativeValueValid(
+        value: price.toString(),
       );
 
   const Ad({

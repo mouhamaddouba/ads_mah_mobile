@@ -86,7 +86,7 @@ class Category {
       }
 
       if ((json['parentCategoryId'] as int?) != null) {
-        Category(
+        return Category(
           id: json['parentCategoryId'] as int,
           hierarchyRank: json['hierarchyRank'] == null ? null : (json['hierarchyRank'] as int) - 1,
         );

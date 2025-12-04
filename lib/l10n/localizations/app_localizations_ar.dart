@@ -1874,6 +1874,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidPrice => 'السعر غير صالح';
 
   @override
+  String get invalidValue => 'القيمة غير صالحة';
+
+  @override
+  String get invalidValues => 'القيم غير صالحة';
+
+  @override
   String get commercialRegistrationNumber => 'رقم السجل التجاري';
 
   @override
@@ -1905,6 +1911,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get orderTime => 'وقت إنشاء الطلب';
+
+  @override
+  String get measurementUnit => 'واحدة القياس';
 
   @override
   String get estimatedDeliveryTime => 'وقت التسليم المقدر';

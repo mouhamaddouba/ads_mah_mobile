@@ -1,9 +1,6 @@
-import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:flutter/material.dart';
 
-import '../../../core/utils/ad_validation_utils.dart';
 import '../../../core/values/enums/ad_sort_type_enum.dart';
-import '../../../core/values/enums/ad_type_enum.dart';
 import '../../../core/values/enums/ad_widget_variation_enum.dart';
 import '../view_models/ad_view_model.dart';
 
@@ -34,43 +31,6 @@ class AdsUiState {
   final Map<String, int> adCategoryTitleToAdOccurrences;
   final String selectedCategoryTitleFilter;
 
-  // Filter
-  final bool isLoadingCategories;
-  final List<Category> categories;
-  final Map<int, Category> categoryIdToCategory;
-  final Map<int, Category> selectedCategoryLevelToCategory;
-  final Set<AdTypeEnum> selectedAdTypesFilter;
-  final AdSortTypeEnum selectedAdSortTypeFilter;
-  final String selectedAdMinPriceFilter;
-  final String selectedAdMaxPriceFilter;
-
-  bool get isSelectedAdMinPriceFilterValid => AdValidationUtils.isPriceValid(
-        price: selectedAdMinPriceFilter,
-      );
-
-  bool get isSelectedAdMaxPriceFilterValid => AdValidationUtils.isPriceValid(
-        price: selectedAdMaxPriceFilter,
-      );
-
-  Category? get deepestSelectedCategory {
-    if (selectedCategoryLevelToCategory.isEmpty) {
-      return null;
-    }
-
-    final lastLevel = selectedCategoryLevelToCategory.keys.reduce(
-      (a, b) => a > b ? a : b,
-    );
-
-    final lastCategory = selectedCategoryLevelToCategory[lastLevel]!;
-
-    // final isLeaf = lastCategory.children == null || lastCategory.children!.isEmpty;
-    // if (!isLeaf) {
-    //   return null;
-    // }
-
-    return lastCategory;
-  }
-
   final Set<int> currentAdIdsBeingFavoriteToggled;
 
   bool get isDoingOperation => isLoadingAdViewModels;
@@ -97,14 +57,6 @@ class AdsUiState {
     required this.selectedCategoryTitleFilter,
     required this.currentAdIdsBeingFavoriteToggled,
     required this.onAdFavoriteToggled,
-    required this.isLoadingCategories,
-    required this.categories,
-    required this.categoryIdToCategory,
-    required this.selectedCategoryLevelToCategory,
-    required this.selectedAdTypesFilter,
-    required this.selectedAdSortTypeFilter,
-    required this.selectedAdMinPriceFilter,
-    required this.selectedAdMaxPriceFilter,
   });
 
   AdsUiState.defaultObj()
@@ -130,16 +82,6 @@ class AdsUiState {
           selectedCategoryTitleFilter: '',
           currentAdIdsBeingFavoriteToggled: {},
           onAdFavoriteToggled: null,
-          isLoadingCategories: true,
-          categories: const [],
-          categoryIdToCategory: const {},
-          selectedCategoryLevelToCategory: const {},
-          selectedAdTypesFilter: {
-            AdTypeEnum.values.first,
-          },
-          selectedAdSortTypeFilter: AdSortTypeEnum.popular,
-          selectedAdMinPriceFilter: '',
-          selectedAdMaxPriceFilter: '',
         );
 
   AdsUiState copyWith({
@@ -163,18 +105,10 @@ class AdsUiState {
     Map<String, int>? adCategoryTitleToAdOccurrences,
     String? selectedCategoryTitleFilter,
     Set<int>? currentAdIdsBeingFavoriteToggled,
-    String? selectedAdMinPriceFilter,
-    String? selectedAdMaxPriceFilter,
     void Function(
       int adId,
       bool newIsFavorited,
     )? onAdFavoriteToggled,
-    bool? isLoadingCategories,
-    List<Category>? categories,
-    Map<int, Category>? categoryIdToCategory,
-    Map<int, Category>? selectedCategoryLevelToCategory,
-    Set<AdTypeEnum>? selectedAdTypesFilter,
-    AdSortTypeEnum? selectedAdSortTypeFilter,
   }) =>
       AdsUiState(
         isLoadingAdViewModels: isLoadingAdViewModels ?? this.isLoadingAdViewModels,
@@ -200,14 +134,5 @@ class AdsUiState {
         currentAdIdsBeingFavoriteToggled:
             currentAdIdsBeingFavoriteToggled ?? this.currentAdIdsBeingFavoriteToggled,
         onAdFavoriteToggled: onAdFavoriteToggled ?? this.onAdFavoriteToggled,
-        isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
-        categories: categories ?? this.categories,
-        categoryIdToCategory: categoryIdToCategory ?? this.categoryIdToCategory,
-        selectedCategoryLevelToCategory:
-            selectedCategoryLevelToCategory ?? this.selectedCategoryLevelToCategory,
-        selectedAdTypesFilter: selectedAdTypesFilter ?? this.selectedAdTypesFilter,
-        selectedAdSortTypeFilter: selectedAdSortTypeFilter ?? this.selectedAdSortTypeFilter,
-        selectedAdMinPriceFilter: selectedAdMinPriceFilter ?? this.selectedAdMinPriceFilter,
-        selectedAdMaxPriceFilter: selectedAdMaxPriceFilter ?? this.selectedAdMaxPriceFilter,
       );
 }

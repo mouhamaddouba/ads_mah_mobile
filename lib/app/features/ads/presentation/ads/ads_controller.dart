@@ -1,14 +1,11 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/routing/ads_routing.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
-import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
-import 'package:ads_mah_mobile/app/features/categories/providers/categories_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/values/enums/ad_sort_type_enum.dart';
 import '../../core/values/enums/ad_status_enum.dart';
-import '../../core/values/enums/ad_type_enum.dart';
 import '../../core/values/enums/ad_widget_variation_enum.dart';
 import '../../domain/entities/ad.dart';
 import '../../providers/ads_favorite_changes_tracking_provider.dart';
@@ -114,28 +111,30 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       );
 
       if (state.isWithFilter) {
-        await _getAllCategories(
-          onSuccess: onSuccess,
-          onFailure: onFailure,
-        );
+        // await _getAllCategories(
+        //   onSuccess: onSuccess,
+        //   onFailure: onFailure,
+        // );
       }
 
       return;
     }
 
-    await Future.wait([
-      if (state.isWithFilter)
-        _getAllCategories(
-          onSuccess: onSuccess,
-          onFailure: onFailure,
-        ),
-      _getAllAds(
-        categoryId: categoryId!,
-        status: status!,
-        onSuccess: onSuccess,
-        onFailure: onFailure,
-      ),
-    ]);
+    await Future.wait(
+      [
+        if (state.isWithFilter)
+          // _getAllCategories(
+          //   onSuccess: onSuccess,
+          //   onFailure: onFailure,
+          // ),
+          _getAllAds(
+            categoryId: categoryId!,
+            status: status!,
+            onSuccess: onSuccess,
+            onFailure: onFailure,
+          ),
+      ],
+    );
   }
 
   Future<void> _getAllAds({
@@ -207,82 +206,6 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         );
       },
     );
-  }
-
-  Future<void> _getAllCategories({
-    required Future<void> Function(
-      String message,
-    ) onSuccess,
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) async {
-    final categoriesService = ref.read(
-      categoriesServiceProvider,
-    );
-    final allCategories = await categoriesService.getAll(
-      parentCategoryIdParameter: null,
-      allFields: true,
-      categoryImageUrlField: false,
-      descendantCategoryImageUrlField: false,
-    );
-    allCategories.fold(
-      (
-        Failure failure,
-      ) async {
-        state = state.copyWith(
-          isLoadingCategories: false,
-        );
-
-        await onFailure(
-          failure.message,
-          DialogTypeEnum.error,
-        );
-      },
-      (
-        List<Category> categories,
-      ) async {
-        final categoryIdToCategory = _mapCategoryIdToCategory(
-          categories,
-        );
-        //
-        // final categorySpecIdToCategorySpec = _mapCategorySpecIdToCategorySpec();
-        //
-        // final categoryIdToSiblingsIds = _mapCategoryIdToSiblingsIds(
-        //   categories,
-        // );
-
-        state = state.copyWith(
-          isLoadingCategories: false,
-          categories: categories,
-          categoryIdToCategory: categoryIdToCategory,
-          // categorySpecIdToCategorySpec: categorySpecIdToCategorySpec,
-          // categoryIdToSiblingsIds: categoryIdToSiblingsIds,
-        );
-
-        await onSuccess(
-          '',
-        );
-      },
-    );
-  }
-
-  Map<int, Category> _mapCategoryIdToCategory(
-    List<Category> categories,
-  ) {
-    final categoryIdToCategory = <int, Category>{};
-
-    for (final category in categories) {
-      categoryIdToCategory[category.id!] = category;
-      if (category.children != null && category.children!.isNotEmpty) {
-        _mapCategoryIdToCategory(
-          category.children!,
-        );
-      }
-    }
-
-    return categoryIdToCategory;
   }
 
   void toAdDetails({
@@ -828,90 +751,6 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     ).toList();
 
     return filteredByCategory;
-  }
-
-  void updateSelectedAdTypesFilter({
-    required AdTypeEnum adType,
-  }) {
-    if (state.selectedAdTypesFilter.contains(
-      adType,
-    )) {
-      state = state.copyWith(
-        selectedAdTypesFilter: {
-          ...state.selectedAdTypesFilter,
-        }..remove(
-            adType,
-          ),
-      );
-      return;
-    }
-
-    state = state.copyWith(
-      selectedAdTypesFilter: {
-        ...state.selectedAdTypesFilter,
-      }..add(
-          adType,
-        ),
-    );
-  }
-
-  void updateSelectedCategory({
-    required Category category,
-  }) {
-    if (category == state.selectedCategoryLevelToCategory[category.hierarchyRank]) {
-      return;
-    }
-
-    final current = Map<int, Category>.from(
-      state.selectedCategoryLevelToCategory,
-    );
-
-    if (category.id == Category.chooseCategoryObjId) {
-      current.remove(
-        category.hierarchyRank,
-      );
-    }
-    if (category.id != Category.chooseCategoryObjId) {
-      current[category.hierarchyRank!] = category;
-    }
-
-    current.removeWhere(
-      (
-        int hierarchyRank,
-        Category _,
-      ) =>
-          hierarchyRank > category.hierarchyRank!,
-    );
-
-    state = state.copyWith(
-      selectedCategoryLevelToCategory: current,
-    );
-
-    // print(state.selectedCategoryLevelToCategory);
-  }
-
-  void updateSelectedAdSortTypeFilter({
-    required AdSortTypeEnum adSortType,
-  }) {
-    state = state.copyWith(
-      selectedAdSortTypeFilter: adSortType,
-    );
-  }
-
-  void updateSelectedAdMinPriceFilter({
-    required String price,
-  }) {
-    state = state.copyWith(
-      selectedAdMinPriceFilter: price,
-    );
-  }
-
-  void updateSelectedAdMaxPriceFilter({
-    required String price,
-  }) {
-    state = state.copyWith(
-      selectedAdMaxPriceFilter: price,
-    );
   }
 
   ///endregion Events
