@@ -1,6 +1,6 @@
 enum AdTypeEnum {
   supply(
-    key: 'an_offer',
+    key: 'on_offer',
   ),
   demand(
     key: 'wanted',

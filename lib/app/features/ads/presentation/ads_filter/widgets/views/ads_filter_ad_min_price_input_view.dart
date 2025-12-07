@@ -22,13 +22,13 @@ class AdsFilterAdMinPriceInputView extends HookConsumerWidget {
   ) {
     final selectedAdMinPriceFilter = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.selectedAdMinPriceFilter,
+        (value) => value.data.selectedAdMinPriceFilter,
       ),
     );
 
     final isSelectedAdMinPriceFilterValid = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.isSelectedAdMinPriceFilterValid,
+        (value) => value.data.isSelectedAdMinPriceFilterValid,
       ),
     );
 

@@ -8,6 +8,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/values/enums/ads_filter_options_type_enum.dart';
 import '../../ads_filter/providers/ads_filter_controller_provider.dart';
+import '../../ads_search/providers/ads_search_controller_provider.dart';
 import '../providers/ads_controller_provider.dart';
 
 class AdsFilterActiveFilterChipWidget extends ConsumerWidget {
@@ -48,14 +49,22 @@ class AdsFilterActiveFilterChipWidget extends ConsumerWidget {
           //   size: AppDimensions.iconSize20,
           // ),
           onWidgetTap: () {
-            final adsFilterController = ref.read(
-              adsFilterControllerProvider.notifier,
-            );
-            adsFilterController.updateCurrentFilterOptions(
-              currentFilterOptions: AdsFilterOptionsTypeEnum.root,
+            final isLoadingCategories = ref.read(
+              adsSearchControllerProvider.select(
+                (value) => value.adsFilterData.isLoadingCategories,
+              ),
             );
 
-            context.openEndDrawer();
+            if (!isLoadingCategories) {
+              final adsFilterController = ref.read(
+                adsFilterControllerProvider.notifier,
+              );
+              adsFilterController.updateCurrentFilterOptions(
+                currentFilterOptions: AdsFilterOptionsTypeEnum.root,
+              );
+
+              context.openEndDrawer();
+            }
           },
         ),
       ),

@@ -50,13 +50,13 @@ class AdsFilterSelectableCategorySpecOptionsView extends StatelessWidget {
             ) {
               final selectableCategorySpecIdToValue = ref.watch(
                 adsFilterControllerProvider.select(
-                  (value) => value.selectableCategorySpecIdToValue,
+                  (value) => value.data.selectableCategorySpecIdToValue,
                 ),
               );
 
               final multipleCategorySpecIdToValues = ref.watch(
                 adsFilterControllerProvider.select(
-                  (value) => value.multipleCategorySpecIdToValues,
+                  (value) => value.data.multipleCategorySpecIdToValues,
                 ),
               );
 

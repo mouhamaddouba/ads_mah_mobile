@@ -701,6 +701,12 @@ abstract class AppLocalizations {
   /// **'All categories'**
   String get allCategories;
 
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
   /// No description provided for @manageYourClassifiedAds.
   ///
   /// In en, this message translates to:

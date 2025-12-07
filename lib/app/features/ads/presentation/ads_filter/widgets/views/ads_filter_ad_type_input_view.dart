@@ -18,7 +18,7 @@ class AdsFilterAdTypeInputView extends ConsumerWidget {
   ) {
     final selectedAdTypeFilter = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.selectedAdTypeFilter,
+        (value) => value.data.selectedAdTypeFilter,
       ),
     );
 

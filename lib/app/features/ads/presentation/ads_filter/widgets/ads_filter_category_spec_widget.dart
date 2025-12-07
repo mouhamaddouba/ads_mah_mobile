@@ -33,23 +33,25 @@ class AdsFilterCategorySpecWidget extends ConsumerWidget {
   ) {
     final selectableCategorySpecIdToValue = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.selectableCategorySpecIdToValue,
+        (value) => value.data.selectableCategorySpecIdToValue,
       ),
     );
 
     final multipleCategorySpecIdToValues = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.multipleCategorySpecIdToValues,
+        (value) => value.data.multipleCategorySpecIdToValues,
       ),
     );
 
     final quantitativeCategorySpecIdToMinAndMaxValues = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.quantitativeCategorySpecIdToMinAndMaxValues,
+        (value) => value.data.quantitativeCategorySpecIdToMinAndMaxValues,
       ),
     );
 
     int? multipleOtherValuesCount;
+
+    bool isValid = true;
 
     final selectedValues = () {
       // Selectable
@@ -96,7 +98,7 @@ class AdsFilterCategorySpecWidget extends ConsumerWidget {
           adsFilterControllerProvider.select(
             (value) => !hasMin
                 ? true
-                : value.isQuantitativeSpecValueWithinConstraintsRange(
+                : value.data.isQuantitativeSpecValueWithinConstraintsRange(
                     spec: quantitativeSpec,
                     value: minAndMaxValues!.value1,
                     isForMaxValue: false,
@@ -108,7 +110,7 @@ class AdsFilterCategorySpecWidget extends ConsumerWidget {
           adsFilterControllerProvider.select(
             (value) => !hasMax
                 ? true
-                : value.isQuantitativeSpecValueWithinConstraintsRange(
+                : value.data.isQuantitativeSpecValueWithinConstraintsRange(
                     spec: quantitativeSpec,
                     value: minAndMaxValues!.value2,
                     isForMaxValue: true,
@@ -117,6 +119,7 @@ class AdsFilterCategorySpecWidget extends ConsumerWidget {
         );
 
         if (!isMinValid || !isMaxValid) {
+          isValid = false;
           return context.localization.invalidValues;
         }
 
@@ -191,7 +194,9 @@ class AdsFilterCategorySpecWidget extends ConsumerWidget {
                       selectedValues ?? context.localization.all,
                       textColor: !isSpecDependencyValid
                           ? context.theme.disabledColor
-                          : context.theme.colorScheme.onSurface,
+                          : isValid
+                              ? context.theme.colorScheme.onSurface
+                              : context.theme.colorScheme.error,
                       maxLines: 1,
                     ),
                   ],

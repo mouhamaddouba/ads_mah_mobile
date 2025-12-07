@@ -25,31 +25,31 @@ class AdsFilterContent extends ConsumerWidget {
   ) {
     final isLoadingCategories = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.isLoadingCategories,
+        (value) => value.data.isLoadingCategories,
       ),
     );
 
     final selectedCategoryFilter = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.selectedCategoryFilter,
+        (value) => value.data.selectedCategoryFilter,
       ),
     );
 
     final selectedCategorySpecFilter = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.selectedCategorySpecFilter,
+        (value) => value.data.selectedCategorySpecFilter,
       ),
     );
 
     final currentFilterOptions = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.currentFilterOptions,
+        (value) => value.data.currentFilterOptions,
       ),
     );
 
     final rootCategories = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.rootCategories,
+        (value) => value.data.rootCategories,
       ),
     );
 

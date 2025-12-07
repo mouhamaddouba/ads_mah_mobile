@@ -67,9 +67,13 @@ class CategoriesController extends AutoDisposeNotifier<CategoriesUiState> {
     );
   }
 
-  void toAdsSearch() {
+  void toAdsSearch({
+    required int categoryId,
+  }) {
     //TODO: Currently testing if tracking will update automatically without pop scope thing
-    ref.toAdsSearch();
+    ref.categoriesToAdsSearch(
+      categoryId: categoryId,
+    );
   }
 
   Future<void> _getRootCategories({

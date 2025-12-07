@@ -5,11 +5,13 @@ import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 
 import 'ads_filter_ad_price_range_view.dart';
 import 'ads_filter_ad_type_view.dart';
 import 'ads_filter_all_filter_options_selected_category_specs_view.dart';
 import 'ads_filter_category_view.dart';
+import 'ads_filter_clear_view.dart';
 import 'ads_filter_sort_type_view.dart';
 import 'ads_filter_submit_view.dart';
 
@@ -80,8 +82,26 @@ class AdsFilterAllFilterOptionsView extends StatelessWidget {
             height: AppDimensions.marginOrPadding24,
           ),
 
-          // Submit
-          const AdsFilterSubmitView(),
+          // Controls
+          const Row(
+            children: [
+              // Clear
+              Expanded(
+                flex: 1,
+                child: AdsFilterClearView(),
+              ),
+
+              Gap(
+                AppDimensions.marginOrPadding10,
+              ),
+
+              // Submit
+              Expanded(
+                flex: 2,
+                child: AdsFilterSubmitView(),
+              ),
+            ],
+          ),
         ],
       ),
     );

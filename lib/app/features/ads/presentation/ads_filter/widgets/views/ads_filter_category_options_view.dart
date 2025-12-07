@@ -27,7 +27,7 @@ class AdsFilterCategoryOptionsView extends ConsumerWidget {
   ) {
     final categoryIdToCategory = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.categoryIdToCategory,
+        (value) => value.data.categoryIdToCategory,
       ),
     );
 

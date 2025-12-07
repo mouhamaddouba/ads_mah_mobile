@@ -80,6 +80,9 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       int adId,
       bool newIsFavorited,
     )? onAdFavoriteToggled,
+    final void Function(
+      int categoryId,
+    )? onGoToSearch,
     required List<Ad>? ads,
     required Future<void> Function(
       String message,
@@ -108,6 +111,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       isShowOnlyFavorited: isShowOnlyFavorited,
       title: title,
       onAdFavoriteToggled: onAdFavoriteToggled,
+      onGoToSearch: onGoToSearch,
     );
 
     if (ads != null) {
@@ -135,13 +139,23 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         //   onSuccess: onSuccess,
         //   onFailure: onFailure,
         // ),
-        _getAllAds(
-          categoryId: categoryId!,
-          status: status!,
-          onSuccess: onSuccess,
-          onFailure: onFailure,
-        ),
+        if (categoryId != null)
+          _getAllAds(
+            categoryId: categoryId,
+            status: status!,
+            onSuccess: onSuccess,
+            onFailure: onFailure,
+          ),
       ],
+    );
+  }
+
+  void adsToAdsSearch({
+    required int categoryId,
+  }) {
+    //TODO: Currently testing if tracking will update automatically without pop scope thing
+    ref.adsToAdsSearch(
+      categoryId: categoryId,
     );
   }
 
@@ -219,7 +233,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   void toAdDetails({
     required int adId,
   }) async {
-    final result = await ref.toAdDetails(
+    final result = await ref.adsToAdDetails(
       adId: adId,
     );
 

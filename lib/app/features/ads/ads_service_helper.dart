@@ -1,5 +1,14 @@
 import 'dart:convert';
 
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+import 'package:ads_mah_mobile/app/features/categories/core/values/enums/category_spec_type_enum.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitative_category_spec.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec_value.dart';
+import 'package:dartz/dartz.dart';
+
 import 'core/values/enums/ad_type_enum.dart';
 import 'core/values/enums/ads_sort_type_enum.dart';
 
@@ -12,61 +21,168 @@ final class AdsServiceHelper {
     double? minPrice,
     double? maxPrice,
   }) {
-    final json = <Map<String, dynamic>>[
+    final jsonList = <Map<String, dynamic>>[
       {
-        "name": "price",
-        "valueConstraints": [
+        'name': 'price',
+        'valueConstraints': [
           {
-            "name": "min",
-            "value": minPrice?.toString() ?? "",
+            'name': 'min',
+            'value': minPrice?.toString() ?? '',
           },
           {
-            "name": "max",
-            "value": maxPrice?.toString() ?? "",
+            'name': 'max',
+            'value': maxPrice?.toString() ?? '',
           },
         ],
       },
       {
-        "name": "orderBy",
-        "selectedValue": {
-          "name": sortType.key,
+        'name': 'orderBy',
+        'selectedValue': {
+          'name': sortType.key,
         },
-        "valueList": [
+        'valueList': [
           {
-            "name": "popular",
+            'name': 'popular',
           },
           {
-            "name": "newest",
+            'name': 'newest',
           },
           {
-            "name": "oldest",
+            'name': 'oldest',
           },
           {
-            "name": "priceAsc",
+            'name': 'priceAsc',
           },
           {
-            "name": "priceDesc",
+            'name': 'priceDesc',
           },
         ],
       },
       {
-        "name": "type",
-        "selectedValue": {
-          "name": adType.key,
+        'name': 'type',
+        'selectedValue': {
+          'name': adType.key,
         },
-        "valueList": [
+        'valueList': [
           {
-            "name": "on_offer",
+            'name': 'on_offer',
           },
           {
-            "name": "wanted",
+            'name': 'wanted',
           },
         ],
       },
     ];
 
-    return "\"${jsonEncode(
-      json,
-    )}\"";
+    final encoded = jsonEncode(
+      jsonList,
+    );
+
+    return """$encoded""";
+  }
+
+  static String buildCustomFilters({
+    required Category? category,
+    required Map<int, SelectableCategorySpecValue> selectableValues,
+    required Map<int, Set<SelectableCategorySpecValue>> multipleValues,
+    required Map<int, Tuple2<String, String>> quantitativeMinAndMaxValues,
+  }) {
+    final specs = category?.specs;
+
+    if (specs.isNotNullOrEmpty) {
+      final jsonList = [
+        for (final spec in specs!)
+          switch (spec.type) {
+            CategorySpecTypeEnum.selectable => () {
+                final selectableSpec = spec as SelectableCategorySpec;
+                final selectedValue = selectableValues[selectableSpec.id!];
+
+                return <String, dynamic>{
+                  'id': selectableSpec.id,
+                  'valueList': [
+                    ...selectableSpec.values!.map(
+                      (
+                        SelectableCategorySpecValue value,
+                      ) {
+                        return {
+                          // 'id': value.id,
+                          // 'dependentSpecId': selectableSpec.parentDependencyCategorySpecId,
+                          // 'dependentSpecValue': value.parentDependencySelectableCategorySpecValue,
+                          'value': value.value,
+                        };
+                      },
+                    )
+                  ],
+                  'valueConstraints': null,
+                  'type': selectableSpec.type.key,
+                  'selectedValue': {
+                    // 'id': selectedValue?.id ?? null,
+                    // 'dependentSpecId': spec.parentDependencyCategorySpecId,
+                    // 'dependentSpecValue': selectedValue?.parentDependencySelectableCategorySpecValue,
+                    'value': selectedValue?.value ?? '',
+                  },
+                };
+              }(),
+            CategorySpecTypeEnum.multiple => () {
+                final multipleSpec = spec as SelectableCategorySpec;
+                final selectedValues = multipleValues[multipleSpec.id!];
+
+                return <String, dynamic>{
+                  'id': multipleSpec.id,
+                  'valueList': [
+                    ...multipleSpec.values!.map(
+                      (
+                        SelectableCategorySpecValue value,
+                      ) {
+                        return {
+                          // 'id': value.id,
+                          // 'dependentSpecId': multipleSpec.parentDependencyCategorySpecId,
+                          // 'dependentSpecValue': value.parentDependencySelectableCategorySpecValue,
+                          'value': value.value,
+                          'selected': selectedValues?.contains(
+                                value,
+                              ) ??
+                              false,
+                        };
+                      },
+                    )
+                  ],
+                  'valueConstraints': null,
+                  'type': multipleSpec.type.key,
+                };
+              }(),
+            CategorySpecTypeEnum.quantitative => () {
+                final quantitativeSpec = spec as QuantitativeCategorySpec;
+                final selectedMinAndMax = quantitativeMinAndMaxValues[quantitativeSpec.id!];
+
+                return <String, dynamic>{
+                  'id': quantitativeSpec.id,
+                  'valueList': null,
+                  'valueConstraints': [
+                    {
+                      'name': 'min',
+                      'value':
+                          (selectedMinAndMax?.value1).isNullOrEmpty ? '' : selectedMinAndMax?.value1,
+                    },
+                    {
+                      'name': 'max',
+                      'value':
+                          (selectedMinAndMax?.value2).isNullOrEmpty ? '' : selectedMinAndMax?.value2,
+                    },
+                  ],
+                  'type': quantitativeSpec.type.key,
+                };
+              }(),
+          },
+      ];
+
+      final encoded = jsonEncode(
+        jsonList,
+      );
+
+      return """$encoded""";
+    }
+
+    return '[]';
   }
 }

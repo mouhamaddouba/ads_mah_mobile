@@ -92,7 +92,9 @@ class CategoryWidget extends ConsumerWidget {
                 final controller = ref.read(
                   categoriesControllerProvider.notifier,
                 );
-                controller.toAdsSearch();
+                controller.toAdsSearch(
+                  categoryId: viewModel.data.id!,
+                );
               },
             ),
           ),

@@ -5,17 +5,23 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 extension CategoriesRouting on BuildContext {
-  void toAdsSearch() {
+  void categoriesToAdsSearch({
+    required int categoryId,
+  }) {
     pushNamed(
       AppRouterEnum.adsSearch.name,
+      extra: categoryId,
     );
   }
 }
 
 extension CategoriesRoutingRef on Ref {
-  void toAdsSearch() {
+  void categoriesToAdsSearch({
+    required int categoryId,
+  }) {
     router.pushNamed(
       AppRouterEnum.adsSearch.name,
+      extra: categoryId,
     );
   }
 }

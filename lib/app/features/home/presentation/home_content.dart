@@ -138,7 +138,6 @@ class HomeContent extends HookConsumerWidget {
                       ],
                       child: AdsView(
                         title: categoryIdToTitle.value,
-                        isWithGoToSearch: false,
                         categoryId: categoryIdToTitle.key,
                       ).addMargin(
                         bottom: AppDimensions.marginOrPadding24,

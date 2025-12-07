@@ -312,6 +312,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get allCategories => 'كافة الأصناف';
 
   @override
+  String get clear => 'مسح';
+
+  @override
   String get manageYourClassifiedAds => 'إدارة إعلاناتك المبوبة المنشورة';
 
   @override

@@ -36,6 +36,9 @@ class AdsView extends ConsumerStatefulWidget {
     int adId,
     bool newIsFavorited,
   )? onAdFavoriteToggled;
+  final void Function(
+    int categoryId,
+  )? onGoToSearch;
 
   const AdsView({
     super.key,
@@ -59,6 +62,7 @@ class AdsView extends ConsumerStatefulWidget {
     this.status = AdStatusEnum.published,
     this.ads,
     this.onAdFavoriteToggled,
+    this.onGoToSearch,
   });
 
   @override
@@ -72,14 +76,9 @@ class _AdsViewState extends ConsumerState<AdsView> {
 
     AppFunctionUtils.delay(
       callback: () async {
-        // final ads = ref.read(
-        //   adsAdsProvider,
-        // );
-
         final controller = ref.read(
           adsControllerProvider.notifier,
         );
-
         await controller.afterViewReady(
           widgetVariation: widget.widgetVariation,
           isWithAdTitleSearch: widget.isWithAdTitleSearch,
@@ -100,6 +99,7 @@ class _AdsViewState extends ConsumerState<AdsView> {
           categoryId: widget.categoryId,
           status: widget.status,
           onAdFavoriteToggled: widget.onAdFavoriteToggled,
+          onGoToSearch: widget.onGoToSearch,
           ads: widget.ads,
           onFailure: (
             String message,
@@ -125,32 +125,6 @@ class _AdsViewState extends ConsumerState<AdsView> {
   Widget build(
     BuildContext context,
   ) {
-    // ref.listen<List<Ad>?>(
-    //   adsAdsProvider,
-    //   (
-    //     List<Ad>? previous,
-    //     List<Ad>? next,
-    //   ) {
-    //     if (previous == next) {
-    //       return;
-    //     }
-    //
-    //     AppFunctionUtils.delay(
-    //       callback: () {
-    //         final controller = ref.read(
-    //           adsControllerProvider.notifier,
-    //         );
-    //         controller.updateAds(
-    //           ads: next,
-    //           onSuccess: (
-    //             String message,
-    //           ) async {},
-    //         );
-    //       },
-    //     );
-    //   },
-    // );
-
     return const AdsContent();
   }
 }

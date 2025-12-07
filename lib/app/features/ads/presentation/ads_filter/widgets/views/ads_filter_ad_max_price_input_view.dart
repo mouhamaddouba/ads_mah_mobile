@@ -22,13 +22,13 @@ class AdsFilterAdMaxPriceInputView extends HookConsumerWidget {
   ) {
     final selectedAdMaxPriceFilter = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.selectedAdMaxPriceFilter,
+        (value) => value.data.selectedAdMaxPriceFilter,
       ),
     );
 
     final isSelectedAdMaxPriceFilterValid = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.isSelectedAdMaxPriceFilterValid,
+        (value) => value.data.isSelectedAdMaxPriceFilterValid,
       ),
     );
 

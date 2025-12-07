@@ -26,6 +26,12 @@ class AdsHeaderView extends ConsumerWidget {
       ),
     );
 
+    final viewModels = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.filteredViewModels,
+      ),
+    );
+
     final isWithGoToSearch = ref.watch(
       adsControllerProvider.select(
         (value) => value.isWithGoToSearch,
@@ -65,7 +71,16 @@ class AdsHeaderView extends ConsumerWidget {
             color: context.theme.colorScheme.onSurface,
             isCircular: true,
             onTap: () {
-              // TODO: Go to search page
+              if (isLoadingAdViewModels) {
+                return;
+              }
+
+              final controller = ref.read(
+                adsControllerProvider.notifier,
+              );
+              controller.adsToAdsSearch(
+                categoryId: viewModels.firstOrNull?.data.category?.id ?? -1,
+              );
             },
           ).addMargin(
             start: AppDimensions.marginOrPadding24,

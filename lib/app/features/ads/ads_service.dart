@@ -1,5 +1,7 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec_value.dart';
 import 'package:ads_mah_mobile/app/graph_ql/ads/graph_ql_ads_mutations.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
 import 'package:dartz/dartz.dart';
@@ -131,11 +133,14 @@ class AdsService {
 
   Future<Either<Failure, Tuple2<int?, List<Ad>>>> getAllFiltered({
     int offset = 0,
-    int? categoryId,
+    Category? category,
     required AdTypeEnum adType,
     required AdsSortTypeEnum sortType,
     double? minPrice,
     double? maxPrice,
+    required Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue,
+    required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues,
+    required Map<int, Tuple2<String, String>> quantitativeCategorySpecIdToMinAndMaxValues,
   }) async {
     late final Either<Failure, Tuple2<int?, List<Ad>>> eitherResult;
 
@@ -149,14 +154,19 @@ class AdsService {
       ),
       variables: {
         'offset': offset,
-        if (categoryId != null && categoryId != -1) 'categoryId': categoryId,
+        if (category != null && category.id != -1) 'categoryId': category.id,
         'defaultFilters': AdsServiceHelper.buildDefaultFilters(
           sortType: sortType,
           adType: adType,
           minPrice: minPrice,
           maxPrice: maxPrice,
         ),
-        'customFilters': '[]',
+        'customFilters': AdsServiceHelper.buildCustomFilters(
+          category: category,
+          selectableValues: selectableCategorySpecIdToValue,
+          multipleValues: multipleCategorySpecIdToValues,
+          quantitativeMinAndMaxValues: quantitativeCategorySpecIdToMinAndMaxValues,
+        ),
       },
       onSuccess: (
         Map<String, dynamic> result,

@@ -20,7 +20,7 @@ class AdsFilterAllFilterOptionsSelectedCategorySpecsView extends ConsumerWidget 
   ) {
     final selectedCategoryFilter = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.selectedCategoryFilter,
+        (value) => value.data.selectedCategoryFilter,
       ),
     );
 

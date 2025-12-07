@@ -29,15 +29,6 @@ class AdsFilterData {
   final CategorySpec selectedCategorySpecFilter;
   final AdsFilterOptionsTypeEnum currentFilterOptions;
 
-  final void Function(
-    int offset,
-    Category? category,
-    AdTypeEnum adType,
-    AdsSortTypeEnum sortType,
-    double? minPrice,
-    double? maxPrice,
-  )? onSearch;
-
   List<Category> get rootCategories {
     return categories.where(
       (
@@ -121,12 +112,6 @@ class AdsFilterData {
     final hasMinConstraint = minConstraint != null;
     final hasMaxConstraint = maxConstraint != null;
 
-    if (!isQuantitativeSpecValueValid(
-      value: value,
-    )) {
-      return false;
-    }
-
     if (!hasMinConstraint && !hasMaxConstraint) {
       return true;
     }
@@ -188,7 +173,6 @@ class AdsFilterData {
     required this.selectedCategoryFilter,
     required this.selectedCategorySpecFilter,
     required this.currentFilterOptions,
-    required this.onSearch,
   });
 
   AdsFilterData.defaultObj()
@@ -202,7 +186,7 @@ class AdsFilterData {
           multipleCategorySpecIdToValues: const {},
           quantitativeCategorySpecIdToMinAndMaxValues: const {},
           selectedAdTypeFilter: AdTypeEnum.values.first,
-          selectedAdSortTypeFilter: AdsSortTypeEnum.popular,
+          selectedAdSortTypeFilter: AdsSortTypeEnum.values.first,
           selectedAdMinPriceFilter: '',
           selectedAdMaxPriceFilter: '',
           selectedCategoryFilter: Category.defaultObj().copyWith(
@@ -212,7 +196,6 @@ class AdsFilterData {
             id: -1,
           ),
           currentFilterOptions: AdsFilterOptionsTypeEnum.values.first,
-          onSearch: null,
         );
 
   AdsFilterData copyWith({
@@ -231,14 +214,6 @@ class AdsFilterData {
     Category? selectedCategoryFilter,
     CategorySpec? selectedCategorySpecFilter,
     AdsFilterOptionsTypeEnum? currentFilterOptions,
-    void Function(
-      int offset,
-      Category? category,
-      AdTypeEnum adType,
-      AdsSortTypeEnum sortType,
-      double? minPrice,
-      double? maxPrice,
-    )? onSearch,
   }) =>
       AdsFilterData(
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
@@ -261,6 +236,5 @@ class AdsFilterData {
         selectedCategoryFilter: selectedCategoryFilter ?? this.selectedCategoryFilter,
         selectedCategorySpecFilter: selectedCategorySpecFilter ?? this.selectedCategorySpecFilter,
         currentFilterOptions: currentFilterOptions ?? this.currentFilterOptions,
-        onSearch: onSearch ?? this.onSearch,
       );
 }

@@ -30,11 +30,12 @@ class AdsFilterQuantitativeCategorySpecValueInputWidget extends HookConsumerWidg
     final quantitativeValue = ref.watch(
       adsFilterControllerProvider.select(
         (value) {
-          final quantitativeSpecValue = value.quantitativeCategorySpecIdToMinAndMaxValues[spec.id] ??
-              const Tuple2(
-                '',
-                '',
-              );
+          final quantitativeSpecValue =
+              value.data.quantitativeCategorySpecIdToMinAndMaxValues[spec.id] ??
+                  const Tuple2(
+                    '',
+                    '',
+                  );
 
           return isForMaxValue ? quantitativeSpecValue.value2 : quantitativeSpecValue.value1;
         },
@@ -43,7 +44,7 @@ class AdsFilterQuantitativeCategorySpecValueInputWidget extends HookConsumerWidg
 
     final isValueValid = ref.read(
       adsFilterControllerProvider.select(
-        (value) => value.isQuantitativeSpecValueValid(
+        (value) => value.data.isQuantitativeSpecValueValid(
           value: quantitativeValue,
         ),
       ),
@@ -51,7 +52,7 @@ class AdsFilterQuantitativeCategorySpecValueInputWidget extends HookConsumerWidg
 
     final isValueWithinRange = ref.read(
       adsFilterControllerProvider.select(
-        (value) => value.isQuantitativeSpecValueWithinConstraintsRange(
+        (value) => value.data.isQuantitativeSpecValueWithinConstraintsRange(
           spec: spec,
           value: quantitativeValue,
           isForMaxValue: isForMaxValue,

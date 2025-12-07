@@ -50,7 +50,7 @@ class AdsFilterQuantitativeCategorySpecOptionsView extends StatelessWidget {
             ) {
               final quantitativeCategorySpecIdToMinAndMaxValues = ref.watch(
                 adsFilterControllerProvider.select(
-                  (value) => value.quantitativeCategorySpecIdToMinAndMaxValues,
+                  (value) => value.data.quantitativeCategorySpecIdToMinAndMaxValues,
                 ),
               );
 

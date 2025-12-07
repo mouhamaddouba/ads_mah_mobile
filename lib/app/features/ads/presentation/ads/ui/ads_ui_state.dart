@@ -31,6 +31,9 @@ class AdsUiState {
     int adId,
     bool newIsFavorited,
   )? onAdFavoriteToggled;
+  final void Function(
+    int categoryId,
+  )? onGoToSearch;
 
   final Map<String, int> adCategoryTitleToAdOccurrences;
   final String selectedCategoryTitleFilter;
@@ -65,6 +68,7 @@ class AdsUiState {
     required this.selectedCategoryTitleFilter,
     required this.currentAdIdsBeingFavoriteToggled,
     required this.onAdFavoriteToggled,
+    required this.onGoToSearch,
   });
 
   AdsUiState.defaultObj()
@@ -94,6 +98,7 @@ class AdsUiState {
           selectedCategoryTitleFilter: '',
           currentAdIdsBeingFavoriteToggled: {},
           onAdFavoriteToggled: null,
+          onGoToSearch: null,
         );
 
   AdsUiState copyWith({
@@ -125,6 +130,9 @@ class AdsUiState {
       int adId,
       bool newIsFavorited,
     )? onAdFavoriteToggled,
+    final void Function(
+      int categoryId,
+    )? onGoToSearch,
   }) =>
       AdsUiState(
         isLoadingAdViewModels: isLoadingAdViewModels ?? this.isLoadingAdViewModels,
@@ -154,5 +162,6 @@ class AdsUiState {
         currentAdIdsBeingFavoriteToggled:
             currentAdIdsBeingFavoriteToggled ?? this.currentAdIdsBeingFavoriteToggled,
         onAdFavoriteToggled: onAdFavoriteToggled ?? this.onAdFavoriteToggled,
+        onGoToSearch: onGoToSearch ?? this.onGoToSearch,
       );
 }
