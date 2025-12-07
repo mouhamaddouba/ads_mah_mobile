@@ -15,7 +15,11 @@ class AdsUiState {
   final bool isWithAdTitleSearch;
   final bool isWithSort;
   final List<AdsSortTypeEnum> allowedSortTypes;
+  final int? adsCount;
+  final bool isWithAutomaticAdsCount;
+  final bool isTitleBeforeAds;
   final bool isWithFilter;
+  final List<String>? activeFilters;
   final bool isWithCategoryTitleFilter;
   final bool isWithLocationFilter;
   final bool isWithBoostsTags;
@@ -45,7 +49,11 @@ class AdsUiState {
     required this.isWithAdTitleSearch,
     required this.isWithSort,
     required this.allowedSortTypes,
+    required this.adsCount,
+    required this.isWithAutomaticAdsCount,
+    required this.isTitleBeforeAds,
     required this.isWithFilter,
+    required this.activeFilters,
     required this.isWithCategoryTitleFilter,
     required this.isWithLocationFilter,
     required this.isWithBoostsTags,
@@ -70,7 +78,11 @@ class AdsUiState {
           isWithAdTitleSearch: false,
           isWithSort: false,
           allowedSortTypes: AdsSortTypeEnum.values,
+          adsCount: null,
+          isWithAutomaticAdsCount: false,
+          isTitleBeforeAds: false,
           isWithFilter: false,
+          activeFilters: null,
           isWithCategoryTitleFilter: false,
           isWithLocationFilter: false,
           isWithBoostsTags: false,
@@ -94,7 +106,11 @@ class AdsUiState {
     bool? isWithAdTitleSearch,
     bool? isWithSort,
     List<AdsSortTypeEnum>? allowedSortTypes,
+    int? adsCount,
+    bool? isWithAutomaticAdsCount,
+    bool? isTitleBeforeAds,
     bool? isWithFilter,
+    List<String>? activeFilters,
     bool? isWithCategoryTitleFilter,
     bool? isWithLocationFilter,
     bool? isWithBoostsTags,
@@ -120,7 +136,11 @@ class AdsUiState {
         isWithAdTitleSearch: isWithAdTitleSearch ?? this.isWithAdTitleSearch,
         isWithSort: isWithSort ?? this.isWithSort,
         allowedSortTypes: allowedSortTypes ?? this.allowedSortTypes,
+        adsCount: adsCount ?? this.adsCount,
+        isWithAutomaticAdsCount: isWithAutomaticAdsCount ?? this.isWithAutomaticAdsCount,
+        isTitleBeforeAds: isTitleBeforeAds ?? this.isTitleBeforeAds,
         isWithFilter: isWithFilter ?? this.isWithFilter,
+        activeFilters: activeFilters ?? this.activeFilters,
         isWithCategoryTitleFilter: isWithCategoryTitleFilter ?? this.isWithCategoryTitleFilter,
         isWithLocationFilter: isWithLocationFilter ?? this.isWithLocationFilter,
         isWithBoostsTags: isWithBoostsTags ?? this.isWithBoostsTags,

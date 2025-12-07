@@ -465,6 +465,9 @@ $selectedFields
     final variables = <String>[];
     final arguments = <String>[];
 
+    variables.add('\$offset: Int!');
+    arguments.add('offset: \$offset');
+
     variables.add('\$categoryId: Int');
     arguments.add('categoryId: \$categoryId');
 

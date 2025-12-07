@@ -6,6 +6,7 @@ import 'package:dartz/dartz.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../graph_ql/ads/graph_ql_ads_queries.dart';
+import 'ads_service_helper.dart';
 import 'core/values/enums/ad_status_enum.dart';
 import 'core/values/enums/ad_type_enum.dart';
 import 'core/values/enums/ads_sort_type_enum.dart';
@@ -128,14 +129,15 @@ class AdsService {
     return eitherResult;
   }
 
-  Future<Either<Failure, List<Ad>>> getAllFiltered({
+  Future<Either<Failure, Tuple2<int?, List<Ad>>>> getAllFiltered({
+    int offset = 0,
     int? categoryId,
     required AdTypeEnum adType,
     required AdsSortTypeEnum sortType,
     double? minPrice,
     double? maxPrice,
   }) async {
-    late final Either<Failure, List<Ad>> eitherResult;
+    late final Either<Failure, Tuple2<int?, List<Ad>>> eitherResult;
 
     final graphQLService = ref.read(
       graphQLServiceProvider,
@@ -146,16 +148,25 @@ class AdsService {
         allFields: true,
       ),
       variables: {
-        if (categoryId != null) 'categoryId': categoryId,
-        // TODO: Continue here (Generating default filters and filters)
+        'offset': offset,
+        if (categoryId != null && categoryId != -1) 'categoryId': categoryId,
+        'defaultFilters': AdsServiceHelper.buildDefaultFilters(
+          sortType: sortType,
+          adType: adType,
+          minPrice: minPrice,
+          maxPrice: maxPrice,
+        ),
+        'customFilters': '[]',
       },
       onSuccess: (
         Map<String, dynamic> result,
       ) async {
-        // We will not use totalCount (Useless)
-
         final filteredAdsResponse = result['filteredAds'] as Map<String, dynamic>;
         final adsResponse = (filteredAdsResponse['ads'] as List).cast<Map<String, dynamic>>();
+
+        int? adsCount = int.tryParse(
+          filteredAdsResponse['totalCount'],
+        );
 
         final filteredAds = adsResponse.map(
           (
@@ -168,17 +179,11 @@ class AdsService {
           },
         ).toList();
 
-        final adsFavoriteChangesTrackingNotifier = ref.read(
-          adsFavoriteChangesTrackingProvider.notifier,
-        );
-
-        adsFavoriteChangesTrackingNotifier.state = {
-          ...adsFavoriteChangesTrackingNotifier.state,
-          for (final filteredAd in filteredAds) filteredAd.id!: true,
-        };
-
         eitherResult = Right(
-          filteredAds,
+          Tuple2(
+            adsCount,
+            filteredAds,
+          ),
         );
       },
       onFailure: (

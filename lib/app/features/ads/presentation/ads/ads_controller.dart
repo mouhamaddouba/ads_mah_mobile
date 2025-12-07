@@ -4,9 +4,9 @@ import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../core/values/enums/ads_sort_type_enum.dart';
 import '../../core/values/enums/ad_status_enum.dart';
 import '../../core/values/enums/ad_widget_variation_enum.dart';
+import '../../core/values/enums/ads_sort_type_enum.dart';
 import '../../domain/entities/ad.dart';
 import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ads_service_provider.dart';
@@ -62,7 +62,11 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     required bool isWithAdTitleSearch,
     required bool isWithSort,
     required List<AdsSortTypeEnum> allowedSortTypes,
+    required int? adsCount,
+    required bool isWithAutomaticAdsCount,
+    required bool isTitleBeforeAds,
     required bool isWithFilter,
+    required List<String>? activeFilters,
     required bool isWithCategoryTitleFilter,
     required bool isWithLocationFilter,
     required bool isWithBoostsTags,
@@ -91,7 +95,11 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       isWithAdTitleSearch: isWithAdTitleSearch,
       isWithSort: isWithSort,
       allowedSortTypes: allowedSortTypes,
+      adsCount: adsCount,
+      isWithAutomaticAdsCount: isWithAutomaticAdsCount,
+      isTitleBeforeAds: isTitleBeforeAds,
       isWithFilter: isWithFilter,
+      activeFilters: activeFilters,
       isWithCategoryTitleFilter: isWithCategoryTitleFilter,
       isWithLocationFilter: isWithLocationFilter,
       isWithBoostsTags: isWithBoostsTags,
@@ -224,6 +232,32 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         ...result,
       };
     }
+  }
+
+  void updateTitle({
+    required String? title,
+  }) {
+    state = state.copyWith(
+      title: title,
+    );
+  }
+
+  void updateActiveFilters({
+    required List<String>? activeFilters,
+  }) {
+    state = state.copyWith(
+      activeFilters: [
+        ...activeFilters ?? [],
+      ],
+    );
+  }
+
+  void updateAdsCount({
+    required int? adsCount,
+  }) {
+    state = state.copyWith(
+      adsCount: adsCount,
+    );
   }
 
   void updateAds({

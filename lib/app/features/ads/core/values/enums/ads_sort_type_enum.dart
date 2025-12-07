@@ -1,12 +1,30 @@
 enum AdsSortTypeEnum {
-  popular,
-  latest,
-  oldest,
-  priceAscending,
-  priceDescending,
-  saveLatest,
-  saveOldest,
+  popular(
+    key: 'popular',
+  ),
+  latest(
+    key: 'newest',
+  ),
+  oldest(
+    key: 'oldest',
+  ),
+  priceAscending(
+    key: 'priceAsc',
+  ),
+  priceDescending(
+    key: 'priceDesc',
+  ),
+  saveLatest(
+    key: 'PENDING',
+  ),
+  saveOldest(
+    key: 'PENDING',
+  ),
   ;
 
-  const AdsSortTypeEnum();
+  final String key;
+
+  const AdsSortTypeEnum({
+    required this.key,
+  });
 }

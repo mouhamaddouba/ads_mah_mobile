@@ -2,23 +2,23 @@ import 'package:flutter/material.dart';
 
 @immutable
 class AdsSearchUiState {
-  final bool isLoadingCategories; // Not used
+  final bool isLoadingFilteredAds;
 
-  bool get isLoading => isLoadingCategories;
+  bool get isLoading => isLoadingFilteredAds;
 
   const AdsSearchUiState({
-    required this.isLoadingCategories,
+    required this.isLoadingFilteredAds,
   });
 
   const AdsSearchUiState.defaultObj()
       : this(
-          isLoadingCategories: false,
+          isLoadingFilteredAds: true,
         );
 
   AdsSearchUiState copyWith({
-    bool? isLoadingCategories,
+    bool? isLoadingFilteredAds,
   }) =>
       AdsSearchUiState(
-        isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
+        isLoadingFilteredAds: isLoadingFilteredAds ?? this.isLoadingFilteredAds,
       );
 }

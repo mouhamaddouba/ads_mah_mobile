@@ -680,7 +680,7 @@ abstract class AppLocalizations {
   /// No description provided for @classifiedAds.
   ///
   /// In en, this message translates to:
-  /// **'Classified Ads'**
+  /// **'Classified ads'**
   String get classifiedAds;
 
   /// No description provided for @classifiedAdsCount.
@@ -688,6 +688,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classified ads'**
   String get classifiedAdsCount;
+
+  /// No description provided for @classifiedAdsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Classified ads for'**
+  String get classifiedAdsFor;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get allCategories;
 
   /// No description provided for @manageYourClassifiedAds.
   ///

@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
@@ -12,6 +13,8 @@ import 'providers/ad_widget_variation_provider.dart';
 import 'providers/ad_widget_view_model_provider.dart';
 import 'widgets/ad/ad_widget.dart';
 import 'widgets/views/ads_category_title_filter_view.dart';
+import 'widgets/views/ads_count_view.dart';
+import 'widgets/views/ads_filter_active_filters_view.dart';
 import 'widgets/views/ads_filter_and_title_search_view.dart';
 import 'widgets/views/ads_header_view.dart';
 import 'widgets/views/ads_sort_view.dart';
@@ -66,9 +69,33 @@ class AdsContent extends ConsumerWidget {
       ),
     );
 
+    final adsCount = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.adsCount,
+      ),
+    );
+
+    final isWithAutomaticAdsCount = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.isWithAutomaticAdsCount,
+      ),
+    );
+
+    final isTitleBeforeAds = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.isTitleBeforeAds,
+      ),
+    );
+
     final isWithFilter = ref.watch(
       adsControllerProvider.select(
         (value) => value.isWithFilter,
+      ),
+    );
+
+    final activeFilters = ref.watch(
+      adsControllerProvider.select(
+        (value) => value.activeFilters,
       ),
     );
 
@@ -169,7 +196,7 @@ class AdsContent extends ConsumerWidget {
       children: [
         if (title.isNotNullOrEmpty || isWithGoToSearch)
           // Title and go to search
-          const AdsHeaderView(),
+          if (!isTitleBeforeAds) const AdsHeaderView(),
 
         if (isWithFilter || isWithAdTitleSearch)
           // Filter and title search
@@ -182,6 +209,15 @@ class AdsContent extends ConsumerWidget {
         if (isWithCategoryTitleFilter)
           // Category title filter
           const AdsCategoryTitleFilterView(),
+
+        // Title and go to search (Before ads)
+        if (isTitleBeforeAds) const AdsHeaderView(),
+
+        // Ads count
+        if (adsCount != null || isWithAutomaticAdsCount) const AdsCountView(),
+
+        // Active filters
+        if (activeFilters.isNotNullOrEmpty) const AdsFilterActiveFiltersView(),
 
         // Ads list
         widgetVariation.isVertical

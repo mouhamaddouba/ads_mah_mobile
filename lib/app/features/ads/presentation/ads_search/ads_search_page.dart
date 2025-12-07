@@ -8,7 +8,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'ads_search_content.dart';
 import 'providers/ads_search_controller_provider.dart';
-import 'widgets/views/ads_search_ads_filter_drawer_view.dart';
+import 'widgets/views/ads_search_ads_filter_view.dart';
 
 class AdsSearchPage extends ConsumerStatefulWidget {
   const AdsSearchPage({
@@ -56,7 +56,11 @@ class _AdsSearchViewState extends ConsumerState<AdsSearchPage> {
   ) {
     return AppBasePage(
       // appBar: const AdsSearchAppBarView(),
-      endDrawer: const AdsSearchAdsFilterDrawerView(),
+      endDrawer: Drawer(
+        elevation: 0,
+        backgroundColor: context.theme.colorScheme.surface,
+        child: const AdsSearchAdsFilterView(),
+      ),
       content: const AdsSearchContent(),
       withHorizontalPadding: false,
       withForcedSafeArea: false,

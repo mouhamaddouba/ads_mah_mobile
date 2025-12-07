@@ -300,10 +300,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get completeAndEditYourSettingsAndPreferences => 'Complete and edit your settings and preferences';
 
   @override
-  String get classifiedAds => 'Classified Ads';
+  String get classifiedAds => 'Classified ads';
 
   @override
   String get classifiedAdsCount => 'Classified ads';
+
+  @override
+  String get classifiedAdsFor => 'Classified ads for';
+
+  @override
+  String get allCategories => 'All categories';
 
   @override
   String get manageYourClassifiedAds => 'Manage your classified ads';

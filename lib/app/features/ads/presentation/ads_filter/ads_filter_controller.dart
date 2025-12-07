@@ -9,9 +9,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../categories/domain/entities/category_spec.dart';
 import '../../../categories/domain/entities/selectable_category_spec_value.dart';
-import '../../core/values/enums/ads_sort_type_enum.dart';
 import '../../core/values/enums/ad_type_enum.dart';
 import '../../core/values/enums/ads_filter_options_type_enum.dart';
+import '../../core/values/enums/ads_sort_type_enum.dart';
 import 'ui/ads_filter_ui_state.dart';
 
 class AdsFilterController extends Notifier<AdsFilterUiState> {
@@ -59,6 +59,14 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
   ///region Events
 
   Future<void> afterViewReady({
+    void Function(
+      int offset,
+      Category? category,
+      AdTypeEnum adType,
+      AdsSortTypeEnum sortType,
+      double? minPrice,
+      double? maxPrice,
+    )? onSearch,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -67,6 +75,10 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
       String message,
     ) onSuccess,
   }) async {
+    state = state.copyWith(
+      onSearch: onSearch,
+    );
+
     await Future.wait(
       [
         _getAllCategories(
@@ -74,6 +86,22 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
           onFailure: onFailure,
         ),
       ],
+    );
+  }
+
+  void search() {
+    state.onSearch?.call(
+      0,
+      // TODO: Offset on scrolling
+      state.selectedCategoryFilter,
+      state.selectedAdTypeFilter,
+      state.selectedAdSortTypeFilter,
+      double.tryParse(
+        state.selectedAdMinPriceFilter,
+      ),
+      double.tryParse(
+        state.selectedAdMaxPriceFilter,
+      ),
     );
   }
 

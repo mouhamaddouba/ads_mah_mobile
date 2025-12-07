@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitative_category_spec.dart';
 import 'package:dartz/dartz.dart';
@@ -31,9 +32,78 @@ class AdsFilterUiState {
   final CategorySpec selectedCategorySpecFilter;
   final AdsFilterOptionsTypeEnum currentFilterOptions;
 
-  bool get isSelectedAdMinPriceFilterValid => AdValidationUtils.isQuantitativeValueValid(
-        value: selectedAdMinPriceFilter,
+  final void Function(
+    int offset,
+    Category? category,
+    AdTypeEnum adType,
+    AdsSortTypeEnum sortType,
+    double? minPrice,
+    double? maxPrice,
+  )? onSearch;
+
+  List<Category> get rootCategories {
+    return categories.where(
+      (
+        Category category,
+      ) {
+        return category.hierarchyRank == 1;
+      },
+    ).toList();
+  }
+
+  bool get isSelectedAdMinPriceFilterValid {
+    if (selectedAdMinPriceFilter.isNullOrEmpty) {
+      return true;
+    }
+
+    final isMinPriceValid = AdValidationUtils.isQuantitativeValueValid(
+      value: selectedAdMinPriceFilter,
+    );
+
+    final isMaxPriceValid = AdValidationUtils.isQuantitativeValueValid(
+      value: selectedAdMaxPriceFilter,
+    );
+
+    if (isMinPriceValid && isMaxPriceValid) {
+      final minPrice = double.parse(
+        selectedAdMinPriceFilter,
       );
+      final maxPrice = double.parse(
+        selectedAdMaxPriceFilter,
+      );
+
+      return minPrice < maxPrice;
+    }
+
+    return isMinPriceValid;
+  }
+
+  bool get isSelectedAdMaxPriceFilterValid {
+    if (selectedAdMaxPriceFilter.isNullOrEmpty) {
+      return true;
+    }
+
+    final isMinPriceValid = AdValidationUtils.isQuantitativeValueValid(
+      value: selectedAdMinPriceFilter,
+    );
+
+    final isMaxPriceValid = AdValidationUtils.isQuantitativeValueValid(
+      value: selectedAdMaxPriceFilter,
+    );
+
+    if (isMinPriceValid && isMaxPriceValid) {
+      final minPrice = double.parse(
+        selectedAdMinPriceFilter,
+      );
+      final maxPrice = double.parse(
+        selectedAdMaxPriceFilter,
+      );
+
+      return minPrice < maxPrice;
+    }
+
+    return isMaxPriceValid;
+  }
 
   bool isQuantitativeSpecValueValid({
     required String? value,
@@ -105,10 +175,6 @@ class AdsFilterUiState {
     return false;
   }
 
-  bool get isSelectedAdMaxPriceFilterValid => AdValidationUtils.isQuantitativeValueValid(
-        value: selectedAdMaxPriceFilter,
-      );
-
   const AdsFilterUiState({
     required this.isLoadingCategories,
     required this.categories,
@@ -125,6 +191,7 @@ class AdsFilterUiState {
     required this.selectedCategoryFilter,
     required this.selectedCategorySpecFilter,
     required this.currentFilterOptions,
+    required this.onSearch,
   });
 
   AdsFilterUiState.defaultObj()
@@ -148,6 +215,7 @@ class AdsFilterUiState {
             id: -1,
           ),
           currentFilterOptions: AdsFilterOptionsTypeEnum.values.first,
+          onSearch: null,
         );
 
   AdsFilterUiState copyWith({
@@ -166,6 +234,14 @@ class AdsFilterUiState {
     Category? selectedCategoryFilter,
     CategorySpec? selectedCategorySpecFilter,
     AdsFilterOptionsTypeEnum? currentFilterOptions,
+    void Function(
+      int offset,
+      Category? category,
+      AdTypeEnum adType,
+      AdsSortTypeEnum sortType,
+      double? minPrice,
+      double? maxPrice,
+    )? onSearch,
   }) =>
       AdsFilterUiState(
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
@@ -188,5 +264,6 @@ class AdsFilterUiState {
         selectedCategoryFilter: selectedCategoryFilter ?? this.selectedCategoryFilter,
         selectedCategorySpecFilter: selectedCategorySpecFilter ?? this.selectedCategorySpecFilter,
         currentFilterOptions: currentFilterOptions ?? this.currentFilterOptions,
+        onSearch: onSearch ?? this.onSearch,
       );
 }

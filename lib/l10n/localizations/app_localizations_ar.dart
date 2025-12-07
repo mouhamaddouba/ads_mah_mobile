@@ -306,6 +306,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get classifiedAdsCount => 'إعلانات مبوبة';
 
   @override
+  String get classifiedAdsFor => 'إعلانات مبوبة لـ';
+
+  @override
+  String get allCategories => 'كافة الأصناف';
+
+  @override
   String get manageYourClassifiedAds => 'إدارة إعلاناتك المبوبة المنشورة';
 
   @override

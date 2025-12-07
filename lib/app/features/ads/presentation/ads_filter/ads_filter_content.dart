@@ -1,4 +1,3 @@
-import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitative_category_spec.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
@@ -48,19 +47,11 @@ class AdsFilterContent extends ConsumerWidget {
       ),
     );
 
-    final categories = ref.watch(
+    final rootCategories = ref.watch(
       adsFilterControllerProvider.select(
-        (value) => value.categories,
+        (value) => value.rootCategories,
       ),
     );
-
-    final rootCategories = categories.where(
-      (
-        Category category,
-      ) {
-        return category.hierarchyRank == 1;
-      },
-    ).toList();
 
     final isAtRootCategories = selectedCategoryFilter.hierarchyRank == 0;
 

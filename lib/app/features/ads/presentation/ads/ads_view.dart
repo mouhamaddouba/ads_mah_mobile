@@ -17,7 +17,11 @@ class AdsView extends ConsumerStatefulWidget {
   final bool isWithAdTitleSearch;
   final bool isWithSort;
   final List<AdsSortTypeEnum> allowedSortTypes;
+  final int? adsCount;
+  final bool isWithAutomaticAdsCount;
+  final bool isTitleBeforeAds;
   final bool isWithFilter;
+  final List<String>? activeFilters;
   final bool isWithCategoryTitleFilter;
   final bool isWithLocationFilter;
   final bool isWithBoostsTags;
@@ -39,7 +43,11 @@ class AdsView extends ConsumerStatefulWidget {
     this.isWithAdTitleSearch = false,
     this.isWithSort = false,
     this.allowedSortTypes = AdsSortTypeEnum.values,
+    this.adsCount,
+    this.isWithAutomaticAdsCount = false,
+    this.isTitleBeforeAds = false,
     this.isWithFilter = false,
+    this.activeFilters,
     this.isWithCategoryTitleFilter = false,
     this.isWithLocationFilter = false,
     this.isWithBoostsTags = true,
@@ -77,7 +85,11 @@ class _AdsViewState extends ConsumerState<AdsView> {
           isWithAdTitleSearch: widget.isWithAdTitleSearch,
           isWithSort: widget.isWithSort,
           allowedSortTypes: widget.allowedSortTypes,
+          adsCount: widget.adsCount,
+          isWithAutomaticAdsCount: widget.isWithAutomaticAdsCount,
+          isTitleBeforeAds: widget.isTitleBeforeAds,
           isWithFilter: widget.isWithFilter,
+          activeFilters: widget.activeFilters,
           isWithCategoryTitleFilter: widget.isWithCategoryTitleFilter,
           isWithLocationFilter: widget.isWithLocationFilter,
           isWithBoostsTags: widget.isWithBoostsTags,
