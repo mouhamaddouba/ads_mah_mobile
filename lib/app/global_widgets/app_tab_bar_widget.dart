@@ -16,7 +16,9 @@ class AppTabBarWidget extends StatelessWidget {
   final bool isBottomIndicator;
   final double bottomIndicatorThickness;
   final Color? selectedItemColor;
+  final Color? selectedItemBackgroundColor;
   final Color? unselectedItemColor;
+  final Color? unselectedItemBackgroundColor;
   final double? selectedItemSize;
   final double? unselectedItemSize;
 
@@ -29,7 +31,9 @@ class AppTabBarWidget extends StatelessWidget {
     this.isBottomIndicator = false,
     this.bottomIndicatorThickness = AppDimensions.borderWidth,
     this.selectedItemColor,
+    this.selectedItemBackgroundColor,
     this.unselectedItemColor,
+    this.unselectedItemBackgroundColor,
     this.selectedItemSize,
     this.unselectedItemSize,
   }) : assert(
@@ -38,7 +42,9 @@ class AppTabBarWidget extends StatelessWidget {
         );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(
+    BuildContext context,
+  ) {
     return Container(
       color: backgroundColor ?? context.theme.bottomNavigationBarTheme.backgroundColor,
       height: AppDimensions.height60,
@@ -70,8 +76,9 @@ class AppTabBarWidget extends StatelessWidget {
                           ))
                         : BoxDecoration(
                             color: key == selectedKey
-                                ? context.theme.bottomNavigationBarTheme.selectedItemColor
-                                : null,
+                                ? selectedItemBackgroundColor ??
+                                    context.theme.bottomNavigationBarTheme.selectedItemColor
+                                : unselectedItemBackgroundColor,
                             borderRadius: BorderRadius.circular(
                               AppDimensions.radius08,
                             ),

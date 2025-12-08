@@ -1307,6 +1307,12 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get search;
 
+  /// No description provided for @filterAndSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter and Search'**
+  String get filterAndSearch;
+
   /// No description provided for @tagsOfFile.
   ///
   /// In en, this message translates to:

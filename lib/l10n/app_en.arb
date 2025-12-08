@@ -202,6 +202,7 @@
   "withoutClassify": "Without classify",
   "tagDetails": "Tag details",
   "search": "Search",
+  "filterAndSearch": "Filter and Search",
   "tagsOfFile": "Tags of file",
   "tagName": "Tag name",
   "from": "From",

@@ -615,6 +615,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search => 'Search';
 
   @override
+  String get filterAndSearch => 'Filter and Search';
+
+  @override
   String get tagsOfFile => 'Tags of file';
 
   @override

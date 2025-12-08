@@ -10,6 +10,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'ads_search_content.dart';
 import 'providers/ads_search_controller_provider.dart';
 import 'widgets/views/ads_search_ads_filter_view.dart';
+import 'widgets/views/ads_search_app_bar_view.dart';
 
 class AdsSearchPage extends ConsumerStatefulWidget {
   final int? categoryId;
@@ -73,7 +74,7 @@ class _AdsSearchViewState extends ConsumerState<AdsSearchPage> {
     );
 
     return AppBasePage(
-      // appBar: const AdsSearchAppBarView(),
+      appBar: const AdsSearchAppBarView(),
       endDrawer: Drawer(
         elevation: 0,
         backgroundColor: context.theme.colorScheme.surface,
@@ -82,7 +83,7 @@ class _AdsSearchViewState extends ConsumerState<AdsSearchPage> {
       content: const AdsSearchContent(),
       withHorizontalPadding: false,
       withForcedSafeArea: false,
-      overlapSystemBars: true,
+      overlapSystemBars: false,
       backgroundColor: context.backgroundForSplashAndAuthPages,
       statusBarColor: context.backgroundForSplashAndAuthPages,
     );

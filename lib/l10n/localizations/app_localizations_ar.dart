@@ -615,6 +615,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get search => 'ابحث';
 
   @override
+  String get filterAndSearch => 'التصفية والبحث';
+
+  @override
   String get tagsOfFile => 'تاغات الملف';
 
   @override
