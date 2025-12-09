@@ -18,18 +18,15 @@ class CategoriesService {
     bool allParameters = false,
     bool allFields = false,
     // Parameters
-    bool? parentCategoryIdParameter,
+    // bool? parentCategoryIdParameter,
     int? parentCategoryIdParameterValue,
-    bool? enabledParameter,
-    bool? enabledParameterValue,
-    bool? idParameter,
-    int? idParameterValue,
+    // bool? enabledParameter,
+    bool enabledParameterValue = true,
     // Fields
     bool? categoryIdField,
     bool? categoryTitleField,
     bool? categoryImageUrlField,
     bool? categoryHierarchyRankField,
-    bool? categoryDescendantCategoriesField,
     bool? descendantCategoryIdField,
     bool? descendantCategoryParentCategoryIdField,
     bool? descendantCategoryTitleField,
@@ -56,14 +53,12 @@ class CategoriesService {
       document: GraphQLCategoriesQueries.categories(
         allParameters: allParameters,
         allFields: allFields,
-        parentCategoryIdParameter: parentCategoryIdParameter,
-        enabledParameter: enabledParameter,
-        idParameter: idParameter,
+        // parentCategoryIdParameter: parentCategoryIdParameter,
+        // enabledParameter: enabledParameter,
         categoryIdField: categoryIdField,
         categoryTitleField: categoryTitleField,
         categoryImageUrlField: categoryImageUrlField,
         categoryHierarchyRankField: categoryHierarchyRankField,
-        categoryDescendantCategoriesField: categoryDescendantCategoriesField,
         descendantCategoryIdField: descendantCategoryIdField,
         descendantCategoryParentCategoryIdField: descendantCategoryParentCategoryIdField,
         descendantCategoryTitleField: descendantCategoryTitleField,
@@ -81,10 +76,10 @@ class CategoriesService {
         categorySpecIsRequiredField: categorySpecIsRequiredField,
       ),
       variables: {
-        if (parentCategoryIdParameter == true || allParameters)
-          'parentCategoryId': parentCategoryIdParameterValue,
-        if (enabledParameter == true || allParameters) 'enabled': enabledParameterValue,
-        if (idParameter == true || allParameters) 'id': idParameterValue,
+        // if (parentCategoryIdParameter == true || allParameters)
+        'parentCategoryId': parentCategoryIdParameterValue,
+        // if (enabledParameter == true || allParameters)
+        'enabled': enabledParameterValue,
       },
       onSuccess: (
         Map<String, dynamic> result,

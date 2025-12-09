@@ -1,19 +1,13 @@
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_launcher_utils.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/domain/drawer_item.dart';
-import 'package:ads_mah_mobile/app/features/generic/contact_us_sheet/contact_us_sheet_view.dart';
 import 'package:ads_mah_mobile/app/features/settings/providers/settings_service_provider.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:ads_mah_mobile/l10n/providers/locale_name_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-
-import '../../../generic/share_sheet/share_sheet_view.dart';
 
 final dashboardDrawerItemsListProvider =
     FutureProvider.autoDispose.family<List<DrawerItem>, BuildContext>(
@@ -37,6 +31,39 @@ final dashboardDrawerItemsListProvider =
     final isGuest = false;
 
     return [
+      // Publish ad
+      DrawerItem(
+        iconData: Icons.add_box_outlined,
+        title: localizations.publishAnAd,
+        onTap: () async {
+          ref.router.pushNamed(
+            AppRouterEnum.publishAd.name,
+          );
+        },
+      ),
+
+      // Search ads
+      DrawerItem(
+        iconData: Icons.search,
+        title: localizations.search,
+        onTap: () async {
+          ref.router.pushNamed(
+            AppRouterEnum.adsSearch.name,
+          );
+        },
+      ),
+
+      // Messages
+      DrawerItem(
+        iconData: Icons.message_outlined,
+        title: localizations.messages,
+        onTap: () async {
+          ref.router.pushNamed(
+            AppRouterEnum.favoriteAds.name,
+          );
+        },
+      ),
+
       // Favorite ads
       DrawerItem(
         iconData: Icons.favorite_outline,
@@ -157,102 +184,102 @@ final dashboardDrawerItemsListProvider =
       // ),
 
       // Contact us
-      DrawerItem(
-        iconData: Icons.contact_support_outlined,
-        title: localizations.contactUs,
-        onTap: () async {
-          final result = await context.showAppModalBottomSheet(
-            isScrollControlled: false,
-            widget: const ContactUsSheetView(),
-          );
-        },
-      ),
+      // DrawerItem(
+      //   iconData: Icons.contact_support_outlined,
+      //   title: localizations.contactUs,
+      //   onTap: () async {
+      //     final result = await context.showAppModalBottomSheet(
+      //       isScrollControlled: false,
+      //       widget: const ContactUsSheetView(),
+      //     );
+      //   },
+      // ),
 
       // Share
-      DrawerItem(
-        iconData: Icons.share_outlined,
-        title: localizations.share,
-        onTap: () async {
-          final result = await context.showAppModalBottomSheet(
-            isScrollControlled: false,
-            widget: const ShareSheetView(),
-          );
-        },
-      ),
+      // DrawerItem(
+      //   iconData: Icons.share_outlined,
+      //   title: localizations.share,
+      //   onTap: () async {
+      //     final result = await context.showAppModalBottomSheet(
+      //       isScrollControlled: false,
+      //       widget: const ShareSheetView(),
+      //     );
+      //   },
+      // ),
 
       // Privacy Policy
-      DrawerItem(
-        iconData: Icons.privacy_tip_outlined,
-        title: localizations.privacyPolicy,
-        onTap: () async {
-          await AppLauncherUtils.launchInBrowser(
-            generalSetting.privacyPolicy[localeName] ?? '',
-          );
-        },
-      ),
+      // DrawerItem(
+      //   iconData: Icons.privacy_tip_outlined,
+      //   title: localizations.privacyPolicy,
+      //   onTap: () async {
+      //     await AppLauncherUtils.launchInBrowser(
+      //       generalSetting.privacyPolicy[localeName] ?? '',
+      //     );
+      //   },
+      // ),
 
       // Terms and Conditions
-      DrawerItem(
-        iconData: Icons.description_outlined,
-        title: localizations.termsAndConditions,
-        onTap: () async {
-          await AppLauncherUtils.launchInBrowser(
-            generalSetting.termsAndConditions[localeName] ?? '',
-          );
-        },
-      ),
+      // DrawerItem(
+      //   iconData: Icons.description_outlined,
+      //   title: localizations.termsAndConditions,
+      //   onTap: () async {
+      //     await AppLauncherUtils.launchInBrowser(
+      //       generalSetting.termsAndConditions[localeName] ?? '',
+      //     );
+      //   },
+      // ),
 
       // About
-      DrawerItem(
-        iconData: Icons.info_outline_rounded,
-        title: localizations.about,
-        onTap: () => ref.router.pushNamed(
-          AppRouterEnum.about.name,
-        ),
-      ),
+      // DrawerItem(
+      //   iconData: Icons.info_outline_rounded,
+      //   title: localizations.about,
+      //   onTap: () => ref.router.pushNamed(
+      //     AppRouterEnum.about.name,
+      //   ),
+      // ),
 
       // Logout
-      if (!isGuest)
-        DrawerItem(
-          iconData: MdiIcons.logout,
-          title: localizations.logout,
-          onTap: () async {
-            await context.showAlertDialog(
-              message: context.localization.areYouSureToLogoutAllYourDataWillBeDeleted,
-              dialogTypeEnum: DialogTypeEnum.warning,
-              onOk: () async {
-                ref.router.pop();
-
-                ref.showLoading();
-
-                final authService = ref.read(
-                  authServiceProvider,
-                );
-
-                await authService.logout(
-                  onSuccess: () {
-                    ref.router.goNamed(
-                      AppRouterEnum.login.name,
-                    );
-                  },
-                  onFailure: (
-                    String message,
-                  ) async {
-                    await context.showAlertDialog(
-                      message: message,
-                      dialogTypeEnum: DialogTypeEnum.error,
-                    );
-                  },
-                );
-
-                ref.hideLoading();
-              },
-              onCancel: () {
-                ref.router.pop();
-              },
-            );
-          },
-        ),
+      // if (!isGuest)
+      //   DrawerItem(
+      //     iconData: MdiIcons.logout,
+      //     title: localizations.logout,
+      //     onTap: () async {
+      //       await context.showAlertDialog(
+      //         message: context.localization.areYouSureToLogoutAllYourDataWillBeDeleted,
+      //         dialogTypeEnum: DialogTypeEnum.warning,
+      //         onOk: () async {
+      //           ref.router.pop();
+      //
+      //           ref.showLoading();
+      //
+      //           final authService = ref.read(
+      //             authServiceProvider,
+      //           );
+      //
+      //           await authService.logout(
+      //             onSuccess: () {
+      //               ref.router.goNamed(
+      //                 AppRouterEnum.login.name,
+      //               );
+      //             },
+      //             onFailure: (
+      //               String message,
+      //             ) async {
+      //               await context.showAlertDialog(
+      //                 message: message,
+      //                 dialogTypeEnum: DialogTypeEnum.error,
+      //               );
+      //             },
+      //           );
+      //
+      //           ref.hideLoading();
+      //         },
+      //         onCancel: () {
+      //           ref.router.pop();
+      //         },
+      //       );
+      //     },
+      //   ),
     ];
   },
 );

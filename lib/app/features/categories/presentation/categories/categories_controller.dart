@@ -53,6 +53,7 @@ class CategoriesController extends AutoDisposeNotifier<CategoriesUiState> {
   ///region Events
 
   Future<void> afterViewReady({
+    final List<Category>? categories,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -61,6 +62,22 @@ class CategoriesController extends AutoDisposeNotifier<CategoriesUiState> {
       String message,
     ) onSuccess,
   }) async {
+    if (categories != null) {
+      state = state.copyWith(
+        isLoadingCategoryViewModels: false,
+        viewModels: categories.map(
+          (
+            Category category,
+          ) {
+            return CategoryViewModel(
+              data: category,
+            );
+          },
+        ).toList(),
+      );
+      return;
+    }
+
     await _getRootCategories(
       onSuccess: onSuccess,
       onFailure: onFailure,
@@ -89,10 +106,6 @@ class CategoriesController extends AutoDisposeNotifier<CategoriesUiState> {
       categoriesServiceProvider,
     );
     final result = await categoriesService.getAll(
-      parentCategoryIdParameter: true,
-      parentCategoryIdParameterValue: null,
-      enabledParameter: true,
-      enabledParameterValue: true,
       categoryIdField: true,
       categoryTitleField: true,
       categoryImageUrlField: true,

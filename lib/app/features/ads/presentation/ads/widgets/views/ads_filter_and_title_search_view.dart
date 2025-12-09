@@ -77,7 +77,7 @@ class AdsFilterAndTitleSearchView extends ConsumerWidget {
                       color: context.theme.colorScheme.onSurface,
                     ),
                     child: const AppProgressWidget(
-                      size: AppDimensions.circleSize30,
+                      size: AppDimensions.circleSize20,
                     ),
                   )
                 : AppButtonWidget(

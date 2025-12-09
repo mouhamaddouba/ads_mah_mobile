@@ -68,6 +68,8 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
 
   Future<void> afterViewReady({
     int? categoryId,
+    int? selectableCategorySpecId,
+    int? selectableCategorySpecSelectedValueId,
     required AdsController adsController,
     required Future<void> Function(
       String message,
@@ -81,7 +83,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       adsController: adsController,
     );
 
-    if (categoryId == null) {
+    if (categoryId == null && selectableCategorySpecId == null) {
       await Future.wait(
         [
           _getAllCategories(
@@ -105,6 +107,8 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
 
     await getAllFilteredAds(
       categoryId: categoryId,
+      selectableCategorySpecId: selectableCategorySpecId,
+      selectableCategorySpecSelectedValueId: selectableCategorySpecSelectedValueId,
       onSuccess: onSuccess,
       onFailure: onFailure,
     );
@@ -127,10 +131,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       categoriesServiceProvider,
     );
     final allCategories = await categoriesService.getAll(
-      parentCategoryIdParameter: null,
       allFields: true,
-      categoryImageUrlField: false,
-      descendantCategoryImageUrlField: false,
     );
     allCategories.fold(
       (
@@ -184,14 +185,23 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
   ) {
     final categoryIdToCategory = <int, Category>{};
 
-    for (final category in categories) {
-      categoryIdToCategory[category.id!] = category;
-      if (category.children != null && category.children!.isNotEmpty) {
-        _mapCategoryIdToCategory(
-          category.children!,
-        );
+    void helper(
+      List<Category> nodes,
+    ) {
+      for (final category in nodes) {
+        categoryIdToCategory[category.id!] = category;
+
+        if (category.children.isNotNullOrEmpty) {
+          helper(
+            category.children!,
+          );
+        }
       }
     }
+
+    helper(
+      categories,
+    );
 
     return categoryIdToCategory;
   }
@@ -211,7 +221,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
           }
         }
 
-        if (category.children != null && category.children!.isNotEmpty) {
+        if (category.children.isNotNullOrEmpty) {
           helper(
             category.children!,
           );
@@ -365,6 +375,8 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
 
   Future<void> getAllFilteredAds({
     int? categoryId,
+    int? selectableCategorySpecId,
+    int? selectableCategorySpecSelectedValueId,
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -388,6 +400,11 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
     final category = categoryId != null
         ? state.adsFilterData.categoryIdToCategory[categoryId]!
         : state.adsFilterData.selectedCategoryFilter;
+
+    final isDefinedCategory = categoryId != null;
+    bool isDefinedSelectableSpec = false;
+    bool isDefinedMultipleSpec = false;
+
     final adType = state.adsFilterData.selectedAdTypeFilter;
     final sortType = state.adsFilterData.selectedAdSortTypeFilter;
     final minPrice = double.tryParse(
@@ -395,6 +412,46 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
     );
     final maxPrice = double.tryParse(
       state.adsFilterData.selectedAdMaxPriceFilter,
+    );
+
+    final featuredCategorySpec = selectableCategorySpecId == null
+        ? null
+        : state.adsFilterData.categorySpecIdToCategorySpec[selectableCategorySpecId];
+
+    if (featuredCategorySpec != null) {
+      if (featuredCategorySpec.type == CategorySpecTypeEnum.selectable) {
+        isDefinedSelectableSpec = true;
+      } else if (featuredCategorySpec.type == CategorySpecTypeEnum.multiple) {
+        isDefinedMultipleSpec = true;
+      }
+    }
+
+    updateAdsFilterData(
+      data: state.adsFilterData.copyWith(
+        selectedCategoryFilter:
+            !isDefinedCategory ? state.adsFilterData.selectedCategoryFilter : category,
+        selectableCategorySpecIdToValue: !isDefinedSelectableSpec
+            ? state.adsFilterData.selectableCategorySpecIdToValue
+            : {
+                ...state.adsFilterData.selectableCategorySpecIdToValue,
+                featuredCategorySpec!.id!:
+                    (featuredCategorySpec as SelectableCategorySpec).values!.firstWhere(
+                          (SelectableCategorySpecValue value) =>
+                              value.id == selectableCategorySpecSelectedValueId,
+                        ),
+              },
+        multipleCategorySpecIdToValues: !isDefinedMultipleSpec
+            ? state.adsFilterData.multipleCategorySpecIdToValues
+            : {
+                ...state.adsFilterData.multipleCategorySpecIdToValues,
+                featuredCategorySpec!.id!: {
+                  (featuredCategorySpec as SelectableCategorySpec).values!.firstWhere(
+                        (SelectableCategorySpecValue value) =>
+                            value.id == selectableCategorySpecSelectedValueId,
+                      ),
+                },
+              },
+      ),
     );
 
     final selectableCategorySpecIdToValue = state.adsFilterData.selectableCategorySpecIdToValue;

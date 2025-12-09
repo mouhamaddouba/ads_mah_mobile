@@ -8,6 +8,7 @@ import 'package:ads_mah_mobile/app/features/auth_info/providers/auth_info_profil
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_utils.dart';
 import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_mutations.dart';
+import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -76,6 +77,46 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
     ) onSuccess,
   }) async {
     await getAuthUserData();
+  }
+
+  Future<void> logout({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+  }) async {
+    ref.router.pop();
+
+    ref.showLoading();
+
+    final authService = ref.read(
+      authServiceProvider,
+    );
+
+    await authService.logout(
+      onSuccess: () async {
+        ref.router.goNamed(
+          AppRouterEnum.login.name,
+        );
+
+        await onSuccess(
+          '',
+        );
+      },
+      onFailure: (
+        String message,
+      ) async {
+        await onFailure(
+          '',
+          DialogTypeEnum.error,
+        );
+      },
+    );
+
+    ref.hideLoading();
   }
 
   void update({

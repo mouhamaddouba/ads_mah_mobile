@@ -5,12 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../domain/entities/category.dart';
 import 'categories_content.dart';
 import 'providers/categories_controller_provider.dart';
 
 class CategoriesView extends ConsumerStatefulWidget {
+  final List<Category>? categories;
+
   const CategoriesView({
     super.key,
+    this.categories,
   });
 
   @override
@@ -28,6 +32,7 @@ class _CategoriesViewState extends ConsumerState<CategoriesView> {
           categoriesControllerProvider.notifier,
         );
         await controller.afterViewReady(
+          categories: widget.categories,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

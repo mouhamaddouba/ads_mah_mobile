@@ -14,10 +14,14 @@ import 'widgets/views/ads_search_app_bar_view.dart';
 
 class AdsSearchPage extends ConsumerStatefulWidget {
   final int? categoryId;
+  final int? selectableCategorySpecId;
+  final int? selectableCategorySpecSelectedValueId;
 
   const AdsSearchPage({
     super.key,
     this.categoryId,
+    this.selectableCategorySpecId,
+    this.selectableCategorySpecSelectedValueId,
   });
 
   @override
@@ -41,6 +45,8 @@ class _AdsSearchViewState extends ConsumerState<AdsSearchPage> {
         );
         await controller.afterViewReady(
           categoryId: widget.categoryId,
+          selectableCategorySpecId: widget.selectableCategorySpecId,
+          selectableCategorySpecSelectedValueId: widget.selectableCategorySpecSelectedValueId,
           adsController: adsController,
           onFailure: (
             String message,

@@ -411,6 +411,8 @@
   "deleteAd": "حذف الإعلان",
   "manage": "إدارة",
   "message": "مراسلة",
+  "messages": "الرسائل",
+  "pressHereToManageYourAdsAndAccount": "اضغط هنا لإدارة إعلاناتك وحسابك",
   "chooseCategory": "اختر صنفا",
   "valueIsOutOfAllowedRange": "القيمة خارج المجال المسموح",
   "allowedRange": "المجال المسموح",

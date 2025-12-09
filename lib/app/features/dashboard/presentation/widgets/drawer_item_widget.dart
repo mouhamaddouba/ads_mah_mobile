@@ -39,7 +39,7 @@ class DrawerItemWidget extends ConsumerWidget {
 
         drawerItem.onTap();
       },
-      highlightColor: context.theme.colorScheme.secondary.applyOpacity(
+      highlightColor: context.theme.colorScheme.primary.applyOpacity(
         value: AppConstants.opacity_03,
       ),
       child: Padding(
@@ -51,8 +51,8 @@ class DrawerItemWidget extends ConsumerWidget {
             // Icon
             AppIconWidget(
               iconData: drawerItem.iconData,
-              color: context.theme.colorScheme.onPrimary,
-              size: AppDimensions.iconSize28,
+              color: context.theme.colorScheme.primary,
+              // size: AppDimensions.iconSize28,
             ),
 
             // Space
@@ -65,9 +65,9 @@ class DrawerItemWidget extends ConsumerWidget {
             if (isDrawerExpanded)
               AppTextWidget(
                 drawerItem.title,
-                textColor: context.theme.colorScheme.onPrimary,
-                fontSize: AppDimensions.fontSize16,
-                fontWeight: FontWeight.w500,
+                // textColor: context.theme.colorScheme.onSurface,
+                // fontSize: AppDimensions.fontSize16,
+                // fontWeight: FontWeight.w500,
               ),
           ],
         ),

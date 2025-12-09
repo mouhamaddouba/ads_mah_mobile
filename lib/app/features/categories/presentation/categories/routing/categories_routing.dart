@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
+import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -10,7 +11,9 @@ extension CategoriesRouting on BuildContext {
   }) {
     pushNamed(
       AppRouterEnum.adsSearch.name,
-      extra: categoryId,
+      extra: {
+        AppRouterKeys.categoryId: categoryId,
+      },
     );
   }
 }
@@ -21,7 +24,9 @@ extension CategoriesRoutingRef on Ref {
   }) {
     router.pushNamed(
       AppRouterEnum.adsSearch.name,
-      extra: categoryId,
+      extra: {
+        AppRouterKeys.categoryId: categoryId,
+      },
     );
   }
 }

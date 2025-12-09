@@ -20,8 +20,10 @@ class AppDividerWidget extends StatelessWidget {
     this.indent,
     this.endIndent,
     this.thickness = AppDimensions.thickness01,
-    this.top = AppDimensions.marginOrPadding06,
-    this.bottom = AppDimensions.marginOrPadding06,
+    // this.top = AppDimensions.marginOrPadding06,
+    // this.bottom = AppDimensions.marginOrPadding06,
+    this.top = AppDimensions.zero,
+    this.bottom = AppDimensions.zero,
   });
 
   @override

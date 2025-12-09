@@ -1,5 +1,12 @@
+import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
+import 'package:ads_mah_mobile/app/features/categories/providers/categories_service_provider.dart';
+import 'package:ads_mah_mobile/app/features/dashboard/presentation/routing/dashboard_routing.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../core/enum/dashboard_options_type_enum.dart';
 import '../core/enum/dashboard_page_enum.dart';
 import 'ui/dashboard_ui_state.dart';
 
@@ -46,6 +53,137 @@ class DashboardController extends Notifier<DashboardUiState> {
   ///endregion Lifecycle
 
   ///region Events
+
+  Future<void> afterViewReady({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+  }) async {
+    await Future.wait(
+      [
+        _getCurrentUser(
+          onSuccess: onSuccess,
+          onFailure: onFailure,
+        ),
+        _getAllCategories(
+          onSuccess: onSuccess,
+          onFailure: onFailure,
+        ),
+      ],
+    );
+  }
+
+  Future<void> _getCurrentUser({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final user = await authService.user;
+
+    if (user == null) {
+      await onFailure(
+        '',
+        DialogTypeEnum.error,
+      );
+
+      return;
+    }
+
+    state = state.copyWith(
+      isLoadingCurrentUser: false,
+      currentUser: user,
+    );
+    await onSuccess(
+      '',
+    );
+  }
+
+  Future<void> _getAllCategories({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final categoriesService = ref.read(
+      categoriesServiceProvider,
+    );
+    final result = await categoriesService.getAll(
+      allFields: true,
+    );
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isLoadingCategories: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        List<Category> categories,
+      ) async {
+        state = state.copyWith(
+          isLoadingCategories: false,
+          categories: categories,
+        );
+
+        await onSuccess(
+          '',
+        );
+      },
+    );
+  }
+
+  void toAdsSearch({
+    int? categoryId,
+    int? selectableCategorySpecId,
+    int? selectableCategorySpecSelectedValueId,
+  }) {
+    //TODO: Currently testing if tracking will update automatically without pop scope thing
+    ref.dashboardToAdDetails(
+      categoryId: categoryId,
+      selectableCategorySpecId: selectableCategorySpecId,
+      selectableCategorySpecSelectedValueId: selectableCategorySpecSelectedValueId,
+    );
+  }
+
+  void updateCurrentOptions({
+    required DashboardOptionsTypeEnum currentOptions,
+  }) {
+    if (state.currentOptions == currentOptions) {
+      return;
+    }
+
+    state = state.copyWith(
+      currentOptions: currentOptions,
+    );
+  }
+
+  void updateSelectedCategory({
+    required Category? category,
+  }) {
+    state = state.copyWith(
+      selectedCategory: category,
+    );
+  }
 
   void isFullScreenEnabledDrawer() {
     state = state.copyWith(

@@ -253,7 +253,12 @@ abstract class AppRouterRoutes {
         BuildContext context,
         GoRouterState state,
       ) {
-        final categoryId = state.extra as int?;
+        final extraMap = state.extra as Map<String, dynamic>?;
+
+        final categoryId = extraMap?[AppRouterKeys.categoryId] as int?;
+        final selectableCategorySpecId = extraMap?[AppRouterKeys.selectableCategorySpecId] as int?;
+        final selectableCategorySpecSelectedValueId =
+            extraMap?[AppRouterKeys.selectableCategorySpecSelectedValueId] as int?;
 
         return ProviderScope(
           overrides: [
@@ -269,6 +274,8 @@ abstract class AppRouterRoutes {
           ],
           child: AdsSearchPage(
             categoryId: categoryId,
+            selectableCategorySpecId: selectableCategorySpecId,
+            selectableCategorySpecSelectedValueId: selectableCategorySpecSelectedValueId,
           ),
         );
       },

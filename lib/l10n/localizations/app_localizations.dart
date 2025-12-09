@@ -2567,6 +2567,18 @@ abstract class AppLocalizations {
   /// **'Message'**
   String get message;
 
+  /// No description provided for @messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get messages;
+
+  /// No description provided for @pressHereToManageYourAdsAndAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Press here to manage your ads and account'**
+  String get pressHereToManageYourAdsAndAccount;
+
   /// No description provided for @valueIsOutOfAllowedRange.
   ///
   /// In en, this message translates to:

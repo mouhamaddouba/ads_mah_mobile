@@ -1245,6 +1245,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get message => 'Message';
 
   @override
+  String get messages => 'Messages';
+
+  @override
+  String get pressHereToManageYourAdsAndAccount => 'Press here to manage your ads and account';
+
+  @override
   String get valueIsOutOfAllowedRange => 'Value is out of allowed range';
 
   @override

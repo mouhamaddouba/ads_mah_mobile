@@ -1,6 +1,9 @@
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
+import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 extension DashboardRouting on BuildContext {
   void toProfile() {
@@ -42,6 +45,23 @@ extension DashboardRouting on BuildContext {
   void toLogin() {
     goNamed(
       AppRouterEnum.login.name,
+    );
+  }
+}
+
+extension DashboardRoutingRef on Ref {
+  void dashboardToAdDetails({
+    int? categoryId,
+    int? selectableCategorySpecId,
+    int? selectableCategorySpecSelectedValueId,
+  }) {
+    router.pushNamed(
+      AppRouterEnum.adsSearch.name,
+      extra: {
+        AppRouterKeys.categoryId: categoryId,
+        AppRouterKeys.selectableCategorySpecId: selectableCategorySpecId,
+        AppRouterKeys.selectableCategorySpecSelectedValueId: selectableCategorySpecSelectedValueId,
+      },
     );
   }
 }

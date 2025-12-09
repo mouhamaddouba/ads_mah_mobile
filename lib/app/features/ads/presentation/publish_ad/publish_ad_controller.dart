@@ -170,7 +170,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       categoriesServiceProvider,
     );
     final allCategories = await categoriesService.getAll(
-      parentCategoryIdParameter: null,
+      allFields: true,
     );
     allCategories.fold(
       (

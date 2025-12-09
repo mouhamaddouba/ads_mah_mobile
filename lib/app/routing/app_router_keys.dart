@@ -55,6 +55,8 @@ abstract class AppRouterKeys {
   static const addressInfo = 'address';
   static const address = 'address';
   static const categoryId = 'categoryId';
+  static const selectableCategorySpecId = 'selectableCategorySpecId';
+  static const selectableCategorySpecSelectedValueId = 'selectableCategorySpecSelectedValueId';
   static const storeId = 'storeId';
   static const storeBranchId = 'storeBranchId';
   static const productId = 'productId';

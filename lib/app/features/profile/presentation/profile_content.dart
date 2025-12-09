@@ -1,11 +1,15 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/features/profile/presentation/providers/profile_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/profile/presentation/routing/profile_routing.dart';
 import 'package:ads_mah_mobile/app/features/profile/presentation/widgets/profile_section_card_widget.dart';
 import 'package:ads_mah_mobile/app/features/profile/presentation/widgets/views/profile_image_and_name_view.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class ProfileContent extends ConsumerWidget {
@@ -72,6 +76,45 @@ class ProfileContent extends ConsumerWidget {
             subTitle: context.localization.protectYourAccountAndReviewSecurityLevel,
             onTap: () {
               context.profileToSecurity();
+            },
+          ),
+
+          // Space
+          const Gap(
+            AppDimensions.marginOrPadding24,
+          ),
+
+          // Logout
+          AppButtonWidget(
+            text: context.localization.logout,
+            isGradient: false,
+            onPressed: () async {
+              await context.showAlertDialog(
+                message: context.localization.areYouSureToLogoutAllYourDataWillBeDeleted,
+                dialogTypeEnum: DialogTypeEnum.warning,
+                onOk: () async {
+                  final controller = ref.read(
+                    profileControllerProvider.notifier,
+                  );
+                  controller.logout(
+                    onSuccess: (
+                      String message,
+                    ) async {},
+                    onFailure: (
+                      String message,
+                      DialogTypeEnum dialogTypeEnum,
+                    ) async {
+                      await context.showAlertDialog(
+                        message: message,
+                        dialogTypeEnum: DialogTypeEnum.error,
+                      );
+                    },
+                  );
+                },
+                onCancel: () {
+                  context.pop();
+                },
+              );
             },
           ),
         ],

@@ -1245,6 +1245,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get message => 'مراسلة';
 
   @override
+  String get messages => 'الرسائل';
+
+  @override
+  String get pressHereToManageYourAdsAndAccount => 'اضغط هنا لإدارة إعلاناتك وحسابك';
+
+  @override
   String get valueIsOutOfAllowedRange => 'القيمة خارج المجال المسموح';
 
   @override

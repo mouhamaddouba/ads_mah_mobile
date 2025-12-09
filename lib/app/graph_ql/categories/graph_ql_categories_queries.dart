@@ -8,15 +8,13 @@ class GraphQLCategoriesQueries {
     bool allFields = false,
     bool allParameters = false,
     // Parameters
-    bool? parentCategoryIdParameter,
-    bool? enabledParameter,
-    bool? idParameter,
+    // bool? parentCategoryIdParameter,
+    // bool? enabledParameter,
     // Fields
     bool? categoryIdField,
     bool? categoryTitleField,
     bool? categoryImageUrlField,
     bool? categoryHierarchyRankField,
-    bool? categoryDescendantCategoriesField,
     bool? descendantCategoryIdField,
     bool? descendantCategoryParentCategoryIdField,
     bool? descendantCategoryTitleField,
@@ -37,19 +35,15 @@ class GraphQLCategoriesQueries {
     final variables = <String>[];
     final arguments = <String>[];
 
-    if ((parentCategoryIdParameter == true) ||
-        (allParameters == true && parentCategoryIdParameter != false)) {
-      variables.add('\$parentCategoryId: Int');
-      arguments.add('parentCategoryId: \$parentCategoryId');
-    }
-    if ((enabledParameter == true) || (allParameters == true && enabledParameter != false)) {
-      variables.add('\$enabled: Boolean!');
-      arguments.add('enabled: \$enabled');
-    }
-    if ((idParameter == true) || (allParameters == true && idParameter != false)) {
-      variables.add('\$id: Int!');
-      arguments.add('id: \$id');
-    }
+    // if ((parentCategoryIdParameter == true) ||
+    //     (allParameters == true && parentCategoryIdParameter != false)) {
+    variables.add('\$parentCategoryId: Int');
+    arguments.add('parentCategoryId: \$parentCategoryId');
+    // }
+    // if ((enabledParameter == true) || (allParameters == true && enabledParameter != false)) {
+    variables.add('\$enabled: Boolean!');
+    arguments.add('enabled: \$enabled');
+    // }
 
     final variableString = variables.join(', ');
     final argumentString = arguments.join(', ');

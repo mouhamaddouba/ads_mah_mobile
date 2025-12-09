@@ -412,6 +412,8 @@
   "deleteAd": "Delete ad",
   "manage": "Manage",
   "message": "Message",
+  "messages": "Messages",
+  "pressHereToManageYourAdsAndAccount": "Press here to manage your ads and account",
   "valueIsOutOfAllowedRange": "Value is out of allowed range",
   "allowedRange": "Allowed range",
   "moreThanOrEquals": "More than or equals",

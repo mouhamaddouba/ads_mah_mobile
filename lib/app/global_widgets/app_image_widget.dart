@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
@@ -114,10 +113,12 @@ class AppImageWidget extends ConsumerWidget {
               : EdgeInsets.zero,
           child: Center(
             child: Image.asset(
-              appAssets.logoWhite,
-              width: 200,
+              appAssets.ad,
+              width: width,
+              height: height,
               scale: scale,
-              color: AppColors.gray01,
+              fit: BoxFit.cover,
+              // color: AppColors.gray01,
             ),
           ),
         );

@@ -24,7 +24,9 @@ extension AdsRouting on BuildContext {
   }) {
     pushNamed(
       AppRouterEnum.adsSearch.name,
-      extra: categoryId,
+      extra: {
+        AppRouterKeys.categoryId: categoryId,
+      },
     );
   }
 }
@@ -48,7 +50,9 @@ extension AdsRoutingRef on Ref {
   }) {
     router.pushNamed(
       AppRouterEnum.adsSearch.name,
-      extra: categoryId,
+      extra: {
+        AppRouterKeys.categoryId: categoryId,
+      },
     );
   }
 }

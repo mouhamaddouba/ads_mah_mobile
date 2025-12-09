@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/features/@application/category_types/domain/entities/category_type.dart';
 import 'package:ads_mah_mobile/app/features/@application/category_types/providers/category_types_get_all_use_case_provider.dart';
 import 'package:ads_mah_mobile/app/features/home/presentation/ui/home_ui_state.dart';
@@ -93,6 +94,8 @@ class HomeController extends AutoDisposeNotifier<HomeUiState> {
     final result = await categoriesService.getAll(
       categoryIdField: true,
       categoryTitleField: true,
+      descendantCategoryIdField: true,
+      descendantCategoryTitleField: true,
     );
     result.fold(
       (
@@ -116,13 +119,27 @@ class HomeController extends AutoDisposeNotifier<HomeUiState> {
           5: '',
         };
 
-        for (final category in categories) {
-          if (categoryIdToCategoryTitle.keys.contains(
-            category.id!,
-          )) {
-            categoryIdToCategoryTitle[category.id!] = category.title!;
+        void helper(
+          List<Category> categories,
+        ) {
+          for (final category in categories) {
+            if (categoryIdToCategoryTitle.keys.contains(
+              category.id!,
+            )) {
+              categoryIdToCategoryTitle[category.id!] = category.title!;
+            }
+
+            if (category.children.isNotNullOrEmpty) {
+              helper(
+                category.children!,
+              );
+            }
           }
         }
+
+        helper(
+          categories,
+        );
 
         state = state.copyWith(
           isLoadingCategoryTitles: false,

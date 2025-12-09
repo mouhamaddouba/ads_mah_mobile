@@ -178,10 +178,6 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
       categoriesServiceProvider,
     );
     final allCategories = await categoriesService.getAll(
-      parentCategoryIdParameter: true,
-      parentCategoryIdParameterValue: null,
-      enabledParameter: true,
-      enabledParameterValue: true,
       allFields: true,
       categoryImageUrlField: false,
       descendantCategoryImageUrlField: false,
