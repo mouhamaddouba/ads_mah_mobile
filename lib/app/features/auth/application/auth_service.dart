@@ -38,6 +38,10 @@ class AuthService {
       value: true,
     );
 
+    // await saveIsGuest(
+    //   value: false,
+    // );
+
     return appStorage.writeSecure(
       key: AppStorageKeys.authUserData,
       value: authUserData.toJson(),
@@ -77,11 +81,20 @@ class AuthService {
   Future<void> saveIsLoggedIn({
     required bool value,
   }) async {
-    return appStorage.write(
+    return await appStorage.write(
       key: AppStorageKeys.isLoggedIn,
       value: value,
     );
   }
+
+  // Future<void> saveIsGuest({
+  //   required bool value,
+  // }) async {
+  //   return await appStorage.write(
+  //     key: AppStorageKeys.isGuest,
+  //     value: value,
+  //   );
+  // }
 
   Future<void> updateUser({
     required String username,
@@ -162,6 +175,13 @@ class AuthService {
         key: AppStorageKeys.isLoggedIn,
         defaultValue: false,
       );
+
+  // bool get isGuest => appStorage.read(
+  //   key: AppStorageKeys.isGuest,
+  //   defaultValue: true,
+  // );
+
+  bool get isGuest => !isLoggedIn;
 
   Future<Failure?> afterLoggedIn({
     required AuthData authData,

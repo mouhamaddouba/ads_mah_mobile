@@ -32,6 +32,12 @@ extension AdsRouting on BuildContext {
 }
 
 extension AdsRoutingRef on Ref {
+  void adsToLogin() {
+    router.goNamed(
+      AppRouterEnum.login.name,
+    );
+  }
+
   Future<Map<int, bool>?> adsToAdDetails({
     required int adId,
   }) async {

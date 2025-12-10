@@ -67,7 +67,7 @@ class UsersInfoController extends AutoDisposeNotifier<UsersInfoUiState> {
   void toUserDetails({
     required int userId,
   }) async {
-    final result = await ref.toUserDetails(
+    final result = await ref.usersInfoToUserDetails(
       userId: userId,
     );
 
@@ -85,6 +85,7 @@ class UsersInfoController extends AutoDisposeNotifier<UsersInfoUiState> {
   Future<void> toggleFollow({
     required int followedUserId,
     required bool currentIsFollowed,
+    Future<void> Function()? onStart,
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -93,11 +94,24 @@ class UsersInfoController extends AutoDisposeNotifier<UsersInfoUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
+    if (isGuest) {
+      ref.usersInfoToLogin();
+
+      return;
+    }
+
     if (state.currentFollowedUserIdsBeingFollowToggled.contains(
       followedUserId,
     )) {
       return;
     }
+
+    await onStart?.call();
 
     state = state.copyWith(
       currentFollowedUserIdsBeingFollowToggled: state.currentFollowedUserIdsBeingFollowToggled
@@ -106,9 +120,6 @@ class UsersInfoController extends AutoDisposeNotifier<UsersInfoUiState> {
         ),
     );
 
-    final authService = ref.read(
-      authServiceProvider,
-    );
     final authUser = await authService.user;
     final userId = authUser?.id ?? -1;
 

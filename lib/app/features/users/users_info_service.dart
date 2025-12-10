@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
 import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_mutations.dart';
 import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_queries.dart';
@@ -63,13 +64,19 @@ class UsersInfoService {
     bool? deviceAdditionalInfoField,
     bool? deviceIsCurrentField,
   }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
     late final Either<Failure, UserInfo> eitherResult;
 
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
     await graphQLService.query(
-      path: AppUrls.authorized,
+      path: isGuest ? null : AppUrls.authorized,
+      customPath: !isGuest ? null : '${AppUrls.serverUrl}/api',
       document: GraphQLUsersQueries.user(
         allParameters: allParameters,
         allFields: allFields,

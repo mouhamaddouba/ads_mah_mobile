@@ -3,6 +3,8 @@ import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/features/@application/category_types/domain/entities/category_type.dart';
 import 'package:ads_mah_mobile/app/features/@application/category_types/providers/category_types_get_all_use_case_provider.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
+import 'package:ads_mah_mobile/app/features/home/presentation/routing/home_routing.dart';
 import 'package:ads_mah_mobile/app/features/home/presentation/ui/home_ui_state.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -77,6 +79,21 @@ class HomeController extends AutoDisposeNotifier<HomeUiState> {
       ) async {},
       onFailure: onFailure,
     );
+  }
+
+  void toPublishAd() {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
+    if (isGuest) {
+      ref.homeToLogin();
+
+      return;
+    }
+
+    ref.homeToPublishAd();
   }
 
   Future<void> _getHomeCategoryIdToCategoryTitle({

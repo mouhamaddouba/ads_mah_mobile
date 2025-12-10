@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/routing/ad_details_routing.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/complaints/providers/complaints_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
@@ -71,9 +72,13 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     final authService = ref.read(
       authServiceProvider,
     );
-    state = state.copyWith(
-      currentUser: await authService.user,
-    );
+    final isGuest = authService.isGuest;
+
+    if (!isGuest) {
+      state = state.copyWith(
+        currentUser: await authService.user,
+      );
+    }
 
     await _getAd(
       id: id,
@@ -128,6 +133,23 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     );
   }
 
+  Future<void> showComplaint({
+    required Future<void> Function() onStart,
+  }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
+    if (isGuest) {
+      ref.adDetailsToLogin();
+
+      return;
+    }
+
+    await onStart();
+  }
+
   Future<void> toggleFavorite({
     required int adId,
     required Future<void> Function(
@@ -138,6 +160,17 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
+    if (isGuest) {
+      ref.adDetailsToLogin();
+
+      return;
+    }
+
     if (state.isAdBeingFavoriteToggled) {
       return;
     }

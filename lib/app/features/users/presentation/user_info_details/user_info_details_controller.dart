@@ -63,12 +63,18 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
       String message,
     ) onSuccess,
   }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
     await Future.wait(
       [
-        _getCurrentUser(
-          onSuccess: onSuccess,
-          onFailure: onFailure,
-        ),
+        if (!isGuest)
+          _getCurrentUser(
+            onSuccess: onSuccess,
+            onFailure: onFailure,
+          ),
         _getAllCategories(
           onSuccess: onSuccess,
           onFailure: onFailure,

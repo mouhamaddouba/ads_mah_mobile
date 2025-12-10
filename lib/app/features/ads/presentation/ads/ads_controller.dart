@@ -457,6 +457,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   Future<void> toggleFavorite({
     required Ad ad,
     required bool currentIsFavorited,
+    Future<void> Function()? onStart,
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -465,11 +466,24 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
+    if (isGuest) {
+      ref.adsToLogin();
+
+      return;
+    }
+
     if (state.currentAdIdsBeingFavoriteToggled.contains(
       ad.id!,
     )) {
       return;
     }
+
+    await onStart?.call();
 
     state = state.copyWith(
       currentAdIdsBeingFavoriteToggled: state.currentAdIdsBeingFavoriteToggled
@@ -478,9 +492,6 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         ),
     );
 
-    final authService = ref.read(
-      authServiceProvider,
-    );
     final authUser = await authService.user;
     final userId = authUser?.id ?? -1;
 

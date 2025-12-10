@@ -63,17 +63,89 @@ class DashboardController extends Notifier<DashboardUiState> {
       String message,
     ) onSuccess,
   }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
     await Future.wait(
       [
-        _getCurrentUser(
-          onSuccess: onSuccess,
-          onFailure: onFailure,
-        ),
+        if (!isGuest)
+          _getCurrentUser(
+            onSuccess: onSuccess,
+            onFailure: onFailure,
+          ),
         _getAllCategories(
           onSuccess: onSuccess,
           onFailure: onFailure,
         ),
       ],
+    );
+  }
+
+  void toPublishAd() {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
+    if (isGuest) {
+      ref.dashboardToLogin();
+
+      return;
+    }
+
+    ref.dashboardToPublishAd();
+  }
+
+  void toFavoriteAds() {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
+    if (isGuest) {
+      ref.dashboardToLogin();
+
+      return;
+    }
+
+    ref.dashboardToFavoriteAds();
+  }
+
+  void toNotifications() {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
+    if (isGuest) {
+      ref.dashboardToLogin();
+
+      return;
+    }
+
+    ref.dashboardToNotifications();
+  }
+
+  void toLogin() {
+    ref.dashboardToLogin();
+  }
+
+  void toProfile() {
+    ref.dashboardToProfile();
+  }
+
+  void toAdsSearch({
+    int? categoryId,
+    int? selectableCategorySpecId,
+    int? selectableCategorySpecSelectedValueId,
+  }) {
+    //TODO: Currently testing if tracking will update automatically without pop scope thing
+    ref.dashboardToAdsSearch(
+      categoryId: categoryId,
+      selectableCategorySpecId: selectableCategorySpecId,
+      selectableCategorySpecSelectedValueId: selectableCategorySpecSelectedValueId,
     );
   }
 
@@ -149,19 +221,6 @@ class DashboardController extends Notifier<DashboardUiState> {
           '',
         );
       },
-    );
-  }
-
-  void toAdsSearch({
-    int? categoryId,
-    int? selectableCategorySpecId,
-    int? selectableCategorySpecSelectedValueId,
-  }) {
-    //TODO: Currently testing if tracking will update automatically without pop scope thing
-    ref.dashboardToAdDetails(
-      categoryId: categoryId,
-      selectableCategorySpecId: selectableCategorySpecId,
-      selectableCategorySpecSelectedValueId: selectableCategorySpecSelectedValueId,
     );
   }
 

@@ -2,16 +2,16 @@ import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/dashboard/presentation/providers/dashboard_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/presentation/widgets/drawer_item_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
-import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../auth/providers/auth_service_provider.dart';
 import '../../../domain/drawer_item.dart';
 import 'dashboard_drawer_categories_view.dart';
 import 'dashboard_drawer_profile_view.dart';
@@ -26,6 +26,11 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final authService = ref.watch(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
     // final itemsAsyncValue = ref.watch(
     //   dashboardDrawerItemsListProvider(
     //     context,
@@ -87,22 +92,24 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
                 iconData: Icons.add_box_outlined,
                 title: context.localization.publishAnAd,
                 onTap: () async {
-                  context.pushNamed(
-                    AppRouterEnum.publishAd.name,
+                  final controller = ref.read(
+                    dashboardControllerProvider.notifier,
                   );
+                  controller.toPublishAd();
                 },
               ),
             ),
 
-            // Search Ad
+            // Ads search
             DrawerItemWidget(
               drawerItem: DrawerItem(
                 iconData: Icons.search,
                 title: context.localization.search,
                 onTap: () async {
-                  context.pushNamed(
-                    AppRouterEnum.adsSearch.name,
+                  final controller = ref.read(
+                    dashboardControllerProvider.notifier,
                   );
+                  controller.toAdsSearch();
                 },
               ),
             ),
@@ -120,9 +127,10 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
                 iconData: Icons.message_outlined,
                 title: context.localization.messages,
                 onTap: () async {
-                  context.pushNamed(
-                    AppRouterEnum.favoriteAds.name,
+                  final controller = ref.read(
+                    dashboardControllerProvider.notifier,
                   );
+                  controller.toPublishAd();
                 },
               ),
             ),
@@ -133,9 +141,10 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
                 iconData: Icons.favorite_outline,
                 title: context.localization.favorites,
                 onTap: () async {
-                  context.pushNamed(
-                    AppRouterEnum.favoriteAds.name,
+                  final controller = ref.read(
+                    dashboardControllerProvider.notifier,
                   );
+                  controller.toFavoriteAds();
                 },
               ),
             ),
@@ -146,9 +155,10 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
                 iconData: Icons.notifications_none_outlined,
                 title: context.localization.notifications,
                 onTap: () async {
-                  context.pushNamed(
-                    AppRouterEnum.notifications.name,
+                  final controller = ref.read(
+                    dashboardControllerProvider.notifier,
                   );
+                  controller.toNotifications();
                 },
               ),
             ),
@@ -191,7 +201,22 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
             ),
 
             // Profile
-            const DashboardDrawerProfileView(),
+            if (!isGuest) const DashboardDrawerProfileView(),
+
+            // Log in
+            if (isGuest)
+              DrawerItemWidget(
+                drawerItem: DrawerItem(
+                  iconData: Icons.person_outline,
+                  title: context.localization.login,
+                  onTap: () async {
+                    final controller = ref.read(
+                      dashboardControllerProvider.notifier,
+                    );
+                    controller.toLogin();
+                  },
+                ),
+              ),
           ],
         ),
       ),

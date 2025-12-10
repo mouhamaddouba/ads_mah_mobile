@@ -60,6 +60,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backToLogin => 'Back to login';
 
   @override
+  String get browseAsGuest => 'Browse as guest';
+
+  @override
   String get phoneNumberAfterCountryCodeOrEmail => 'Phone number (after country code) or email';
 
   @override
@@ -207,7 +210,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get register => 'Register';
 
   @override
-  String get haveAnAccount => 'Have an account? login';
+  String get haveAnAccount => 'Have an account? Login';
+
+  @override
+  String get dontHaveAnAccountRegister => 'Don\'t have an account? Register';
 
   @override
   String get confirmAccount => 'Confirm account';

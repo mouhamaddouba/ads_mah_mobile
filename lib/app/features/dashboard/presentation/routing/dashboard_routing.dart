@@ -50,7 +50,37 @@ extension DashboardRouting on BuildContext {
 }
 
 extension DashboardRoutingRef on Ref {
-  void dashboardToAdDetails({
+  void dashboardToLogin() {
+    router.goNamed(
+      AppRouterEnum.login.name,
+    );
+  }
+
+  void dashboardToPublishAd() {
+    router.pushNamed(
+      AppRouterEnum.publishAd.name,
+    );
+  }
+
+  void dashboardToFavoriteAds() {
+    router.pushNamed(
+      AppRouterEnum.favoriteAds.name,
+    );
+  }
+
+  void dashboardToNotifications() {
+    router.pushNamed(
+      AppRouterEnum.notifications.name,
+    );
+  }
+
+  void dashboardToProfile() {
+    router.pushNamed(
+      AppRouterEnum.profile.name,
+    );
+  }
+
+  void dashboardToAdsSearch({
     int? categoryId,
     int? selectableCategorySpecId,
     int? selectableCategorySpecSelectedValueId,

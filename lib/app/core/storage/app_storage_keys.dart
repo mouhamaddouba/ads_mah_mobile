@@ -15,6 +15,7 @@ abstract class AppStorageKeys {
   ///region Keys
 
   static const isLoggedIn = 'isLoggedIn';
+  static const isGuest = 'isGuest';
   static const isDarkMode = 'isDarkMode';
   static const themeName = 'themeName';
   static const isRTL = 'isRTL';

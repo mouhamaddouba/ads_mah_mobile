@@ -8,10 +8,8 @@ import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
-import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class DashboardDrawerProfileView extends ConsumerWidget {
@@ -90,9 +88,10 @@ class DashboardDrawerProfileView extends ConsumerWidget {
         ],
       ),
       onTap: () {
-        context.pushNamed(
-          AppRouterEnum.profile.name,
+        final controller = ref.read(
+          dashboardControllerProvider.notifier,
         );
+        controller.toProfile();
       },
     );
   }

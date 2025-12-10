@@ -60,6 +60,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backToLogin => 'العودة لتسجيل الدخول';
 
   @override
+  String get browseAsGuest => 'تصفح كزائر';
+
+  @override
   String get phoneNumberAfterCountryCodeOrEmail => 'رقم الجوال (بعد رمز البلد) أو البريد الإلكتروني';
 
   @override
@@ -208,6 +211,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get haveAnAccount => 'تمتلك حسابا؟ قم بتسجيل الدخول';
+
+  @override
+  String get dontHaveAnAccountRegister => 'لا تمتلك حسابا؟ سجل';
 
   @override
   String get confirmAccount => 'تأكيد الحساب';

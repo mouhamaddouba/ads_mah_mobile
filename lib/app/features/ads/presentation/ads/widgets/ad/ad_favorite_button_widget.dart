@@ -82,14 +82,15 @@ class AdFavoriteButtonWidget extends HookConsumerWidget {
             color: isFavorited ? AppColors.red01 : context.theme.colorScheme.onSurface,
             size: AppDimensions.iconSize20,
             onTap: () async {
-              isTogglingState.value = true;
-
               final controller = ref.read(
                 adsControllerProvider.notifier,
               );
               await controller.toggleFavorite(
                 ad: ad,
                 currentIsFavorited: isFavorited,
+                onStart: () async {
+                  isTogglingState.value = true;
+                },
                 onSuccess: (
                   String message,
                 ) async {

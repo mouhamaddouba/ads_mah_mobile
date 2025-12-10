@@ -1,7 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
-import 'package:ads_mah_mobile/app/features/home/presentation/routing/home_routing.dart';
+import 'package:ads_mah_mobile/app/features/home/presentation/providers/home_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
@@ -52,13 +52,20 @@ class HomePostAnAdView extends ConsumerWidget {
               ),
 
               // Publish an ad button
-              AppButtonWidget(
-                width: AppDimensions.width200,
-                isGradient: false,
-                text: context.localization.publishAnAd,
-                onPressed: () {
-                  context.homeToPublishAd();
-                },
+              IntrinsicWidth(
+                child: AppButtonWidget(
+                  padding: EdgeInsetsDirectional.symmetric(
+                    horizontal: AppDimensions.marginOrPadding16,
+                  ),
+                  isGradient: false,
+                  text: context.localization.publishAnAd,
+                  onPressed: () {
+                    final controller = ref.read(
+                      homeControllerProvider.notifier,
+                    );
+                    controller.toPublishAd();
+                  },
+                ),
               ),
             ],
           ),

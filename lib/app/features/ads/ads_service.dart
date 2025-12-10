@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec_value.dart';
 import 'package:ads_mah_mobile/app/graph_ql/ads/graph_ql_ads_mutations.dart';
@@ -26,13 +27,19 @@ class AdsService {
     required int categoryIdParameter,
     required AdStatusEnum statusParameter,
   }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
     late final Either<Failure, List<Ad>> eitherResult;
 
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
     await graphQLService.query(
-      path: AppUrls.authorized,
+      path: isGuest ? null : AppUrls.authorized,
+      customPath: !isGuest ? null : '${AppUrls.serverUrl}/api',
       document: GraphQLAdsQueries.ads(
         allFields: true,
       ),
@@ -142,13 +149,19 @@ class AdsService {
     required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues,
     required Map<int, Tuple2<String, String>> quantitativeCategorySpecIdToMinAndMaxValues,
   }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
     late final Either<Failure, Tuple2<int?, List<Ad>>> eitherResult;
 
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
     await graphQLService.query(
-      path: AppUrls.authorized,
+      path: isGuest ? null : AppUrls.authorized,
+      customPath: !isGuest ? null : '${AppUrls.serverUrl}/api',
       document: GraphQLAdsQueries.filteredAds(
         allFields: true,
       ),
@@ -213,13 +226,19 @@ class AdsService {
   Future<Either<Failure, Ad>> get({
     required int idParameter,
   }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
     late final Either<Failure, Ad> eitherResult;
 
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
     await graphQLService.query(
-      path: AppUrls.authorized,
+      path: isGuest ? null : AppUrls.authorized,
+      customPath: !isGuest ? null : '${AppUrls.serverUrl}/api',
       document: GraphQLAdsQueries.ad(
         allFields: true,
       ),

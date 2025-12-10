@@ -197,6 +197,12 @@ abstract class AppLocalizations {
   /// **'Back to login'**
   String get backToLogin;
 
+  /// No description provided for @browseAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse as guest'**
+  String get browseAsGuest;
+
   /// No description provided for @phoneNumberAfterCountryCodeOrEmail.
   ///
   /// In en, this message translates to:
@@ -494,8 +500,14 @@ abstract class AppLocalizations {
   /// No description provided for @haveAnAccount.
   ///
   /// In en, this message translates to:
-  /// **'Have an account? login'**
+  /// **'Have an account? Login'**
   String get haveAnAccount;
+
+  /// No description provided for @dontHaveAnAccountRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? Register'**
+  String get dontHaveAnAccountRegister;
 
   /// No description provided for @confirmAccount.
   ///

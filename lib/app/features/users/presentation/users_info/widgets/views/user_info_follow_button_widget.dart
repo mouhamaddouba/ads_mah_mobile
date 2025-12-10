@@ -95,14 +95,15 @@ class UserInfoFollowButtonWidget extends HookConsumerWidget {
                         color: context.theme.colorScheme.onSurface,
                       ),
                 onPressed: () async {
-                  isTogglingState.value = true;
-
                   final controller = ref.read(
                     usersInfoControllerProvider.notifier,
                   );
                   await controller.toggleFollow(
                     followedUserId: userInfo.id!,
                     currentIsFollowed: isFollowedState.value,
+                    onStart: () async {
+                      isTogglingState.value = true;
+                    },
                     onSuccess: (
                       String message,
                     ) async {

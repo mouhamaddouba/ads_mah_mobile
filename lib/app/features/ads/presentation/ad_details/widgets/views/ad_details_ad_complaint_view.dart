@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/providers/ad_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
@@ -48,10 +49,17 @@ class AdDetailsAdComplaintView extends ConsumerWidget {
             horizontal: AppDimensions.marginOrPadding10,
           ),
           onPressed: () async {
-            await context.showAlertDialog(
-              dialogTypeEnum: DialogTypeEnum.neutral,
-              onClose: () {},
-              content: const AdDetailsComplaintStepsContainerView(),
+            final controller = ref.read(
+              adDetailsControllerProvider.notifier,
+            );
+            await controller.showComplaint(
+              onStart: () async {
+                await context.showAlertDialog(
+                  dialogTypeEnum: DialogTypeEnum.neutral,
+                  onClose: () {},
+                  content: const AdDetailsComplaintStepsContainerView(),
+                );
+              },
             );
           },
         ),
