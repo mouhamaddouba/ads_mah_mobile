@@ -6,11 +6,30 @@ import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../providers/user_info_details_controller_provider.dart';
+
 class UserInfoDetailsRatingsMembersRatingsView extends ConsumerWidget {
-  const UserInfoDetailsRatingsMembersRatingsView({super.key,});
+  const UserInfoDetailsRatingsMembersRatingsView({
+    super.key,
+  });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref,) {
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final usersReviewsCount = ref.read(
+      userInfoDetailsControllerProvider.select(
+        (value) => value.user.usersReviews?.length,
+      ),
+    );
+
+    final usersReviewsAverage = ref.read(
+      userInfoDetailsControllerProvider.select(
+        (value) => value.user.usersReviewsAverage,
+      ),
+    );
+
     return Row(
       children: [
         // Title
@@ -20,7 +39,7 @@ class UserInfoDetailsRatingsMembersRatingsView extends ConsumerWidget {
           children: [
             // Count
             AppTextWidget(
-              ' (99)',
+              ' (${usersReviewsCount ?? 0})',
               fontSize: AppDimensions.fontSize18,
             ),
           ],
@@ -37,7 +56,9 @@ class UserInfoDetailsRatingsMembersRatingsView extends ConsumerWidget {
 
         // Ratings number
         AppTextWidget(
-          '5',
+          '${usersReviewsAverage?.toStringAsFixed(
+                1,
+              ) ?? 0}',
           fontSize: AppDimensions.fontSize18,
           fontWeight: FontWeight.w800,
         ),

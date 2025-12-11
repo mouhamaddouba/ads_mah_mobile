@@ -2,6 +2,8 @@ import '../graph_ql_field.dart';
 import 'fields/graph_ql_user_connected_device_field.dart';
 import 'fields/graph_ql_user_field.dart';
 import 'fields/graph_ql_user_follower_field.dart';
+import 'fields/graph_ql_user_others_review_field.dart';
+import 'fields/graph_ql_user_others_review_user_field.dart';
 import 'fields/graph_ql_user_posted_ad_boost_field.dart';
 import 'fields/graph_ql_user_posted_ad_category_field.dart';
 import 'fields/graph_ql_user_posted_ad_field.dart';
@@ -27,9 +29,18 @@ class GraphQLUsersQueries {
     bool? userLastSeenAtField,
     bool? userMemberSinceField,
     bool? userPostedAdCountField,
+    bool? userAggregateRatingField,
 
     // Followers fields
     bool? followerIdField,
+
+    // Others reviews fields
+    bool? othersReviewRatingField,
+    bool? othersReviewTextField,
+    bool? othersReviewCreatedAtField,
+
+    // Others reviews user fields
+    bool? othersReviewUserUsernameField,
 
     // Connected devices fields
     bool? deviceIdField,
@@ -100,6 +111,9 @@ class GraphQLUsersQueries {
     if ((userPostedAdCountField == true) || (allFields == true && userPostedAdCountField != false)) {
       fields.add(GraphQLUserField.postedAdCount);
     }
+    if ((userAggregateRatingField == true) || (allFields == true && userAggregateRatingField != false)) {
+      fields.add(GraphQLUserField.aggregateRating);
+    }
 
     // Posted ads
     if ((postedAdIdField == true) || (allFields == true && postedAdIdField != false)) {
@@ -151,6 +165,24 @@ class GraphQLUsersQueries {
     // Followers
     if ((followerIdField == true) || (allFields == true && followerIdField != false)) {
       fields.add(GraphQLUserFollowerField.id);
+    }
+
+    // Others reviews
+    if ((othersReviewRatingField == true) || (allFields == true && othersReviewRatingField != false)) {
+      fields.add(GraphQLUserOthersReviewField.rating);
+    }
+    if ((othersReviewTextField == true) || (allFields == true && othersReviewTextField != false)) {
+      fields.add(GraphQLUserOthersReviewField.text);
+    }
+    if ((othersReviewCreatedAtField == true) ||
+        (allFields == true && othersReviewCreatedAtField != false)) {
+      fields.add(GraphQLUserOthersReviewField.createdAt);
+    }
+
+    // Others reviews user
+    if ((othersReviewUserUsernameField == true) ||
+        (allFields == true && othersReviewUserUsernameField != false)) {
+      fields.add(GraphQLUserOthersReviewUserField.username);
     }
 
     // Connected devices

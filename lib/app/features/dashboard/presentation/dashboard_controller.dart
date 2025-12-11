@@ -3,6 +3,7 @@ import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/providers/categories_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/presentation/routing/dashboard_routing.dart';
+import 'package:ads_mah_mobile/app/features/users/providers/users_info_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -70,6 +71,10 @@ class DashboardController extends Notifier<DashboardUiState> {
 
     await Future.wait(
       [
+        _updateLastSeenStatus(
+          onSuccess: onSuccess,
+          onFailure: onFailure,
+        ),
         if (!isGuest)
           _getCurrentUser(
             onSuccess: onSuccess,
@@ -178,6 +183,38 @@ class DashboardController extends Notifier<DashboardUiState> {
     );
     await onSuccess(
       '',
+    );
+  }
+
+  Future<void> _updateLastSeenStatus({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final usersInfoService = ref.read(
+      usersInfoServiceProvider,
+    );
+    final result = await usersInfoService.updateLastSeenStatus();
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        await onSuccess(
+          '',
+        );
+      },
     );
   }
 

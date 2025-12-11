@@ -32,4 +32,7 @@ class GraphQLUserField extends GraphQLField {
   static const postedAdCount = GraphQLUserField(
     name: 'postedAdCount',
   );
+  static const aggregateRating = GraphQLUserField(
+    name: 'aggregateRating',
+  );
 }

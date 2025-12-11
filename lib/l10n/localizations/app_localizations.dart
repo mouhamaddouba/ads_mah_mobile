@@ -443,6 +443,12 @@ abstract class AppLocalizations {
   /// **'Submit'**
   String get submit;
 
+  /// No description provided for @automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic reviews help with building better trust between users by leaving a positive review for the user after 15 days once they have submitted a review for the other party in a transaction, even if one party doesn\'t leave a review in return'**
+  String get automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn;
+
   /// No description provided for @createANewAccount.
   ///
   /// In en, this message translates to:
@@ -2488,6 +2494,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Automatic ratings'**
   String get automaticRatings;
+
+  /// No description provided for @automaticReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic review'**
+  String get automaticReview;
 
   /// No description provided for @whatDoAutomaticRatingsMean.
   ///

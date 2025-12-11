@@ -1,5 +1,7 @@
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/users/core/values/constants/users_constants.dart';
+import 'package:ads_mah_mobile/app/features/users/presentation/user_info_details/providers/user_info_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +17,12 @@ class UserInfoDetailsRatingsOverallView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final aggregateRating = ref.read(
+      userInfoDetailsControllerProvider.select(
+        (value) => value.user.aggregateRating,
+      ),
+    );
+
     return Row(
       children: [
         // Star icon
@@ -26,12 +34,15 @@ class UserInfoDetailsRatingsOverallView extends ConsumerWidget {
 
         // Ratings number
         AppTextWidget(
-          '5',
+          textDirection: TextDirection.ltr,
+          '${aggregateRating?.toStringAsFixed(
+                1,
+              ) ?? 0}',
           fontSize: AppDimensions.fontSize32,
           fontWeight: FontWeight.w800,
           children: [
             AppTextWidget(
-              ' /5',
+              ' /${UsersConstants.maxRatingStars}',
               fontSize: AppDimensions.fontSize20,
             ),
           ],

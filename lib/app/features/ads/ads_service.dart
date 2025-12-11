@@ -317,4 +317,55 @@ class AdsService {
 
     return eitherResult;
   }
+
+  Future<Either<Failure, bool>> updateAdViews({
+    required int adId,
+  }) async {
+    late final Either<Failure, bool> eitherResult;
+
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final userId = (await authService.user)?.id ?? -1;
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.mutation(
+      customPath: '${AppUrls.serverUrl}/api',
+      document: GraphQLAdsMutations.updateAdViews(),
+      variables: {
+        'id': adId,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final updateAdViewsResponse = result['updateAdViews'] as Map<String, dynamic>?;
+        final status = updateAdViewsResponse?['status'] as String?;
+        final message = updateAdViewsResponse?['message'] as String?;
+
+        if (status == 'success') {
+          eitherResult = Right(
+            true,
+          );
+        }
+        if (status != 'success') {
+          eitherResult = Right(
+            false,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    return eitherResult;
+  }
 }

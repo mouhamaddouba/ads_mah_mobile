@@ -3,6 +3,7 @@ import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.
 import 'package:ads_mah_mobile/app/features/users/domain/entities/user_info.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/values/enums/user_info_details_ratings_filter_enum.dart';
 import '../../../core/values/enums/user_info_details_tab_view_tab_bar_item_enum.dart';
 
 @immutable
@@ -14,6 +15,7 @@ class UserInfoDetailsUiState {
   final bool isLoadingUser;
   final bool isLoadingCategories;
   final String tabViewSelectedTabKey;
+  final UserInfoDetailsRatingsFilterEnum selectedRatingFilter;
 
   const UserInfoDetailsUiState({
     required this.currentUser,
@@ -23,6 +25,7 @@ class UserInfoDetailsUiState {
     required this.isLoadingUser,
     required this.isLoadingCategories,
     required this.tabViewSelectedTabKey,
+    required this.selectedRatingFilter,
   });
 
   UserInfoDetailsUiState.defaultObj()
@@ -34,6 +37,7 @@ class UserInfoDetailsUiState {
           isLoadingUser: true,
           isLoadingCategories: true,
           tabViewSelectedTabKey: UserInfoDetailsTabViewTabBarItemEnum.values.first.key,
+          selectedRatingFilter: UserInfoDetailsRatingsFilterEnum.values.first,
         );
 
   UserInfoDetailsUiState copyWith({
@@ -44,6 +48,7 @@ class UserInfoDetailsUiState {
     bool? isLoadingUser,
     bool? isLoadingCategories,
     String? tabViewSelectedTabKey,
+    UserInfoDetailsRatingsFilterEnum? selectedRatingFilter,
   }) =>
       UserInfoDetailsUiState(
         currentUser: currentUser ?? this.currentUser,
@@ -53,5 +58,6 @@ class UserInfoDetailsUiState {
         isLoadingUser: isLoadingUser ?? this.isLoadingUser,
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
         tabViewSelectedTabKey: tabViewSelectedTabKey ?? this.tabViewSelectedTabKey,
+        selectedRatingFilter: selectedRatingFilter ?? this.selectedRatingFilter,
       );
 }

@@ -64,6 +64,12 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
       String message,
     ) onSuccess,
   }) async {
+    _updateAdViews(
+      adId: id,
+      onSuccess: onSuccess,
+      onFailure: onFailure,
+    );
+
     final authService = ref.read(
       authServiceProvider,
     );
@@ -79,6 +85,41 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
       id: id,
       onSuccess: onSuccess,
       onFailure: onFailure,
+    );
+  }
+
+  Future<void> _updateAdViews({
+    required int adId,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+    final result = await adsService.updateAdViews(
+      adId: adId,
+    );
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        await onSuccess(
+          '',
+        );
+      },
     );
   }
 

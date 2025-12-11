@@ -25,12 +25,12 @@ final userInfoDetailsTabViewTabBarItemsProvider =
     return {
       // Published ads
       UserInfoDetailsTabViewTabBarItemEnum.item01.key: AppTabBarItem(
-        text: '${localizations.publishedAds} (${user.postedAds?.length ?? '...'})',
+        text: '${localizations.publishedAds} (${user.postedAds?.length ?? 0})',
       ),
 
       // Ratings
       UserInfoDetailsTabViewTabBarItemEnum.item02.key: AppTabBarItem(
-        text: '${localizations.ratings} (99)', // TODO: When ratings are fixed later from backend
+        text: '${localizations.ratings} (${user.reviews?.length ?? 0})',
       ),
     };
   },

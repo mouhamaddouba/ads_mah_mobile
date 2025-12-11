@@ -183,6 +183,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get submit => 'موافق';
 
   @override
+  String get automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn => 'تسهل المراجعات الآلية عملية تعزيز الثقة بين المستخدمين وإن لم يترك أحد الطرفين مراجعة بالمثل، حيث أنه يتم ترك تقييم إيجابي تجاه المستخدم عقب مرور 15 يوما على تقديم مراجعة له تجاه طرف عملية بيع أو شراء';
+
+  @override
   String get createANewAccount => 'إنشاء حساب جديد';
 
   @override
@@ -1204,6 +1207,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get automaticRatings => 'تقييمات آلية';
+
+  @override
+  String get automaticReview => 'مراجعة آلية';
 
   @override
   String get whatDoAutomaticRatingsMean => 'ماذا تعني التقييمات الآلية؟';

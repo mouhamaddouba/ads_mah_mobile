@@ -80,6 +80,8 @@ class UserInfoWidget extends ConsumerWidget {
     final address = viewModel.data.address;
     final isOnline = viewModel.data.isOnlineByLastSeenAt;
     final id = viewModel.data.id;
+    final aggregateRating = viewModel.data.aggregateRating;
+    final reviews = viewModel.data.reviews;
 
     final isOnlineIndicatorVisible = isCurrentUser || (isOnline ?? false);
     final isPostedAdsCountVisible = isWithPostedAdCount;
@@ -175,7 +177,6 @@ class UserInfoWidget extends ConsumerWidget {
                   // Info
                   Row(
                     children: [
-                      // TODO: Ratings?
                       // Ratings star icon
                       AppIconWidget(
                         iconData: Icons.star,
@@ -184,11 +185,13 @@ class UserInfoWidget extends ConsumerWidget {
 
                       // Ratings number
                       AppTextWidget(
-                        '5',
+                        '${aggregateRating?.toStringAsFixed(
+                              1,
+                            ) ?? 0}',
                         fontWeight: FontWeight.w800,
                         children: [
                           AppTextWidget(
-                            ' (10)',
+                            ' (${reviews?.length ?? 0})',
                           ),
                         ],
                       ),

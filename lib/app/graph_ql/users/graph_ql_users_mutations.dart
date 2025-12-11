@@ -230,4 +230,25 @@ class GraphQLUsersMutations {
       }
     ''';
   }
+
+  static String updateLastSeenStatus() {
+    // Parameters
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$id: Int!');
+    arguments.add('id: \$id');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation updateLastSeenStatus($variableString) {
+        updateLastSeenStatus($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
 }

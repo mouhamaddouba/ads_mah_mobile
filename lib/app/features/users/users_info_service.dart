@@ -17,6 +17,55 @@ class UsersInfoService {
     required this.ref,
   });
 
+  Future<Either<Failure, bool>> updateLastSeenStatus() async {
+    late final Either<Failure, bool> eitherResult;
+
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final userId = (await authService.user)?.id ?? -1;
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLUsersMutations.updateLastSeenStatus(),
+      variables: {
+        'id': userId,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final updateLastSeenStatusResponse = result['updateLastSeenStatus'] as Map<String, dynamic>?;
+        final status = updateLastSeenStatusResponse?['status'] as String?;
+        final message = updateLastSeenStatusResponse?['message'] as String?;
+
+        if (status == 'success') {
+          eitherResult = Right(
+            true,
+          );
+        }
+        if (status != 'success') {
+          eitherResult = Right(
+            false,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    return eitherResult;
+  }
+
   Future<Either<Failure, UserInfo>> get({
     bool allParameters = false,
     bool allFields = false,

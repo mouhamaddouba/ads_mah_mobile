@@ -5,6 +5,7 @@ import 'package:ads_mah_mobile/app/features/categories/providers/categories_serv
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../core/values/enums/user_info_details_ratings_filter_enum.dart';
 import '../../domain/entities/user_info.dart';
 import '../../providers/users_info_service_provider.dart';
 import 'ui/user_info_details_ui_state.dart';
@@ -242,6 +243,18 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
 
     state = state.copyWith(
       tabViewSelectedTabKey: key,
+    );
+  }
+
+  void updateSelectedRatingFilter({
+    required UserInfoDetailsRatingsFilterEnum filter,
+  }) {
+    if (state.selectedRatingFilter == filter) {
+      return;
+    }
+
+    state = state.copyWith(
+      selectedRatingFilter: filter,
     );
   }
 

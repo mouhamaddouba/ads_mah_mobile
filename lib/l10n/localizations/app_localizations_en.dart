@@ -183,6 +183,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get submit => 'Submit';
 
   @override
+  String get automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn => 'Automatic reviews help with building better trust between users by leaving a positive review for the user after 15 days once they have submitted a review for the other party in a transaction, even if one party doesn\'t leave a review in return';
+
+  @override
   String get createANewAccount => 'Create a new account';
 
   @override
@@ -1204,6 +1207,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get automaticRatings => 'Automatic ratings';
+
+  @override
+  String get automaticReview => 'Automatic review';
 
   @override
   String get whatDoAutomaticRatingsMean => 'What do automatic ratings mean?';

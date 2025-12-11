@@ -6,6 +6,8 @@ import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../providers/user_info_details_controller_provider.dart';
+
 class UserInfoDetailsRatingsAutomaticRatingsView extends ConsumerWidget {
   const UserInfoDetailsRatingsAutomaticRatingsView({
     super.key,
@@ -16,6 +18,18 @@ class UserInfoDetailsRatingsAutomaticRatingsView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final automaticReviewsCount = ref.read(
+      userInfoDetailsControllerProvider.select(
+        (value) => value.user.automaticReviews?.length,
+      ),
+    );
+
+    final automaticReviewsAverage = ref.read(
+      userInfoDetailsControllerProvider.select(
+        (value) => value.user.automaticReviewsAverage,
+      ),
+    );
+
     return Row(
       children: [
         // Title
@@ -25,7 +39,7 @@ class UserInfoDetailsRatingsAutomaticRatingsView extends ConsumerWidget {
           children: [
             // Count
             AppTextWidget(
-              ' (99)',
+              ' (${automaticReviewsCount ?? 0})',
               fontSize: AppDimensions.fontSize18,
             ),
           ],
@@ -42,7 +56,9 @@ class UserInfoDetailsRatingsAutomaticRatingsView extends ConsumerWidget {
 
         // Ratings number
         AppTextWidget(
-          '5',
+          '${automaticReviewsAverage?.toStringAsFixed(
+                1,
+              ) ?? 0}',
           fontSize: AppDimensions.fontSize18,
           fontWeight: FontWeight.w800,
         ),

@@ -1,9 +1,11 @@
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/ads/domain/entities/ad.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/values/constants/users_constants.dart';
+import 'user_info_review.dart';
 
 class UserInfo {
   final int? id;
@@ -12,11 +14,13 @@ class UserInfo {
   final String? memberSince;
   final String? lastSeenAt;
   final int? postedAdCount;
+  final int? aggregateRating;
   final bool? isOnline;
   final String? bio;
   final String? address;
   final List<Ad>? postedAds;
   final List<UserInfo>? followers;
+  final List<UserInfoReview>? reviews;
 
   bool? get isOnlineByLastSeenAt {
     if (lastSeenAt.isNullOrEmpty) {
@@ -37,6 +41,72 @@ class UserInfo {
     return difference.abs() <= UsersConstants.isOnlineTimeMarginSeconds;
   }
 
+  List<UserInfoReview>? get usersReviews {
+    if (reviews.isNullOrEmpty) {
+      return null;
+    }
+
+    return reviews?.where(
+      (
+        UserInfoReview review,
+      ) {
+        return review.user != null;
+      },
+    ).toList();
+  }
+
+  List<UserInfoReview>? get reviewsWithComments {
+    if (reviews.isNullOrEmpty) {
+      return null;
+    }
+
+    return reviews?.where(
+      (
+        UserInfoReview review,
+      ) {
+        return review.text != null;
+      },
+    ).toList();
+  }
+
+  double? get usersReviewsAverage {
+    if (usersReviews.isNullOrEmpty) {
+      return null;
+    }
+
+    double total = 0;
+    for (final review in usersReviews!) {
+      total = total + (review.rating ?? 0);
+    }
+    return total / usersReviews!.length;
+  }
+
+  List<UserInfoReview>? get automaticReviews {
+    if (reviews.isNullOrEmpty) {
+      return null;
+    }
+
+    return reviews?.where(
+      (
+        UserInfoReview review,
+      ) {
+        return review.user == null;
+      },
+    ).toList();
+  }
+
+  double? get automaticReviewsAverage {
+    if (automaticReviews.isNullOrEmpty) {
+      return null;
+    }
+
+    double total = 0;
+    for (final review in automaticReviews!) {
+      total = total + (review.rating ?? 0);
+    }
+    return total / automaticReviews!.length;
+  }
+
   const UserInfo({
     this.id,
     this.username,
@@ -44,11 +114,13 @@ class UserInfo {
     this.memberSince,
     this.lastSeenAt,
     this.postedAdCount,
+    this.aggregateRating,
     this.isOnline,
     this.bio,
     this.address,
     this.postedAds,
     this.followers,
+    this.reviews,
   });
 
   static DateTime? _parseStupidDateTime(
@@ -76,11 +148,13 @@ class UserInfo {
           memberSince: '',
           lastSeenAt: '',
           postedAdCount: -1,
+          aggregateRating: -1,
           isOnline: false,
           bio: '',
           address: '',
           postedAds: const [],
           followers: const [],
+          reviews: const [],
         );
 
   factory UserInfo.fromJson(
@@ -116,6 +190,21 @@ class UserInfo {
       ).toList();
     }
 
+    final reviewsMaps = (json['othersReviews'] as List?)?.cast<Map<String, dynamic>>();
+    List<UserInfoReview>? reviews;
+    if (reviewsMaps != null && reviewsMaps.isNotEmpty) {
+      reviews = reviewsMaps.map(
+        (
+          Map<String, dynamic> reviewMap,
+        ) {
+          final review = UserInfoReview.fromJson(
+            reviewMap,
+          );
+          return review;
+        },
+      ).toList();
+    }
+
     return UserInfo(
       id: json['id'] as int?,
       username: json['username'] as String?,
@@ -125,11 +214,13 @@ class UserInfo {
       memberSince: json['memberSince'] as String?,
       lastSeenAt: json['lastSeenAt'] as String?,
       postedAdCount: json['postedAdCount'] as int?,
+      aggregateRating: json['aggregateRating'] as int?,
       isOnline: (json['isOnline'] as String?) == null ? null : (json['isOnline'] as String) == '1',
       bio: json['bio'] as String?,
       address: json['address'] as String?,
       postedAds: postedAds,
       followers: followers,
+      reviews: reviews,
     );
   }
 
@@ -140,7 +231,9 @@ class UserInfo {
     String? memberSince,
     String? lastSeenAt,
     int? postedAdCount,
+    int? aggregateRating,
     List<UserInfo>? followers,
+    List<UserInfoReview>? reviews,
     bool? isOnline,
   }) =>
       UserInfo(
@@ -150,7 +243,9 @@ class UserInfo {
         memberSince: memberSince ?? this.memberSince,
         lastSeenAt: lastSeenAt ?? this.lastSeenAt,
         postedAdCount: postedAdCount ?? this.postedAdCount,
+        aggregateRating: aggregateRating ?? this.aggregateRating,
         followers: followers ?? this.followers,
+        reviews: reviews ?? this.reviews,
         isOnline: isOnline ?? this.isOnline,
       );
 }
