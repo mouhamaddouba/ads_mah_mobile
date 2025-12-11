@@ -82,6 +82,23 @@ class UsersInfoController extends AutoDisposeNotifier<UsersInfoUiState> {
     }
   }
 
+  Future<void> showComplaint({
+    required Future<void> Function() onStart,
+  }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
+    if (isGuest) {
+      ref.usersInfoToLogin();
+
+      return;
+    }
+
+    await onStart();
+  }
+
   Future<void> toggleFollow({
     required int followedUserId,
     required bool currentIsFollowed,

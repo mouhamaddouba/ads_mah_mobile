@@ -4,7 +4,10 @@ import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/features/complaints/core/values/enums/complaint_target_type_enum.dart';
+import 'package:ads_mah_mobile/app/features/complaints/presentation/complaints_view.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
@@ -219,8 +222,22 @@ class UserInfoWidget extends ConsumerWidget {
                 color: context.theme.colorScheme.onSurface,
                 isCircular: true,
                 isWithBorder: true,
-                onTap: () {
-                  // TODO: Complaint
+                onTap: () async {
+                  final controller = ref.read(
+                    usersInfoControllerProvider.notifier,
+                  );
+                  await controller.showComplaint(
+                    onStart: () async {
+                      await context.showAlertDialog(
+                        dialogTypeEnum: DialogTypeEnum.neutral,
+                        onClose: () {},
+                        content: ComplaintsView(
+                          target: ComplaintTargetTypeEnum.user,
+                          complaintAboutUserIdValue: id,
+                        ),
+                      );
+                    },
+                  );
                 },
               ),
 

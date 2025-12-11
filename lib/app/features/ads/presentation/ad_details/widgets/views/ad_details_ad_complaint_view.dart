@@ -1,14 +1,14 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/providers/ad_details_controller_provider.dart';
+import 'package:ads_mah_mobile/app/features/complaints/core/values/enums/complaint_target_type_enum.dart';
+import 'package:ads_mah_mobile/app/features/complaints/presentation/complaints_view.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-
-import 'complaint/ad_details_complaint_steps_container_view.dart';
 
 class AdDetailsAdComplaintView extends ConsumerWidget {
   const AdDetailsAdComplaintView({
@@ -20,13 +20,13 @@ class AdDetailsAdComplaintView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    // final viewModel = ref.read(
-    //   adDetailsControllerProvider.select(
-    //     (value) => value.viewModel,
-    //   ),
-    // );
-    //
-    // final title = viewModel.data.title!;
+    final viewModel = ref.read(
+      adDetailsControllerProvider.select(
+        (value) => value.viewModel,
+      ),
+    );
+
+    final id = viewModel.data.id!;
 
     return Row(
       children: [
@@ -57,7 +57,10 @@ class AdDetailsAdComplaintView extends ConsumerWidget {
                 await context.showAlertDialog(
                   dialogTypeEnum: DialogTypeEnum.neutral,
                   onClose: () {},
-                  content: const AdDetailsComplaintStepsContainerView(),
+                  content: ComplaintsView(
+                    target: ComplaintTargetTypeEnum.ad,
+                    adIdValue: id,
+                  ),
                 );
               },
             );

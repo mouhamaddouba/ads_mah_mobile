@@ -1,6 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/providers/ad_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
@@ -9,8 +8,10 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class AdDetailsComplaintStep03NavigationView extends ConsumerWidget {
-  const AdDetailsComplaintStep03NavigationView({
+import '../../providers/complaints_controller_provider.dart';
+
+class ComplaintsTextNavigationView extends ConsumerWidget {
+  const ComplaintsTextNavigationView({
     super.key,
   });
 
@@ -19,25 +20,22 @@ class AdDetailsComplaintStep03NavigationView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isSendingComplaint = ref.watch(
-      adDetailsControllerProvider.select(
-        (value) => value.isSendingComplaint,
+    final isSubmittingComplaint = ref.watch(
+      complaintsControllerProvider.select(
+        (value) => value.isSubmittingComplaint,
       ),
     );
 
-    final isComplaintAdditionalInfoValid = ref.watch(
-      adDetailsControllerProvider.select(
-        (value) => value.isComplaintAdditionalInfoValid,
+    final isTextValid = ref.watch(
+      complaintsControllerProvider.select(
+        (value) => value.isTextValid,
       ),
     );
 
-    final isInputValid = isComplaintAdditionalInfoValid;
-
-    if (isSendingComplaint) {
+    // Loading
+    if (isSubmittingComplaint) {
       return const Center(
-        child: AppProgressWidget(
-          size: AppDimensions.circleSize44,
-        ),
+        child: AppProgressWidget(),
       );
     }
 
@@ -53,9 +51,9 @@ class AdDetailsComplaintStep03NavigationView extends ConsumerWidget {
             isGradient: false,
             onPressed: () async {
               final controller = ref.read(
-                adDetailsControllerProvider.notifier,
+                complaintsControllerProvider.notifier,
               );
-              await controller.step03Back();
+              controller.textBack();
             },
           ),
         ),
@@ -65,22 +63,23 @@ class AdDetailsComplaintStep03NavigationView extends ConsumerWidget {
           AppDimensions.marginOrPadding10,
         ),
 
-        // Next (Submit)
+        // Send
         Expanded(
           flex: 2,
           child: AppButtonWidget(
             text: context.localization.send,
-            disabled: !isInputValid,
+            disabled: !isTextValid,
             isGradient: false,
             onPressed: () async {
               final controller = ref.read(
-                adDetailsControllerProvider.notifier,
+                complaintsControllerProvider.notifier,
               );
               await controller.submitComplaint(
                 onSuccess: (
                   String message,
                 ) async {
                   context.pop();
+
                   context.showToast(
                     message,
                   );

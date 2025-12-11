@@ -114,7 +114,9 @@ class AdDetailsBottomBarView extends ConsumerWidget {
                   horizontal: AppDimensions.marginOrPadding10,
                 ),
                 isGradient: false,
-                onPressed: () {},
+                onPressed: () {
+                  // Don't forget to protect against guest
+                },
               ),
 
               // Space
