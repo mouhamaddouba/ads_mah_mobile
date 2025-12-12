@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
@@ -265,6 +266,8 @@ class UsersInfoService {
     required int userId,
     required int followedUserId,
   }) async {
+    ref.updateLastSeenStatus();
+
     late final Either<Failure, bool> eitherResult;
 
     final graphQLService = ref.read(

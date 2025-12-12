@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
@@ -149,6 +150,8 @@ class AdsService {
     required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues,
     required Map<int, Tuple2<String, String>> quantitativeCategorySpecIdToMinAndMaxValues,
   }) async {
+    ref.updateLastSeenStatus();
+
     final authService = ref.read(
       authServiceProvider,
     );
@@ -274,6 +277,8 @@ class AdsService {
     required int userId,
     required int adId,
   }) async {
+    ref.updateLastSeenStatus();
+
     late final Either<Failure, bool> eitherResult;
 
     final graphQLService = ref.read(

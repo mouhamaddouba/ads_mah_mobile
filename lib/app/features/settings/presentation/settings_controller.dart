@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:ads_mah_mobile/app/features/settings/presentation/routing/settings_routing.dart';
@@ -68,6 +69,8 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       String message,
     ) onSuccess,
   }) async {
+    ref.updateLastSeenStatus();
+
     final authService = ref.read(
       authServiceProvider,
     );
@@ -95,6 +98,8 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     if (isDoingOperation) {
       return;
     }
+
+    ref.updateLastSeenStatus();
 
     state = state.copyWith(
       isEditingAccountInformation: settingsType == SettingsTypeEnum.accountInformation,

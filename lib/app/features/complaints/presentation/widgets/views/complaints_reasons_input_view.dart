@@ -70,6 +70,7 @@ class ComplaintsReasonsInputView extends ConsumerWidget {
     return AppLabelValueWidget(
       label: context.localization.reason,
       valueWidget: AppCustomDropDownWidget<ComplaintReason>(
+        isFirstItemChoose: true,
         values: reasonChildrenWithChoose,
         value: selectedReason,
         valuesTitles: [

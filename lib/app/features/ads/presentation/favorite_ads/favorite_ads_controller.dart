@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/users/domain/entities/user_info.dart';
 import 'package:ads_mah_mobile/app/features/users/providers/users_info_service_provider.dart';
@@ -63,6 +64,8 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
       String message,
     ) onSuccess,
   }) async {
+    ref.updateLastSeenStatus();
+
     await Future.wait(
       [
         _getCurrentUser(

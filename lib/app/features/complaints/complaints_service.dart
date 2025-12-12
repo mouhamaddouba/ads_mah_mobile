@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
 import 'package:dartz/dartz.dart';
@@ -85,6 +86,8 @@ class ComplaintsService {
     required int reasonIdValue,
     required String textValue,
   }) async {
+    ref.updateLastSeenStatus();
+
     late final Either<Failure, bool> eitherResult;
 
     final graphQLService = ref.read(

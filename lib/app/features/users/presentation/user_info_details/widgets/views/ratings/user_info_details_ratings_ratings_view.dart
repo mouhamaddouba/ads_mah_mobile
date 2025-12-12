@@ -98,7 +98,7 @@ class UserInfoDetailsRatingsRatingsView extends ConsumerWidget {
 
               // Members only
               if (selectedRatingFilter == UserInfoDetailsRatingsFilterEnum.members &&
-                  reviews.isNotNullOrEmpty) {
+                  usersReviews.isNotNullOrEmpty) {
                 return [
                   for (final review in usersReviews!) ...[
                     UserInfoDetailsRatingsRatingWidget(
@@ -116,7 +116,7 @@ class UserInfoDetailsRatingsRatingsView extends ConsumerWidget {
 
               // Any with comment
               if (selectedRatingFilter == UserInfoDetailsRatingsFilterEnum.ratingWithComment &&
-                  reviews.isNotNullOrEmpty) {
+                  reviewsWithComments.isNotNullOrEmpty) {
                 return [
                   for (final review in reviewsWithComments!) ...[
                     UserInfoDetailsRatingsRatingWidget(

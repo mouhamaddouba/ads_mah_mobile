@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
@@ -67,6 +68,8 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
       String message,
     ) onSuccess,
   }) async {
+    ref.updateLastSeenStatus();
+
     state = state.copyWith(
       data: data,
     );

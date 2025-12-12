@@ -76,6 +76,8 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       String message,
     ) onSuccess,
   }) async {
+    ref.updateLastSeenStatus();
+
     await getAuthUserData();
   }
 

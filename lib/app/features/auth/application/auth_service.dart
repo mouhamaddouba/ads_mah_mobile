@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/app_hive_adapter_enum.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/utils/app_hive_utils.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/values/constants/app_hive_constants.dart';
@@ -325,6 +326,10 @@ class AuthService {
     //   onSuccess: (
     //     dynamic data,
     //   ) async {
+
+    // Must await before removing auth
+    await ref.updateLastSeenStatus();
+
     final subscribedTopics = await FcmTopicsUtils.getAll();
 
     await FcmTopicsUtils.unSubscribeTopics(

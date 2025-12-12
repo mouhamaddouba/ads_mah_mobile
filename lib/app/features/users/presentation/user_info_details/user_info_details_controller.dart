@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/providers/categories_service_provider.dart';
@@ -64,6 +65,8 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
       String message,
     ) onSuccess,
   }) async {
+    ref.updateLastSeenStatus();
+
     final authService = ref.read(
       authServiceProvider,
     );
@@ -85,7 +88,6 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
           onSuccess: onSuccess,
           onFailure: onFailure,
         ),
-        // TODO: Get complaint reasons for user
       ],
     );
   }

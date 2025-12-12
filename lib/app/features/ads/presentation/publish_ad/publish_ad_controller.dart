@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category_spec.dart';
@@ -65,6 +66,8 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       String message,
     ) onSuccess,
   }) async {
+    ref.updateLastSeenStatus();
+
     await Future.wait(
       [
         _getAuthUserData(
