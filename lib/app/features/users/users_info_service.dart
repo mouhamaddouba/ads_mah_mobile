@@ -1,5 +1,4 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
@@ -266,7 +265,7 @@ class UsersInfoService {
     required int userId,
     required int followedUserId,
   }) async {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     late final Either<Failure, bool> eitherResult;
 
@@ -283,9 +282,9 @@ class UsersInfoService {
       onSuccess: (
         Map<String, dynamic> result,
       ) async {
-        final toggleAdAsFavoriteResponse = result['toggleFollowUser'] as Map<String, dynamic>?;
-        final status = toggleAdAsFavoriteResponse?['status'] as String?;
-        final message = toggleAdAsFavoriteResponse?['message'] as String?;
+        final toggleFollowUserResponse = result['toggleFollowUser'] as Map<String, dynamic>?;
+        final status = toggleFollowUserResponse?['status'] as String?;
+        final message = toggleFollowUserResponse?['message'] as String?;
 
         if (status == 'success') {
           eitherResult = Right(

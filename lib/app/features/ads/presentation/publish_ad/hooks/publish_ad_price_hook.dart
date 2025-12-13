@@ -77,9 +77,7 @@ class _PublishAdPriceHookState extends HookState<TextEditingController, _Publish
     );
     controller.updateAd(
       ad: ad.copyWith(
-        price: double.tryParse(
-          _publishAdPriceTextEditingController.text,
-        ),
+        priceText: _publishAdPriceTextEditingController.text,
       ),
     );
   }

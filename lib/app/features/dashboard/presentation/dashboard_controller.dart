@@ -6,6 +6,7 @@ import 'package:ads_mah_mobile/app/features/dashboard/presentation/routing/dashb
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../auth/providers/auth_periodic_update_last_seen_provider.dart';
 import '../core/enum/dashboard_options_type_enum.dart';
 import '../core/enum/dashboard_page_enum.dart';
 import 'ui/dashboard_ui_state.dart';
@@ -63,6 +64,11 @@ class DashboardController extends Notifier<DashboardUiState> {
       String message,
     ) onSuccess,
   }) async {
+    final authPeriodicUpdateLastSeen = ref.read(
+      authPeriodicUpdateLastSeenProvider.notifier,
+    );
+    authPeriodicUpdateLastSeen.start();
+
     final authService = ref.read(
       authServiceProvider,
     );

@@ -1,17 +1,26 @@
-import 'package:http/http.dart';
+import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 
 final class GraphQLUtils {
   const GraphQLUtils._();
 
-  static Future<MultipartFile> xFileToMultipartFile({
+  static Future<http.MultipartFile> xFileToMultipartFile({
     required XFile xFile,
+    String? requestVariableName,
   }) async {
-    final multipartFile = MultipartFile.fromBytes(
-      'uploadedImage',
-      await xFile.readAsBytes(),
-      filename: xFile.name,
+    // USING GRAPHQL
+
+    final multipartFile = http.MultipartFile.fromPath(
+      requestVariableName ?? '',
+      xFile.path,
     );
+
+    // USING API CALLER
+
+    // final multipartFile = MultipartFile.fromFile(
+    //   xFile.path,
+    //   filename: xFile.name,
+    // );
 
     return multipartFile;
   }

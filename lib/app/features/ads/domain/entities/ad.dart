@@ -16,7 +16,7 @@ class Ad {
   final Category? category;
   final String? title;
   final String? description;
-  final double? price;
+  final String? priceText;
   final List<AdBoost>? boosts;
   final List<AdImage>? images;
   final String? location;
@@ -30,6 +30,20 @@ class Ad {
   final List<AdSpec>? specs;
   final List<Ad>? relevantAds;
 
+  double? get price {
+    final isValid = AdValidationUtils.isQuantitativeValueValid(
+      value: priceText,
+    );
+
+    if (!isValid) {
+      return null;
+    }
+
+    return double.parse(
+      priceText!,
+    );
+  }
+
   bool get isTitleValid => AdValidationUtils.isTitleValid(
         title: title,
       );
@@ -39,7 +53,7 @@ class Ad {
       );
 
   bool get isPriceValid => AdValidationUtils.isQuantitativeValueValid(
-        value: price.toString(),
+        value: priceText,
       );
 
   const Ad({
@@ -49,7 +63,7 @@ class Ad {
     this.category,
     this.title,
     this.description,
-    this.price,
+    this.priceText,
     this.boosts,
     this.images,
     this.location,
@@ -72,7 +86,7 @@ class Ad {
           category: Category.defaultObj(),
           title: '',
           description: '',
-          price: 0.0,
+          priceText: '',
           boosts: const [],
           images: const [],
           location: '',
@@ -211,7 +225,7 @@ class Ad {
       category: category,
       title: json['title'] as String?,
       description: json['description'] as String?,
-      price: price,
+      priceText: price.toString(),
       boosts: boosts,
       images: images,
       location: json['location'] as String?,
@@ -245,7 +259,7 @@ class Ad {
     Category? category,
     String? title,
     String? description,
-    double? price,
+    String? priceText,
     List<AdBoost>? boosts,
     List<AdImage>? images,
     String? location,
@@ -266,7 +280,7 @@ class Ad {
         category: category ?? this.category,
         title: title ?? this.title,
         description: description ?? this.description,
-        price: price ?? this.price,
+        priceText: priceText ?? this.priceText,
         boosts: boosts ?? this.boosts,
         images: images ?? this.images,
         location: location ?? this.location,

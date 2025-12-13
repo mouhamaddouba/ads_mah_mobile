@@ -7,4 +7,5 @@ final class AuthConstants {
   static const pinCodeLength = 6;
   static const userBioMaxCharacters = 1000;
   static const resendCodeExpirationSeconds = 60 * 2;
+  static const updateLastSeenIntervalSeconds = 60;
 }

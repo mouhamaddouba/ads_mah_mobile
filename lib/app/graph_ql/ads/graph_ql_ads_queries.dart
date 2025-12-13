@@ -544,4 +544,51 @@ $selectedFields
   }
 }''';
   }
+
+  static String createAd() {
+    // Parameters
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$userId: Int!');
+    arguments.add('userId: \$userId');
+
+    variables.add('\$categoryId: Int!');
+    arguments.add('categoryId: \$categoryId');
+
+    variables.add('\$categorySpecs: [String!]');
+    arguments.add('categorySpecs: \$categorySpecs');
+
+    variables.add('\$type: String!');
+    arguments.add('type: \$type');
+
+    variables.add('\$price: String!');
+    arguments.add('price: \$price');
+
+    variables.add('\$title: String!');
+    arguments.add('title: \$title');
+
+    variables.add('\$status: String!');
+    arguments.add('status: \$status');
+
+    variables.add('\$description: String!');
+    arguments.add('description: \$description');
+
+    variables.add('\$location: String!');
+    arguments.add('location: \$location');
+
+    variables.add('\$images: [Upload!]!');
+    arguments.add('images: \$images');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+query createAd($variableString) {
+  createAd($argumentString) {
+    status
+    message    
+  }
+}''';
+  }
 }

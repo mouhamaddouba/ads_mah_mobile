@@ -1,5 +1,4 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category_spec.dart';
@@ -11,6 +10,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/values/enums/publish_ad/publish_ad_step_enum.dart';
 import '../../domain/entities/ad.dart';
+import '../../providers/ads_service_provider.dart';
 import 'ui/publish_ad_ui_state.dart';
 
 class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
@@ -66,18 +66,13 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       String message,
     ) onSuccess,
   }) async {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     await Future.wait(
       [
         _getAuthUserData(
-          onSuccess: (
-            String message,
-          ) async {},
-          onFailure: (
-            String message,
-            DialogTypeEnum dialogTypeEnum,
-          ) async {},
+          onSuccess: onSuccess,
+          onFailure: onFailure,
         ),
         _getAllCategories(
           onSuccess: onSuccess,
@@ -116,8 +111,19 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     goToPreviousStep();
   }
 
-  Future<void> step05Next() async {
-    // create ad
+  Future<void> step05Next({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    await createAd(
+      onSuccess: onSuccess,
+      onFailure: onFailure,
+    );
   }
 
   Future<void> step05Back() async {
@@ -250,92 +256,50 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    // final isDoingOperation = state.isDoingOperation;
-    // if (isDoingOperation) {
-    //   return;
-    // }
-    //
-    // state = state.copyWith(
-    //   isCreatingAd: true,
-    // );
-    //
-    // final graphQLService = ref.read(
-    //   graphQLServiceProvider,
-    // );
-    // await graphQLService.mutate(
-    //   path: AppUrls.authorized,
-    //   document: GraphQLAdsMutations.createAd(
-    //     all: true,
-    //   ),
-    //   variables: {
-    //     'userId': state.user.id,
-    //     'categoryId': state.leafCategory!.id,
-    //     'categorySpecs': state.leafCategory!.specs,
-    //     'type': state.ad.type.key,
-    //     'price': state.ad.price,
-    //     'title': state.ad.title,
-    //     'status': state.ad.status.key,
-    //   },
-    //   onSuccess: (
-    //     Map<String, dynamic> result,
-    //   ) async {
-    //     final deleteUser = result['deleteUser'];
-    //     final status = deleteUser?['status'] as String?;
-    //     final message = deleteUser?['message'] as String?;
-    //
-    //     if (status == 'success') {
-    //       state = state.copyWith(
-    //         userBeforeUpdate: state.user,
-    //         isDeletingUser: false,
-    //       );
-    //
-    //       final localizations = ref.read(
-    //         appLocalizationsProvider,
-    //       );
-    //
-    //       await onSuccess(
-    //         localizations.accountDeletedSuccessfully,
-    //       );
-    //
-    //       final authService = ref.read(
-    //         authServiceProvider,
-    //       );
-    //       authService.logout(
-    //         onSuccess: () {},
-    //         onFailure: (
-    //           String message,
-    //         ) async {
-    //           await onFailure(
-    //             message,
-    //             DialogTypeEnum.error,
-    //           );
-    //         },
-    //       );
-    //     } else {
-    //       state = state.copyWith(
-    //         isDeletingUser: false,
-    //       );
-    //
-    //       await onFailure(
-    //         message ?? 'Data error',
-    //         DialogTypeEnum.error,
-    //       );
-    //     }
-    //     // to login
-    //   },
-    //   onFailure: (
-    //     String message,
-    //   ) async {
-    //     state = state.copyWith(
-    //       isDeletingUser: false,
-    //     );
-    //
-    //     await onFailure(
-    //       message,
-    //       DialogTypeEnum.error,
-    //     );
-    //   },
-    // );
+    // ref.updateLastSeenStatus();
+
+    state = state.copyWith(
+      isCreatingAd: true,
+    );
+
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+    final result = await adsService.createAd(
+      ad: state.ad.copyWith(
+        category: state.leafCategory,
+      ),
+      selectableCategorySpecIdToValue: state.selectableCategorySpecIdToValue,
+      multipleCategorySpecIdToValues: state.multipleCategorySpecIdToValues,
+      quantitativeCategorySpecIdToValue: state.quantitativeCategorySpecIdToValue,
+    );
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isCreatingAd: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        state = state.copyWith(
+          isCreatingAd: false,
+        );
+
+        // move to my ads
+
+        await onSuccess(
+          '',
+        );
+      },
+    );
   }
 
   void updateAd({
@@ -353,10 +317,11 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   void updateGiveAway({
     required bool isGiveAway,
   }) {
+    // TODO: Fix provider building while widget tree is building
     state = state.copyWith(
       isGiveAway: isGiveAway,
       ad: state.ad.copyWith(
-        price: null,
+        priceText: '',
       ),
     );
   }

@@ -1,5 +1,4 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/routing/ads_routing.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
@@ -171,7 +170,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     final adsService = ref.read(
       adsServiceProvider,
@@ -280,7 +279,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   void updateAds({
     required List<Ad> ads,
   }) {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     final adViewModels = ads.map(
       (
@@ -326,7 +325,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   void removeAds({
     required List<Ad> ads,
   }) {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     final updatedOccurrences = {
       ...state.adCategoryTitleToAdOccurrences,
@@ -398,7 +397,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   void addAds({
     required List<Ad> ads,
   }) {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     final updatedOccurrences = {
       ...state.adCategoryTitleToAdOccurrences,

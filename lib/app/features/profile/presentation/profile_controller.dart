@@ -6,6 +6,7 @@ import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider
 import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/auth_info_profile_data.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/providers/auth_info_profile_use_case_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_utils.dart';
 import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_mutations.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
@@ -15,7 +16,6 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../core/network/api_caller_provider.dart';
 import '../../../core/values/constants/app_urls.dart';
-import '../../../graph_ql/graph_ql_service_provider.dart';
 import '../../auth/domain/entities/auth_tokens_data.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
 import '../../auth_info/domain/entities/auth_info_data.dart';
@@ -76,7 +76,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       String message,
     ) onSuccess,
   }) async {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     await getAuthUserData();
   }
@@ -515,22 +515,115 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       isUploading: true,
     );
 
+    // USING API CALLER
+
+    // final apiCaller = ref.read(
+    //   apiCallerProvider,
+    // );
+    //
+    // final authService = ref.read(
+    //   authServiceProvider,
+    // );
+    // final token = await authService.token;
+    //
+    // await apiCaller.postFormData(
+    //   url: AppUrls.authorized,
+    //   token: token,
+    //   data: FormData.fromMap(
+    //     {
+    //       'operations': jsonEncode(
+    //         {
+    //           'query': GraphQLUsersMutations.updateProfilePic(
+    //             userId: state.user?.id ?? -1,
+    //           ),
+    //           'variables': {
+    //             'file': {}, // {}
+    //           },
+    //         },
+    //       ),
+    //       'operationName': 'updateProfilePic',
+    //       'map': jsonEncode(
+    //         {
+    //           'file': [
+    //             'variables.file',
+    //           ],
+    //         },
+    //       ),
+    //       'file': await GraphQLUtils.xFileToMultipartFile(
+    //         xFile: xFile,
+    //       ),
+    //     },
+    //   ),
+    //   onSuccess: (
+    //     dynamic result,
+    //   ) async {
+    //     final data = result['data'] as Map<String, dynamic>?;
+    //     final updateProfilePic = data?['updateProfilePic'] as Map<String, dynamic>?;
+    //     final status = updateProfilePic?['status'] as String?;
+    //     final message = updateProfilePic?['message'] as String?;
+    //
+    //     if (status == 'success') {
+    //       state = state.copyWith(
+    //         isUploading: false,
+    //         user: state.user?.copyWith(),
+    //       );
+    //
+    //       final localizations = ref.read(
+    //         appLocalizationsProvider,
+    //       );
+    //
+    //       await onSuccess(
+    //         localizations.profilePictureUpdatedSuccessfully,
+    //       );
+    //     } else {
+    //       state = state.copyWith(
+    //         isUploading: false,
+    //       );
+    //
+    //       await onFailure(
+    //         message ?? 'Data error',
+    //         DialogTypeEnum.error,
+    //       );
+    //     }
+    //   },
+    //   onError: (
+    //     String? key,
+    //     String message,
+    //   ) async {
+    //     state = state.copyWith(
+    //       isUploading: false,
+    //     );
+    //
+    //     await onFailure(
+    //       message,
+    //       DialogTypeEnum.error,
+    //     );
+    //   },
+    // );
+
+    // USING GRAPHQL
+
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
+
     await graphQLService.mutation(
       path: AppUrls.authorized,
-      document: GraphQLUsersMutations.updateProfilePic(),
+      document: GraphQLUsersMutations.updateProfilePic(
+        userId: state.user?.id ?? -1,
+      ),
       variables: {
-        'id': state.user?.id,
-        'uploadedImage': await GraphQLUtils.xFileToMultipartFile(
+        'file': await GraphQLUtils.xFileToMultipartFile(
           xFile: xFile,
+          requestVariableName: 'file',
         ),
       },
       onSuccess: (
         Map<String, dynamic> result,
       ) async {
-        final updateProfilePic = result['updateProfilePic'];
+        print(result);
+
+        final updateProfilePic = result['updateProfilePic'] as Map<String, dynamic>?;
         final status = updateProfilePic?['status'] as String?;
         final message = updateProfilePic?['message'] as String?;
 

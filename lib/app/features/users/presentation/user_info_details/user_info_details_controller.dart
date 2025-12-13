@@ -65,7 +65,7 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
       String message,
     ) onSuccess,
   }) async {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     final authService = ref.read(
       authServiceProvider,

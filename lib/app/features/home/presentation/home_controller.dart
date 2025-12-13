@@ -74,7 +74,7 @@ class HomeController extends AutoDisposeNotifier<HomeUiState> {
     //   onFailure: onFailure,
     // );
 
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     await Future.wait(
       [

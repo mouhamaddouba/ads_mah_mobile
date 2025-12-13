@@ -69,7 +69,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       String message,
     ) onSuccess,
   }) async {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     final authService = ref.read(
       authServiceProvider,
@@ -99,7 +99,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       return;
     }
 
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     state = state.copyWith(
       isEditingAccountInformation: settingsType == SettingsTypeEnum.accountInformation,

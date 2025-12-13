@@ -29,7 +29,7 @@ class AdViewModel extends MockViewModel<AdViewModel> {
           ],
           boosts: [],
           title: AppConstants.defaultShortString,
-          price: AppConstants.defaultShortNumber.toDouble(),
+          priceText: AppConstants.defaultShortNumber.toString(),
           location: null,
           formattedPublishedAt: AppConstants.defaultShortString,
         ),

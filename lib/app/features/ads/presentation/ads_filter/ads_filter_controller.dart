@@ -68,7 +68,7 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
       String message,
     ) onSuccess,
   }) async {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     state = state.copyWith(
       data: data,

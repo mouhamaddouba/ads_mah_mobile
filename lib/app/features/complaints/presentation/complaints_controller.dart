@@ -1,6 +1,5 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/complaints/providers/complaints_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
@@ -73,7 +72,7 @@ class ComplaintsController extends AutoDisposeNotifier<ComplaintsUiState> {
       complaintAboutUserIdValue: complaintAboutUserIdValue,
     );
 
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     await _getComplaintReasons(
       onSuccess: onSuccess,

@@ -2,6 +2,7 @@ import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/providers/publish_ad_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -80,7 +81,15 @@ class PublishAdStep05NavigationView extends ConsumerWidget {
               final controller = ref.read(
                 publishAdControllerProvider.notifier,
               );
-              await controller.step05Next();
+              await controller.step05Next(
+                onSuccess: (
+                  String message,
+                ) async {},
+                onFailure: (
+                  String message,
+                  DialogTypeEnum dialogTypeEnum,
+                ) async {},
+              );
             },
           ),
         ),

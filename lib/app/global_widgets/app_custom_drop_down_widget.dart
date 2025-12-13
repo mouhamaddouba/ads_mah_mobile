@@ -8,7 +8,7 @@ import '../core/values/app_colors.dart';
 import '../core/values/app_dimensions.dart';
 import 'app_text_widget.dart';
 
-class AppCustomDropDownWidget<T> extends StatelessWidget {
+class AppCustomDropDownWidget<T> extends StatefulWidget {
   final bool isMultipleSelect;
   final T? initialValue;
   final T? value;
@@ -44,7 +44,26 @@ class AppCustomDropDownWidget<T> extends StatelessWidget {
         );
 
   @override
+  State<AppCustomDropDownWidget<T>> createState() => _AppCustomDropDownWidgetState<T>();
+}
+
+class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>> {
+  @override
   Widget build(
+    BuildContext context,
+  ) {
+    if (widget.isMultipleSelect) {
+      return _buildMultiSelect(
+        context,
+      );
+    }
+
+    return _buildSingleSelect(
+      context,
+    );
+  }
+
+  Widget _buildSingleSelect(
     BuildContext context,
   ) {
     return DropdownButtonFormField<T>(
@@ -52,139 +71,236 @@ class AppCustomDropDownWidget<T> extends StatelessWidget {
         AppDimensions.radius08,
       ),
       elevation: 4,
-      // value: initialValue ?? values.first,
-      value: value,
+      value: widget.value,
       isExpanded: true,
       decoration: InputDecoration(
         filled: true,
         fillColor: AppColors.fillingSecondary,
         enabledBorder: _getBorder(),
         border: _getBorder(),
-        enabled: isEditingMode,
+        enabled: widget.isEditingMode,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppDimensions.marginOrPadding12,
           vertical: AppDimensions.marginOrPadding08,
         ),
       ),
-      selectedItemBuilder: !isMultipleSelect
-          ? null
-          : (
-              BuildContext context,
-            ) {
-              final numberOfItemsSelected = multipleSelectModeSelectedValues!.length;
-              final isAtLeastOneItemSelected = numberOfItemsSelected > 0;
-              final isMoreThanOneItemSelected = numberOfItemsSelected > 1;
-
-              return List.generate(
-                values.length,
-                (
-                  index,
-                ) =>
-                    Row(
-                  children: [
-                    // Text
-                    if (!isMoreThanOneItemSelected)
-                      AppTextWidget(
-                        valuesTitles[index],
-                        textColor: !isEditingMode
-                            ? context.theme.disabledColor
-                            : index != 0
-                                ? context.theme.textTheme.bodyMedium!.color
-                                : (isFirstItemChoose
-                                    ? AppColors.gray09
-                                    : context.theme.textTheme.bodyMedium!.color),
-                      ),
-                    if (isMoreThanOneItemSelected)
-                      AppTextWidget(
-                        '${valuesTitles[values.indexOf(
-                          multipleSelectModeSelectedValues!.first,
-                        )]}  (+${(multipleSelectModeSelectedValues!.length - 1)})',
-                        textColor: !isEditingMode
-                            ? context.theme.disabledColor
-                            : index != 0
-                                ? context.theme.textTheme.bodyMedium!.color
-                                : (isFirstItemChoose
-                                    ? AppColors.gray09
-                                    : context.theme.textTheme.bodyMedium!.color),
-                      ),
-
-                    // Spacer
-                    const Spacer(),
-
-                    // Clear button
-                    if (isAtLeastOneItemSelected)
-                      AppIconButtonWidget(
-                        iconData: Icons.clear,
-                        iconSize: AppDimensions.iconSize20,
-                        width: AppDimensions.width20,
-                        height: AppDimensions.height20,
-                        backgroundColor: AppColors.transparent,
-                        color: AppColors.gray00,
-                        onTap: () => onClear?.call(),
-                      ).addMargin(
-                        end: AppDimensions.marginOrPadding10,
-                      ),
-                  ],
-                ),
-              );
-            },
-      items: List.generate(
-        values.length,
-        (
-          index,
-        ) {
-          final value = values[index];
-          final title = valuesTitles[index];
-
-          final textWidget = AppTextWidget(
-            title,
-            textColor: !isEditingMode
-                ? context.theme.disabledColor
-                : index != 0
-                    ? context.theme.textTheme.bodyMedium!.color
-                    : (isFirstItemChoose ? AppColors.gray09 : context.theme.textTheme.bodyMedium!.color),
-          );
-
-          final valueIsSelected = !isMultipleSelect
-              ? false
-              : multipleSelectModeSelectedValues!.contains(
-                  value,
-                );
-
-          return DropdownMenuItem<T>(
-            value: value,
-            child: !isMultipleSelect
-                ? textWidget
-                : Row(
-                    children: [
-                      // Text
-                      textWidget,
-
-                      // Spacer
-                      if (index != 0) const Spacer(),
-
-                      // Selected/unselected icon
-                      if (index != 0)
-                        AppIconWidget(
-                          iconData: valueIsSelected ? Icons.check_circle : Icons.circle_outlined,
-                          size: AppDimensions.iconSize20,
-                          color: valueIsSelected ? context.theme.primaryColor : AppColors.gray00,
-                        ),
-                    ],
-                  ),
-          );
-        },
+      items: _dropdownItems(
+        context,
       ),
-      onChanged: !isEditingMode
+      onChanged: !widget.isEditingMode
           ? null
           : (
               T? value,
             ) {
-              onChanged?.call(
-                value!,
+              if (value == null) {
+                return;
+              }
+
+              widget.onChanged?.call(
+                value,
               );
             },
     );
+  }
+
+  Widget _buildMultiSelect(
+    BuildContext context,
+  ) {
+    return MenuAnchor(
+      builder: (
+        context,
+        controller,
+        child,
+      ) {
+        return InkWell(
+          onTap: !widget.isEditingMode
+              ? null
+              : () {
+                  if (controller.isOpen) {
+                    controller.close();
+                    return;
+                  }
+
+                  controller.open();
+                },
+          borderRadius: BorderRadius.circular(
+            AppDimensions.radius08,
+          ),
+          child: InputDecorator(
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: AppColors.fillingSecondary,
+              enabledBorder: _getBorder(),
+              border: _getBorder(),
+              enabled: widget.isEditingMode,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.marginOrPadding12,
+                vertical: AppDimensions.marginOrPadding08,
+              ),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _buildMultiSelectSummaryText(
+                    context,
+                  ),
+                ),
+                if (_hasAnyMultiSelected())
+                  AppIconButtonWidget(
+                    iconData: Icons.clear,
+                    iconSize: AppDimensions.iconSize20,
+                    width: AppDimensions.width20,
+                    height: AppDimensions.height20,
+                    backgroundColor: AppColors.transparent,
+                    color: AppColors.gray00,
+                    onTap: () => widget.onClear?.call(),
+                  ).addMargin(
+                    end: AppDimensions.marginOrPadding10,
+                  ),
+                Icon(
+                  controller.isOpen ? Icons.arrow_drop_up : Icons.arrow_drop_down,
+                  color: widget.isEditingMode ? AppColors.gray00 : context.theme.disabledColor,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+      menuChildren: _multiSelectMenuChildren(
+        context,
+      ),
+    );
+  }
+
+  Widget _buildMultiSelectSummaryText(
+    BuildContext context,
+  ) {
+    final selected = widget.multipleSelectModeSelectedValues!;
+    final isAtLeastOneItemSelected = selected.isNotEmpty;
+    final isMoreThanOneItemSelected = selected.length > 1;
+
+    final Color textColor = !widget.isEditingMode
+        ? context.theme.disabledColor
+        : widget.isFirstItemChoose
+            ? AppColors.gray09
+            : context.theme.textTheme.bodyMedium!.color!;
+
+    if (!isAtLeastOneItemSelected) {
+      return AppTextWidget(
+        widget.valuesTitles.first,
+        textColor: textColor,
+      );
+    }
+
+    if (!isMoreThanOneItemSelected) {
+      final firstSelectedIndex = widget.values.indexOf(
+        selected.first,
+      );
+
+      return AppTextWidget(
+        widget.valuesTitles[firstSelectedIndex],
+        textColor: context.theme.textTheme.bodyMedium!.color,
+      );
+    }
+
+    final firstSelectedIndex = widget.values.indexOf(
+      selected.first,
+    );
+
+    return AppTextWidget(
+      '${widget.valuesTitles[firstSelectedIndex]}  (+${selected.length - 1})',
+      textColor: context.theme.textTheme.bodyMedium!.color,
+    );
+  }
+
+  List<Widget> _multiSelectMenuChildren(
+    BuildContext context,
+  ) {
+    return List.generate(
+      widget.values.length,
+      (
+        index,
+      ) {
+        final value = widget.values[index];
+        final title = widget.valuesTitles[index];
+
+        final valueIsSelected = widget.multipleSelectModeSelectedValues!.contains(
+          value,
+        );
+
+        final textWidget = AppTextWidget(
+          title,
+          textColor: !widget.isEditingMode
+              ? context.theme.disabledColor
+              : index != 0
+                  ? context.theme.textTheme.bodyMedium!.color
+                  : (widget.isFirstItemChoose
+                      ? AppColors.gray09
+                      : context.theme.textTheme.bodyMedium!.color),
+        );
+
+        return MenuItemButton(
+          closeOnActivate: false,
+          onPressed: !widget.isEditingMode
+              ? null
+              : () {
+                  widget.onChanged?.call(
+                    value,
+                  );
+
+                  setState(
+                    () {},
+                  );
+                },
+          child: Row(
+            children: [
+              textWidget,
+              if (index != 0) const Spacer(),
+              if (index != 0)
+                AppIconWidget(
+                  iconData: valueIsSelected ? Icons.check_circle : Icons.circle_outlined,
+                  size: AppDimensions.iconSize20,
+                  color: valueIsSelected ? context.theme.primaryColor : AppColors.gray00,
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  List<DropdownMenuItem<T>> _dropdownItems(
+    BuildContext context,
+  ) {
+    return List.generate(
+      widget.values.length,
+      (
+        index,
+      ) {
+        final value = widget.values[index];
+        final title = widget.valuesTitles[index];
+
+        final textWidget = AppTextWidget(
+          title,
+          textColor: !widget.isEditingMode
+              ? context.theme.disabledColor
+              : index != 0
+                  ? context.theme.textTheme.bodyMedium!.color
+                  : (widget.isFirstItemChoose
+                      ? AppColors.gray09
+                      : context.theme.textTheme.bodyMedium!.color),
+        );
+
+        return DropdownMenuItem<T>(
+          value: value,
+          child: textWidget,
+        );
+      },
+    );
+  }
+
+  bool _hasAnyMultiSelected() {
+    return widget.multipleSelectModeSelectedValues!.isNotEmpty;
   }
 
   InputBorder _getBorder() {

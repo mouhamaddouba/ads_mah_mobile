@@ -20,11 +20,13 @@ class PublishAdPriceInputView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final price = ref.watch(
-      publishAdControllerProvider.select(
-        (value) => value.ad.price,
-      ),
-    );
+    final priceText = ref.watch(
+          publishAdControllerProvider.select(
+            (value) => value.ad.priceText,
+          ),
+        ) ??
+        '';
+
     final isPriceValid = ref.read(
       publishAdControllerProvider.select(
         (value) => value.ad.isPriceValid,
@@ -38,8 +40,25 @@ class PublishAdPriceInputView extends HookConsumerWidget {
 
     final priceTextEditingController = usePublishAdPrice(
       ref: ref,
-      initialText: price as String? ?? '',
+      initialText: priceText,
     );
+
+    // useEffect(
+    //   () {
+    //     AppFunctionUtils.delay(
+    //       callback: () {
+    //         if (priceText != priceTextEditingController.text) {
+    //           priceTextEditingController.text = priceText;
+    //         }
+    //       },
+    //     );
+    //
+    //     return;
+    //   },
+    //   [
+    //     priceText,
+    //   ],
+    // );
 
     final isGiveAwayOrValidPrice = isGiveAway ? true : isPriceValid;
     final isPriceEmpty = priceTextEditingController.text.isEmpty;
@@ -51,7 +70,7 @@ class PublishAdPriceInputView extends HookConsumerWidget {
           // Text field
           Expanded(
             child: AppTextFieldWidget(
-              text: price as String? ?? '',
+              text: priceText,
               textController: priceTextEditingController,
               isEnabled: !isGiveAway,
               keyboardType: TextInputType.numberWithOptions(

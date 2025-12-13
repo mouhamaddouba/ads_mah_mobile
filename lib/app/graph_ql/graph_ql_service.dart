@@ -1,7 +1,8 @@
 import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
-import 'package:graphql/client.dart';
+import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class GraphQLService {
@@ -34,16 +35,22 @@ class GraphQLService {
       authServiceProvider,
     );
     final authToken = await authService.token;
-    if (authToken != null && authToken.isNotEmpty) {
+    if (authToken.isNotNullOrEmpty) {
       headers['Authorization'] = 'Bearer $authToken';
     }
 
     final finalPath = customPath ?? '${AppUrls.apiUrl}${path ?? ''}';
     finalPath.log();
 
+    // final httpLink = HttpLink(
+    //   finalPath,
+    //   defaultHeaders: headers,
+    // );
+
     final httpLink = HttpLink(
       finalPath,
       defaultHeaders: headers,
+      // httpClient: LoggingClient(),
     );
 
     final webSocketLink = WebSocketLink(

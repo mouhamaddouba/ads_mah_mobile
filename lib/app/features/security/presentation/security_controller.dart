@@ -1,4 +1,3 @@
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
@@ -67,7 +66,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       String message,
     ) onSuccess,
   }) async {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     await _getAuthUser();
     await getConnectedDevices(
@@ -109,7 +108,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       return;
     }
 
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     state = state.copyWith(
       isChangingPassword: true,
@@ -366,7 +365,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       return;
     }
 
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     state = state.copyWith(
       isLoadingConnectedDevices: true,
@@ -441,7 +440,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       return;
     }
 
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     state = state.copyWith(
       isChangingTwoFactorAuthentication: true,
@@ -534,7 +533,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       return;
     }
 
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     state = state.copyWith(
       isLoadingConnectedDevices: true,

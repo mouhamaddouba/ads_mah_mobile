@@ -104,15 +104,19 @@ class GraphQLUsersMutations {
     ''';
   }
 
-  static String updateProfilePic() {
+  static String updateProfilePic({
+    required int userId,
+  }) {
     final variables = <String>[];
     final arguments = <String>[];
 
-    variables.add('\$id: Int!');
-    arguments.add('id: \$id');
+    // variables.add('\$id: Int!');
+    // arguments.add('id: \$id');
 
-    variables.add('\$uploadedImage: Upload!');
-    arguments.add('uploadedImage: \$uploadedImage');
+    variables.add('\$file: Upload!');
+    arguments.add('uploadedImage: \$file');
+
+    arguments.add('id: $userId');
 
     final variableString = variables.join(', ');
     final argumentString = arguments.join(', ');

@@ -1,5 +1,4 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/app_hive_adapter_enum.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/utils/app_hive_utils.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/values/constants/app_hive_constants.dart';
@@ -17,6 +16,7 @@ import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/values/constants/app_urls.dart';
+import '../../users/providers/users_info_service_provider.dart';
 import '../domain/entities/auth_data.dart';
 import '../domain/entities/auth_tokens_data.dart';
 import '../domain/entities/auth_user_data.dart';
@@ -328,7 +328,7 @@ class AuthService {
     //   ) async {
 
     // Must await before removing auth
-    await ref.updateLastSeenStatus();
+    // await ref.updateLastSeenStatus();
 
     final subscribedTopics = await FcmTopicsUtils.getAll();
 
@@ -419,6 +419,53 @@ class AuthService {
     //     onSuccess();
     //   },
     // );
+  }
+
+  Future<void> updateLastSeenStatus({
+    Future<void> Function(
+      Map<String, dynamic> startData,
+    )? onStart,
+    Future<void> Function(
+      Map<String, dynamic> successData,
+    )? onSuccess,
+    Future<void> Function(
+      Map<String, dynamic> failureData,
+    )? onFailure,
+  }) async {
+    if (isGuest) {
+      return;
+    }
+
+    await onStart?.call(
+      {},
+    );
+
+    final usersInfoService = ref.read(
+      usersInfoServiceProvider,
+    );
+
+    final result = await usersInfoService.updateLastSeenStatus();
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        await onFailure?.call(
+          {
+            'message': failure.message,
+            'dialogType': DialogTypeEnum.error,
+          },
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        await onSuccess?.call(
+          {
+            'isSuccess': isSuccess,
+          },
+        );
+      },
+    );
   }
 
 // Future<bool> get canRegister async => (await roles).any(

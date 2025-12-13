@@ -1,5 +1,4 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
@@ -150,7 +149,7 @@ class AdsService {
     required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues,
     required Map<int, Tuple2<String, String>> quantitativeCategorySpecIdToMinAndMaxValues,
   }) async {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     final authService = ref.read(
       authServiceProvider,
@@ -226,6 +225,76 @@ class AdsService {
     return eitherResult;
   }
 
+  Future<Either<Failure, bool>> createAd({
+    required Ad ad,
+    required Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue,
+    required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues,
+    required Map<int, String> quantitativeCategorySpecIdToValue,
+  }) async {
+    // ref.updateLastSeenStatus();
+
+    late final Either<Failure, bool> eitherResult;
+
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final userId = (await authService.user)?.id ?? -1;
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLAdsQueries.createAd(),
+      variables: {
+        'userId': userId,
+        'categoryId': ad.category!.id!,
+        'type': ad.type!.key,
+        'price': ad.price!,
+        'title': ad.title!,
+        'status': AdStatusEnum.published.key,
+        'description': ad.description,
+        'location': ad.location,
+        'categorySpecs': AdsServiceHelper.buildCategorySpecs(
+          category: ad.category!,
+          selectableValues: selectableCategorySpecIdToValue,
+          multipleValues: multipleCategorySpecIdToValues,
+          quantitativeValues: quantitativeCategorySpecIdToValue,
+        ),
+        'images': null,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final createAdResponse = result['createAd'] as Map<String, dynamic>?;
+        final status = createAdResponse?['status'] as String?;
+        final message = createAdResponse?['message'] as String?;
+
+        if (status == 'success') {
+          eitherResult = Right(
+            true,
+          );
+        }
+        if (status != 'success') {
+          eitherResult = Right(
+            false,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    return eitherResult;
+  }
+
   Future<Either<Failure, Ad>> get({
     required int idParameter,
   }) async {
@@ -277,7 +346,7 @@ class AdsService {
     required int userId,
     required int adId,
   }) async {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     late final Either<Failure, bool> eitherResult;
 

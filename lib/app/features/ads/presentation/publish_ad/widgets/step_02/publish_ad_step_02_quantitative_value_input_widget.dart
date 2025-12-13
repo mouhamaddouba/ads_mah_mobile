@@ -81,7 +81,7 @@ class PublishAdStep02QuantitativeCategorySpecInputWidget extends HookConsumerWid
                 signed: true,
               ),
               textAlign: TextAlign.start,
-              prefixIconData: Icons.speed,
+              // prefixIconData: Icons.speed,
               hintText: ' ',
             ),
           ),

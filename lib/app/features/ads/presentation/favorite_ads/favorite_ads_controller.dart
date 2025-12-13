@@ -64,7 +64,7 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
       String message,
     ) onSuccess,
   }) async {
-    ref.updateLastSeenStatus();
+    // ref.updateLastSeenStatus();
 
     await Future.wait(
       [
