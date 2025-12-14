@@ -78,7 +78,7 @@ class AdsHeaderView extends ConsumerWidget {
               final controller = ref.read(
                 adsControllerProvider.notifier,
               );
-              controller.adsToAdsSearch(
+              controller.toAdsSearch(
                 categoryId: viewModels.firstOrNull?.data.category?.id ?? -1,
               );
             },

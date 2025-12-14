@@ -150,24 +150,10 @@ class HomeContent extends HookConsumerWidget {
           ),
         ),
 
-        // Space temp
-        SliverToBoxAdapter(
-          child: const Gap(
-            AppDimensions.marginOrPadding300,
-          ),
-        ),
-
         // Categories
         // SliverToBoxAdapter(
         //   child: HomeCategoriesSelectView(),
         // ),
-
-        // Space
-        SliverToBoxAdapter(
-          child: const Gap(
-            AppDimensions.marginOrPadding20,
-          ),
-        ),
       ],
     );
   }

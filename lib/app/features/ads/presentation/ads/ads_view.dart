@@ -14,6 +14,8 @@ import 'providers/ads_controller_provider.dart';
 
 class AdsView extends ConsumerStatefulWidget {
   final AdWidgetVariationEnum widgetVariation;
+
+  // final bool isWithSelection;
   final bool isWithAdTitleSearch;
   final bool isWithSort;
   final List<AdsSortTypeEnum> allowedSortTypes;
@@ -43,6 +45,7 @@ class AdsView extends ConsumerStatefulWidget {
   const AdsView({
     super.key,
     this.widgetVariation = AdWidgetVariationEnum.horizontal,
+    // this.isWithSelection = false,
     this.isWithAdTitleSearch = false,
     this.isWithSort = false,
     this.allowedSortTypes = AdsSortTypeEnum.values,
@@ -81,6 +84,7 @@ class _AdsViewState extends ConsumerState<AdsView> {
         );
         await controller.afterViewReady(
           widgetVariation: widget.widgetVariation,
+          // isWithSelection: widget.isWithSelection,
           isWithAdTitleSearch: widget.isWithAdTitleSearch,
           isWithSort: widget.isWithSort,
           allowedSortTypes: widget.allowedSortTypes,

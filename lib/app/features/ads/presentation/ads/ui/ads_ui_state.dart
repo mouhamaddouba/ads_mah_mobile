@@ -1,7 +1,10 @@
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/values/enums/ad_status_enum.dart';
 import '../../../core/values/enums/ad_widget_variation_enum.dart';
 import '../../../core/values/enums/ads_sort_type_enum.dart';
+import '../../../domain/entities/ad.dart';
 import '../view_models/ad_view_model.dart';
 
 @immutable
@@ -12,6 +15,8 @@ class AdsUiState {
   final List<AdViewModel> viewModels;
   final List<AdViewModel> filteredViewModels;
   final AdWidgetVariationEnum widgetVariation;
+
+  // final bool isWithSelection;
   final bool isWithAdTitleSearch;
   final bool isWithSort;
   final List<AdsSortTypeEnum> allowedSortTypes;
@@ -35,10 +40,131 @@ class AdsUiState {
     int categoryId,
   )? onGoToSearch;
 
+  bool get isTogglingAdStatuses {
+    return currentAdIdsBeingStatusToggled.isNotNullOrEmpty;
+  }
+
   final Map<String, int> adCategoryTitleToAdOccurrences;
   final String selectedCategoryTitleFilter;
 
   final Set<int> currentAdIdsBeingFavoriteToggled;
+  final Set<int> currentAdIdsBeingStatusToggled;
+  final Set<int> currentAdIdsBeingDeleted;
+
+  final Set<int> currentSelectedAdIds;
+
+  bool get isAnyAdSelected {
+    return currentSelectedAdIds.isNotNullOrEmpty;
+  }
+
+  bool get isAllAdsSelected {
+    final allIds = filteredViewModels.map(
+      (
+        AdViewModel model,
+      ) {
+        return model.data.id!;
+      },
+    ).toSet();
+
+    return currentSelectedAdIds.containsAll(
+      allIds,
+    );
+  }
+
+  bool get isAllAdsBeingDeleted {
+    final adIds = ads.map(
+      (
+        Ad ad,
+      ) {
+        return ad.id!;
+      },
+    ).toList();
+
+    return currentAdIdsBeingDeleted.containsAll(
+      adIds,
+    );
+  }
+
+  bool isAdSelected({
+    required int id,
+  }) {
+    return currentSelectedAdIds.contains(
+      id,
+    );
+  }
+
+  bool isAdBeingStatusToggled({
+    required int id,
+  }) {
+    return currentAdIdsBeingStatusToggled.contains(
+      id,
+    );
+  }
+
+  bool isAdBeingDeleted({
+    required int id,
+  }) {
+    return currentAdIdsBeingDeleted.contains(
+      id,
+    );
+  }
+
+  List<Ad> adsWithoutRedundantStatusToggle({
+    List<Ad>? specificAds,
+    required AdStatusEnum multipleAdsNewStatus,
+  }) {
+    return [
+      ...specificAds ?? ads,
+    ]..removeWhere(
+        (
+          Ad ad,
+        ) {
+          return ad.status == multipleAdsNewStatus;
+        },
+      );
+  }
+
+  List<Ad> adsWithoutAdsBeingDeleted({
+    List<Ad>? specificAds,
+  }) {
+    return [
+      ...specificAds ?? ads,
+    ]..removeWhere(
+        (
+          Ad ad,
+        ) {
+          return currentAdIdsBeingDeleted.contains(
+            ad.id,
+          );
+        },
+      );
+  }
+
+  List<Ad> get selectedAds {
+    if (currentSelectedAdIds.length == viewModels.length) {
+      return ads;
+    }
+
+    return ads.where(
+      (
+        Ad ad,
+      ) {
+        return currentSelectedAdIds.contains(
+          ad.id,
+        );
+      },
+    ).toList();
+  }
+
+  List<Ad> get ads {
+    return viewModels.map(
+      (
+        AdViewModel viewModel,
+      ) {
+        return viewModel.data;
+      },
+    ).toList();
+  }
 
   bool get isDoingOperation => isLoadingAdViewModels;
 
@@ -49,6 +175,7 @@ class AdsUiState {
     required this.viewModels,
     required this.filteredViewModels,
     required this.widgetVariation,
+    // required this.isWithSelection,
     required this.isWithAdTitleSearch,
     required this.isWithSort,
     required this.allowedSortTypes,
@@ -67,6 +194,9 @@ class AdsUiState {
     required this.adCategoryTitleToAdOccurrences,
     required this.selectedCategoryTitleFilter,
     required this.currentAdIdsBeingFavoriteToggled,
+    required this.currentAdIdsBeingStatusToggled,
+    required this.currentAdIdsBeingDeleted,
+    required this.currentSelectedAdIds,
     required this.onAdFavoriteToggled,
     required this.onGoToSearch,
   });
@@ -79,6 +209,7 @@ class AdsUiState {
           viewModels: AdViewModel.defaultObj().mockData,
           filteredViewModels: AdViewModel.defaultObj().mockData,
           widgetVariation: AdWidgetVariationEnum.horizontal,
+          // isWithSelection: false,
           isWithAdTitleSearch: false,
           isWithSort: false,
           allowedSortTypes: AdsSortTypeEnum.values,
@@ -97,6 +228,9 @@ class AdsUiState {
           adCategoryTitleToAdOccurrences: const {},
           selectedCategoryTitleFilter: '',
           currentAdIdsBeingFavoriteToggled: {},
+          currentAdIdsBeingStatusToggled: {},
+          currentAdIdsBeingDeleted: {},
+          currentSelectedAdIds: {},
           onAdFavoriteToggled: null,
           onGoToSearch: null,
         );
@@ -108,6 +242,7 @@ class AdsUiState {
     List<AdViewModel>? viewModels,
     List<AdViewModel>? filteredViewModels,
     AdWidgetVariationEnum? widgetVariation,
+    // bool? isWithSelection,
     bool? isWithAdTitleSearch,
     bool? isWithSort,
     List<AdsSortTypeEnum>? allowedSortTypes,
@@ -126,6 +261,9 @@ class AdsUiState {
     Map<String, int>? adCategoryTitleToAdOccurrences,
     String? selectedCategoryTitleFilter,
     Set<int>? currentAdIdsBeingFavoriteToggled,
+    Set<int>? currentAdIdsBeingStatusToggled,
+    Set<int>? currentAdIdsBeingDeleted,
+    Set<int>? currentSelectedAdIds,
     void Function(
       int adId,
       bool newIsFavorited,
@@ -141,6 +279,7 @@ class AdsUiState {
         viewModels: viewModels ?? this.viewModels,
         filteredViewModels: filteredViewModels ?? this.filteredViewModels,
         widgetVariation: widgetVariation ?? this.widgetVariation,
+        // isWithSelection: isWithSelection ?? this.isWithSelection,
         isWithAdTitleSearch: isWithAdTitleSearch ?? this.isWithAdTitleSearch,
         isWithSort: isWithSort ?? this.isWithSort,
         allowedSortTypes: allowedSortTypes ?? this.allowedSortTypes,
@@ -161,6 +300,10 @@ class AdsUiState {
         selectedCategoryTitleFilter: selectedCategoryTitleFilter ?? this.selectedCategoryTitleFilter,
         currentAdIdsBeingFavoriteToggled:
             currentAdIdsBeingFavoriteToggled ?? this.currentAdIdsBeingFavoriteToggled,
+        currentAdIdsBeingStatusToggled:
+            currentAdIdsBeingStatusToggled ?? this.currentAdIdsBeingStatusToggled,
+        currentAdIdsBeingDeleted: currentAdIdsBeingDeleted ?? this.currentAdIdsBeingDeleted,
+        currentSelectedAdIds: currentSelectedAdIds ?? this.currentSelectedAdIds,
         onAdFavoriteToggled: onAdFavoriteToggled ?? this.onAdFavoriteToggled,
         onGoToSearch: onGoToSearch ?? this.onGoToSearch,
       );

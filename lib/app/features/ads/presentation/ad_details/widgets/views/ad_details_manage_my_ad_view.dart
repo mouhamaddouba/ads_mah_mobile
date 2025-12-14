@@ -1,14 +1,19 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../core/values/enums/ad_status_enum.dart';
+import '../../../ads/widgets/views/manage_controls/ads_manage_controls_delete_view.dart';
 import '../../providers/ad_details_controller_provider.dart';
 
 class AdDetailsManageMyAdView extends ConsumerWidget {
@@ -24,6 +29,13 @@ class AdDetailsManageMyAdView extends ConsumerWidget {
     final viewModel = ref.read(
       adDetailsControllerProvider.select(
         (value) => value.viewModel,
+      ),
+    );
+    final status = viewModel.data.status!;
+
+    final isDoingManageAdOperation = ref.watch(
+      adDetailsControllerProvider.select(
+        (value) => value.isDoingManageAdOperation,
       ),
     );
 
@@ -51,54 +63,110 @@ class AdDetailsManageMyAdView extends ConsumerWidget {
             height: AppDimensions.marginOrPadding30,
           ),
 
-          // Pause ad
-          AppTextWidget(
-            context.localization.temporarilyPauseAdPublication,
-            textColor: AppColors.gray10,
-            fontWeight: FontWeight.w800,
-            prefix: AppIconWidget(
-              iconData: Icons.pause_circle_outline,
-              color: AppColors.gray10,
-            ),
-            withBackground: true,
-            onWidgetTap: () {},
-          ),
+          ...() {
+            if (isDoingManageAdOperation) {
+              return [
+                const AppProgressWidget(),
+              ];
+            }
 
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding10,
-          ),
+            return [
+              // Toggle status
+              AppTextWidget(
+                status == AdStatusEnum.published
+                    ? context.localization.temporarilyPauseAdPublication
+                    : context.localization.resumeAdPublication,
+                textColor: AppColors.gray10,
+                fontWeight: FontWeight.w800,
+                prefix: AppIconWidget(
+                  iconData: status == AdStatusEnum.published
+                      ? Icons.pause_outlined
+                      : Icons.play_arrow_outlined,
+                  color: AppColors.gray10,
+                ),
+                withBackground: true,
+                onWidgetTap: () async {
+                  final controller = ref.read(
+                    adDetailsControllerProvider.notifier,
+                  );
+                  await controller.toggleAdStatus(
+                    onSuccess: (
+                      String message,
+                    ) async {
+                      context.showToast(
+                        message,
+                      );
+                    },
+                    onFailure: (
+                      String message,
+                      DialogTypeEnum dialogTypeEnum,
+                    ) async {},
+                  );
+                },
+              ),
 
-          // Edit ad
-          AppTextWidget(
-            context.localization.editAd,
-            textColor: AppColors.gray10,
-            fontWeight: FontWeight.w800,
-            prefix: AppIconWidget(
-              iconData: Icons.edit_outlined,
-              color: AppColors.gray10,
-            ),
-            withBackground: true,
-            onWidgetTap: () {},
-          ),
+              // Edit ad
+              if (status == AdStatusEnum.published)
+                AppTextWidget(
+                  context.localization.editAd,
+                  textColor: AppColors.gray10,
+                  fontWeight: FontWeight.w800,
+                  prefix: AppIconWidget(
+                    iconData: Icons.edit_outlined,
+                    color: AppColors.gray10,
+                  ),
+                  withBackground: true,
+                  onWidgetTap: () {},
+                ).addMargin(
+                  top: AppDimensions.marginOrPadding10,
+                ),
 
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding10,
-          ),
+              // Delete ad
+              AppTextWidget(
+                context.localization.deleteAd,
+                textColor: AppColors.red01,
+                fontWeight: FontWeight.w800,
+                prefix: AppIconWidget(
+                  iconData: Icons.delete_outlined,
+                  color: AppColors.red01,
+                ),
+                withBackground: true,
+                onWidgetTap: () async {
+                  await context.showAlertDialog(
+                    dialogTypeEnum: DialogTypeEnum.neutral,
+                    content: const AdsManageControlsDeleteView(),
+                    onOk: () async {
+                      context.pop();
 
-          // Delete ad
-          AppTextWidget(
-            context.localization.deleteAd,
-            textColor: AppColors.red01,
-            fontWeight: FontWeight.w800,
-            prefix: AppIconWidget(
-              iconData: Icons.delete_outlined,
-              color: AppColors.red01,
-            ),
-            withBackground: true,
-            onWidgetTap: () {},
-          ),
+                      final controller = ref.read(
+                        adDetailsControllerProvider.notifier,
+                      );
+                      await controller.deleteAd(
+                        onSuccess: (
+                          String message,
+                        ) async {
+                          context.pop();
+
+                          context.showToast(
+                            message,
+                          );
+                        },
+                        onFailure: (
+                          String message,
+                          DialogTypeEnum dialogTypeEnum,
+                        ) async {},
+                      );
+                    },
+                    onCancel: () {
+                      context.pop();
+                    },
+                  );
+                },
+              ).addMargin(
+                top: AppDimensions.marginOrPadding10,
+              ),
+            ];
+          }(),
         ],
       ),
     );

@@ -2,8 +2,10 @@ import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/routing/ad_details_routing.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../core/values/enums/ad_status_enum.dart';
 import '../../domain/entities/ad.dart';
 import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ads_service_provider.dart';
@@ -88,6 +90,10 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
       onSuccess: onSuccess,
       onFailure: onFailure,
     );
+  }
+
+  void toMyAds() {
+    ref.adDetailsToMyAds();
   }
 
   Future<void> _updateAdViews({
@@ -273,6 +279,157 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
 
           await onFailure(
             'Error toggling ad favorite',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+    );
+  }
+
+  Future<void> toggleAdStatus({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    if (state.isDoingManageAdOperation) {
+      return;
+    }
+
+    state = state.copyWith(
+      isAdBeingStatusToggled: true,
+    );
+
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+
+    final result = await adsService.toggleAdStatus(
+      ad: state.viewModel.data,
+    );
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isAdBeingStatusToggled: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        if (isSuccess) {
+          state = state.copyWith(
+            isAdBeingStatusToggled: false,
+            viewModel: AdDetailsViewModel(
+              data: state.viewModel.data.copyWith(
+                status: state.viewModel.data.status == AdStatusEnum.published
+                    ? AdStatusEnum.paused
+                    : AdStatusEnum.published,
+              ),
+            ),
+          );
+
+          await onSuccess(
+            localizations.adUpdatedSuccessfully,
+          );
+
+          // state.onAdFavoriteToggled?.call(
+          //   ad.id!,
+          //   !currentIsFavorited,
+          // );
+        }
+        if (!isSuccess) {
+          state = state.copyWith(
+            isAdBeingStatusToggled: false,
+          );
+
+          await onFailure(
+            'Error toggling ad status',
+            DialogTypeEnum.error,
+          );
+        }
+      },
+    );
+  }
+
+  Future<void> deleteAd({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    if (state.isDoingManageAdOperation) {
+      return;
+    }
+
+    state = state.copyWith(
+      isAdBeingDeleted: true,
+    );
+
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+
+    final result = await adsService.deleteAd(
+      ad: state.viewModel.data,
+    );
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isAdBeingDeleted: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        if (isSuccess) {
+          state = state.copyWith(
+            isAdBeingDeleted: false,
+          );
+
+          await onSuccess(
+            localizations.adDeletedSuccessfully,
+          );
+
+          // state.onAdFavoriteToggled?.call(
+          //   ad.id!,
+          //   !currentIsFavorited,
+          // );
+        }
+        if (!isSuccess) {
+          state = state.copyWith(
+            isAdBeingDeleted: false,
+          );
+
+          await onFailure(
+            'Error deleting ad',
             DialogTypeEnum.error,
           );
         }

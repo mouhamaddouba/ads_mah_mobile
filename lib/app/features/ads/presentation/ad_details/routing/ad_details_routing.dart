@@ -17,4 +17,10 @@ extension AdDetailsRoutingRef on Ref {
       AppRouterEnum.login.name,
     );
   }
+
+  void adDetailsToMyAds() {
+    router.pushNamed(
+      AppRouterEnum.myAds.name,
+    );
+  }
 }

@@ -41,12 +41,14 @@ class ProfileContent extends ConsumerWidget {
             AppDimensions.marginOrPadding24,
           ),
 
-          // Classified ads
+          // My ads
           ProfileSectionCardWidget(
             imagePath: appAssets.classifiedAds,
             title: context.localization.classifiedAds,
             subTitle: context.localization.manageYourClassifiedAds,
-            onTap: () {},
+            onTap: () {
+              context.profileToMyAds();
+            },
           ),
 
           // Space

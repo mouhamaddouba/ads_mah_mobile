@@ -24,8 +24,9 @@ class AdsService {
   });
 
   Future<Either<Failure, List<Ad>>> getAll({
-    required int categoryIdParameter,
-    required AdStatusEnum statusParameter,
+    int? categoryIdParameterValue,
+    int? userIdParameterValue,
+    AdStatusEnum? statusParameterValue,
   }) async {
     final authService = ref.read(
       authServiceProvider,
@@ -44,8 +45,9 @@ class AdsService {
         allFields: true,
       ),
       variables: {
-        'categoryId': categoryIdParameter,
-        'status': statusParameter.key,
+        if (categoryIdParameterValue != null) 'categoryId': categoryIdParameterValue,
+        if (userIdParameterValue != null) 'userId': userIdParameterValue,
+        if (statusParameterValue != null) 'status': statusParameterValue.key,
       },
       onSuccess: (
         Map<String, dynamic> result,
@@ -366,6 +368,100 @@ class AdsService {
         final toggleAdAsFavoriteResponse = result['toggleAdAsFavorite'] as Map<String, dynamic>?;
         final status = toggleAdAsFavoriteResponse?['status'] as String?;
         final message = toggleAdAsFavoriteResponse?['message'] as String?;
+
+        if (status == 'success') {
+          eitherResult = Right(
+            true,
+          );
+        }
+        if (status != 'success') {
+          eitherResult = Right(
+            false,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    return eitherResult;
+  }
+
+  Future<Either<Failure, bool>> toggleAdStatus({
+    required Ad ad,
+  }) async {
+    late final Either<Failure, bool> eitherResult;
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLAdsMutations.updateAdStatus(),
+      variables: {
+        'id': ad.id,
+        'status':
+            ad.status == AdStatusEnum.published ? AdStatusEnum.paused.key : AdStatusEnum.published.key,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final updateAdStatusResponse = result['updateAdStatus'] as Map<String, dynamic>?;
+        final status = updateAdStatusResponse?['status'] as String?;
+        final message = updateAdStatusResponse?['message'] as String?;
+
+        if (status == 'success') {
+          eitherResult = Right(
+            true,
+          );
+        }
+        if (status != 'success') {
+          eitherResult = Right(
+            false,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    return eitherResult;
+  }
+
+  Future<Either<Failure, bool>> deleteAd({
+    required Ad ad,
+  }) async {
+    late final Either<Failure, bool> eitherResult;
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLAdsMutations.deleteAd(),
+      variables: {
+        'id': ad.id,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final deleteAdResponse = result['deleteAd'] as Map<String, dynamic>?;
+        final status = deleteAdResponse?['status'] as String?;
+        final message = deleteAdResponse?['message'] as String?;
 
         if (status == 'success') {
           eitherResult = Right(

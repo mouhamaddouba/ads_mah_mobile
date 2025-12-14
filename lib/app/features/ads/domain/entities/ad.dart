@@ -27,6 +27,7 @@ class Ad {
   final String? formattedPublishedAt;
   final int? existingChatId;
   final int? favoritesCount;
+  final int? views;
   final List<AdSpec>? specs;
   final List<Ad>? relevantAds;
 
@@ -74,6 +75,7 @@ class Ad {
     this.formattedPublishedAt,
     this.existingChatId,
     this.favoritesCount,
+    this.views,
     this.specs,
     this.relevantAds,
   });
@@ -97,6 +99,7 @@ class Ad {
           formattedPublishedAt: '',
           existingChatId: -1,
           favoritesCount: -1,
+          views: -1,
           specs: const [],
           relevantAds: const [],
         );
@@ -247,6 +250,7 @@ class Ad {
       formattedPublishedAt: json['formattedPublishedAt'] as String?,
       existingChatId: json['existingChatId'] as int?,
       favoritesCount: json['favoritesCount'] as int?,
+      views: json['views'] as int?,
       specs: specs,
       relevantAds: relevantAds,
     );
@@ -270,6 +274,7 @@ class Ad {
     String? formattedPublishedAt,
     int? existingChatId,
     int? favoritesCount,
+    int? views,
     List<AdSpec>? specs,
     List<Ad>? relevantAds,
   }) =>
@@ -291,6 +296,7 @@ class Ad {
         formattedPublishedAt: formattedPublishedAt ?? this.formattedPublishedAt,
         existingChatId: existingChatId ?? this.existingChatId,
         favoritesCount: favoritesCount ?? this.favoritesCount,
+        views: views ?? this.views,
         specs: specs ?? this.specs,
         relevantAds: relevantAds ?? this.relevantAds,
       );

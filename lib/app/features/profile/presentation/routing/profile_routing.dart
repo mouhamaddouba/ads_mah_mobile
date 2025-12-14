@@ -5,6 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 extension ProfileRouting on BuildContext {
+  void profileToMyAds() {
+    pushNamed(
+      AppRouterEnum.myAds.name,
+    );
+  }
+
   void profileToSettings() {
     pushNamed(
       AppRouterEnum.settings.name,
@@ -19,6 +25,12 @@ extension ProfileRouting on BuildContext {
 }
 
 extension ProfileRoutingRef on Ref {
+  void profileToMyAds() {
+    router.pushNamed(
+      AppRouterEnum.myAds.name,
+    );
+  }
+
   void profileToSettings() {
     router.pushNamed(
       AppRouterEnum.settings.name,

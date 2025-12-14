@@ -78,6 +78,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get youDontHaveAnyFollowedUsersYet => 'لا يوجد لديك مستخدمين تتابعهم بعد';
 
   @override
+  String get youDontHaveAnyActiveAdsYet => 'لا يوجد لديك إعلانات نشطة بعد';
+
+  @override
+  String get youDontHaveAnyExpiredAdsYet => 'لا يوجد لديك إعلانات منتهية بعد';
+
+  @override
   String get youDontHaveFollowedUsers => 'ليس لديك مستخدمين تتابعهم';
 
   @override
@@ -1005,6 +1011,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expired => 'منتهي الصلاحية';
 
   @override
+  String get activeAds => 'الإعلانات النشطة';
+
+  @override
+  String get expiredAds => 'الإعلانات المنتهية';
+
+  @override
+  String get myAds => 'إعلاناتي';
+
+  @override
+  String get sellFaster => 'بيع بسرعة أكبر';
+
+  @override
   String get subscribing => 'جاري الاشتراك';
 
   @override
@@ -1243,6 +1261,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get temporarilyPauseAdPublication => 'إيقاف مؤقت لنشر الإعلان';
+
+  @override
+  String get resumeAdPublication => 'استئناف نشر الإعلان';
+
+  @override
+  String get thisProcessIsIrreversibleAreYouSureYouWantToProceed => 'هذه العملية غير قابلة للتراجع، هل أنت متأكد من المتابعة؟';
+
+  @override
+  String get selectedAds => 'إعلانات محددة';
 
   @override
   String get editAd => 'تعديل الإعلان';
@@ -1513,6 +1540,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get yourPasswordHasBeenResetSuccessfully => 'تم إعادة تعيين كلمة المرور خاصتك بنجاح';
+
+  @override
+  String get adUpdatedSuccessfully => 'تم تحديث الإعلان بنجاح';
+
+  @override
+  String get adsUpdatedSuccessfully => 'تم تحديث الإعلانات بنجاح';
+
+  @override
+  String get adDeletedSuccessfully => 'تم حذف الإعلان بنجاح';
+
+  @override
+  String get adsDeletedSuccessfully => 'تم حذف الإعلانات بنجاح';
+
+  @override
+  String get someAdsWereUpdatedSuccessfully => 'تم تحديث بعض الإعلانات بنجاح';
+
+  @override
+  String get someAdsWereDeletedSuccessfully => 'تم حذف بعض الإعلانات بنجاح';
 
   @override
   String get badRequest => 'طلب غير صالح';

@@ -93,6 +93,51 @@ class GraphQLAdsMutations {
     ''';
   }
 
+  static String updateAdStatus() {
+    // Parameters
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$id: Int!');
+    arguments.add('id: \$id');
+
+    variables.add('\$status: String!');
+    arguments.add('status: \$status');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation updateAdStatus($variableString) {
+        updateAdStatus($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
+
+  static String deleteAd() {
+    // Parameters
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$id: Int!');
+    arguments.add('id: \$id');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation deleteAd($variableString) {
+        deleteAd($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
+
   static String updateAdViews() {
     // Parameters
     final variables = <String>[];

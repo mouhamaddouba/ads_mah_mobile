@@ -2,6 +2,7 @@ import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/routing/ads_routing.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/values/enums/ad_status_enum.dart';
@@ -59,6 +60,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
 
   Future<void> afterViewReady({
     required AdWidgetVariationEnum widgetVariation,
+    // required bool isWithSelection,
     required bool isWithAdTitleSearch,
     required bool isWithSort,
     required List<AdsSortTypeEnum> allowedSortTypes,
@@ -95,6 +97,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     // Could merge it into copyWith of ads array case and getAd by id case
     state = state.copyWith(
       widgetVariation: widgetVariation,
+      // isWithSelection: isWithSelection,
       isWithAdTitleSearch: isWithAdTitleSearch,
       isWithSort: isWithSort,
       allowedSortTypes: allowedSortTypes,
@@ -150,7 +153,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
   }
 
-  void adsToAdsSearch({
+  void toAdsSearch({
     required int categoryId,
   }) {
     //TODO: Currently testing if tracking will update automatically without pop scope thing
@@ -176,8 +179,8 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       adsServiceProvider,
     );
     final result = await adsService.getAll(
-      categoryIdParameter: categoryId,
-      statusParameter: status,
+      categoryIdParameterValue: categoryId,
+      statusParameterValue: status,
     );
     result.fold(
       (
@@ -642,6 +645,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
 
     state = state.copyWith(
+      currentSelectedAdIds: {},
       filteredViewModels: [
         ...searchedAndSortedAndFilteredByCategory,
       ],
@@ -818,6 +822,405 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     ).toList();
 
     return filteredByCategory;
+  }
+
+  void toggleSelectAllAds() {
+    // Change to view models instead of filtered view models if needed
+    final allIds = state.filteredViewModels.map(
+      (
+        AdViewModel model,
+      ) {
+        return model.data.id!;
+      },
+    ).toSet();
+
+    final isAllSelected = state.isAllAdsSelected;
+
+    state = state.copyWith(
+      currentSelectedAdIds: isAllSelected ? {} : allIds,
+    );
+  }
+
+  void toggleSelectAd({
+    required int id,
+  }) {
+    final isSelected = state.currentSelectedAdIds.contains(
+      id,
+    );
+
+    if (isSelected) {
+      state = state.copyWith(
+        currentSelectedAdIds: {
+          ...state.currentSelectedAdIds,
+        }..remove(
+            id,
+          ),
+      );
+
+      return;
+    }
+
+    state = state.copyWith(
+      currentSelectedAdIds: {
+        ...state.currentSelectedAdIds,
+        id,
+      },
+    );
+  }
+
+  Future<void> pauseAllSelectedAds({
+    required Future<void> Function(
+      String message,
+    ) onFinish,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final selectedAds = state.selectedAds;
+
+    await toggleAdsStatuses(
+      ads: selectedAds,
+      multipleAdsNewStatus: AdStatusEnum.paused,
+      onFinish: onFinish,
+      onSuccess: onSuccess,
+      onFailure: onFailure,
+    );
+  }
+
+  Future<void> resumeAllSelectedAds({
+    required Future<void> Function(
+      String message,
+    ) onFinish,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final selectedAds = state.selectedAds;
+
+    await toggleAdsStatuses(
+      ads: selectedAds,
+      multipleAdsNewStatus: AdStatusEnum.published,
+      onFinish: onFinish,
+      onSuccess: onSuccess,
+      onFailure: onFailure,
+    );
+  }
+
+  Future<void> deleteAllSelectedAds({
+    required Future<void> Function(
+      String message,
+    ) onFinish,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final selectedAds = state.selectedAds;
+
+    await deleteAds(
+      ads: selectedAds,
+      onFinish: onFinish,
+      onSuccess: onSuccess,
+      onFailure: onFailure,
+    );
+  }
+
+  Future<void> toggleAdsStatuses({
+    required List<Ad> ads,
+    AdStatusEnum? multipleAdsNewStatus,
+    required Future<void> Function(
+      String message,
+    ) onFinish,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final List<Ad> adsWithoutRedundantStatusToggle = multipleAdsNewStatus == null
+        ? ads
+        : state.adsWithoutRedundantStatusToggle(
+            specificAds: ads,
+            multipleAdsNewStatus: multipleAdsNewStatus,
+          );
+
+    final adIdsWithoutRedundantStatusToggle = adsWithoutRedundantStatusToggle.map(
+      (
+        Ad ad,
+      ) {
+        return ad.id!;
+      },
+    ).toList();
+
+    if (state.currentAdIdsBeingStatusToggled.containsAll(
+      adIdsWithoutRedundantStatusToggle,
+    )) {
+      return;
+    }
+
+    state = state.copyWith(
+      currentAdIdsBeingStatusToggled: state.currentAdIdsBeingStatusToggled
+        ..addAll(
+          adIdsWithoutRedundantStatusToggle,
+        ),
+    );
+
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+
+    int successfulTogglesCount = 0;
+
+    await Future.wait(
+      [
+        for (final ad in adsWithoutRedundantStatusToggle)
+          () async {
+            final result = await adsService.toggleAdStatus(
+              ad: ad,
+            );
+            result.fold(
+              (
+                Failure failure,
+              ) async {
+                state = state.copyWith(
+                  currentAdIdsBeingStatusToggled: state.currentAdIdsBeingStatusToggled
+                    ..remove(
+                      ad.id!,
+                    ),
+                );
+
+                await onFailure(
+                  failure.message,
+                  DialogTypeEnum.error,
+                );
+              },
+              (
+                bool isSuccess,
+              ) async {
+                if (isSuccess) {
+                  final viewModel = state.viewModels.firstWhere(
+                    (
+                      AdViewModel viewModel,
+                    ) {
+                      return viewModel.data.id == ad.id;
+                    },
+                  );
+
+                  final viewModelIndex = state.viewModels.indexWhere(
+                    (
+                      AdViewModel viewModel,
+                    ) {
+                      return viewModel.data.id == ad.id;
+                    },
+                  );
+
+                  state = state.copyWith(
+                    currentAdIdsBeingStatusToggled: state.currentAdIdsBeingStatusToggled
+                      ..remove(
+                        ad.id!,
+                      ),
+                    viewModels: [...state.viewModels]..[viewModelIndex] = AdViewModel(
+                        data: viewModel.data.copyWith(
+                          status: viewModel.data.status == AdStatusEnum.published
+                              ? AdStatusEnum.paused
+                              : AdStatusEnum.published,
+                        ),
+                      ),
+                  );
+
+                  _filter();
+
+                  successfulTogglesCount++;
+
+                  await onSuccess(
+                    '',
+                  );
+
+                  // state.onAdFavoriteToggled?.call(
+                  //   ad.id!,
+                  //   !currentIsFavorited,
+                  // );
+                }
+                if (!isSuccess) {
+                  state = state.copyWith(
+                    currentAdIdsBeingStatusToggled: state.currentAdIdsBeingStatusToggled
+                      ..remove(
+                        ad.id!,
+                      ),
+                  );
+
+                  await onFailure(
+                    'Error toggling ad status',
+                    DialogTypeEnum.error,
+                  );
+                }
+              },
+            );
+          }(),
+      ],
+    );
+
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    final String message;
+    if (successfulTogglesCount == adsWithoutRedundantStatusToggle.length) {
+      message = localizations.adsUpdatedSuccessfully;
+    } else if (successfulTogglesCount > 0) {
+      message = localizations.someAdsWereUpdatedSuccessfully;
+    } else {
+      message = localizations.someErrorHappened;
+    }
+
+    await onFinish(
+      message,
+    );
+  }
+
+  Future<void> deleteAds({
+    required List<Ad> ads,
+    required Future<void> Function(
+      String message,
+    ) onFinish,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final adsWithoutAdsBeingDeleted = state.adsWithoutAdsBeingDeleted(
+      specificAds: ads,
+    );
+
+    final adIdsWithoutAdsBeingDeleted = adsWithoutAdsBeingDeleted.map(
+      (
+        Ad ad,
+      ) {
+        return ad.id!;
+      },
+    ).toList();
+
+    if (state.isAllAdsBeingDeleted) {
+      return;
+    }
+
+    state = state.copyWith(
+      currentAdIdsBeingDeleted: state.currentAdIdsBeingDeleted
+        ..addAll(
+          adIdsWithoutAdsBeingDeleted,
+        ),
+    );
+
+    int successfulDeletesCount = 0;
+
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+
+    await Future.wait(
+      [
+        for (final ad in adsWithoutAdsBeingDeleted)
+          () async {
+            final result = await adsService.deleteAd(
+              ad: ad,
+            );
+            result.fold(
+              (
+                Failure failure,
+              ) async {
+                state = state.copyWith(
+                  currentAdIdsBeingDeleted: state.currentAdIdsBeingDeleted
+                    ..remove(
+                      ad.id!,
+                    ),
+                );
+
+                await onFailure(
+                  failure.message,
+                  DialogTypeEnum.error,
+                );
+              },
+              (
+                bool isSuccess,
+              ) async {
+                if (isSuccess) {
+                  state = state.copyWith(
+                    currentAdIdsBeingDeleted: state.currentAdIdsBeingDeleted
+                      ..remove(
+                        ad.id!,
+                      ),
+                  );
+
+                  removeAds(
+                    ads: [
+                      ad,
+                    ],
+                  );
+
+                  _filter();
+
+                  successfulDeletesCount++;
+
+                  await onSuccess(
+                    '',
+                  );
+
+                  // state.onAdFavoriteToggled?.call(
+                  //   ad.id!,
+                  //   !currentIsFavorited,
+                  // );
+                }
+                if (!isSuccess) {
+                  state = state.copyWith(
+                    currentAdIdsBeingDeleted: state.currentAdIdsBeingDeleted
+                      ..remove(
+                        ad.id!,
+                      ),
+                  );
+
+                  await onFailure(
+                    'Error deleting ad',
+                    DialogTypeEnum.error,
+                  );
+                }
+              },
+            );
+          }(),
+      ],
+    );
+
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    final String message;
+    if (successfulDeletesCount == adsWithoutAdsBeingDeleted.length) {
+      message = localizations.adsDeletedSuccessfully;
+    } else if (successfulDeletesCount > 0) {
+      message = localizations.someAdsWereDeletedSuccessfully;
+    } else {
+      message = localizations.someErrorHappened;
+    }
+
+    await onFinish(
+      message,
+    );
   }
 
   ///endregion Events

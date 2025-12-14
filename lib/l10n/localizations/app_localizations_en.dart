@@ -78,6 +78,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get youDontHaveAnyFollowedUsersYet => 'You don\'t have any followed users yet';
 
   @override
+  String get youDontHaveAnyActiveAdsYet => 'You don\'t have any active ads yet';
+
+  @override
+  String get youDontHaveAnyExpiredAdsYet => 'You don\'t have any expired ads yet';
+
+  @override
   String get youDontHaveFollowedUsers => 'You don\'t have followed users';
 
   @override
@@ -1005,6 +1011,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expired => 'Expired';
 
   @override
+  String get activeAds => 'Active ads';
+
+  @override
+  String get expiredAds => 'Expired ads';
+
+  @override
+  String get myAds => 'My ads';
+
+  @override
+  String get sellFaster => 'Sell faster';
+
+  @override
   String get subscribing => 'Subscribing';
 
   @override
@@ -1243,6 +1261,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get temporarilyPauseAdPublication => 'Temporarily pause ad publication';
+
+  @override
+  String get resumeAdPublication => 'Resume ad publication';
+
+  @override
+  String get thisProcessIsIrreversibleAreYouSureYouWantToProceed => 'This process is irreversible, are you sure you want to proceed?';
+
+  @override
+  String get selectedAds => 'Selected ads';
 
   @override
   String get editAd => 'Edit ad';
@@ -1513,6 +1540,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourPasswordHasBeenResetSuccessfully => 'Your password has been reset successfully';
+
+  @override
+  String get adUpdatedSuccessfully => 'Ad updated successfully';
+
+  @override
+  String get adsUpdatedSuccessfully => 'Ads updated successfully';
+
+  @override
+  String get adDeletedSuccessfully => 'Ad deleted successfully';
+
+  @override
+  String get adsDeletedSuccessfully => 'Ads deleted successfully';
+
+  @override
+  String get someAdsWereUpdatedSuccessfully => 'Some ads were updated successfully';
+
+  @override
+  String get someAdsWereDeletedSuccessfully => 'Some ads were deleted successfully';
 
   @override
   String get badRequest => 'Bad request';

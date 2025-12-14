@@ -16,6 +16,7 @@ import 'package:ads_mah_mobile/app/features/ads/presentation/ads_search/ads_sear
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads_search/ads_search_page.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads_search/providers/ads_search_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/favorite_ads/favorite_ads_page.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/my_ads/my_ads_page.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/forgot_password/forgot_password_page.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/login_page.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/register/register_page.dart';
@@ -242,6 +243,18 @@ abstract class AppRouterRoutes {
         GoRouterState state,
       ) {
         return const FavoriteAdsPage();
+      },
+    ),
+
+    // My ads
+    GoRoute(
+      path: AppRouterEnum.myAds.path,
+      name: AppRouterEnum.myAds.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const MyAdsPage();
       },
     ),
 

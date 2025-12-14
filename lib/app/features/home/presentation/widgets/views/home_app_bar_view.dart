@@ -1,16 +1,18 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_drawer_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_sliver_app_bar_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/home_controller_provider.dart';
 import 'home_actions_view.dart';
-import 'home_search_field_view.dart';
 
 class HomeAppBarView extends ConsumerWidget {
   final void Function() openDrawer;
@@ -33,9 +35,14 @@ class HomeAppBarView extends ConsumerWidget {
       ),
     );
 
+    final appAssets = ref.watch(
+      appAssetsProvider,
+    );
+
     return AppSliverAppBarWidget(
       scrollController: scrollController,
-      expandedBarHeight: AppDimensions.height140,
+      // expandedBarHeight: AppDimensions.height140,
+      expandedBarHeight: AppDimensions.zero,
       flexibleSpaceBarWidget: AppContainerWidget(
         color: context.theme.colorScheme.primary,
         padding: EdgeInsetsDirectional.only(
@@ -46,10 +53,10 @@ class HomeAppBarView extends ConsumerWidget {
         ),
         radiusTopStart: false,
         radiusTopEnd: false,
-        child: Align(
-          alignment: AlignmentDirectional.bottomCenter,
-          child: HomeSearchFieldView(),
-        ),
+        // child: Align(
+        //   alignment: AlignmentDirectional.bottomCenter,
+        //   child: HomeSearchFieldView(),
+        // ),
       ),
       prefixBuilder: (
         Color? actionBackgroundColor,
@@ -66,19 +73,48 @@ class HomeAppBarView extends ConsumerWidget {
         Color? actionColor,
       ) {
         // if (isGuest) {
-        return AppTextWidget(
-          context.localization.home,
-          textAlign: TextAlign.start,
-          textColor: context.theme.colorScheme.onPrimary,
-          fontSize: context.theme.textTheme.titleLarge!.fontSize!,
-          maxLines: 1,
-          isExpanded: false,
-          isFlexible: false,
-          height: AppDimensions.height40,
-          withBackground: true,
-          backgroundColor: AppColors.transparent,
-          backgroundHorizontalPadding: AppDimensions.marginOrPadding02,
-          isCenterVertical: true,
+        // return AppTextWidget(
+        //   context.localization.home,
+        //   textAlign: TextAlign.start,
+        //   textColor: context.theme.colorScheme.onPrimary,
+        //   fontSize: context.theme.textTheme.titleLarge!.fontSize!,
+        //   maxLines: 1,
+        //   isExpanded: false,
+        //   isFlexible: false,
+        //   height: AppDimensions.height40,
+        //   withBackground: true,
+        //   backgroundColor: AppColors.transparent,
+        //   backgroundHorizontalPadding: AppDimensions.marginOrPadding02,
+        //   isCenterVertical: true,
+        // );
+
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // App logo
+            AppImageWidget(
+              path: appAssets.logoColored,
+              width: AppDimensions.width30,
+              height: AppDimensions.height30,
+            ),
+
+            // Space
+            const Gap(
+              AppDimensions.marginOrPadding10,
+            ),
+
+            // App name
+            AppTextWidget(
+              context.localization.appName,
+              textAlign: TextAlign.center,
+              textColor: context.theme.colorScheme.onPrimary,
+              fontSize: AppDimensions.fontSize22,
+              fontWeight: FontWeight.w800,
+              maxLines: 1,
+              height: AppDimensions.height40,
+              isCenterVertical: true,
+            ),
+          ],
         );
         // }
 

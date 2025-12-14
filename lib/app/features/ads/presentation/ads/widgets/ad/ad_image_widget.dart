@@ -4,6 +4,7 @@ import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_widget_variation_enum.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
@@ -17,7 +18,6 @@ import '../../providers/ad_widget_is_with_favorite_provider.dart';
 import '../../providers/ad_widget_variation_provider.dart';
 import '../../providers/ad_widget_view_model_provider.dart';
 import '../../providers/ads_controller_provider.dart';
-import '../../view_models/ad_view_model.dart';
 import 'ad_favorite_button_widget.dart';
 
 class AdImageWidget extends ConsumerWidget {
@@ -70,7 +70,11 @@ class AdImageWidget extends ConsumerWidget {
           height: widgetVariation.isVertical ? AppDimensions.height200 : AppDimensions.height300,
           fit: BoxFit.cover,
           isRounded: true,
-          radius: widgetVariation.isVertical ? AppDimensions.zero : AppDimensions.radius08,
+          radius: switch (widgetVariation) {
+            AdWidgetVariationEnum.horizontal => AppDimensions.radius08,
+            AdWidgetVariationEnum.vertical => AppDimensions.zero,
+            AdWidgetVariationEnum.manage => AppDimensions.radius08,
+          },
           onPressed: () async {
             final controller = ref.read(
               adsControllerProvider.notifier,
@@ -130,7 +134,7 @@ class AdImageWidget extends ConsumerWidget {
               if (!(isWithBoostsTags && boosts.isNotNullOrEmpty)) const Spacer(),
 
               // Favorite button
-              if (isWithFavorite)
+              if (isWithFavorite && widgetVariation != AdWidgetVariationEnum.manage)
                 const AdFavoriteButtonWidget().addMargin(
                   start: AppDimensions.marginOrPadding10,
                 ),

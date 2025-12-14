@@ -71,7 +71,12 @@ class AdDetailsBottomBarView extends ConsumerWidget {
               padding: EdgeInsetsDirectional.symmetric(
                 horizontal: AppDimensions.marginOrPadding10,
               ),
-              onPressed: () {},
+              onPressed: () {
+                final controller = ref.read(
+                  adDetailsControllerProvider.notifier,
+                );
+                controller.toMyAds();
+              },
             ).addMargin(
               bottom: AppDimensions.marginOrPadding10,
               end: AppDimensions.marginOrPadding10,

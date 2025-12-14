@@ -9,12 +9,20 @@ class AdDetailsUiState {
   final bool isLoadingAdDetailsViewModel;
   final AdDetailsViewModel viewModel;
   final bool isAdBeingFavoriteToggled;
+  final bool isAdBeingStatusToggled;
+  final bool isAdBeingDeleted;
+
+  bool get isDoingManageAdOperation {
+    return isAdBeingStatusToggled || isAdBeingDeleted;
+  }
 
   const AdDetailsUiState({
     required this.currentUser,
     required this.isLoadingAdDetailsViewModel,
     required this.viewModel,
     required this.isAdBeingFavoriteToggled,
+    required this.isAdBeingStatusToggled,
+    required this.isAdBeingDeleted,
   });
 
   AdDetailsUiState.defaultObj()
@@ -23,6 +31,8 @@ class AdDetailsUiState {
           isLoadingAdDetailsViewModel: true,
           viewModel: AdDetailsViewModel.defaultObj(),
           isAdBeingFavoriteToggled: false,
+          isAdBeingStatusToggled: false,
+          isAdBeingDeleted: false,
         );
 
   AdDetailsUiState copyWith({
@@ -30,11 +40,15 @@ class AdDetailsUiState {
     bool? isLoadingAdDetailsViewModel,
     AdDetailsViewModel? viewModel,
     bool? isAdBeingFavoriteToggled,
+    bool? isAdBeingStatusToggled,
+    bool? isAdBeingDeleted,
   }) =>
       AdDetailsUiState(
         currentUser: currentUser ?? this.currentUser,
         isLoadingAdDetailsViewModel: isLoadingAdDetailsViewModel ?? this.isLoadingAdDetailsViewModel,
         viewModel: viewModel ?? this.viewModel,
         isAdBeingFavoriteToggled: isAdBeingFavoriteToggled ?? this.isAdBeingFavoriteToggled,
+        isAdBeingStatusToggled: isAdBeingStatusToggled ?? this.isAdBeingStatusToggled,
+        isAdBeingDeleted: isAdBeingDeleted ?? this.isAdBeingDeleted,
       );
 }

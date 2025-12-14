@@ -56,6 +56,7 @@ class _ProfilePageState extends ConsumerState<HomePage> {
       content: HomeContent(
         openDrawer: widget.openDrawer,
       ),
+      backgroundColor: context.theme.colorScheme.surface,
       withHorizontalPadding: false,
       overlapSystemBars: true,
     );

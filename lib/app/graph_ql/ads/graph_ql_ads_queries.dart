@@ -21,7 +21,13 @@ import 'fields/graph_ql_ad_user_field.dart';
 
 class GraphQLAdsQueries {
   static String ads({
+    bool allParameters = false,
     bool allFields = false,
+
+    // Parameters
+    bool? categoryIdParameter,
+    bool? userIdParameter,
+    bool? statusParameter,
 
     // Fields
     // Ad
@@ -30,6 +36,8 @@ class GraphQLAdsQueries {
     bool? adPriceField,
     bool? adLocationField,
     bool? adStatusField,
+    bool? adFavoritesCountField,
+    bool? adViewsField,
     bool? adIsFavoritedField,
     bool? adFormattedPublishedAtField,
 
@@ -51,11 +59,20 @@ class GraphQLAdsQueries {
     final variables = <String>[];
     final arguments = <String>[];
 
-    variables.add('\$categoryId: Int!');
-    arguments.add('categoryId: \$categoryId');
+    if ((categoryIdParameter == true) || (allParameters && categoryIdParameter != false)) {
+      variables.add('\$categoryId: Int');
+      arguments.add('categoryId: \$categoryId');
+    }
 
-    variables.add('\$status: String!');
-    arguments.add('status: \$status');
+    if ((userIdParameter == true) || (allParameters && userIdParameter != false)) {
+      variables.add('\$userId: Int');
+      arguments.add('userId: \$userId');
+    }
+
+    if ((statusParameter == true) || (allParameters && statusParameter != false)) {
+      variables.add('\$status: String');
+      arguments.add('status: \$status');
+    }
 
     final variableString = variables.join(', ');
     final argumentString = arguments.join(', ');
@@ -78,6 +95,12 @@ class GraphQLAdsQueries {
     }
     if ((adStatusField == true) || (allFields && adStatusField != false)) {
       fields.add(GraphQLAdField.status);
+    }
+    if ((adFavoritesCountField == true) || (allFields && adFavoritesCountField != false)) {
+      fields.add(GraphQLAdField.favoritesCount);
+    }
+    if ((adViewsField == true) || (allFields && adViewsField != false)) {
+      fields.add(GraphQLAdField.views);
     }
     if ((adIsFavoritedField == true) || (allFields && adIsFavoritedField != false)) {
       fields.add(GraphQLAdField.isFavorited);

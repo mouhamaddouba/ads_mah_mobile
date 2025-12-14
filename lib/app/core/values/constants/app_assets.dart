@@ -86,6 +86,8 @@ class AppAssets {
 
   String get emailFlavor => '$_imagesFlavors/img_email.png';
 
+  String get question => '$_imagesFlavors/img_question.png';
+
   String get twoFactorAuthentication => '$_imagesFlavors/img_two_factor_authentication.png';
 
   String get devices => '$_imagesFlavors/img_devices.png';

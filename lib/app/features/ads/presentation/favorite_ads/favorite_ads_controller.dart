@@ -1,5 +1,4 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/users/domain/entities/user_info.dart';
 import 'package:ads_mah_mobile/app/features/users/providers/users_info_service_provider.dart';
@@ -134,10 +133,10 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
       adsServiceProvider,
     );
 
-    final allCategories = await adsService.getAllFavorited(
+    final favoritedAds = await adsService.getAllFavorited(
       userId: currentUserId,
     );
-    allCategories.fold(
+    favoritedAds.fold(
       (
         Failure failure,
       ) async {
@@ -195,10 +194,10 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
       usersInfoServiceProvider,
     );
 
-    final allCategories = await usersInfoService.getAllFollowed(
+    final followedUsers = await usersInfoService.getAllFollowed(
       followerId: currentUserId,
     );
-    allCategories.fold(
+    followedUsers.fold(
       (
         Failure failure,
       ) async {

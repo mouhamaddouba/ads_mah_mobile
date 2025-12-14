@@ -2,6 +2,7 @@ import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_widget_variation_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -18,6 +19,7 @@ import 'widgets/views/ads_filter_active_filters_view.dart';
 import 'widgets/views/ads_filter_and_title_search_view.dart';
 import 'widgets/views/ads_header_view.dart';
 import 'widgets/views/ads_sort_view.dart';
+import 'widgets/views/manage_controls/ads_manage_controls_view.dart';
 
 class AdsContent extends ConsumerWidget {
   const AdsContent({
@@ -117,6 +119,12 @@ class AdsContent extends ConsumerWidget {
       ),
     );
 
+    // final isWithSelection = ref.watch(
+    //   adsControllerProvider.select(
+    //         (value) => value.isWithSelection,
+    //   ),
+    // );
+
     final isWithGoToSearch = ref.watch(
       adsControllerProvider.select(
         (value) => value.isWithGoToSearch,
@@ -194,21 +202,21 @@ class AdsContent extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppDimensions.marginOrPadding24,
       children: [
+        // Title and go to search
         if (title.isNotNullOrEmpty || isWithGoToSearch)
-          // Title and go to search
           if (!isTitleBeforeAds) const AdsHeaderView(),
 
-        if (isWithFilter || isWithAdTitleSearch)
-          // Filter and title search
-          const AdsFilterAndTitleSearchView(),
+        // Filter and title search
+        if (isWithFilter || isWithAdTitleSearch) const AdsFilterAndTitleSearchView(),
 
-        if (isWithSort)
-          // Sort
-          const AdsSortView(),
+        // Sort
+        if (isWithSort) const AdsSortView(),
 
-        if (isWithCategoryTitleFilter)
-          // Category title filter
-          const AdsCategoryTitleFilterView(),
+        // Category title filter
+        if (isWithCategoryTitleFilter) const AdsCategoryTitleFilterView(),
+
+        // Manage controls
+        if (widgetVariation == AdWidgetVariationEnum.manage) const AdsManageControlsView(),
 
         // Title and go to search (Before ads)
         if (isTitleBeforeAds) const AdsHeaderView(),

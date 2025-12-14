@@ -233,6 +233,18 @@ abstract class AppLocalizations {
   /// **'You don\'t have any followed users yet'**
   String get youDontHaveAnyFollowedUsersYet;
 
+  /// No description provided for @youDontHaveAnyActiveAdsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any active ads yet'**
+  String get youDontHaveAnyActiveAdsYet;
+
+  /// No description provided for @youDontHaveAnyExpiredAdsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any expired ads yet'**
+  String get youDontHaveAnyExpiredAdsYet;
+
   /// No description provided for @youDontHaveFollowedUsers.
   ///
   /// In en, this message translates to:
@@ -2087,6 +2099,30 @@ abstract class AppLocalizations {
   /// **'Expired'**
   String get expired;
 
+  /// No description provided for @activeAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Active ads'**
+  String get activeAds;
+
+  /// No description provided for @expiredAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired ads'**
+  String get expiredAds;
+
+  /// No description provided for @myAds.
+  ///
+  /// In en, this message translates to:
+  /// **'My ads'**
+  String get myAds;
+
+  /// No description provided for @sellFaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell faster'**
+  String get sellFaster;
+
   /// No description provided for @subscribing.
   ///
   /// In en, this message translates to:
@@ -2566,6 +2602,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Temporarily pause ad publication'**
   String get temporarilyPauseAdPublication;
+
+  /// No description provided for @resumeAdPublication.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume ad publication'**
+  String get resumeAdPublication;
+
+  /// No description provided for @thisProcessIsIrreversibleAreYouSureYouWantToProceed.
+  ///
+  /// In en, this message translates to:
+  /// **'This process is irreversible, are you sure you want to proceed?'**
+  String get thisProcessIsIrreversibleAreYouSureYouWantToProceed;
+
+  /// No description provided for @selectedAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected ads'**
+  String get selectedAds;
 
   /// No description provided for @editAd.
   ///
@@ -3106,6 +3160,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your password has been reset successfully'**
   String get yourPasswordHasBeenResetSuccessfully;
+
+  /// No description provided for @adUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad updated successfully'**
+  String get adUpdatedSuccessfully;
+
+  /// No description provided for @adsUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads updated successfully'**
+  String get adsUpdatedSuccessfully;
+
+  /// No description provided for @adDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad deleted successfully'**
+  String get adDeletedSuccessfully;
+
+  /// No description provided for @adsDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads deleted successfully'**
+  String get adsDeletedSuccessfully;
+
+  /// No description provided for @someAdsWereUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Some ads were updated successfully'**
+  String get someAdsWereUpdatedSuccessfully;
+
+  /// No description provided for @someAdsWereDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Some ads were deleted successfully'**
+  String get someAdsWereDeletedSuccessfully;
 
   /// No description provided for @badRequest.
   ///
