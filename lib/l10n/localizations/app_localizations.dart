@@ -701,6 +701,18 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings;
 
+  /// No description provided for @appSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'App Settings'**
+  String get appSettings;
+
+  /// No description provided for @checkThisPageRegularlyToAlwaysStayUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this page regularly to always stay up to date!'**
+  String get checkThisPageRegularlyToAlwaysStayUpToDate;
+
   /// No description provided for @completeAndEditYourSettingsAndPreferences.
   ///
   /// In en, this message translates to:

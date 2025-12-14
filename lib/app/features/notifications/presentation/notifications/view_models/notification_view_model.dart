@@ -16,8 +16,9 @@ class NotificationViewModel extends MockViewModel<NotificationViewModel> {
   factory NotificationViewModel.defaultObj() => NotificationViewModel(
         data: Notification.defaultObj().copyWith(
           title: AppConstants.defaultShortString,
-          content: AppConstants.defaultLongString,
-          type: AppConstants.defaultShortString,
+          description: AppConstants.defaultLongString,
+          // content: AppConstants.defaultLongString,
+          // type: AppConstants.defaultShortString,
         ),
       );
 }

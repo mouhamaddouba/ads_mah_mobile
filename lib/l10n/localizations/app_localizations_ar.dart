@@ -312,6 +312,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settings => 'الإعدادات';
 
   @override
+  String get appSettings => 'إعدادات التطبيق';
+
+  @override
+  String get checkThisPageRegularlyToAlwaysStayUpToDate => 'تفقد هذه الصفحة بشكل منتظم للطلاع على كل جديد!';
+
+  @override
   String get completeAndEditYourSettingsAndPreferences => 'إتمام وتعديل المعلومات الشخصية وضبط التفضيلات';
 
   @override

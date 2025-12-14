@@ -2,10 +2,10 @@ enum DashboardPageEnum {
   home(
     key: 'Home',
   ),
-  products(
-    key: 'Products',
+  adsSearch(
+    key: 'Search',
   ),
-  favorites(
+  favoriteAds(
     key: 'Favorites',
   ),
   settings(

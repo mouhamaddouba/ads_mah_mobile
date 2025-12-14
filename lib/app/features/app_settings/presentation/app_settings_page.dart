@@ -5,7 +5,6 @@ import 'package:ads_mah_mobile/app/global_pages/app_base_page.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../dashboard/presentation/providers/dashboard_controller_provider.dart';
 import 'app_settings_content.dart';
 
 class AppSettingsPage extends ConsumerStatefulWidget {
@@ -40,24 +39,26 @@ class _SettingsPageState extends ConsumerState<AppSettingsPage> {
   Widget build(
     BuildContext context,
   ) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (
-        bool canPop,
-        dynamic result,
-      ) {
-        final dashboardController = ref.read(
-          dashboardControllerProvider.notifier,
-        );
-        dashboardController.toFirsPage();
-      },
-      child: AppBasePage(
-        appBar: AppSettingsAppBarView(
-          openDrawer: widget.openDrawer,
-        ),
-        content: const AppSettingsContent(),
+    return
+        // PopScope(
+        // canPop: false,
+        // onPopInvokedWithResult: (
+        //   bool canPop,
+        //   dynamic result,
+        // ) {
+        // final dashboardController = ref.read(
+        //   dashboardControllerProvider.notifier,
+        // );
+        // dashboardController.toFirsPage();
+        // },
+        // child:
+        AppBasePage(
+      appBar: AppSettingsAppBarView(
+        openDrawer: widget.openDrawer,
       ),
+      content: const AppSettingsContent(),
     );
+    // );
   }
 
   @override

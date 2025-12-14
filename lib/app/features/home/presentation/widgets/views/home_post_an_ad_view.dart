@@ -25,6 +25,9 @@ class HomePostAnAdView extends ConsumerWidget {
     );
 
     return AppContainerWidget(
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: AppDimensions.marginOrPadding24,
+      ),
       child: Stack(
         alignment: AlignmentDirectional.center,
         children: [

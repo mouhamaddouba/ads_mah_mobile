@@ -75,6 +75,12 @@ enum AppRouterEnum {
     name: 'dashboard',
   ),
 
+  // App settings
+  appSettings(
+    path: '/appSettings',
+    name: 'appSettings',
+  ),
+
   // ContactUs
   contactUs(
     path: '/contactUs',

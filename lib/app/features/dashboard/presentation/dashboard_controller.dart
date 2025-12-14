@@ -134,6 +134,10 @@ class DashboardController extends Notifier<DashboardUiState> {
     ref.dashboardToNotifications();
   }
 
+  void toAppSettings() {
+    ref.dashboardToAppSettings();
+  }
+
   void toLogin() {
     ref.dashboardToLogin();
   }

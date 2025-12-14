@@ -12,7 +12,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../core/enum/dashboard_page_enum.dart';
 import 'dashboard_content.dart';
 import 'providers/dashboard_controller_provider.dart';
-import 'widgets/views/dashboard_bottom_nav_bar_view.dart';
 import 'widgets/views/dashboard_drawer_view.dart';
 
 class DashboardPage extends ConsumerStatefulWidget {
@@ -87,7 +86,7 @@ class DashboardPageState extends ConsumerState<DashboardPage> {
       child: AppBasePage(
         content: DashboardContent(),
         drawer: DashboardDrawerView(),
-        bottomNavigationBar: DashboardBottomNavBarView(),
+        // bottomNavigationBar: DashboardBottomNavBarView(),
         withHorizontalPadding: false,
         backgroundColor: AppColors.transparent,
         withForcedSafeArea: false,

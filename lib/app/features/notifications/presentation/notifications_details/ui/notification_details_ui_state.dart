@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
+
 import '../../../domain/entities/notification.dart';
 
 class NotificationDetailsUiState {
@@ -17,7 +18,8 @@ class NotificationDetailsUiState {
           isLoading: true,
           notification: Notification.defaultObj().copyWith(
             title: AppConstants.defaultShortString,
-            content: AppConstants.defaultLongString,
+            description: AppConstants.defaultLongString,
+            // content: AppConstants.defaultLongString,
           ),
           id: '',
         );

@@ -36,11 +36,11 @@ class NotificationDetailsInfoView extends ConsumerWidget {
         children: [
           // Title
           AppTextWidget(
-            notification.title,
+            notification.title ?? context.localization.notifications,
             fontSize: AppDimensions.fontSize16,
             textColor: context.theme.textTheme.titleLarge!.color,
             fontWeight: FontWeight.w600,
-            textDirection: notification.title.textDirection,
+            textDirection: notification.title?.textDirection,
           ),
 
           // Space
@@ -49,14 +49,14 @@ class NotificationDetailsInfoView extends ConsumerWidget {
           ),
 
           // Created at
-          AppTextWidget(
-            notification.createdAt.toString().toDate(),
-            fontSize: AppDimensions.fontSize14,
-            textColor: context.theme.textTheme.titleMedium!.color,
-            fontWeight: FontWeight.w300,
-            textDirection: TextDirection.ltr,
-            textAlign: isRtl ? TextAlign.end : TextAlign.start,
-          ),
+          // AppTextWidget(
+          //   notification.createdAt.toString().toDate(),
+          //   fontSize: AppDimensions.fontSize14,
+          //   textColor: context.theme.textTheme.titleMedium!.color,
+          //   fontWeight: FontWeight.w300,
+          //   textDirection: TextDirection.ltr,
+          //   textAlign: isRtl ? TextAlign.end : TextAlign.start,
+          // ),
 
           // Space
           const Gap(
@@ -65,11 +65,13 @@ class NotificationDetailsInfoView extends ConsumerWidget {
 
           // Content
           AppTextWidget(
-            notification.content,
+            notification.description ?? context.localization.description,
+            // notification.content,
             fontSize: AppDimensions.fontSize16,
             textColor: context.theme.textTheme.titleMedium!.color,
             fontWeight: FontWeight.w500,
-            textDirection: notification.content.textDirection,
+            // textDirection: notification.content.textDirection,
+            textDirection: notification.description?.textDirection,
           ),
         ],
       ),

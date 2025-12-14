@@ -23,7 +23,7 @@ class NotificationsUiState {
 
   NotificationsUiState.defaultObj()
       : this(
-          isLoading: true,
+          isLoading: false,
           isPaging: false,
           paging: Paging.defaultObj().copyWith(
             pageSize: 10,

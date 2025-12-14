@@ -101,6 +101,8 @@
   "reports": "الإبلاغات",
   "notifications": "الإشعارات",
   "settings": "الإعدادات",
+  "appSettings": "إعدادات التطبيق",
+  "checkThisPageRegularlyToAlwaysStayUpToDate": "تفقد هذه الصفحة بشكل منتظم للطلاع على كل جديد!",
   "completeAndEditYourSettingsAndPreferences": "إتمام وتعديل المعلومات الشخصية وضبط التفضيلات",
   "classifiedAds": "الإعلانات المبوبة",
   "classifiedAdsCount": "إعلانات مبوبة",

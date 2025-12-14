@@ -74,6 +74,12 @@ extension DashboardRoutingRef on Ref {
     );
   }
 
+  void dashboardToAppSettings() {
+    router.pushNamed(
+      AppRouterEnum.appSettings.name,
+    );
+  }
+
   void dashboardToProfile() {
     router.pushNamed(
       AppRouterEnum.profile.name,

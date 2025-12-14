@@ -4,12 +4,12 @@ import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/core/enum/dashboard_page_enum.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/presentation/providers/dashboard_controller_provider.dart';
-import '../../providers/app_settings_controller_provider.dart';
-import '../../routing/app_settings_routing.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
 import '../../../../../global_widgets/app_list_tile_widget.dart';
+import '../../providers/app_settings_controller_provider.dart';
 
 class AppSettingsFavoritesView extends ConsumerWidget {
   const AppSettingsFavoritesView({
@@ -47,7 +47,7 @@ class AppSettingsFavoritesView extends ConsumerWidget {
                 dashboardControllerProvider.notifier,
               );
               controller.updateSelectedPageKey(
-                value: DashboardPageEnum.favorites.key,
+                value: DashboardPageEnum.favoriteAds.key,
               );
             },
     ).addMargin(

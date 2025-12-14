@@ -127,10 +127,10 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
                 iconData: Icons.message_outlined,
                 title: context.localization.messages,
                 onTap: () async {
-                  final controller = ref.read(
-                    dashboardControllerProvider.notifier,
-                  );
-                  controller.toPublishAd();
+                  // final controller = ref.read(
+                  //   dashboardControllerProvider.notifier,
+                  // );
+                  // controller.toPublishAd();
                 },
               ),
             ),
@@ -162,6 +162,20 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
                 },
               ),
             ),
+
+            // App settings
+            // DrawerItemWidget(
+            //   drawerItem: DrawerItem(
+            //     iconData: Icons.settings_outlined,
+            //     title: context.localization.appSettings,
+            //     onTap: () async {
+            //       final controller = ref.read(
+            //         dashboardControllerProvider.notifier,
+            //       );
+            //       controller.toAppSettings();
+            //     },
+            //   ),
+            // ),
 
             // Divider
             const AppDividerWidget(

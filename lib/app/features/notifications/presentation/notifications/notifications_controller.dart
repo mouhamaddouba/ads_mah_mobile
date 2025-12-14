@@ -1,12 +1,12 @@
-import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_launcher_utils.dart';
 import 'package:ads_mah_mobile/app/features/notifications/presentation/notifications/view_models/notification_view_model.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
 import '../../core/constants/enums/notification_types_enum.dart';
-import '../../domain/entities/notification.dart' as domain;
-import '../../domain/use_cases/notifications_get_all_use_case.dart';
-import '../../providers/notifications_get_all_use_case_provider.dart';
+import '../../domain/entities/notification.dart';
+import '../../providers/notifications_service_provider.dart';
 import 'ui/notifications_ui_state.dart';
 
 class NotificationsController extends AutoDisposeNotifier<NotificationsUiState> {
@@ -59,32 +59,24 @@ class NotificationsController extends AutoDisposeNotifier<NotificationsUiState> 
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    final notificationsGetAllUseCase = ref.read(
-      notificationsGetAllUseCaseProvider,
-    );
+    if (state.isLoading) {
+      return;
+    }
 
     state = state.copyWith(
-      isLoading: !state.isPaging,
+      isLoading: true,
     );
 
-    final result = await notificationsGetAllUseCase.call(
-      Params(
-        pageSize: state.paging.pageSize,
-        pageNumber: state.paging.pageNumber,
-        withPaging: state.paging.withPaging,
-        search: state.search,
-        withDeleted: state.withDeleted,
-        topic: state.typeTopicEnum.topic,
-        type: state.typeTopicEnum.type,
-      ),
+    final notificationsService = ref.read(
+      notificationsServiceProvider,
     );
-
-    result.fold(
-      (Failure failure) async {
+    final allNotifications = await notificationsService.getAll();
+    allNotifications.fold(
+      (
+        Failure failure,
+      ) async {
         state = state.copyWith(
           isLoading: false,
-          isPaging: false,
-          viewModels: [],
         );
 
         await onFailure(
@@ -92,45 +84,114 @@ class NotificationsController extends AutoDisposeNotifier<NotificationsUiState> 
           DialogTypeEnum.error,
         );
       },
-      (DataState<List<domain.Notification>> dataState) async {
-        if (dataState.failure != null) {
-          await onFailure(
-            dataState.failure?.message ?? '',
-            DialogTypeEnum.warning,
-          );
-        }
+      (
+        List<Notification> notifications,
+      ) async {
+        final viewModels = notifications.map(
+          (
+            Notification notification,
+          ) {
+            return NotificationViewModel(
+              data: notification,
+            );
+          },
+        ).toList();
 
-        if (dataState is DoneState) {
-          List<NotificationViewModel> newDataList = [];
+        state = state.copyWith(
+          isLoading: false,
+          viewModels: viewModels,
+        );
 
-          if (state.paging.nextPage != -1) {
-            newDataList = state.viewModels;
-          }
-
-          final newViewModels = <NotificationViewModel>[];
-
-          dataState.data.map(
-            (element) {
-              newViewModels.add(
-                NotificationViewModel(
-                  data: element,
-                ),
-              );
-            },
-          ).toList();
-
-          newDataList.addAll(
-            newViewModels,
-          );
-
-          state = state.copyWith(
-            viewModels: newDataList,
-            paging: dataState.paging,
-            isLoading: false,
-            isPaging: false,
-          );
-        }
+        // await onSuccess(
+        //   '',
+        // );
       },
+    );
+
+    // final notificationsGetAllUseCase = ref.read(
+    //   notificationsGetAllUseCaseProvider,
+    // );
+    //
+    // state = state.copyWith(
+    //   isLoading: !state.isPaging,
+    // );
+    //
+    // final result = await notificationsGetAllUseCase.call(
+    //   Params(
+    //     pageSize: state.paging.pageSize,
+    //     pageNumber: state.paging.pageNumber,
+    //     withPaging: state.paging.withPaging,
+    //     search: state.search,
+    //     withDeleted: state.withDeleted,
+    //     topic: state.typeTopicEnum.topic,
+    //     type: state.typeTopicEnum.type,
+    //   ),
+    // );
+    //
+    // result.fold(
+    //   (Failure failure) async {
+    //     state = state.copyWith(
+    //       isLoading: false,
+    //       isPaging: false,
+    //       viewModels: [],
+    //     );
+    //
+    //     await onFailure(
+    //       failure.message,
+    //       DialogTypeEnum.error,
+    //     );
+    //   },
+    //   (DataState<List<domain.Notification>> dataState) async {
+    //     if (dataState.failure != null) {
+    //       await onFailure(
+    //         dataState.failure?.message ?? '',
+    //         DialogTypeEnum.warning,
+    //       );
+    //     }
+    //
+    //     if (dataState is DoneState) {
+    //       List<NotificationViewModel> newDataList = [];
+    //
+    //       if (state.paging.nextPage != -1) {
+    //         newDataList = state.viewModels;
+    //       }
+    //
+    //       final newViewModels = <NotificationViewModel>[];
+    //
+    //       dataState.data.map(
+    //         (element) {
+    //           newViewModels.add(
+    //             NotificationViewModel(
+    //               data: element,
+    //             ),
+    //           );
+    //         },
+    //       ).toList();
+    //
+    //       newDataList.addAll(
+    //         newViewModels,
+    //       );
+    //
+    //       state = state.copyWith(
+    //         viewModels: newDataList,
+    //         paging: dataState.paging,
+    //         isLoading: false,
+    //         isPaging: false,
+    //       );
+    //     }
+    //   },
+    // );
+  }
+
+  void toUrl({
+    String? url,
+  }) {
+    if (url == null) {
+      return;
+    }
+
+    AppLauncherUtils.launchInBrowser(
+      url,
     );
   }
 

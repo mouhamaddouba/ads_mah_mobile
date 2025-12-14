@@ -1,5 +1,5 @@
-import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/@application/categories/presentation/categories_select/categories_select_view.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/core/enum/dashboard_page_enum.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/presentation/providers/dashboard_controller_provider.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +43,7 @@ class HomeCategoriesSelectView extends ConsumerWidget {
           dashboardControllerProvider.notifier,
         );
         controller.updateSelectedPageKey(
-          value: DashboardPageEnum.products.key,
+          value: DashboardPageEnum.adsSearch.key,
         );
       },
       onDataReady: (

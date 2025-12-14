@@ -62,7 +62,7 @@ class HomeContent extends HookConsumerWidget {
         // Space
         SliverToBoxAdapter(
           child: const Gap(
-            AppDimensions.marginOrPadding16,
+            AppDimensions.marginOrPadding24,
           ),
         ),
 

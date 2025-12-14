@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/notifications/providers/notifications_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../core/themes/providers/is_dark_mode_provider.dart';
 import '../core/values/app_colors.dart';
 import '../features/notifications/providers/notifications_count_provider.dart';
-import '../features/notifications/providers/notifications_service_provider.dart';
 import 'app_badge_widget.dart';
 import 'app_ripple_widget.dart';
 import 'app_text_widget.dart';
@@ -41,7 +41,8 @@ class AppNotificationsWidget extends ConsumerWidget {
 
     final iconWidget = AppIconWidget(
       iconData: isFilled ? Icons.notifications_rounded : Icons.notifications_none_rounded,
-      color: iconColor ?? (isDark ? context.theme.colorScheme.primary : context.theme.colorScheme.secondary),
+      color: iconColor ??
+          (isDark ? context.theme.colorScheme.primary : context.theme.colorScheme.secondary),
     );
 
     return AppRippleWidget(

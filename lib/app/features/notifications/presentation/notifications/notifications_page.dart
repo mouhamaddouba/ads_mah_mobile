@@ -51,9 +51,10 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
   Widget build(
     BuildContext context,
   ) {
-    return const AppBasePage(
-      appBar: NotificationsAppBarView(),
-      content: NotificationsContent(),
+    return AppBasePage(
+      appBar: const NotificationsAppBarView(),
+      content: const NotificationsContent(),
+      backgroundColor: context.theme.colorScheme.surface,
       withHorizontalPadding: false,
     );
   }

@@ -1,12 +1,11 @@
+import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+
 import 'widgets/views/notification_upsert_add_image_view.dart';
-import 'widgets/views/notification_upsert_content_view.dart';
 import 'widgets/views/notification_upsert_submit_view.dart';
-import 'widgets/views/notification_upsert_title_field_view.dart';
 
 class NotificationUpsertContent extends ConsumerWidget {
   const NotificationUpsertContent({
@@ -25,7 +24,7 @@ class NotificationUpsertContent extends ConsumerWidget {
             child: Column(
               children: [
                 // Title
-                NotificationUpsertTitleFieldView(),
+                // NotificationUpsertTitleFieldView(),
 
                 // Space
                 Gap(
@@ -33,7 +32,7 @@ class NotificationUpsertContent extends ConsumerWidget {
                 ),
 
                 // Content
-                NotificationUpsertContentView(),
+                // NotificationUpsertContentView(),
 
                 // Space
                 Gap(

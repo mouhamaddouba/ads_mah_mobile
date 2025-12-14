@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
@@ -92,10 +93,18 @@ class HomeAppBarView extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // App logo
-            AppImageWidget(
-              path: appAssets.logoColored,
-              width: AppDimensions.width30,
-              height: AppDimensions.height30,
+            AppContainerWidget(
+              width: AppDimensions.width40,
+              height: AppDimensions.width40,
+              borderRadius: AppDimensions.radius40,
+              color: context.theme.colorScheme.surface.applyOpacity(
+                value: 0.7,
+              ),
+              child: AppImageWidget(
+                path: appAssets.logoColored,
+                width: AppDimensions.width30,
+                height: AppDimensions.height30,
+              ),
             ),
 
             // Space

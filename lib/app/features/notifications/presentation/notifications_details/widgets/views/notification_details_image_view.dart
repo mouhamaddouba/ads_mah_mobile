@@ -1,8 +1,8 @@
-import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+
 import '../../providers/notification_details_controller_provider.dart';
 
 class NotificationDetailsImageView extends ConsumerWidget {
@@ -21,14 +21,14 @@ class NotificationDetailsImageView extends ConsumerWidget {
       ),
     );
 
-    if (notification.image == null) {
+    if (notification.imageUrl == null) {
       return SizedBox.shrink();
     }
 
-    final path = notification.image!.fullUrl.toPublicUploadsUrl;
+    // final path = notification.imageUrl!.fullUrl.toPublicUploadsUrl;
 
     return AppImageWidget(
-      path: path,
+      path: notification.imageUrl,
       width: double.infinity,
       height: AppDimensions.height400,
       isRounded: true,

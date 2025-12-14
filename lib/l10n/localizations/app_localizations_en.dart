@@ -312,6 +312,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
+  String get appSettings => 'App Settings';
+
+  @override
+  String get checkThisPageRegularlyToAlwaysStayUpToDate => 'Check this page regularly to always stay up to date!';
+
+  @override
   String get completeAndEditYourSettingsAndPreferences => 'Complete and edit your settings and preferences';
 
   @override
