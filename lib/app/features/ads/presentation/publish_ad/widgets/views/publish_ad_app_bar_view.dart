@@ -32,7 +32,6 @@ class PublishAdAppBarView extends StatelessWidget {
             // fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             fontSize: AppDimensions.fontSize24,
             // textColor: context.theme.textTheme.headlineSmall!.color,
-            textColor: context.theme.colorScheme.primary,
             // fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
             fontWeight: FontWeight.w400,
             maxLines: 1,

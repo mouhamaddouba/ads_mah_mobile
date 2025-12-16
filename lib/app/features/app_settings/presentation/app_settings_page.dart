@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/features/app_settings/presentation/providers/app_settings_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/app_settings/presentation/widgets/views/app_settings_app_bar_view.dart';
@@ -56,6 +57,7 @@ class _SettingsPageState extends ConsumerState<AppSettingsPage> {
       appBar: AppSettingsAppBarView(
         openDrawer: widget.openDrawer,
       ),
+      backgroundColor: context.theme.colorScheme.surface,
       content: const AppSettingsContent(),
     );
     // );

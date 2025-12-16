@@ -6,7 +6,6 @@ import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -60,62 +59,58 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
 
     final favoritesCount = viewModel.data.favoritesCount!;
 
-    return AppSkeletonizerWidget(
-      isLoading: isLoadingAdDetailsViewModel,
-      isIgnoreWidget: true,
-      child: AppContainerWidget(
-        height: AppDimensions.height50,
-        width: AppDimensions.height70,
-        child:
-            // Toggling loading
-            isAdBeingFavoriteToggled
-                ? const AppProgressWidget(
-                    size: AppDimensions.circleSize30,
-                  )
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      // Favorites count
-                      if (favoritesCount > 0)
-                        AppTextWidget(
-                          '$favoritesCount',
-                        ),
-
-                      // Space
-                      if (favoritesCount > 0)
-                        const Gap(
-                          AppDimensions.marginOrPadding10,
-                        ),
-
-                      // Heart
-                      AppIconWidget(
-                        iconData: isAdFavorited ? Icons.favorite : Icons.favorite_outline,
-                        color: isAdFavorited ? AppColors.red01 : context.theme.colorScheme.onSurface,
+    return AppContainerWidget(
+      height: AppDimensions.height50,
+      width: AppDimensions.height70,
+      child:
+          // Toggling loading
+          isAdBeingFavoriteToggled
+              ? const AppProgressWidget(
+                  size: AppDimensions.circleSize30,
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Favorites count
+                    if (favoritesCount > 0)
+                      AppTextWidget(
+                        '$favoritesCount',
                       ),
-                    ],
-                  ),
-        onTap: () async {
-          final controller = ref.read(
-            adDetailsControllerProvider.notifier,
-          );
-          await controller.toggleFavorite(
-            adId: adId,
-            onSuccess: (
-              String message,
-            ) async {},
-            onFailure: (
-              String message,
-              DialogTypeEnum dialogTypeEnum,
-            ) async {
-              await context.showAlertDialog(
-                message: message,
-                dialogTypeEnum: dialogTypeEnum,
-                onOk: () => context.pop(),
-              );
-            },
-          );
-        },
-      ),
+
+                    // Space
+                    if (favoritesCount > 0)
+                      const Gap(
+                        AppDimensions.marginOrPadding10,
+                      ),
+
+                    // Heart
+                    AppIconWidget(
+                      iconData: isAdFavorited ? Icons.favorite : Icons.favorite_outline,
+                      color: isAdFavorited ? AppColors.red01 : context.theme.colorScheme.onSurface,
+                    ),
+                  ],
+                ),
+      onTap: () async {
+        final controller = ref.read(
+          adDetailsControllerProvider.notifier,
+        );
+        await controller.toggleFavorite(
+          adId: adId,
+          onSuccess: (
+            String message,
+          ) async {},
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () => context.pop(),
+            );
+          },
+        );
+      },
     );
   }
 }

@@ -55,10 +55,9 @@ class AdDetailsContent extends ConsumerWidget {
 
     return ListView(
       children: [
-        // Ad images
         AdDetailsAdImagesView(
           isCurrentUser: isCurrentUserAd,
-        ), // Needs skeletonizer inside
+        ),
 
         // Space
         const Gap(
@@ -66,142 +65,165 @@ class AdDetailsContent extends ConsumerWidget {
         ),
 
         // Rest of components with margin
-        AppSkeletonizerWidget(
-          isLoading: isLoadingAdDetailsViewModel,
-          child: AppContainerWidget(
-            padding: EdgeInsetsDirectional.only(
-              start: AppDimensions.marginOrPadding16,
-              end: AppDimensions.marginOrPadding16,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Ad title
-                const AdDetailsAdTitleView(),
+        AppContainerWidget(
+          padding: EdgeInsetsDirectional.only(
+            start: AppDimensions.marginOrPadding16,
+            end: AppDimensions.marginOrPadding16,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Ad title
+              AppSkeletonizerWidget(
+                isLoading: isLoadingAdDetailsViewModel,
+                child: const AdDetailsAdTitleView(),
+              ),
 
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding10,
-                ),
+              // Space
+              const Gap(
+                AppDimensions.marginOrPadding10,
+              ),
 
-                // Ad price
-                const AdDetailsAdPriceView(),
+              // Ad price
+              AppSkeletonizerWidget(
+                isLoading: isLoadingAdDetailsViewModel,
+                child: const AdDetailsAdPriceView(),
+              ),
 
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding10,
-                ),
+              // Space
+              const Gap(
+                AppDimensions.marginOrPadding10,
+              ),
 
-                // Ad location chip
-                const AdDetailsAdLocationChipView(),
+              // Ad location chip
+              AppSkeletonizerWidget(
+                isLoading: isLoadingAdDetailsViewModel,
+                isShade: true,
+                child: const AdDetailsAdLocationChipView(),
+              ),
 
-                // Manage my ad space
-                if (isCurrentUserAd)
-                  const Gap(
-                    AppDimensions.marginOrPadding24,
-                  ),
-
-                // Manage my ad
-                if (isCurrentUserAd) const AdDetailsManageMyAdView(),
-
-                // Divider
-                const AppDividerWidget(
-                  color: AppColors.gray03,
-                  height: AppDimensions.marginOrPadding60,
-                ),
-
-                // Ad publisher user
-                UserInfoWidget(
-                  isCurrentUser: isCurrentUserAd,
-                  userInfo: viewModel.data.user!,
-                  currentUserId: currentUser?.id ?? -1,
-                ),
-
-                // Space
+              // Manage my ad space
+              if (isCurrentUserAd)
                 const Gap(
                   AppDimensions.marginOrPadding24,
                 ),
 
-                // Ad description title
-                AppTextWidget(
+              // Manage my ad
+              if (isCurrentUserAd) const AdDetailsManageMyAdView(),
+
+              // Divider
+              const AppDividerWidget(
+                color: AppColors.gray03,
+                height: AppDimensions.marginOrPadding60,
+              ),
+
+              // Ad publisher user
+              UserInfoWidget(
+                isCurrentUser: isCurrentUserAd,
+                userInfo: viewModel.data.user!,
+                currentUserId: currentUser?.id ?? -1,
+                isLoading: isLoadingAdDetailsViewModel,
+              ),
+
+              // Space
+              const Gap(
+                AppDimensions.marginOrPadding24,
+              ),
+
+              // Ad description title
+              AppSkeletonizerWidget(
+                isLoading: isLoadingAdDetailsViewModel,
+                child: AppTextWidget(
                   context.localization.description,
                   fontSize: AppDimensions.fontSize24,
                 ),
+              ),
 
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding24,
-                ),
+              // Space
+              const Gap(
+                AppDimensions.marginOrPadding24,
+              ),
 
-                // Ad description
-                const AdDetailsAdDescriptionView(),
+              // Ad description
+              AppSkeletonizerWidget(
+                isLoading: isLoadingAdDetailsViewModel,
+                child: const AdDetailsAdDescriptionView(),
+              ),
 
-                // Divider
+              // Divider
+              if (!isLoadingAdDetailsViewModel)
                 const AppDividerWidget(
                   color: AppColors.gray03,
                   height: AppDimensions.marginOrPadding60,
                 ),
 
-                // Ad specs title
+              // Ad specs title
+              if (!isLoadingAdDetailsViewModel)
                 AppTextWidget(
                   context.localization.specs,
                   fontSize: AppDimensions.fontSize24,
                 ),
 
-                // Space
+              // Space
+              if (!isLoadingAdDetailsViewModel)
                 const Gap(
                   AppDimensions.marginOrPadding24,
                 ),
 
-                // Ad Specs
+              // Ad Specs
+              if (!isLoadingAdDetailsViewModel)
                 AdSpecsView(
                   specs: viewModel.data.specs!,
                 ),
 
-                // Divider
+              // Divider
+              const AppDividerWidget(
+                color: AppColors.gray03,
+                height: AppDimensions.marginOrPadding60,
+              ),
+
+              // Ad location
+              // AdDetailsAdLocationView(),
+
+              // Divider
+              // const AppDividerWidget(
+              //   color: AppColors.gray03,
+              //   height: AppDimensions.marginOrPadding60,
+              // ),
+
+              // Ad publisher user follow
+              UserInfoWidget(
+                isCurrentUser: isCurrentUserAd,
+                userInfo: viewModel.data.user!,
+                isWithBorder: false,
+                isWithGoToUserProfile: false,
+                isWithPostedAdCount: false,
+                isWithFollow: true,
+                isWithMemberSince: true,
+                isWithLastSeenAt: true,
+                currentUserId: currentUser?.id ?? -1,
+                isLoading: isLoadingAdDetailsViewModel,
+              ),
+
+              // Divider
+              if (!isLoadingAdDetailsViewModel)
                 const AppDividerWidget(
                   color: AppColors.gray03,
                   height: AppDimensions.marginOrPadding60,
                 ),
 
-                // Ad location
-                // AdDetailsAdLocationView(),
+              // Ad complaint
+              if (!isLoadingAdDetailsViewModel) const AdDetailsAdComplaintView(),
 
-                // Divider
-                // const AppDividerWidget(
-                //   color: AppColors.gray03,
-                //   height: AppDimensions.marginOrPadding60,
-                // ),
-
-                // Ad publisher user follow
-                UserInfoWidget(
-                  isCurrentUser: isCurrentUserAd,
-                  userInfo: viewModel.data.user!,
-                  isWithBorder: false,
-                  isWithGoToUserProfile: false,
-                  isWithPostedAdCount: false,
-                  isWithFollow: true,
-                  isWithMemberSince: true,
-                  isWithLastSeenAt: true,
-                  currentUserId: currentUser?.id ?? -1,
-                ),
-
-                // Divider
+              // Divider
+              if (!isLoadingAdDetailsViewModel)
                 const AppDividerWidget(
                   color: AppColors.gray03,
                   height: AppDimensions.marginOrPadding60,
                 ),
 
-                // Ad complaint
-                const AdDetailsAdComplaintView(),
-
-                // Divider
-                const AppDividerWidget(
-                  color: AppColors.gray03,
-                  height: AppDimensions.marginOrPadding60,
-                ),
-
-                // Might catch your interest you ads
+              // Might catch your interest you ads
+              if (!isLoadingAdDetailsViewModel)
                 ProviderScope(
                   overrides: [
                     adsControllerProvider.overrideWith(
@@ -217,12 +239,11 @@ class AdDetailsContent extends ConsumerWidget {
                   ),
                 ),
 
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding24,
-                ),
-              ],
-            ),
+              // Space
+              const Gap(
+                AppDimensions.marginOrPadding24,
+              ),
+            ],
           ),
         ),
       ],

@@ -27,6 +27,12 @@ class AdsSearchContent extends HookConsumerWidget {
       ),
     );
 
+    // final isLoadingFilteredAdsNextChunk = ref.watch(
+    //   adsSearchControllerProvider.select(
+    //     (value) => value.isLoadingFilteredAdsNextChunk,
+    //   ),
+    // );
+
     final adsTotalCount = ref.watch(
       adsSearchControllerProvider.select(
         (value) => value.adsTotalCount,
@@ -63,18 +69,20 @@ class AdsSearchContent extends HookConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // Loading circle
+                // if (isLoadingFilteredAdsNextChunk)
                 if (isLoadingFilteredAds)
                   const AppProgressWidget(
                     size: AppDimensions.circleSize20,
                   ),
 
                 // Ads current and total count
-                AppTextWidget(
-                  '$currentFetchedAdsCount / $adsTotalCount',
-                  textDirection: TextDirection.ltr,
-                ).addMargin(
-                  start: AppDimensions.marginOrPadding10,
-                ),
+                if (adsTotalCount != -1)
+                  AppTextWidget(
+                    '$currentFetchedAdsCount / $adsTotalCount',
+                    textDirection: TextDirection.ltr,
+                  ).addMargin(
+                    start: AppDimensions.marginOrPadding10,
+                  ),
               ],
             ),
           ),

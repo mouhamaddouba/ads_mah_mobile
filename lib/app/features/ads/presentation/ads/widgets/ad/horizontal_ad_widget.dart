@@ -45,12 +45,7 @@ class HorizontalAdWidget extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Publisher user
-          if (user != null)
-            AdPublisherUserWidget(
-              userProfilePictureUri: userProfilePictureUri,
-              username: username,
-              userDefaultImage: appAssets.user,
-            ),
+          if (user != null) const AdPublisherUserWidget(),
 
           // Space
           const Gap(

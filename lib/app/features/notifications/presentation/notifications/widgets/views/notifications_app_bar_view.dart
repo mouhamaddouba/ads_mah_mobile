@@ -32,7 +32,6 @@ class NotificationsAppBarView extends ConsumerWidget {
             context.localization.notifications,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-            textColor: context.theme.colorScheme.primary,
             fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
             maxLines: 1,
           ),

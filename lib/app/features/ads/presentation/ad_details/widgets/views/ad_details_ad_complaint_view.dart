@@ -20,6 +20,12 @@ class AdDetailsAdComplaintView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final isLoadingAdDetailsViewModel = ref.watch(
+      adDetailsControllerProvider.select(
+        (value) => value.isLoadingAdDetailsViewModel,
+      ),
+    );
+
     final viewModel = ref.read(
       adDetailsControllerProvider.select(
         (value) => value.viewModel,

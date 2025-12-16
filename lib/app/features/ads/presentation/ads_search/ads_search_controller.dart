@@ -293,7 +293,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    if (state.isLoadingFilteredAds) {
+    if (state.isLoading) {
       return;
     }
 
@@ -306,6 +306,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
     }
 
     state = state.copyWith(
+      // isLoadingFilteredAdsNextChunk: true,
       isLoadingFilteredAds: true,
     );
 
@@ -385,7 +386,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    if (state.isLoadingFilteredAds) {
+    if (state.isLoading) {
       return;
     }
 

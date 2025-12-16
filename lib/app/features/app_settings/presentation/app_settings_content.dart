@@ -3,8 +3,9 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
-import 'widgets/views/app_settings_languages_view.dart';
-import 'widgets/views/app_settings_themes_view.dart';
+import 'widgets/views/app_settings_about_view.dart';
+import 'widgets/views/app_settings_privacy_and_policy_view.dart';
+import 'widgets/views/app_settings_terms_and_conditions_view.dart';
 
 class AppSettingsContent extends StatelessWidget {
   const AppSettingsContent({
@@ -36,14 +37,14 @@ class AppSettingsContent extends StatelessWidget {
           // const AppSettingsFavoritesView(),
 
           // Theme mode
-          const AppSettingsThemesView().addMargin(
-            bottom: AppDimensions.marginOrPadding10,
-          ),
+          // const AppSettingsThemesView().addMargin(
+          //   bottom: AppDimensions.marginOrPadding10,
+          // ),
 
           // Languages
-          const AppSettingsLanguagesView().addMargin(
-            bottom: AppDimensions.marginOrPadding10,
-          ),
+          // const AppSettingsLanguagesView().addMargin(
+          //   bottom: AppDimensions.marginOrPadding10,
+          // ),
 
           // Knowledge bases
           // const AppSettingsKnowledgeBasesView().addMargin(
@@ -56,19 +57,19 @@ class AppSettingsContent extends StatelessWidget {
           // ),
 
           // About
-          // const AppSettingsAboutView().addMargin(
-          //   bottom: AppDimensions.marginOrPadding10,
-          // ),
+          const AppSettingsAboutView().addMargin(
+            bottom: AppDimensions.marginOrPadding10,
+          ),
 
           // Privacy policy
-          // const AppSettingsPrivacyAndPolicyView().addMargin(
-          //   bottom: AppDimensions.marginOrPadding10,
-          // ),
+          const AppSettingsPrivacyAndPolicyView().addMargin(
+            bottom: AppDimensions.marginOrPadding10,
+          ),
 
           // Terms and conditions
-          // const AppSettingsTermsAndConditionsView().addMargin(
-          //   bottom: AppDimensions.marginOrPadding10,
-          // ),
+          const AppSettingsTermsAndConditionsView().addMargin(
+            bottom: AppDimensions.marginOrPadding10,
+          ),
 
           // Share
           // const AppSettingsShareView().addMargin(

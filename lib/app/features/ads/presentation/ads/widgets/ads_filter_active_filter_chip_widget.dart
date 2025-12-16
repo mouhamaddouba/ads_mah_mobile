@@ -32,7 +32,7 @@ class AdsFilterActiveFilterChipWidget extends ConsumerWidget {
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdViewModels,
-      isIgnoreWidget: true,
+      isIgnore: true,
       child: IntrinsicWidth(
         child: AppTextWidget(
           activeFilter,

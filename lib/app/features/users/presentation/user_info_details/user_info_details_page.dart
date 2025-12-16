@@ -8,6 +8,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'providers/user_info_details_controller_provider.dart';
 import 'user_info_details_content.dart';
+import 'widgets/views/user_info_details_app_bar_view.dart';
 
 class UserInfoDetailsPage extends ConsumerStatefulWidget {
   final int id;
@@ -59,6 +60,7 @@ class _UserInfoDetailsViewState extends ConsumerState<UserInfoDetailsPage> {
   ) {
     return AppBasePage(
       content: const UserInfoDetailsContent(),
+      appBar: UserInfoDetailsAppBarView(),
       withHorizontalPadding: false,
       backgroundColor: context.backgroundForSplashAndAuthPages,
       statusBarColor: context.backgroundForSplashAndAuthPages,

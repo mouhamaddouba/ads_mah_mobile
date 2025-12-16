@@ -1,8 +1,10 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_back_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_slider_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_placeholder_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -53,68 +55,79 @@ class AdDetailsAdImagesView extends HookConsumerWidget {
       0,
     );
 
-    return AppSkeletonizerWidget(
-      isLoading: isLoadingAdDetailsViewModel,
-      child: Stack(
-        children: [
-          // Images
-          SizedBox(
+    return Stack(
+      children: [
+        // Images
+        AppSkeletonizerWidget(
+          isLoading: isLoadingAdDetailsViewModel,
+          replaceWidget: AppSkeletonizerPlaceholderWidget(
+            width: double.infinity,
             height: AppDimensions.height300,
-            child: AppSkeletonizerWidget(
-              isLoading: isLoadingAdDetailsViewModel,
-              isIgnoreWidget: true,
-              child: AppImageSliderWidget(
-                imagesUrls: imagesUrls,
-                activeImageIndex: imageIndexState.value,
-                disableImagePreview: false,
-                // withDotsIndicator: true,
-                // indicatorTop: 10,
-                // indicatorStart: 10,
-                // indicatorEnd: 10,
-                onPageChanged: (
-                  int index,
-                ) {
-                  imageIndexState.value = index;
-                },
-              ),
+          ),
+          child: SizedBox(
+            height: AppDimensions.height300,
+            child: AppImageSliderWidget(
+              imagesUrls: imagesUrls,
+              activeImageIndex: imageIndexState.value,
+              disableImagePreview: false,
+              // withDotsIndicator: true,
+              // indicatorTop: 10,
+              // indicatorStart: 10,
+              // indicatorEnd: 10,
+              onPageChanged: (
+                int index,
+              ) {
+                imageIndexState.value = index;
+              },
             ),
           ),
+        ),
 
-          // Favorite button and count
-          if (!isCurrentUser)
-            PositionedDirectional(
-              top: AppDimensions.marginOrPadding16,
-              end: AppDimensions.marginOrPadding16,
-              child: const AdDetailsAdImagesFavoriteView(),
-            ),
-
-          // Image index chip
+        // Favorite button and count
+        if (!isCurrentUser)
           PositionedDirectional(
-            bottom: AppDimensions.marginOrPadding16,
+            top: AppDimensions.marginOrPadding16,
             end: AppDimensions.marginOrPadding16,
             child: AppSkeletonizerWidget(
               isLoading: isLoadingAdDetailsViewModel,
-              isIgnoreWidget: true,
-              child: AppTextWidget(
-                '${imageIndexState.value + 1}/${images.length}',
-                textDirection: TextDirection.ltr,
-                fontWeight: FontWeight.w800,
-                textAlign: TextAlign.center,
-                textColor: context.theme.colorScheme.onPrimary,
-                withBackground: true,
-                isChip: true,
-                backgroundColor: context.theme.colorScheme.primary,
-                prefix: AppIconWidget(
-                  iconData: MdiIcons.camera,
-                  size: AppDimensions.iconSize20,
-                  color: context.theme.colorScheme.onPrimary,
-                ),
-                isFlexible: true,
-              ),
+              isIgnore: true,
+              child: const AdDetailsAdImagesFavoriteView(),
             ),
           ),
-        ],
-      ),
+
+        // Image index chip
+        PositionedDirectional(
+          bottom: AppDimensions.marginOrPadding16,
+          end: AppDimensions.marginOrPadding16,
+          child: AppSkeletonizerWidget(
+            isLoading: isLoadingAdDetailsViewModel,
+            isIgnore: true,
+            child: AppTextWidget(
+              '${imageIndexState.value + 1}/${images.length}',
+              textDirection: TextDirection.ltr,
+              fontWeight: FontWeight.w800,
+              textAlign: TextAlign.center,
+              textColor: context.theme.colorScheme.onPrimary,
+              withBackground: true,
+              isChip: true,
+              backgroundColor: context.theme.colorScheme.primary,
+              prefix: AppIconWidget(
+                iconData: MdiIcons.camera,
+                size: AppDimensions.iconSize20,
+                color: context.theme.colorScheme.onPrimary,
+              ),
+              isFlexible: true,
+            ),
+          ),
+        ),
+
+        // Back
+        PositionedDirectional(
+          top: AppDimensions.marginOrPadding16,
+          start: AppDimensions.marginOrPadding16,
+          child: const AppBackWidget(),
+        ),
+      ],
     );
   }
 }

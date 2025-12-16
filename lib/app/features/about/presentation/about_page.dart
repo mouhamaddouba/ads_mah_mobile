@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/global_pages/app_base_page.dart';
 import 'package:flutter/material.dart';
 
@@ -13,9 +14,10 @@ class AboutPage extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return const AppBasePage(
+    return AppBasePage(
       appBar: AboutAppBarView(),
       content: AboutContent(),
+      backgroundColor: context.theme.colorScheme.surface,
       withHorizontalPadding: true,
     );
   }

@@ -4,7 +4,6 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -43,50 +42,47 @@ class AdSpecWidget extends ConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    return AppSkeletonizerWidget(
-      isLoading: false,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Icon
-          AppIconWidget(
-            iconData: Icons.list,
-            size: AppDimensions.iconSize20,
-            withBackground: true,
-            backgroundSize: AppDimensions.iconSize30,
-            backgroundColor: AppColors.fillingSecondary,
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Icon
+        AppIconWidget(
+          iconData: Icons.list,
+          size: AppDimensions.iconSize20,
+          withBackground: true,
+          backgroundSize: AppDimensions.iconSize30,
+          backgroundColor: AppColors.fillingSecondary,
+        ),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding10,
+        ),
+
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Category spec title
+              AppTextWidget(
+                categorySpecTitle,
+                textColor: AppColors.gray02,
+              ),
+
+              // Space
+              const Gap(
+                AppDimensions.marginOrPadding10,
+              ),
+
+              // Value
+              AppTextWidget(
+                value,
+                fontWeight: FontWeight.w800,
+              ),
+            ],
           ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding10,
-          ),
-
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Category spec title
-                AppTextWidget(
-                  categorySpecTitle,
-                  textColor: AppColors.gray02,
-                ),
-
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding10,
-                ),
-
-                // Value
-                AppTextWidget(
-                  value,
-                  fontWeight: FontWeight.w800,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

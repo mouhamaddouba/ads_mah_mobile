@@ -104,7 +104,7 @@ class AdImageWidget extends ConsumerWidget {
                       ) {
                         return AppSkeletonizerWidget(
                           isLoading: isLoadingAdViewModels,
-                          isIgnoreWidget: true,
+                          isIgnore: true,
                           child: AppTextWidget(
                             switch (boost.type) {
                               AdBoostTypeEnum.special => context.localization.special,

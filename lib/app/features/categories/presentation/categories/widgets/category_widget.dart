@@ -46,7 +46,7 @@ class CategoryWidget extends ConsumerWidget {
           // Image
           AppSkeletonizerWidget(
             isLoading: isLoadingCategoryViewModels,
-            isIgnoreWidget: true,
+            isIgnore: true,
             child: AppImageWidget(
               path: imageUrl ?? appAssets.category,
               width: AppDimensions.width200,
@@ -59,7 +59,7 @@ class CategoryWidget extends ConsumerWidget {
           // Bottom overlay
           AppSkeletonizerWidget(
             isLoading: isLoadingCategoryViewModels,
-            isShadeWidget: true,
+            isShade: true,
             child: const AppOverlayWidget(
               width: AppDimensions.width200,
               height: AppDimensions.height120,
@@ -83,7 +83,7 @@ class CategoryWidget extends ConsumerWidget {
           // Container (Image overlay prevents pressing)
           AppSkeletonizerWidget(
             isLoading: isLoadingCategoryViewModels,
-            isIgnoreWidget: true,
+            isIgnore: true,
             child: AppContainerWidget(
               width: AppDimensions.width200,
               height: AppDimensions.height120,

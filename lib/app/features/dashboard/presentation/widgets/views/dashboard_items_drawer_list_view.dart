@@ -164,18 +164,18 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
             ),
 
             // App settings
-            // DrawerItemWidget(
-            //   drawerItem: DrawerItem(
-            //     iconData: Icons.settings_outlined,
-            //     title: context.localization.appSettings,
-            //     onTap: () async {
-            //       final controller = ref.read(
-            //         dashboardControllerProvider.notifier,
-            //       );
-            //       controller.toAppSettings();
-            //     },
-            //   ),
-            // ),
+            DrawerItemWidget(
+              drawerItem: DrawerItem(
+                iconData: Icons.settings_outlined,
+                title: context.localization.appSettings,
+                onTap: () async {
+                  final controller = ref.read(
+                    dashboardControllerProvider.notifier,
+                  );
+                  controller.toAppSettings();
+                },
+              ),
+            ),
 
             // Divider
             const AppDividerWidget(

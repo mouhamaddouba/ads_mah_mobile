@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/notifications/providers/notifications_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
@@ -100,6 +101,19 @@ class AppNotificationsWidget extends ConsumerWidget {
     required BuildContext context,
     required WidgetRef ref,
   }) {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
+    if (isGuest) {
+      context.goNamed(
+        AppRouterEnum.login.name,
+      );
+
+      return;
+    }
+
     final notificationsService = ref.read(
       notificationsServiceProvider,
     );

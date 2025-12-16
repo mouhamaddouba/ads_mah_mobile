@@ -58,7 +58,7 @@ class AdFavoriteButtonWidget extends HookConsumerWidget {
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdViewModels,
-      isIgnoreWidget: true,
+      isIgnore: true,
       child: Stack(
         alignment: AlignmentDirectional.center,
         children: [

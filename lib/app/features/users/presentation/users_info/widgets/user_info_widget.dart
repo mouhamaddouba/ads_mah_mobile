@@ -12,6 +12,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_icon_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -40,6 +41,8 @@ class UserInfoWidget extends ConsumerWidget {
     bool newIsFollowed,
   )? onUserFollowToggled;
 
+  final bool isLoading;
+
   const UserInfoWidget({
     super.key,
     required this.isCurrentUser,
@@ -56,6 +59,7 @@ class UserInfoWidget extends ConsumerWidget {
     this.isWithAddress = false,
     required this.currentUserId,
     this.onUserFollowToggled,
+    this.isLoading = false,
   });
 
   @override
@@ -102,28 +106,31 @@ class UserInfoWidget extends ConsumerWidget {
             Stack(
               children: [
                 // Avatar
-                AppImageWidget(
-                  path: profilePictureUri ?? appAssets.user,
-                  backgroundColor: profilePictureUri != null ? null : AppColors.gray10,
-                  isPadding: profilePictureUri == null,
-                  paddingValue:
-                      profilePictureUri != null ? AppDimensions.zero : AppDimensions.marginOrPadding12,
-                  height: AppDimensions.height60,
-                  width: AppDimensions.width60,
-                  radius: AppDimensions.radius60,
-                  isRounded: true,
-                  isCircle: true,
-                  isCenter: true,
-                  fit: BoxFit.cover,
-                  disablePreview: false,
-                  onPressed: () {
-                    final controller = ref.read(
-                      usersInfoControllerProvider.notifier,
-                    );
-                    controller.toUserDetails(
-                      userId: id ?? -1,
-                    );
-                  },
+                AppSkeletonizerWidget(
+                  isLoading: isLoading,
+                  child: AppImageWidget(
+                    path: profilePictureUri ?? appAssets.user,
+                    backgroundColor: profilePictureUri != null ? null : AppColors.gray10,
+                    isPadding: profilePictureUri == null,
+                    paddingValue:
+                        profilePictureUri != null ? AppDimensions.zero : AppDimensions.marginOrPadding12,
+                    height: AppDimensions.height60,
+                    width: AppDimensions.width60,
+                    radius: AppDimensions.radius60,
+                    isRounded: true,
+                    isCircle: true,
+                    isCenter: true,
+                    fit: BoxFit.cover,
+                    disablePreview: false,
+                    onPressed: () {
+                      final controller = ref.read(
+                        usersInfoControllerProvider.notifier,
+                      );
+                      controller.toUserDetails(
+                        userId: id ?? -1,
+                      );
+                    },
+                  ),
                 ),
 
                 // Online indicator
@@ -155,18 +162,21 @@ class UserInfoWidget extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Username
-                  AppTextWidget(
-                    username ?? context.localization.username,
-                    fontWeight: FontWeight.w800,
-                    maxLines: 1,
-                    onTap: () {
-                      final controller = ref.read(
-                        usersInfoControllerProvider.notifier,
-                      );
-                      controller.toUserDetails(
-                        userId: id ?? -1,
-                      );
-                    },
+                  AppSkeletonizerWidget(
+                    isLoading: isLoading,
+                    child: AppTextWidget(
+                      username ?? context.localization.username,
+                      fontWeight: FontWeight.w800,
+                      maxLines: 1,
+                      onTap: () {
+                        final controller = ref.read(
+                          usersInfoControllerProvider.notifier,
+                        );
+                        controller.toUserDetails(
+                          userId: id ?? -1,
+                        );
+                      },
+                    ),
                   ),
 
                   // Space
@@ -174,26 +184,36 @@ class UserInfoWidget extends ConsumerWidget {
                     AppDimensions.marginOrPadding10,
                   ),
 
-                  // Info
                   Row(
                     children: [
                       // Ratings star icon
-                      AppIconWidget(
-                        iconData: Icons.star,
-                        color: AppColors.yellow01,
+                      AppSkeletonizerWidget(
+                        isLoading: isLoading,
+                        child: AppIconWidget(
+                          iconData: Icons.star,
+                          color: AppColors.yellow01,
+                        ),
+                      ),
+
+                      // Space
+                      const Gap(
+                        AppDimensions.marginOrPadding04,
                       ),
 
                       // Ratings number
-                      AppTextWidget(
-                        '${aggregateRating?.toStringAsFixed(
-                              1,
-                            ) ?? 0}',
-                        fontWeight: FontWeight.w800,
-                        children: [
-                          AppTextWidget(
-                            ' (${reviews?.length ?? 0})',
-                          ),
-                        ],
+                      AppSkeletonizerWidget(
+                        isLoading: isLoading,
+                        child: AppTextWidget(
+                          '${aggregateRating?.toStringAsFixed(
+                                1,
+                              ) ?? 0}',
+                          fontWeight: FontWeight.w800,
+                          children: [
+                            AppTextWidget(
+                              ' (${reviews?.length ?? 0})',
+                            ),
+                          ],
+                        ),
                       ),
 
                       // Space
@@ -204,10 +224,13 @@ class UserInfoWidget extends ConsumerWidget {
                       // Posted ads count
                       if (isPostedAdsCountVisible)
                         Expanded(
-                          child: AppTextWidget(
-                            '$postedAdCount ${context.localization.classifiedAdsCount}',
-                            textColor: AppColors.gray02,
-                            maxLines: 1,
+                          child: AppSkeletonizerWidget(
+                            isLoading: isLoading,
+                            child: AppTextWidget(
+                              '$postedAdCount ${context.localization.classifiedAdsCount}',
+                              textColor: AppColors.gray02,
+                              maxLines: 1,
+                            ),
                           ),
                         ),
                     ],
@@ -218,30 +241,34 @@ class UserInfoWidget extends ConsumerWidget {
 
             // Complaint
             if (isComplaintVisible)
-              AppIconButtonWidget(
-                iconData: Icons.flag_outlined,
-                width: AppDimensions.width40,
-                height: AppDimensions.height40,
-                color: context.theme.colorScheme.onSurface,
-                isCircular: true,
-                isWithBorder: true,
-                onTap: () async {
-                  final controller = ref.read(
-                    usersInfoControllerProvider.notifier,
-                  );
-                  await controller.showComplaint(
-                    onStart: () async {
-                      await context.showAlertDialog(
-                        dialogTypeEnum: DialogTypeEnum.neutral,
-                        onClose: () {},
-                        content: ComplaintsView(
-                          target: ComplaintTargetTypeEnum.user,
-                          complaintAboutUserIdValue: id,
-                        ),
-                      );
-                    },
-                  );
-                },
+              AppSkeletonizerWidget(
+                isLoading: isLoading,
+                isIgnore: true,
+                child: AppIconButtonWidget(
+                  iconData: Icons.flag_outlined,
+                  width: AppDimensions.width40,
+                  height: AppDimensions.height40,
+                  color: context.theme.colorScheme.onSurface,
+                  isCircular: true,
+                  isWithBorder: true,
+                  onTap: () async {
+                    final controller = ref.read(
+                      usersInfoControllerProvider.notifier,
+                    );
+                    await controller.showComplaint(
+                      onStart: () async {
+                        await context.showAlertDialog(
+                          dialogTypeEnum: DialogTypeEnum.neutral,
+                          onClose: () {},
+                          content: ComplaintsView(
+                            target: ComplaintTargetTypeEnum.user,
+                            complaintAboutUserIdValue: id,
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
               ),
 
             // Complaint space
@@ -251,26 +278,34 @@ class UserInfoWidget extends ConsumerWidget {
               ),
 
             if (isGoToUserProfileVisible)
-              AppIconButtonWidget(
-                iconData: Icons.arrow_forward_ios,
-                color: context.theme.colorScheme.onSurface,
-                onTap: () {
-                  final controller = ref.read(
-                    usersInfoControllerProvider.notifier,
-                  );
-                  controller.toUserDetails(
-                    userId: id ?? -1,
-                  );
-                },
-                isCircular: true,
+              AppSkeletonizerWidget(
+                isLoading: isLoading,
+                isIgnore: true,
+                child: AppIconButtonWidget(
+                  iconData: Icons.arrow_forward_ios,
+                  color: context.theme.colorScheme.onSurface,
+                  onTap: () {
+                    final controller = ref.read(
+                      usersInfoControllerProvider.notifier,
+                    );
+                    controller.toUserDetails(
+                      userId: id ?? -1,
+                    );
+                  },
+                  isCircular: true,
+                ),
               ),
 
             // Follow
             if (isFollowVisible)
-              UserInfoFollowButtonWidget(
-                userInfo: userInfo,
-                currentUserId: currentUserId,
-                onUserFollowToggled: onUserFollowToggled,
+              AppSkeletonizerWidget(
+                isLoading: isLoading,
+                isIgnore: true,
+                child: UserInfoFollowButtonWidget(
+                  userInfo: userInfo,
+                  currentUserId: currentUserId,
+                  onUserFollowToggled: onUserFollowToggled,
+                ),
               ),
           ],
         ),
@@ -282,52 +317,64 @@ class UserInfoWidget extends ConsumerWidget {
 
         // Bio
         if (isBioVisible)
-          AppTextWidget(
-            bio ?? context.localization.bio,
-          ).addMargin(
-            top: AppDimensions.marginOrPadding10,
+          AppSkeletonizerWidget(
+            isLoading: isLoading,
+            child: AppTextWidget(
+              bio ?? context.localization.bio,
+            ).addMargin(
+              top: AppDimensions.marginOrPadding10,
+            ),
           ),
 
         // Member since
         if (isMemberSinceVisible)
-          AppTextWidget(
-            '${context.localization.memberSince} $memberSince',
-            textColor: AppColors.gray02,
-            prefix: AppIconWidget(
-              iconData: Icons.event_available,
-              size: AppDimensions.iconSize20,
-              color: AppColors.gray02,
+          AppSkeletonizerWidget(
+            isLoading: isLoading,
+            child: AppTextWidget(
+              '${context.localization.memberSince} $memberSince',
+              textColor: AppColors.gray02,
+              prefix: AppIconWidget(
+                iconData: Icons.event_available,
+                size: AppDimensions.iconSize20,
+                color: AppColors.gray02,
+              ),
+            ).addMargin(
+              top: AppDimensions.marginOrPadding10,
             ),
-          ).addMargin(
-            top: AppDimensions.marginOrPadding10,
           ),
 
         // Last seen at
         if (isLastSeenAtVisible)
-          AppTextWidget(
-            '${context.localization.lastSeenAt} $lastSeenAt',
-            textColor: AppColors.gray02,
-            prefix: AppIconWidget(
-              iconData: Icons.history,
-              size: AppDimensions.iconSize20,
-              color: AppColors.gray02,
+          AppSkeletonizerWidget(
+            isLoading: isLoading,
+            child: AppTextWidget(
+              '${context.localization.lastSeenAt} $lastSeenAt',
+              textColor: AppColors.gray02,
+              prefix: AppIconWidget(
+                iconData: Icons.history,
+                size: AppDimensions.iconSize20,
+                color: AppColors.gray02,
+              ),
+            ).addMargin(
+              top: AppDimensions.marginOrPadding10,
             ),
-          ).addMargin(
-            top: AppDimensions.marginOrPadding10,
           ),
 
         // Address
         if (isAddressVisible)
-          AppTextWidget(
-            address ?? context.localization.address,
-            textColor: AppColors.gray02,
-            prefix: AppIconWidget(
-              iconData: Icons.location_on_outlined,
-              size: AppDimensions.iconSize20,
-              color: AppColors.gray02,
+          AppSkeletonizerWidget(
+            isLoading: isLoading,
+            child: AppTextWidget(
+              address ?? context.localization.address,
+              textColor: AppColors.gray02,
+              prefix: AppIconWidget(
+                iconData: Icons.location_on_outlined,
+                size: AppDimensions.iconSize20,
+                color: AppColors.gray02,
+              ),
+            ).addMargin(
+              top: AppDimensions.marginOrPadding10,
             ),
-          ).addMargin(
-            top: AppDimensions.marginOrPadding10,
           ),
       ],
     );

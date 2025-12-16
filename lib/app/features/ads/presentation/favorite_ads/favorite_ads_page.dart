@@ -8,6 +8,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'favorite_ads_content.dart';
 import 'providers/favorite_ads_controller_provider.dart';
+import 'widgets/views/favorite_ads_app_bar_view.dart';
 
 class FavoriteAdsPage extends ConsumerStatefulWidget {
   const FavoriteAdsPage({
@@ -71,7 +72,7 @@ class _FavoriteAdsViewState extends ConsumerState<FavoriteAdsPage> {
         // },
         // child:
         AppBasePage(
-      // appBar: const FavoriteAdsAppBarView(),
+      appBar: const FavoriteAdsAppBarView(),
       content: const FavoriteAdsContent(),
       withHorizontalPadding: false,
       backgroundColor: context.backgroundForSplashAndAuthPages,

@@ -36,6 +36,10 @@ class AdsService {
 
     late final Either<Failure, List<Ad>> eitherResult;
 
+    final isWithCategoryIdParameter = categoryIdParameterValue != null;
+    final isWithStatusParameter = statusParameterValue != null;
+    final isWithUserIdParameter = userIdParameterValue != null;
+
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
@@ -44,11 +48,14 @@ class AdsService {
       customPath: !isGuest ? null : '${AppUrls.serverUrl}/api',
       document: GraphQLAdsQueries.ads(
         allFields: true,
+        categoryIdParameter: isWithCategoryIdParameter,
+        statusParameter: isWithStatusParameter,
+        userIdParameter: isWithUserIdParameter,
       ),
       variables: {
-        if (categoryIdParameterValue != null) 'categoryId': categoryIdParameterValue,
-        if (userIdParameterValue != null) 'userId': userIdParameterValue,
-        if (statusParameterValue != null) 'status': statusParameterValue.key,
+        if (isWithCategoryIdParameter) 'categoryId': categoryIdParameterValue,
+        if (isWithStatusParameter) 'status': statusParameterValue.key,
+        if (isWithUserIdParameter) 'userId': userIdParameterValue,
       },
       onSuccess: (
         Map<String, dynamic> result,

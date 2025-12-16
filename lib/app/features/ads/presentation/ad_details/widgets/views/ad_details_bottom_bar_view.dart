@@ -53,66 +53,72 @@ class AdDetailsBottomBarView extends ConsumerWidget {
 
     final isCurrentUserAd = viewModel.data.user?.id! == currentUser?.id;
 
-    return AppSkeletonizerWidget(
-      isLoading: isLoadingAdDetailsViewModel,
-      child: AppContainerWidget(
-        shadowTop: true,
-        height: AppDimensions.height70,
-        child: () {
-          if (isCurrentUserAd) {
-            return AppButtonWidget(
-              text: context.localization.manageMyClassifiedAd,
-              isGradient: false,
-              isBordered: true,
-              borderColor: context.theme.colorScheme.onSurface,
-              color: AppColors.transparent,
-              textColor: context.theme.colorScheme.onSurface,
-              fontWeight: FontWeight.w400,
-              padding: EdgeInsetsDirectional.symmetric(
-                horizontal: AppDimensions.marginOrPadding10,
-              ),
-              onPressed: () {
-                final controller = ref.read(
-                  adDetailsControllerProvider.notifier,
-                );
-                controller.toMyAds();
-              },
-            ).addMargin(
-              bottom: AppDimensions.marginOrPadding10,
-              end: AppDimensions.marginOrPadding10,
-            );
-          }
+    return AppContainerWidget(
+      shadowTop: true,
+      height: AppDimensions.height70,
+      child: () {
+        // Manage my ad
+        if (!isLoadingAdDetailsViewModel && isCurrentUserAd) {
+          return AppButtonWidget(
+            text: context.localization.manageMyClassifiedAd,
+            isGradient: false,
+            isBordered: true,
+            borderColor: context.theme.colorScheme.onSurface,
+            color: AppColors.transparent,
+            textColor: context.theme.colorScheme.onSurface,
+            fontWeight: FontWeight.w400,
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: AppDimensions.marginOrPadding10,
+            ),
+            onPressed: () {
+              final controller = ref.read(
+                adDetailsControllerProvider.notifier,
+              );
+              controller.toMyAds();
+            },
+          ).addMargin(
+            bottom: AppDimensions.marginOrPadding10,
+            end: AppDimensions.marginOrPadding10,
+          );
+        }
 
-          return Row(
-            children: [
-              // Image
-              AppImageWidget(
+        return Row(
+          children: [
+            // Image
+            AppSkeletonizerWidget(
+              isLoading: isLoadingAdDetailsViewModel,
+              child: AppImageWidget(
                 path: adFirstImageUri ?? appAssets.ad,
                 width: AppDimensions.width70,
                 height: AppDimensions.height50,
                 fit: BoxFit.cover,
                 isRounded: true,
               ),
+            ),
 
-              // Space
-              const Gap(
-                AppDimensions.marginOrPadding10,
-              ),
+            // Space
+            const Gap(
+              AppDimensions.marginOrPadding10,
+            ),
 
-              // Title
-              Expanded(
+            // Title
+            Expanded(
+              child: AppSkeletonizerWidget(
+                isLoading: isLoadingAdDetailsViewModel,
                 child: AppTextWidget(
                   title,
                   maxLines: 1,
                 ),
               ),
+            ),
 
-              // Space
-              const Gap(
-                AppDimensions.marginOrPadding10,
-              ),
+            // Space
+            const Gap(
+              AppDimensions.marginOrPadding10,
+            ),
 
-              // Message
+            // Message
+            if (!isLoadingAdDetailsViewModel)
               AppButtonWidget(
                 text: context.localization.message,
                 padding: EdgeInsetsDirectional.symmetric(
@@ -124,17 +130,17 @@ class AdDetailsBottomBarView extends ConsumerWidget {
                 },
               ),
 
-              // Space
+            // Space
+            if (!isLoadingAdDetailsViewModel)
               const Gap(
                 AppDimensions.marginOrPadding10,
               ),
 
-              // Favorite
-              const AdDetailsBottomBarFavoriteView(),
-            ],
-          );
-        }(),
-      ),
+            // Favorite
+            if (!isLoadingAdDetailsViewModel) const AdDetailsBottomBarFavoriteView(),
+          ],
+        );
+      }(),
     );
   }
 }

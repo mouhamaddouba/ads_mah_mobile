@@ -1,5 +1,4 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/providers/categories_service_provider.dart';
@@ -79,10 +78,10 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
             onSuccess: onSuccess,
             onFailure: onFailure,
           ),
-        _getAllCategories(
-          onSuccess: onSuccess,
-          onFailure: onFailure,
-        ),
+        // _getAllCategories(
+        //   onSuccess: onSuccess,
+        //   onFailure: onFailure,
+        // ),
         _getUser(
           id: userId,
           onSuccess: onSuccess,

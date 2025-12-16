@@ -58,7 +58,7 @@ class AdDetailsBottomBarFavoriteView extends HookConsumerWidget {
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdDetailsViewModel,
-      isIgnoreWidget: true,
+      isIgnore: true,
       child: Stack(
         alignment: AlignmentDirectional.center,
         children: [

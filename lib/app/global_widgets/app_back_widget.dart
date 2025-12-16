@@ -49,7 +49,7 @@ class AppBackWidget extends ConsumerWidget {
     return AppIconButtonWidget(
       iconData: Icons.arrow_back_ios_rounded,
       iconSize: AppDimensions.iconSize16,
-      // backgroundColor: backgroundColor ?? context.theme.scaffoldBackgroundColor,
+      backgroundColor: backgroundColor ?? context.theme.colorScheme.surface,
       color: color ?? (isDark ? context.theme.colorScheme.primary : context.theme.colorScheme.primary),
       onTap: () async {
         if (isConfirmDialogShown) {

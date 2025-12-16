@@ -45,7 +45,7 @@ class SecurityAppBarView extends StatelessWidget {
                 textAlign: TextAlign.start,
                 fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
                 // textColor: context.theme.textTheme.headlineSmall!.color,
-                textColor: context.theme.colorScheme.primary,
+                // textColor: context.theme.colorScheme.primary,
                 fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
                 maxLines: 1,
                 onTap: () {},

@@ -1,31 +1,44 @@
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class AdPublisherUserWidget extends StatelessWidget {
-  final String? userProfilePictureUri;
-  final String? username;
-  final String userDefaultImage;
+import '../../providers/ad_widget_view_model_provider.dart';
 
+class AdPublisherUserWidget extends ConsumerWidget {
   const AdPublisherUserWidget({
     super.key,
-    required this.userProfilePictureUri,
-    required this.username,
-    required this.userDefaultImage,
   });
 
   @override
   Widget build(
     BuildContext context,
+    WidgetRef ref,
   ) {
+    final appAssets = ref.read(
+      appAssetsProvider,
+    );
+
+    final viewModel = ref.watch(
+      adWidgetViewModelProvider,
+    );
+
+    final user = viewModel.data.user;
+    final userProfilePictureUri = user?.profilePictureUri;
+    final username = user?.username;
+    final aggregateRating = user?.aggregateRating;
+    final reviewsCount = user?.reviews?.length;
+
     return Row(
       children: [
         // Avatar
         AppImageWidget(
-          path: userProfilePictureUri ?? userDefaultImage,
+          path: userProfilePictureUri ?? appAssets.user,
           width: AppDimensions.width30,
           height: AppDimensions.height30,
           radius: AppDimensions.radius30,
@@ -45,12 +58,41 @@ class AdPublisherUserWidget extends StatelessWidget {
         ),
 
         // Username
-        Expanded(
-          child: AppTextWidget(
-            username ?? '',
-            maxLines: 1,
-          ),
+        AppTextWidget(
+          username ?? '',
+          isFlexible: true,
+          maxLines: 1,
         ),
+
+        // Rating
+        if (aggregateRating != null && aggregateRating > 0)
+          ...() {
+            // Space
+            return [
+              const Gap(
+                AppDimensions.marginOrPadding10,
+              ),
+
+              // Rating
+              AppIconWidget(
+                iconData: Icons.star,
+                color: AppColors.yellow01,
+              ),
+
+              // Ratings number
+              AppTextWidget(
+                '${aggregateRating?.toStringAsFixed(
+                      1,
+                    ) ?? 0}',
+                fontWeight: FontWeight.w800,
+                children: [
+                  AppTextWidget(
+                    ' (${reviewsCount ?? 0})',
+                  ),
+                ],
+              ),
+            ];
+          }(),
       ],
     );
   }

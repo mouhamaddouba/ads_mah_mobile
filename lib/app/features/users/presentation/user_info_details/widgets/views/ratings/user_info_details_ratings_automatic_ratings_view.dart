@@ -3,7 +3,9 @@ import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../providers/user_info_details_controller_provider.dart';
@@ -18,51 +20,65 @@ class UserInfoDetailsRatingsAutomaticRatingsView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final automaticReviewsCount = ref.read(
+    final isLoadingUser = ref.watch(
+      userInfoDetailsControllerProvider.select(
+        (value) => value.isLoadingUser,
+      ),
+    );
+
+    final automaticReviewsCount = ref.watch(
       userInfoDetailsControllerProvider.select(
         (value) => value.user.automaticReviews?.length,
       ),
     );
 
-    final automaticReviewsAverage = ref.read(
+    final automaticReviewsAverage = ref.watch(
       userInfoDetailsControllerProvider.select(
         (value) => value.user.automaticReviewsAverage,
       ),
     );
 
-    return Row(
-      children: [
-        // Title
-        AppTextWidget(
-          context.localization.automaticRatings,
-          fontSize: AppDimensions.fontSize18,
-          children: [
-            // Count
-            AppTextWidget(
-              ' (${automaticReviewsCount ?? 0})',
-              fontSize: AppDimensions.fontSize18,
-            ),
-          ],
-        ),
+    return AppSkeletonizerWidget(
+      isLoading: isLoadingUser,
+      child: Row(
+        children: [
+          // Title
+          AppTextWidget(
+            context.localization.automaticRatings,
+            fontSize: AppDimensions.fontSize18,
+            children: [
+              // Count
+              AppTextWidget(
+                ' (${automaticReviewsCount ?? 0})',
+                fontSize: AppDimensions.fontSize18,
+              ),
+            ],
+          ),
 
-        // Spacer
-        const Spacer(),
+          // Spacer
+          const Spacer(),
 
-        // Star icon
-        AppIconWidget(
-          iconData: Icons.star,
-          color: AppColors.yellow01,
-        ),
+          // Star icon
+          AppIconWidget(
+            iconData: Icons.star,
+            color: AppColors.yellow01,
+          ),
 
-        // Ratings number
-        AppTextWidget(
-          '${automaticReviewsAverage?.toStringAsFixed(
-                1,
-              ) ?? 0}',
-          fontSize: AppDimensions.fontSize18,
-          fontWeight: FontWeight.w800,
-        ),
-      ],
+          // Space
+          const Gap(
+            AppDimensions.marginOrPadding04,
+          ),
+
+          // Ratings number
+          AppTextWidget(
+            '${automaticReviewsAverage?.toStringAsFixed(
+                  1,
+                ) ?? 0}',
+            fontSize: AppDimensions.fontSize18,
+            fontWeight: FontWeight.w800,
+          ),
+        ],
+      ),
     );
   }
 }

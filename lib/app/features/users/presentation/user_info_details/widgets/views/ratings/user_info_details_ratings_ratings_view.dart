@@ -22,6 +22,12 @@ class UserInfoDetailsRatingsRatingsView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final isLoadingUser = ref.watch(
+      userInfoDetailsControllerProvider.select(
+        (value) => value.isLoadingUser,
+      ),
+    );
+
     final selectedRatingFilter = ref.watch(
       userInfoDetailsControllerProvider.select(
         (value) => value.selectedRatingFilter,
@@ -49,28 +55,30 @@ class UserInfoDetailsRatingsRatingsView extends ConsumerWidget {
     return Column(
       children: [
         // Ratings filters
-        AppContainerWidget(
-          width: double.infinity,
-          padding: EdgeInsetsDirectional.zero,
-          borderRadius: AppDimensions.zero,
-          child: Wrap(
-            spacing: AppDimensions.marginOrPadding10,
-            runSpacing: AppDimensions.marginOrPadding10,
-            children: [
-              for (final filter in UserInfoDetailsRatingsFilterEnum.values)
-                IntrinsicWidth(
-                  child: UserInfoDetailsRatingsFilterChipWidget(
-                    filter: filter,
+        if (!isLoadingUser)
+          AppContainerWidget(
+            width: double.infinity,
+            padding: EdgeInsetsDirectional.zero,
+            borderRadius: AppDimensions.zero,
+            child: Wrap(
+              spacing: AppDimensions.marginOrPadding10,
+              runSpacing: AppDimensions.marginOrPadding10,
+              children: [
+                for (final filter in UserInfoDetailsRatingsFilterEnum.values)
+                  IntrinsicWidth(
+                    child: UserInfoDetailsRatingsFilterChipWidget(
+                      filter: filter,
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
 
         // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
-        ),
+        if (!isLoadingUser)
+          const Gap(
+            AppDimensions.marginOrPadding24,
+          ),
 
         // Ratings list
         ListView(

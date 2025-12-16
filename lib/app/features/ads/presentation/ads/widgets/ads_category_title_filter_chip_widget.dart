@@ -34,7 +34,7 @@ class AdsCategoryTitleFilterChipWidget extends ConsumerWidget {
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdViewModels,
-      isIgnoreWidget: true,
+      isIgnore: true,
       child: AppTextWidget(
         categoryTitle,
         textColor:

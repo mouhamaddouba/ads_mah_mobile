@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/users/domain/entities/user_info.dart';
+import 'package:ads_mah_mobile/app/features/users/presentation/users_info/view_models/user_info_view_model.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/values/enums/user_info_details_ratings_filter_enum.dart';
@@ -31,7 +32,7 @@ class UserInfoDetailsUiState {
   UserInfoDetailsUiState.defaultObj()
       : this(
           currentUser: AuthUserData.defaultObj(),
-          user: UserInfo.defaultObj(),
+          user: UserInfoViewModel.defaultObj().data,
           categories: const [],
           isLoadingCurrentUser: true,
           isLoadingUser: true,

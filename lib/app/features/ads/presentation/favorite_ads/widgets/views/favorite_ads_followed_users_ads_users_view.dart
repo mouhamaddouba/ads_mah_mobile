@@ -137,6 +137,7 @@ class FavoriteAdsFollowedUsersAdsUsersView extends ConsumerWidget {
                     isWithBorder: false,
                     isWithGoToUserProfile: false,
                     isWithFollow: true,
+                    isLoading: isLoadingFollowedUsers,
                     onUserFollowToggled: (
                       int userId,
                       bool newIsFollowed,
