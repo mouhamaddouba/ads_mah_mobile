@@ -26,7 +26,7 @@ class HomePostAnAdView extends ConsumerWidget {
 
     return AppContainerWidget(
       padding: EdgeInsetsDirectional.symmetric(
-        horizontal: AppDimensions.marginOrPadding24,
+        horizontal: AppDimensions.marginOrPadding16,
       ),
       child: Stack(
         alignment: AlignmentDirectional.center,
@@ -35,7 +35,7 @@ class HomePostAnAdView extends ConsumerWidget {
           AppImageWidget(
             path: appAssets.ad,
             width: double.infinity,
-            height: AppDimensions.height100,
+            height: AppDimensions.height125,
             fit: BoxFit.cover,
             isRounded: true,
           ),
@@ -46,6 +46,7 @@ class HomePostAnAdView extends ConsumerWidget {
               // Time for sales title
               AppTextWidget(
                 context.localization.timeForSales,
+                fontSize: AppDimensions.fontSize18,
                 fontWeight: FontWeight.w800,
               ),
 

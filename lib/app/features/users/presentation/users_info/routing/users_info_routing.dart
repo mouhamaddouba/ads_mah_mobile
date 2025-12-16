@@ -6,17 +6,15 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 extension UsersInfoRouting on BuildContext {
-  Future<Map<int, bool>?> usersInfoToUserDetails({
+  void usersInfoToUserDetails({
     required int userId,
-  }) async {
-    final result = await pushNamed<Map<int, bool>>(
+  }) {
+    pushNamed(
       AppRouterEnum.userDetails.name,
       pathParameters: {
         AppRouterKeys.userId: userId.toString(),
       },
     );
-
-    return result;
   }
 }
 
@@ -27,16 +25,14 @@ extension UsersInfoRoutingRef on Ref {
     );
   }
 
-  Future<Map<int, bool>?> usersInfoToUserDetails({
+  void usersInfoToUserDetails({
     required int userId,
-  }) async {
-    final result = await router.pushNamed<Map<int, bool>>(
+  }) {
+    router.pushNamed(
       AppRouterEnum.userDetails.name,
       pathParameters: {
         AppRouterKeys.userId: userId.toString(),
       },
     );
-
-    return result;
   }
 }

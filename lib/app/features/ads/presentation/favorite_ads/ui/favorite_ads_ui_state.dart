@@ -41,8 +41,8 @@ class FavoriteAdsUiState {
   FavoriteAdsUiState.defaultObj()
       : this(
           isLoadingCurrentUser: true,
-          isLoadingFavoritedAds: true,
-          isLoadingFollowedUsers: true,
+          isLoadingFavoritedAds: false,
+          isLoadingFollowedUsers: false,
           currentUser: AuthUserData.defaultObj(),
           favoritedAds: const [],
           followedUsers: const [],

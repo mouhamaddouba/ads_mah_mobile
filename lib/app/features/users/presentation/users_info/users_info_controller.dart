@@ -1,8 +1,6 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/features/ads/providers/ads_favorite_changes_tracking_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/users_info/routing/users_info_routing.dart';
-import 'package:ads_mah_mobile/app/features/users/providers/users_info_follow_changes_tracking_provider.dart';
 import 'package:ads_mah_mobile/app/features/users/providers/users_info_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -67,19 +65,9 @@ class UsersInfoController extends AutoDisposeNotifier<UsersInfoUiState> {
   void toUserDetails({
     required int userId,
   }) async {
-    final result = await ref.usersInfoToUserDetails(
+    ref.usersInfoToUserDetails(
       userId: userId,
     );
-
-    final adsFavoriteChangesTrackingNotifier = ref.read(
-      adsFavoriteChangesTrackingProvider.notifier,
-    );
-
-    if (result != null) {
-      adsFavoriteChangesTrackingNotifier.state = {
-        ...result,
-      };
-    }
   }
 
   Future<void> showComplaint({
@@ -146,6 +134,7 @@ class UsersInfoController extends AutoDisposeNotifier<UsersInfoUiState> {
     final result = await usersInfoService.toggleFollow(
       userId: userId,
       followedUserId: followedUserId,
+      currentIsFollowed: currentIsFollowed,
     );
     result.fold(
       (
@@ -167,14 +156,6 @@ class UsersInfoController extends AutoDisposeNotifier<UsersInfoUiState> {
         bool isSuccess,
       ) async {
         if (isSuccess) {
-          final usersInfoFollowChangesTrackingNotifier = ref.read(
-            usersInfoFollowChangesTrackingProvider.notifier,
-          );
-          usersInfoFollowChangesTrackingNotifier.state = {
-            ...usersInfoFollowChangesTrackingNotifier.state,
-            followedUserId: !currentIsFollowed,
-          };
-
           state = state.copyWith(
             currentFollowedUserIdsBeingFollowToggled: state.currentFollowedUserIdsBeingFollowToggled
               ..remove(

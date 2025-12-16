@@ -32,11 +32,6 @@ class FavoriteAdsFollowedUsersAdsListView extends ConsumerWidget {
       ),
     );
 
-    // TODO: Needs syncing with tracking just like favorited ads
-    // final usersInfoFollowChangesTracking = ref.watch(
-    //   usersInfoFollowChangesTrackingProvider,
-    // );
-
     final followedUsersAds = ref.watch(
       favoriteAdsControllerProvider.select(
         (value) => value.followedUsersAds,

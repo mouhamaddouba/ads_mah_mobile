@@ -264,6 +264,7 @@ class UsersInfoService {
   Future<Either<Failure, bool>> toggleFollow({
     required int userId,
     required int followedUserId,
+    required bool currentIsFollowed,
   }) async {
     // ref.updateLastSeenStatus();
 
@@ -287,6 +288,14 @@ class UsersInfoService {
         final message = toggleFollowUserResponse?['message'] as String?;
 
         if (status == 'success') {
+          final usersInfoFollowChangesTrackingNotifier = ref.read(
+            usersInfoFollowChangesTrackingProvider.notifier,
+          );
+          usersInfoFollowChangesTrackingNotifier.state = {
+            ...usersInfoFollowChangesTrackingNotifier.state,
+            followedUserId: !currentIsFollowed,
+          };
+
           eitherResult = Right(
             true,
           );

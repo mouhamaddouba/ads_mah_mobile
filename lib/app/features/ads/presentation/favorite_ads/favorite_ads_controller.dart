@@ -1,12 +1,14 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/users/domain/entities/user_info.dart';
+import 'package:ads_mah_mobile/app/features/users/providers/users_info_follow_changes_tracking_provider.dart';
 import 'package:ads_mah_mobile/app/features/users/providers/users_info_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/values/enums/favorite_ads/favorite_ads_tab_view_tab_bar_item_enum.dart';
 import '../../domain/entities/ad.dart';
+import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ads_service_provider.dart';
 import 'ui/favorite_ads_ui_state.dart';
 
@@ -36,6 +38,32 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     );
 
     ///endregion Lifecycle
+
+    ref.listen(
+      adsFavoriteChangesTrackingProvider,
+      (
+        Map<int, bool>? previous,
+        Map<int, bool>? next,
+      ) async {
+        await handleAdsFavoriteChange(
+          previous: previous,
+          next: next,
+        );
+      },
+    );
+
+    ref.listen(
+      usersInfoFollowChangesTrackingProvider,
+      (
+        Map<int, bool>? previous,
+        Map<int, bool>? next,
+      ) async {
+        await handleUsersFollowChange(
+          previous: previous,
+          next: next,
+        );
+      },
+    );
 
     return state;
   }
@@ -75,7 +103,7 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
           onSuccess: onSuccess,
           onFailure: onFailure,
         ),
-        _getFollowedUsers(
+        getFollowedUsers(
           onSuccess: onSuccess,
           onFailure: onFailure,
         ),
@@ -124,6 +152,13 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
+    if (state.isLoadingFavoritedAds) {
+      return;
+    }
+    state = state.copyWith(
+      isLoadingFavoritedAds: true,
+    );
+
     final authService = ref.read(
       authServiceProvider,
     );
@@ -176,7 +211,7 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     );
   }
 
-  Future<void> _getFollowedUsers({
+  Future<void> getFollowedUsers({
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -185,6 +220,13 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
+    if (state.isLoadingFollowedUsers) {
+      return;
+    }
+    state = state.copyWith(
+      isLoadingFollowedUsers: true,
+    );
+
     final authService = ref.read(
       authServiceProvider,
     );
@@ -194,10 +236,10 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
       usersInfoServiceProvider,
     );
 
-    final followedUsers = await usersInfoService.getAllFollowed(
+    final result = await usersInfoService.getAllFollowed(
       followerId: currentUserId,
     );
-    followedUsers.fold(
+    result.fold(
       (
         Failure failure,
       ) async {
@@ -225,6 +267,186 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     );
   }
 
+  Future<void> handleAdsFavoriteChange({
+    Map<int, bool>? previous,
+    Map<int, bool>? next,
+  }) async {
+    // print(previous);
+    // print(next);
+
+    if (previous == next) {
+      return;
+    }
+    if (next == null || previous == null) {
+      return;
+    }
+
+    final withoutDuplicates = {
+      ...next,
+    }..removeWhere(
+        (
+          int adId,
+          bool isFavorited,
+        ) {
+          final isNotChanged = previous[adId] == isFavorited;
+
+          return isNotChanged;
+        },
+      );
+
+    // print('without duplicates $withoutDuplicates');
+
+    // Nothing changed
+    if (withoutDuplicates.isEmpty) {
+      return;
+    }
+
+    // final addedIds = withoutDuplicates.entries.where(
+    //   (
+    //     MapEntry<int, bool> entry,
+    //   ) {
+    //     final isAdded = entry.value == true;
+    //
+    //     return isAdded;
+    //   },
+    // ).map(
+    //   (
+    //     MapEntry<int, bool> entry,
+    //   ) {
+    //     return entry.key;
+    //   },
+    // ).toList();
+    //
+    // final removedIds = withoutDuplicates.entries.where(
+    //   (
+    //     MapEntry<int, bool> entry,
+    //   ) {
+    //     final isRemoved = entry.value == false;
+    //
+    //     return isRemoved;
+    //   },
+    // ).map(
+    //   (
+    //     MapEntry<int, bool> entry,
+    //   ) {
+    //     return entry.key;
+    //   },
+    // ).toList();
+
+    // print('added ids $addedIds');
+    // print('removed ids $removedIds');
+
+    await getFavoritedAds(
+      onSuccess: (message) async {},
+      onFailure: (message, dialogTypeEnum) async {},
+    );
+
+    // if (removedIds.isNotEmpty) {
+    //   removeFavoritedAds(
+    //     adIds: removedIds,
+    //   );
+    //   print('removed');
+    // }
+    //
+    // if (addedIds.isNotEmpty) {
+    //   await getFavoritedAds(
+    //     onSuccess: (message) async {},
+    //     onFailure: (message, dialogTypeEnum) async {},
+    //   );
+    //   print('added');
+    // }
+  }
+
+  Future<void> handleUsersFollowChange({
+    Map<int, bool>? previous,
+    Map<int, bool>? next,
+  }) async {
+    // print(previous);
+    // print(next);
+
+    if (previous == next) {
+      return;
+    }
+    if (next == null || previous == null) {
+      return;
+    }
+
+    final withoutDuplicates = {
+      ...next,
+    }..removeWhere(
+        (
+          int userId,
+          bool isFollowed,
+        ) {
+          final isNotChanged = previous[userId] == isFollowed;
+
+          return isNotChanged;
+        },
+      );
+
+    // print('without duplicates $withoutDuplicates');
+
+    // Nothing changed
+    if (withoutDuplicates.isEmpty) {
+      return;
+    }
+
+    final addedIds = withoutDuplicates.entries.where(
+      (
+        MapEntry<int, bool> entry,
+      ) {
+        final isAdded = entry.value == true;
+
+        return isAdded;
+      },
+    ).map(
+      (
+        MapEntry<int, bool> entry,
+      ) {
+        return entry.key;
+      },
+    ).toList();
+
+    final removedIds = withoutDuplicates.entries.where(
+      (
+        MapEntry<int, bool> entry,
+      ) {
+        final isRemoved = entry.value == false;
+
+        return isRemoved;
+      },
+    ).map(
+      (
+        MapEntry<int, bool> entry,
+      ) {
+        return entry.key;
+      },
+    ).toList();
+
+    // print('added ids $addedIds');
+    // print('removed ids $removedIds');
+
+    await getFollowedUsers(
+      onSuccess: (message) async {},
+      onFailure: (message, dialogTypeEnum) async {},
+    );
+
+    // if (removedIds.isNotEmpty) {
+    //   removeFollowedUsers(
+    //     adIds: removedIds,
+    //   );
+    //   print('removed');
+    // }
+    //
+    // if (addedIds.isNotEmpty) {
+    //   await getFollowedUsers(
+    //     onSuccess: (message) async {},
+    //     onFailure: (message, dialogTypeEnum) async {},
+    //   );
+    //   print('added');
+    // }
+  }
+
   void updateTabViewSelectedTab({
     required String selectedTabKey,
   }) {
@@ -245,45 +467,26 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
   }
 
   void removeFavoritedAds({
-    required List<Ad> ads,
+    required List<int> adIds,
   }) {
-    final removedIds = ads
-        .map(
-          (
-            Ad ad,
-          ) =>
-              ad.id ?? -2,
-        )
-        .toList();
-
     state = state.copyWith(
       favoritedAds: [
-        ...state.favoritedAds
-          ..removeWhere(
-            (
-              Ad ad,
-            ) {
-              return removedIds.contains(
-                ad.id,
-              );
-            },
-          ),
-      ],
+        ...state.favoritedAds,
+      ]..removeWhere(
+          (
+            Ad ad,
+          ) {
+            return adIds.contains(
+              ad.id,
+            );
+          },
+        ),
     );
   }
 
   void removeFollowedUsers({
-    required List<UserInfo> users,
+    required List<int> userIds,
   }) {
-    final removedIds = users
-        .map(
-          (
-            UserInfo user,
-          ) =>
-              user.id ?? -2,
-        )
-        .toList();
-
     state = state.copyWith(
       followedUsers: [
         ...state.followedUsers
@@ -291,7 +494,7 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
             (
               UserInfo user,
             ) {
-              return removedIds.contains(
+              return userIds.contains(
                 user.id,
               );
             },

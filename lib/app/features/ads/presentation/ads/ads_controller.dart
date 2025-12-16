@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/routing/ads_routing.dart';
+import 'package:ads_mah_mobile/app/features/ads/providers/ads_delete_changes_tracking_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
@@ -9,7 +10,6 @@ import '../../core/values/enums/ad_status_enum.dart';
 import '../../core/values/enums/ad_widget_variation_enum.dart';
 import '../../core/values/enums/ads_sort_type_enum.dart';
 import '../../domain/entities/ad.dart';
-import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ads_service_provider.dart';
 import 'ui/ads_ui_state.dart';
 import 'view_models/ad_view_model.dart';
@@ -40,6 +40,19 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
 
     ///endregion Lifecycle
+
+    ref.listen(
+      adsDeleteChangesTrackingProvider,
+      (
+        Map<int, bool>? previous,
+        Map<int, bool>? next,
+      ) async {
+        await handleAdsDeleteChange(
+          previous: previous,
+          next: next,
+        );
+      },
+    );
 
     return state;
   }
@@ -156,10 +169,77 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   void toAdsSearch({
     required int categoryId,
   }) {
-    //TODO: Currently testing if tracking will update automatically without pop scope thing
     ref.adsToAdsSearch(
       categoryId: categoryId,
     );
+  }
+
+  void toAdDetails({
+    required int adId,
+  }) {
+    ref.adsToAdDetails(
+      adId: adId,
+    );
+  }
+
+  Future<void> handleAdsDeleteChange({
+    Map<int, bool>? previous,
+    Map<int, bool>? next,
+  }) async {
+    // print(previous);
+    // print(next);
+
+    if (previous == next) {
+      return;
+    }
+    if (next == null || previous == null) {
+      return;
+    }
+
+    final withoutDuplicates = {
+      ...next,
+    }..removeWhere(
+        (
+          int adId,
+          bool isDeleted,
+        ) {
+          final isNotChanged = previous[adId] == isDeleted;
+
+          return isNotChanged;
+        },
+      );
+
+    // print('without duplicates $withoutDuplicates');
+
+    // Nothing changed
+    if (withoutDuplicates.isEmpty) {
+      return;
+    }
+
+    final deletedIds = withoutDuplicates.entries.where(
+      (
+        MapEntry<int, bool> entry,
+      ) {
+        final isDeleted = entry.value == true;
+
+        return isDeleted;
+      },
+    ).map(
+      (
+        MapEntry<int, bool> entry,
+      ) {
+        return entry.key;
+      },
+    ).toList();
+
+    // print('deleted ids $deletedIds');
+
+    if (deletedIds.isNotEmpty) {
+      removeAds(
+        adIds: deletedIds,
+      );
+      // print('deleted');
+    }
   }
 
   Future<void> _getAllAdsOfCategory({
@@ -235,24 +315,6 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
   }
 
-  void toAdDetails({
-    required int adId,
-  }) async {
-    final result = await ref.adsToAdDetails(
-      adId: adId,
-    );
-
-    final adsFavoriteChangesTrackingNotifier = ref.read(
-      adsFavoriteChangesTrackingProvider.notifier,
-    );
-
-    if (result != null) {
-      adsFavoriteChangesTrackingNotifier.state = {
-        ...result,
-      };
-    }
-  }
-
   void updateTitle({
     required String? title,
   }) {
@@ -326,8 +388,24 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
   }
 
   void removeAds({
-    required List<Ad> ads,
+    List<Ad>? ads,
+    List<int>? adIds,
   }) {
+    final removedAds = ads ??
+        [...state.viewModels].map(
+          (
+            AdViewModel viewModel,
+          ) {
+            return viewModel.data;
+          },
+        ).where(
+          (
+            Ad ad,
+          ) {
+            return adIds!.contains(ad.id!);
+          },
+        ).toList();
+
     // ref.updateLastSeenStatus();
 
     final updatedOccurrences = {
@@ -336,7 +414,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
 
     bool isCategorySelectedAndEmpty = false;
 
-    for (final ad in ads) {
+    for (final ad in removedAds) {
       final adCategory = ad.category?.title;
 
       if (adCategory != null) {
@@ -362,7 +440,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       }
     }
 
-    final removedIds = ads
+    final removedIds = removedAds
         .map(
           (
             Ad ad,
@@ -509,9 +587,11 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     final adsService = ref.read(
       adsServiceProvider,
     );
+
     final result = await adsService.toggleFavorite(
       userId: userId,
       adId: ad.id!,
+      currentIsFavorited: currentIsFavorited,
     );
     result.fold(
       (
@@ -533,14 +613,6 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         bool isSuccess,
       ) async {
         if (isSuccess) {
-          final adsFavoriteChangesTrackingNotifier = ref.read(
-            adsFavoriteChangesTrackingProvider.notifier,
-          );
-          adsFavoriteChangesTrackingNotifier.state = {
-            ...adsFavoriteChangesTrackingNotifier.state,
-            ad.id!: !currentIsFavorited,
-          };
-
           final viewModel = state.viewModels.firstWhere(
             (
               AdViewModel viewModel,

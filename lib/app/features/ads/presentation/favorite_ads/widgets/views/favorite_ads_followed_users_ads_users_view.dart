@@ -3,7 +3,6 @@ import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/favorite_ads/providers/favorite_ads_controller_provider.dart';
-import 'package:ads_mah_mobile/app/features/users/domain/entities/user_info.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/users_info/widgets/user_info_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
@@ -162,14 +161,8 @@ class FavoriteAdsFollowedUsersAdsUsersView extends ConsumerWidget {
                           favoriteAdsControllerProvider.notifier,
                         );
                         controller.removeFollowedUsers(
-                          users: [
-                            followedUsers.firstWhere(
-                              (
-                                UserInfo user,
-                              ) {
-                                return user.id == userId;
-                              },
-                            ),
+                          userIds: [
+                            userId,
                           ],
                         );
                       }

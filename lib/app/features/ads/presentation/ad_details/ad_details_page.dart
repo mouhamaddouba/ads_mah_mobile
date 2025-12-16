@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import 'ad_details_content.dart';
 import 'providers/ad_details_controller_provider.dart';
 import 'widgets/views/ad_details_bottom_bar_view.dart';
@@ -59,29 +58,31 @@ class _AdDetailsViewState extends ConsumerState<AdDetailsPage> {
   Widget build(
     BuildContext context,
   ) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (
-        bool didPop,
-        Object? result,
-      ) {
-        if (!didPop) {
-          final adsFavoriteChangesTracking = ref.read(
-            adsFavoriteChangesTrackingProvider,
-          );
-          context.pop(
-            adsFavoriteChangesTracking,
-          );
-        }
-      },
-      child: AppBasePage(
-        // appBar: const AdDetailsAppBarView(),
-        content: const AdDetailsContent(),
-        bottomNavigationBar: AdDetailsBottomBarView(),
-        withHorizontalPadding: false,
-        backgroundColor: context.backgroundForSplashAndAuthPages,
-        statusBarColor: context.backgroundForSplashAndAuthPages,
-      ),
+    return
+        // PopScope(
+        // canPop: false,
+        // onPopInvokedWithResult: (
+        //   bool didPop,
+        //   Object? result,
+        // ) {
+        //   if (!didPop) {
+        //     final adsFavoriteChangesTracking = ref.read(
+        //       adsFavoriteChangesTrackingProvider,
+        //     );
+        //     context.pop(
+        //       adsFavoriteChangesTracking,
+        //     );
+        //   }
+        // },
+        // child:
+        AppBasePage(
+      // appBar: const AdDetailsAppBarView(),
+      content: const AdDetailsContent(),
+      bottomNavigationBar: AdDetailsBottomBarView(),
+      withHorizontalPadding: false,
+      backgroundColor: context.backgroundForSplashAndAuthPages,
+      statusBarColor: context.backgroundForSplashAndAuthPages,
     );
+    // );
   }
 }

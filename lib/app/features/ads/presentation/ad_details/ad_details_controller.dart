@@ -7,7 +7,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/values/enums/ad_status_enum.dart';
 import '../../domain/entities/ad.dart';
-import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ads_service_provider.dart';
 import 'ui/ad_details_ui_state.dart';
 import 'view_models/ad_details_view_model.dart';
@@ -231,6 +230,7 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     final result = await adsService.toggleFavorite(
       userId: userId,
       adId: adId,
+      currentIsFavorited: state.viewModel.data.isFavorited!,
     );
     result.fold(
       (
@@ -249,14 +249,6 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
         bool isSuccess,
       ) async {
         if (isSuccess) {
-          final adsFavoriteChangesTrackingNotifier = ref.read(
-            adsFavoriteChangesTrackingProvider.notifier,
-          );
-          adsFavoriteChangesTrackingNotifier.state = {
-            ...adsFavoriteChangesTrackingNotifier.state,
-            adId: !state.viewModel.data.isFavorited!,
-          };
-
           state = state.copyWith(
             isAdBeingFavoriteToggled: false,
             viewModel: AdDetailsViewModel(

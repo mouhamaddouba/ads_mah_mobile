@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import 'favorite_ads_content.dart';
 import 'providers/favorite_ads_controller_provider.dart';
 
@@ -54,28 +53,30 @@ class _FavoriteAdsViewState extends ConsumerState<FavoriteAdsPage> {
   Widget build(
     BuildContext context,
   ) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (
-        bool didPop,
-        Object? result,
-      ) {
-        if (!didPop) {
-          final adsFavoriteChangesTracking = ref.read(
-            adsFavoriteChangesTrackingProvider,
-          );
-          context.pop(
-            adsFavoriteChangesTracking,
-          );
-        }
-      },
-      child: AppBasePage(
-        // appBar: const FavoriteAdsAppBarView(),
-        content: const FavoriteAdsContent(),
-        withHorizontalPadding: false,
-        backgroundColor: context.backgroundForSplashAndAuthPages,
-        statusBarColor: context.backgroundForSplashAndAuthPages,
-      ),
+    return
+        // PopScope(
+        // canPop: false,
+        // onPopInvokedWithResult: (
+        //   bool didPop,
+        //   Object? result,
+        // ) {
+        //   if (!didPop) {
+        //     final adsFavoriteChangesTracking = ref.read(
+        //       adsFavoriteChangesTrackingProvider,
+        //     );
+        //     context.pop(
+        //       adsFavoriteChangesTracking,
+        //     );
+        //   }
+        // },
+        // child:
+        AppBasePage(
+      // appBar: const FavoriteAdsAppBarView(),
+      content: const FavoriteAdsContent(),
+      withHorizontalPadding: false,
+      backgroundColor: context.backgroundForSplashAndAuthPages,
+      statusBarColor: context.backgroundForSplashAndAuthPages,
     );
+    // );
   }
 }

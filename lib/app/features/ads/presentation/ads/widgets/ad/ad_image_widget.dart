@@ -75,7 +75,7 @@ class AdImageWidget extends ConsumerWidget {
             AdWidgetVariationEnum.vertical => AppDimensions.zero,
             AdWidgetVariationEnum.manage => AppDimensions.radius08,
           },
-          onPressed: () async {
+          onPressed: () {
             final controller = ref.read(
               adsControllerProvider.notifier,
             );

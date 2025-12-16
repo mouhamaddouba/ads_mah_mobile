@@ -7,7 +7,6 @@ import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_c
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../providers/ads_favorite_changes_tracking_provider.dart';
 import 'providers/ad_widget_is_with_boosts_tags_provider.dart';
 import 'providers/ad_widget_is_with_favorite_provider.dart';
 import 'providers/ad_widget_variation_provider.dart';
@@ -49,9 +48,9 @@ class AdsContent extends ConsumerWidget {
     //   ),
     // );
 
-    final adsFavoriteChangesTracking = ref.watch(
-      adsFavoriteChangesTrackingProvider,
-    );
+    // final adsFavoriteChangesTracking = ref.watch(
+    //   adsFavoriteChangesTrackingProvider,
+    // );
 
     final widgetVariation = ref.watch(
       adsControllerProvider.select(

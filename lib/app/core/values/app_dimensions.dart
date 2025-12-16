@@ -290,6 +290,7 @@ abstract class AppDimensions {
   static const height112 = 112.0;
   static const height114 = 114.0;
   static const height120 = 120.0;
+  static const height125 = 125.0;
   static const height140 = 140.0;
   static const height150 = 150.0;
   static const height160 = 160.0;

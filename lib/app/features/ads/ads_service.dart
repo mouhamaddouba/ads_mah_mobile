@@ -14,6 +14,7 @@ import 'core/values/enums/ad_status_enum.dart';
 import 'core/values/enums/ad_type_enum.dart';
 import 'core/values/enums/ads_sort_type_enum.dart';
 import 'domain/entities/ad.dart';
+import 'providers/ads_delete_changes_tracking_provider.dart';
 import 'providers/ads_favorite_changes_tracking_provider.dart';
 
 class AdsService {
@@ -347,6 +348,7 @@ class AdsService {
   Future<Either<Failure, bool>> toggleFavorite({
     required int userId,
     required int adId,
+    required bool currentIsFavorited,
   }) async {
     // ref.updateLastSeenStatus();
 
@@ -370,6 +372,14 @@ class AdsService {
         final message = toggleAdAsFavoriteResponse?['message'] as String?;
 
         if (status == 'success') {
+          final adsFavoriteChangesTrackingNotifier = ref.read(
+            adsFavoriteChangesTrackingProvider.notifier,
+          );
+          adsFavoriteChangesTrackingNotifier.state = {
+            ...adsFavoriteChangesTrackingNotifier.state,
+            adId: !currentIsFavorited,
+          };
+
           eitherResult = Right(
             true,
           );
@@ -464,6 +474,15 @@ class AdsService {
         final message = deleteAdResponse?['message'] as String?;
 
         if (status == 'success') {
+          final adsDeleteChangesTrackingNotifier = ref.read(
+            adsDeleteChangesTrackingProvider.notifier,
+          );
+
+          adsDeleteChangesTrackingNotifier.state = {
+            ...adsDeleteChangesTrackingNotifier.state,
+            ad.id!: true,
+          };
+
           eitherResult = Right(
             true,
           );

@@ -40,20 +40,20 @@ class AdFavoriteButtonWidget extends HookConsumerWidget {
 
     // TODO: Fix later, should only watch value[ad.id!] but I needed to go with this solution to fix favorite ads page
     // Another way to solve: in ads view we could pass another parameter to make ad widgets not const but use ValueKey
-    final adFavoriteChangeValueFromAnotherUi = ref.watch(
+    final adsFavoriteChangesTracking = ref.watch(
       adsFavoriteChangesTrackingProvider.select(
         (value) => value,
       ),
     );
 
-    final isFavorited = adFavoriteChangeValueFromAnotherUi[ad.id!] ?? isFavoritedByCurrentUser;
+    final isFavorited = adsFavoriteChangesTracking[ad.id!] ?? isFavoritedByCurrentUser;
 
     final isTogglingState = useState<bool>(
       false,
     );
 
     // print(
-    //   '${viewModel.data.id!} favorite button ${isFavoritedState.value} - $adFavoriteChangeValueFromAnotherUi',
+    //   '${viewModel.data.id!} favorite button ${isFavoritedState.value} - $adsFavoriteChangesTracking',
     // );
 
     return AppSkeletonizerWidget(

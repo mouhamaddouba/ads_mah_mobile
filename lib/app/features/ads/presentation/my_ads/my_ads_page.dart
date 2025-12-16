@@ -55,29 +55,31 @@ class _MyAdsViewState extends ConsumerState<MyAdsPage> {
   Widget build(
     BuildContext context,
   ) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (
-        bool didPop,
-        Object? result,
-      ) {
-        if (!didPop) {
-          final adsFavoriteChangesTracking = ref.read(
-            adsFavoriteChangesTrackingProvider,
-          );
-          context.pop(
-            adsFavoriteChangesTracking,
-          );
-        }
-      },
-      child: AppBasePage(
-        appBar: const MyAdsAppBarView(),
-        content: const MyAdsContent(),
-        // withAppBarVerticalPadding: false,
-        withHorizontalPadding: false,
-        backgroundColor: context.backgroundForSplashAndAuthPages,
-        statusBarColor: context.backgroundForSplashAndAuthPages,
-      ),
+    return
+        // PopScope(
+        // canPop: false,
+        // onPopInvokedWithResult: (
+        //   bool didPop,
+        //   Object? result,
+        // ) {
+        //   if (!didPop) {
+        //     final adsFavoriteChangesTracking = ref.read(
+        //       adsFavoriteChangesTrackingProvider,
+        //     );
+        //     context.pop(
+        //       adsFavoriteChangesTracking,
+        //     );
+        //   }
+        // },
+        // child:
+        AppBasePage(
+      appBar: const MyAdsAppBarView(),
+      content: const MyAdsContent(),
+      // withAppBarVerticalPadding: false,
+      withHorizontalPadding: false,
+      backgroundColor: context.backgroundForSplashAndAuthPages,
+      statusBarColor: context.backgroundForSplashAndAuthPages,
     );
+    // );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_widget_variation_enum.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ads_sort_type_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/ads_view.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/user_info_details/providers/user_info_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
@@ -33,9 +34,20 @@ class UserInfoDetailsPublishedAdsAdsListView extends ConsumerWidget {
 
     return AdsView(
       widgetVariation: AdWidgetVariationEnum.vertical,
+      allowedSortTypes: [
+        ...AdsSortTypeEnum.values,
+      ]..removeWhere(
+          (
+            AdsSortTypeEnum sortType,
+          ) {
+            return sortType == AdsSortTypeEnum.popular ||
+                sortType == AdsSortTypeEnum.saveLatest ||
+                sortType == AdsSortTypeEnum.saveOldest;
+          },
+        ),
       isWithSort: true,
       isWithAdTitleSearch: true,
-      isWithFilter: true,
+      // isWithFilter: true, // TODO: Implement after backend fixes it
       isWithGoToSearch: false,
       isWithFavorite: true,
       ads: publishedAds,
