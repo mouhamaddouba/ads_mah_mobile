@@ -1,7 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
-import 'package:ads_mah_mobile/app/features/ads/presentation/ads/widgets/ad/ad_publisher_user_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -11,6 +10,7 @@ import 'ad_image_widget.dart';
 import 'ad_location_widget.dart';
 import 'ad_price_widget.dart';
 import 'ad_published_time_widget.dart';
+import 'ad_publisher_user_widget.dart';
 import 'ad_title_widget.dart';
 
 class HorizontalAdWidget extends ConsumerWidget {

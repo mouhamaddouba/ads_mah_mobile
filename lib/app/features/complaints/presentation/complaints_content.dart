@@ -22,6 +22,12 @@ class ComplaintsContent extends ConsumerWidget {
       ),
     );
 
+    final isFailedLoadingComplaintReasons = ref.watch(
+      complaintsControllerProvider.select(
+        (value) => value.isFailedLoadingComplaintReasons,
+      ),
+    );
+
     final isLeafReasonSelected = ref.watch(
       complaintsControllerProvider.select(
         (value) => value.isLeafReasonSelected,
@@ -35,6 +41,11 @@ class ComplaintsContent extends ConsumerWidget {
       return const Center(
         child: AppProgressWidget(),
       );
+    }
+
+    // No data
+    if (isFailedLoadingComplaintReasons) {
+      return const SizedBox.shrink();
     }
 
     // Text

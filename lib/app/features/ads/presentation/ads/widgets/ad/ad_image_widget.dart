@@ -1,9 +1,11 @@
+import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_status_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_widget_variation_enum.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -60,30 +62,54 @@ class AdImageWidget extends ConsumerWidget {
     final adFirstImageUri = adImages?.firstOrNull?.uri;
     final boosts = viewModel.data.boosts;
     final adId = viewModel.data.id!;
+    final status = viewModel.data.status;
+
+    final imageWidget = AppImageWidget(
+      path: adFirstImageUri ?? appAssets.ad,
+      width: widgetVariation.isVertical ? AppDimensions.width125 : AppDimensions.width225,
+      height: widgetVariation.isVertical ? AppDimensions.height200 : AppDimensions.height300,
+      fit: BoxFit.cover,
+      isRounded: true,
+      radius: switch (widgetVariation) {
+        AdWidgetVariationEnum.horizontal => AppDimensions.radius08,
+        AdWidgetVariationEnum.vertical => AppDimensions.zero,
+        AdWidgetVariationEnum.manage => AppDimensions.radius08,
+      },
+      onPressed: () {
+        final controller = ref.read(
+          adsControllerProvider.notifier,
+        );
+        controller.toAdDetails(
+          adId: adId,
+        );
+      },
+    );
 
     return Stack(
       children: [
         // Image
-        AppImageWidget(
-          path: adFirstImageUri ?? appAssets.ad,
-          width: widgetVariation.isVertical ? AppDimensions.width125 : AppDimensions.width225,
-          height: widgetVariation.isVertical ? AppDimensions.height200 : AppDimensions.height300,
-          fit: BoxFit.cover,
-          isRounded: true,
-          radius: switch (widgetVariation) {
-            AdWidgetVariationEnum.horizontal => AppDimensions.radius08,
-            AdWidgetVariationEnum.vertical => AppDimensions.zero,
-            AdWidgetVariationEnum.manage => AppDimensions.radius08,
-          },
-          onPressed: () {
-            final controller = ref.read(
-              adsControllerProvider.notifier,
-            );
-            controller.toAdDetails(
-              adId: adId,
-            );
-          },
-        ),
+        if (status == AdStatusEnum.draft)
+          ColorFiltered(
+            colorFilter: ColorFilter.mode(
+              AppColors.black00.applyOpacity(
+                value: 0.2,
+              ),
+              BlendMode.dstIn,
+            ),
+            child: imageWidget,
+          ),
+
+        if (status != AdStatusEnum.draft) imageWidget,
+
+        // Draft text
+        if (status == AdStatusEnum.draft)
+          Positioned.fill(
+            child: Center(
+              child: AppTextWidget(
+                context.localization.draft,
+              ),
+            ),
+          ),
 
         PositionedDirectional(
           top: AppDimensions.offset10,

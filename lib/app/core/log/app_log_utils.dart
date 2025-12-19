@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:logger/logger.dart';
 
 import 'log_level.dart';
@@ -109,7 +109,7 @@ class ConsoleOutput extends LogOutput {
   @override
   void output(OutputEvent event) {
     for (var line in event.lines) {
-      debugPrint(
+      print(
         line,
       );
     }

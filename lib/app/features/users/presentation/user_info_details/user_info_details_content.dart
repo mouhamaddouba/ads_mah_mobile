@@ -20,13 +20,19 @@ class UserInfoDetailsContent extends ConsumerWidget {
   ) {
     final isLoading = ref.watch(
       userInfoDetailsControllerProvider.select(
-        (value) => value.isLoadingCurrentUser || value.isLoadingUser,
+        (value) => value.isLoading,
       ),
     );
 
     final currentUser = ref.watch(
       userInfoDetailsControllerProvider.select(
         (value) => value.currentUser,
+      ),
+    );
+
+    final isFailedLoading = ref.watch(
+      userInfoDetailsControllerProvider.select(
+        (value) => value.isFailedLoading,
       ),
     );
 
@@ -37,6 +43,11 @@ class UserInfoDetailsContent extends ConsumerWidget {
     );
 
     final isCurrentUserDetails = user.id == currentUser.id;
+
+    // No data
+    if (isFailedLoading) {
+      return SizedBox.shrink();
+    }
 
     return AppContainerWidget(
       padding: const EdgeInsetsDirectional.all(

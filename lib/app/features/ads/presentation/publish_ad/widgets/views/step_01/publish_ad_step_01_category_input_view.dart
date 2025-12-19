@@ -31,7 +31,7 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
         hierarchyRank: categories.first.hierarchyRank!,
         title: localizations.chooseCategory,
       ),
-      ...categories
+      ...categories,
     ];
 
     final categoriesTitles = categoriesWithChooseCategory
@@ -130,18 +130,13 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
           return;
         }
 
+        dropDowns.value.clear();
+
         final localizations = ref.read(
           appLocalizationsProvider,
         );
 
-        dropDowns.value.clear();
-
-        final selectedCategoryLevelToCategory = ref.read(
-          publishAdControllerProvider.select(
-            (value) => value.selectedCategoryLevelToCategory,
-          ),
-        );
-
+        // Initial
         if (selectedCategoryLevelToCategory.isEmpty) {
           dropDowns.value.add(
             _buildDropDown(
@@ -177,11 +172,11 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
                 //   ),
                 // );
                 //
-                // print('ID TO CATEGORY $categoryIdToCategory');
+                // AppPrintUtils.appPrint('ID TO CATEGORY $categoryIdToCategory');
                 //
                 // final siblingCategoriesIds = categoryIdToSiblingsIds[selectedCategory.id] ?? [];
                 //
-                // print('SIBLINGS $categoryIdToCategory');
+                // AppPrintUtils.appPrint('SIBLINGS $categoryIdToCategory');
                 //
                 // siblingCategories = siblingCategoriesIds
                 //     .map(

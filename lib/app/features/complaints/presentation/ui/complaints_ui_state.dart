@@ -8,6 +8,7 @@ import '../../domain/entities/complaint_reason.dart';
 @immutable
 class ComplaintsUiState {
   final bool isLoadingComplaintReasons;
+  final bool isFailedLoadingComplaintReasons;
   final bool isSubmittingComplaint;
   final ComplaintTargetTypeEnum target;
   final int? adIdValue;
@@ -80,6 +81,7 @@ class ComplaintsUiState {
 
   const ComplaintsUiState({
     required this.isLoadingComplaintReasons,
+    required this.isFailedLoadingComplaintReasons,
     required this.isSubmittingComplaint,
     required this.target,
     required this.adIdValue,
@@ -94,6 +96,7 @@ class ComplaintsUiState {
   ComplaintsUiState.defaultObj()
       : this(
           isLoadingComplaintReasons: true,
+          isFailedLoadingComplaintReasons: false,
           isSubmittingComplaint: false,
           target: ComplaintTargetTypeEnum.values.first,
           adIdValue: null,
@@ -108,6 +111,7 @@ class ComplaintsUiState {
 
   ComplaintsUiState copyWith({
     bool? isLoadingComplaintReasons,
+    bool? isFailedLoadingComplaintReasons,
     bool? isSubmittingComplaint,
     ComplaintTargetTypeEnum? target,
     int? adIdValue,
@@ -120,6 +124,8 @@ class ComplaintsUiState {
   }) =>
       ComplaintsUiState(
         isLoadingComplaintReasons: isLoadingComplaintReasons ?? this.isLoadingComplaintReasons,
+        isFailedLoadingComplaintReasons:
+            isFailedLoadingComplaintReasons ?? this.isFailedLoadingComplaintReasons,
         isSubmittingComplaint: isSubmittingComplaint ?? this.isSubmittingComplaint,
         target: target ?? this.target,
         adIdValue: adIdValue ?? this.adIdValue,

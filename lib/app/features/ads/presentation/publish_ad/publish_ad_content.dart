@@ -18,13 +18,13 @@ class PublishAdContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isLoadingCategories = ref.watch(
+    final isLoading = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.isLoadingCategories,
+        (value) => value.isLoading,
       ),
     );
 
-    if (isLoadingCategories) {
+    if (isLoading) {
       return Center(
         child: AppProgressWidget(),
       );

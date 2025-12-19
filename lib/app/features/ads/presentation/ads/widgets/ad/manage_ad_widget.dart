@@ -1,8 +1,11 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_status_enum.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -41,9 +44,10 @@ class ManageAdWidget extends ConsumerWidget {
     final title = viewModel.data.title;
     final price = viewModel.data.price;
     final formattedPublishedAt = viewModel.data.formattedPublishedAt!;
+    final status = viewModel.data.status!;
 
     return AppContainerWidget(
-      padding: EdgeInsetsDirectional.symmetric(
+      padding: const EdgeInsetsDirectional.symmetric(
         vertical: AppDimensions.marginOrPadding24,
         horizontal: AppDimensions.marginOrPadding10,
       ),
@@ -65,7 +69,7 @@ class ManageAdWidget extends ConsumerWidget {
                 ),
 
                 // Ad image
-                AdImageWidget(),
+                const AdImageWidget(),
 
                 // Space
                 const Gap(
@@ -87,6 +91,19 @@ class ManageAdWidget extends ConsumerWidget {
                       ).addMargin(
                         top: AppDimensions.marginOrPadding04,
                       ),
+
+                      // Draft chip
+                      if (status == AdStatusEnum.draft)
+                        AppTextWidget(
+                          context.localization.draft,
+                          isChip: true,
+                          textColor: context.theme.colorScheme.onPrimary,
+                          withBackground: true,
+                          backgroundColor: context.theme.colorScheme.primary,
+                          backgroundRadius: AppDimensions.radius05,
+                        ).addMargin(
+                          top: AppDimensions.marginOrPadding16,
+                        ),
 
                       // Spacer
                       const Spacer(),

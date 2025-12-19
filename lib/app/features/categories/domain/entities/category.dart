@@ -170,7 +170,7 @@ class Category {
     //   '${spec.id}',
     // )}';
 
-    return 'Category: $title';
+    return 'Category($id $title)';
   }
 
   @override

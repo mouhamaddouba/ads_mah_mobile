@@ -87,6 +87,11 @@ class SecurityConnectedDevicesDeviceCardWidget extends StatelessWidget {
             ),
           ),
 
+          // Space
+          const Gap(
+            AppDimensions.marginOrPadding10,
+          ),
+
           // Disconnect button or current device label
           SizedBox(
             width: AppDimensions.width80,

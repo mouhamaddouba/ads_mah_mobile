@@ -5,6 +5,9 @@ enum AdStatusEnum {
   paused(
     key: 'paused',
   ),
+  draft(
+    key: 'draft',
+  ),
   ;
 
   final String key;

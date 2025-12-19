@@ -7,6 +7,7 @@ import '../view_models/ad_details_view_model.dart';
 class AdDetailsUiState {
   final AuthUserData? currentUser;
   final bool isLoadingAdDetailsViewModel;
+  final bool isFailedLoading;
   final AdDetailsViewModel viewModel;
   final bool isAdBeingFavoriteToggled;
   final bool isAdBeingStatusToggled;
@@ -19,6 +20,7 @@ class AdDetailsUiState {
   const AdDetailsUiState({
     required this.currentUser,
     required this.isLoadingAdDetailsViewModel,
+    required this.isFailedLoading,
     required this.viewModel,
     required this.isAdBeingFavoriteToggled,
     required this.isAdBeingStatusToggled,
@@ -29,6 +31,7 @@ class AdDetailsUiState {
       : this(
           currentUser: null,
           isLoadingAdDetailsViewModel: true,
+          isFailedLoading: false,
           viewModel: AdDetailsViewModel.defaultObj(),
           isAdBeingFavoriteToggled: false,
           isAdBeingStatusToggled: false,
@@ -38,6 +41,7 @@ class AdDetailsUiState {
   AdDetailsUiState copyWith({
     AuthUserData? currentUser,
     bool? isLoadingAdDetailsViewModel,
+    bool? isFailedLoading,
     AdDetailsViewModel? viewModel,
     bool? isAdBeingFavoriteToggled,
     bool? isAdBeingStatusToggled,
@@ -46,6 +50,7 @@ class AdDetailsUiState {
       AdDetailsUiState(
         currentUser: currentUser ?? this.currentUser,
         isLoadingAdDetailsViewModel: isLoadingAdDetailsViewModel ?? this.isLoadingAdDetailsViewModel,
+        isFailedLoading: isFailedLoading ?? this.isFailedLoading,
         viewModel: viewModel ?? this.viewModel,
         isAdBeingFavoriteToggled: isAdBeingFavoriteToggled ?? this.isAdBeingFavoriteToggled,
         isAdBeingStatusToggled: isAdBeingStatusToggled ?? this.isAdBeingStatusToggled,

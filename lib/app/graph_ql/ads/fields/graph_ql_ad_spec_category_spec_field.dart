@@ -9,6 +9,9 @@ class GraphQLAdSpecCategorySpecField extends GraphQLField {
     ],
   });
 
+  static const id = GraphQLAdSpecCategorySpecField(
+    name: 'id',
+  );
   static const title = GraphQLAdSpecCategorySpecField(
     name: 'title',
   );

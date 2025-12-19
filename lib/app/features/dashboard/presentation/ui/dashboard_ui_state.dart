@@ -20,15 +20,14 @@ class DashboardUiState {
 
   List<Category> get rootCategories {
     return [
-      ...categories
-        ..removeWhere(
-          (
-            Category category,
-          ) {
-            return category.hierarchyRank != 1;
-          },
-        )
-    ];
+      ...categories,
+    ]..removeWhere(
+        (
+          Category category,
+        ) {
+          return category.hierarchyRank != 1;
+        },
+      );
   }
 
   const DashboardUiState({

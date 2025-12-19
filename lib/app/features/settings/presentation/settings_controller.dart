@@ -1,4 +1,3 @@
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:ads_mah_mobile/app/features/settings/presentation/routing/settings_routing.dart';
@@ -9,7 +8,6 @@ import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../core/network/api_caller_provider.dart';
 import '../../../core/values/constants/app_urls.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
 import '../core/values/enums/settings_email_step_enum.dart';
@@ -418,89 +416,6 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     //     );
     //   },
     // );
-  }
-
-  Future<bool> getUser({
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) async {
-    bool gotUser = false;
-
-    state = state.copyWith(
-      isLoading: false,
-    );
-
-    final apiCaller = ref.read(
-      apiCallerProvider,
-    );
-
-    await apiCaller.get(
-      url: AppUrls.user,
-      token: '',
-      onSuccess: (
-        dynamic data,
-      ) async {
-        state = state.copyWith(
-          isLoading: false,
-        );
-
-        gotUser = true;
-      },
-      onError: (
-        String? key,
-        String message,
-      ) async {
-        state = state.copyWith(
-          isLoading: false,
-        );
-
-        // NEEDS TO BE FIXED LATER
-        if (message is Map<String, dynamic>) {
-          print("it is a map");
-          print(message);
-          print(message.toString());
-        }
-
-        if (message is int) {
-          print("it is a int");
-          print(message);
-          print(message.toString());
-        }
-
-        if (message is String) {
-          print("it is a string");
-          print(message);
-          print(message.toString());
-        }
-
-        // if (key != null) {
-        //   key.runtimeType.log();
-        // }
-
-        // if (key == 'emailExists' || message.contains('emailExists')) {
-        //   // Email exists 422
-        //   state = state.copyWith(
-        //     isEmailExists: true,
-        //     isSendingPincode: false,
-        //   );
-        // } else {
-        //   // Other failure
-        //   state = state.copyWith(
-        //     isEmailExists: false,
-        //     isSendingPincode: false,
-        //   );
-        // }
-
-        await onFailure(
-          message,
-          DialogTypeEnum.error,
-        );
-      },
-    );
-
-    return gotUser;
   }
 
   Future<void> getAuthInfoProfile({

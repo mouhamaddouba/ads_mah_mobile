@@ -61,7 +61,7 @@ abstract class CategorySpec {
     //   '${spec.id}',
     // )}';
 
-    return 'CategorySpec: $title';
+    return 'CategorySpec($id $title)';
   }
 
   @override

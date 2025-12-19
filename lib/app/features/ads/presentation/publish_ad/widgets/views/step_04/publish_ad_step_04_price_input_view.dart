@@ -27,20 +27,21 @@ class PublishAdPriceInputView extends HookConsumerWidget {
         ) ??
         '';
 
-    final isPriceValid = ref.read(
-      publishAdControllerProvider.select(
-        (value) => value.ad.isPriceValid,
-      ),
+    final priceTextEditingController = usePublishAdPrice(
+      ref: ref,
+      initialText: priceText,
     );
+
     final isGiveAway = ref.watch(
       publishAdControllerProvider.select(
         (value) => value.isGiveAway,
       ),
     );
 
-    final priceTextEditingController = usePublishAdPrice(
-      ref: ref,
-      initialText: priceText,
+    final isPriceValid = ref.read(
+      publishAdControllerProvider.select(
+        (value) => value.ad.isPriceValid,
+      ),
     );
 
     // useEffect(

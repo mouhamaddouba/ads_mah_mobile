@@ -106,8 +106,13 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
     final user = await authService.user;
 
     if (user == null) {
+      state = state.copyWith(
+        isLoadingCurrentUser: false,
+        isFailedLoadingCurrentUser: true,
+      );
+
       await onFailure(
-        '',
+        'Error fetching current user',
         DialogTypeEnum.error,
       );
 
@@ -151,6 +156,7 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
       ) async {
         state = state.copyWith(
           isLoadingUser: false,
+          isFailedLoadingUser: true,
         );
 
         await onFailure(

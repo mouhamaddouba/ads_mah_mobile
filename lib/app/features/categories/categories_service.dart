@@ -94,6 +94,7 @@ class CategoriesService {
               final category = Category.fromJson(
                 categoryMap,
               );
+
               return category;
             },
           ).toList(),

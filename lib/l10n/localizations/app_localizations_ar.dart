@@ -36,6 +36,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gallery => 'المعرض';
 
   @override
+  String get adDetails => 'تفاصيل الإعلان';
+
+  @override
+  String get userDetails => 'تفاصيل المستخدم';
+
+  @override
   String get camera => 'الكاميرا';
 
   @override
@@ -130,6 +136,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get publishAnAd => 'إنشر إعلانا';
+
+  @override
+  String get adPublishedSuccessfully => 'تم نشر الإعلان بنجاح';
+
+  @override
+  String get adEditedSuccessfully => 'تم تعديل الإعلان بنجاح';
+
+  @override
+  String get draft => 'مسودة';
+
+  @override
+  String get finishAd => 'إتمام الإعلان';
+
+  @override
+  String get doYouReallyWishToCancelPublishing => 'هل تريد حقا إلغاء النشر؟';
+
+  @override
+  String get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo => 'يمكنك حفظ الإعلان المبوب كمسودة وإكماله لاحقا عبر صفحة إعلاناتي عندما تشاء، هل ترغب في ذلك؟';
+
+  @override
+  String get saveAsDraft => 'حفظ كمسودة';
+
+  @override
+  String get exitWithoutSaving => 'الخروج دون حفظ';
+
+  @override
+  String get adSavedAsDraftSavedSuccessfully => 'تم حفظ الإعلان كمسودة بنجاح';
 
   @override
   String get timeForSales => 'حان وقت المبيع!';
@@ -955,6 +988,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noDataFound => 'لا يوجد بيانات';
+
+  @override
+  String get refresh => 'تحديث';
 
   @override
   String get version => 'الإصدار';

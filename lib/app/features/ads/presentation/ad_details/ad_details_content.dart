@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/users_info/widgets/user_info_widget.dart';
@@ -39,6 +40,12 @@ class AdDetailsContent extends ConsumerWidget {
       ),
     );
 
+    final isFailedLoading = ref.watch(
+      adDetailsControllerProvider.select(
+        (value) => value.isFailedLoading,
+      ),
+    );
+
     final viewModel = ref.watch(
       adDetailsControllerProvider.select(
         (value) => value.viewModel,
@@ -52,6 +59,11 @@ class AdDetailsContent extends ConsumerWidget {
     );
 
     final isCurrentUserAd = viewModel.data.user?.id! == currentUser?.id;
+
+    // No data
+    if (isFailedLoading) {
+      return const SizedBox.shrink();
+    }
 
     return ListView(
       children: [
@@ -216,14 +228,14 @@ class AdDetailsContent extends ConsumerWidget {
               if (!isLoadingAdDetailsViewModel) const AdDetailsAdComplaintView(),
 
               // Divider
-              if (!isLoadingAdDetailsViewModel)
+              if (!isLoadingAdDetailsViewModel && viewModel.data.relevantAds.isNotNullOrEmpty)
                 const AppDividerWidget(
                   color: AppColors.gray03,
                   height: AppDimensions.marginOrPadding60,
                 ),
 
               // Might catch your interest you ads
-              if (!isLoadingAdDetailsViewModel)
+              if (!isLoadingAdDetailsViewModel && viewModel.data.relevantAds.isNotNullOrEmpty)
                 ProviderScope(
                   overrides: [
                     adsControllerProvider.overrideWith(

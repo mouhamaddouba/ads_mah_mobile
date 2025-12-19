@@ -26,6 +26,7 @@ class ProfileNameView extends ConsumerWidget {
       username,
       fontWeight: FontWeight.w600,
       fontSize: AppDimensions.fontSize20,
+      maxLines: 1,
     );
   }
 }

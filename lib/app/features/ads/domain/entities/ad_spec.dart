@@ -19,10 +19,21 @@ class AdSpec {
   factory AdSpec.fromJson(
     Map<String, dynamic> json,
   ) {
-    final categorySpecMap = json['categorySpec'] as Map<String, dynamic>;
-    final categorySpec = CategorySpec.fromJson(
-      categorySpecMap,
-    );
+    final categorySpec = () {
+      final categorySpecMap = json['categorySpec'] as Map<String, dynamic>?;
+      if (categorySpecMap != null) {
+        return CategorySpec.fromJson(
+          categorySpecMap,
+        );
+      }
+
+      // Fallback (Must exist) (dangerous)
+      final categorySpecId = json['categorySpecId'] as int;
+
+      return SelectableCategorySpec.defaultObj().copyWith(
+        id: categorySpecId,
+      );
+    }();
 
     return AdSpec(
       categorySpec: categorySpec,
@@ -41,6 +52,6 @@ class AdSpec {
 
   @override
   String toString() {
-    return '$categorySpec $value';
+    return 'AdSpec($categorySpec $value)';
   }
 }

@@ -37,7 +37,7 @@ class SelectableCategorySpecValue {
 
   @override
   String toString() {
-    return 'SelectableCategorySpecValue: $value';
+    return 'SelectableCategorySpecValue($id $value)';
   }
 
   @override

@@ -32,8 +32,12 @@ class ProfileSectionCardWidget extends StatelessWidget {
       // shadowStart: true,
       // shadowEnd: true,
       width: double.infinity,
+      border: Border.all(
+        width: AppDimensions.borderWidth,
+        color: AppColors.gray03,
+      ),
       // color: context.theme.cardColor,
-      color: AppColors.fillingSecondary,
+      // color: AppColors.fillingSecondary,
       borderRadius: AppDimensions.radius08,
       padding: const EdgeInsetsDirectional.all(
         AppDimensions.marginOrPadding24,

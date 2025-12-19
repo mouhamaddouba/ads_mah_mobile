@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../core/values/enums/publish_ad/publish_ad_mode_enum.dart';
+import '../../../domain/entities/ad.dart';
+
 extension AdsRouting on BuildContext {
   void adsToAdDetails({
     required int adId,
@@ -43,6 +46,19 @@ extension AdsRoutingRef on Ref {
       AppRouterEnum.adDetails.name,
       pathParameters: {
         AppRouterKeys.adId: adId.toString(),
+      },
+    );
+  }
+
+  void adsToPublishAd({
+    required Ad ad,
+    PublishAdModeEnum? mode,
+  }) {
+    router.pushNamed(
+      AppRouterEnum.publishAd.name,
+      extra: {
+        if (mode != null) AppRouterKeys.publishAdMode: mode,
+        AppRouterKeys.ad: ad,
       },
     );
   }

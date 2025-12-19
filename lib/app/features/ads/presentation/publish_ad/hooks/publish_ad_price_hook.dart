@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/providers/publish_ad_controller_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -75,10 +76,14 @@ class _PublishAdPriceHookState extends HookState<TextEditingController, _Publish
     final controller = hook.ref.read(
       publishAdControllerProvider.notifier,
     );
-    controller.updateAd(
-      ad: ad.copyWith(
-        priceText: _publishAdPriceTextEditingController.text,
-      ),
+    AppFunctionUtils.delay(
+      callback: () {
+        controller.updateAd(
+          ad: ad.copyWith(
+            priceText: _publishAdPriceTextEditingController.text,
+          ),
+        );
+      },
     );
   }
 }

@@ -91,7 +91,7 @@ class Ad {
           priceText: '',
           boosts: const [],
           images: const [],
-          location: '',
+          location: 'موقع تجريبي',
           status: AdStatusEnum.values.first,
           isFavorited: false,
           createdAt: DateTime.now(),
@@ -228,7 +228,7 @@ class Ad {
       category: category,
       title: json['title'] as String?,
       description: json['description'] as String?,
-      priceText: price.toString(),
+      priceText: price?.toString(),
       boosts: boosts,
       images: images,
       location: json['location'] as String?,
@@ -333,6 +333,6 @@ class Ad {
 
   @override
   String toString() {
-    return '${id ?? 'no id'} ${title ?? 'no title'}';
+    return 'Ad($id $title)';
   }
 }

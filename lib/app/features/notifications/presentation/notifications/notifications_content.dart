@@ -38,7 +38,7 @@ class NotificationsContent extends StatelessWidget {
         ),
 
         // Notifications list
-        Expanded(
+        const Expanded(
           child: NotificationsListView(),
         ),
       ],

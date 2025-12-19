@@ -52,7 +52,7 @@ class AdFavoriteButtonWidget extends HookConsumerWidget {
       false,
     );
 
-    // print(
+    // AppPrintUtils.appPrint(
     //   '${viewModel.data.id!} favorite button ${isFavoritedState.value} - $adsFavoriteChangesTracking',
     // );
 

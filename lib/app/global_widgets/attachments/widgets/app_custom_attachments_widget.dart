@@ -8,6 +8,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -21,7 +22,7 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
   final bool withEdit;
   final bool withRemove;
 
-  final List<XFile> initialImages;
+  final List<XFile>? initialImages;
   final Function(
     List<XFile> images,
   )? onChanged;
@@ -34,7 +35,7 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
     this.withImageOrder = true,
     this.withEdit = true,
     this.withRemove = true,
-    this.initialImages = const [],
+    this.initialImages,
     this.onChanged,
   });
 
@@ -45,7 +46,7 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
   ) {
     final imagesState = useState<List<XFile>>(
       [
-        ...initialImages,
+        ...initialImages ?? [],
       ],
     );
 
@@ -219,41 +220,50 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
 
         // Add
         Center(
-          child: AppContainerWidget(
-            onTap: () async {
-              await context.showAppModalBottomSheet(
-                isScrollControlled: false,
-                widget: FilePickerSheetView(
-                  withPhotoCamera: withPhotoCamera,
-                  withPhotoGallery: withPhotoGallery,
-                  onFilesSelected: (
-                    List<XFile> files,
-                  ) async {
-                    imagesState.value = [
-                      ...imagesState.value,
-                      ...files,
-                    ];
-
-                    onChanged?.call(
-                      [
-                        ...imagesState.value,
-                      ],
-                    );
-                  },
-                ),
-              );
-            },
-            width: AppDimensions.width150,
-            height: AppDimensions.height150,
-            borderRadius: AppDimensions.radius08,
-            border: Border.all(
-              width: AppDimensions.thickness02,
-              color: AppColors.gray01,
+          child: DottedBorder(
+            options: const RoundedRectDottedBorderOptions(
+              padding: EdgeInsets.zero,
+              radius: Radius.circular(
+                AppDimensions.radius08,
+              ),
+              color: AppColors.gray02,
+              dashPattern: [
+                10,
+                5,
+              ],
             ),
-            child: AppIconWidget(
-              iconData: Icons.add,
-              size: AppDimensions.iconSize50,
-              color: AppColors.gray01,
+            child: AppContainerWidget(
+              onTap: () async {
+                await context.showAppModalBottomSheet(
+                  isScrollControlled: false,
+                  widget: FilePickerSheetView(
+                    withPhotoCamera: withPhotoCamera,
+                    withPhotoGallery: withPhotoGallery,
+                    onFilesSelected: (
+                      List<XFile> files,
+                    ) async {
+                      imagesState.value = [
+                        ...imagesState.value,
+                        ...files,
+                      ];
+
+                      onChanged?.call(
+                        [
+                          ...imagesState.value,
+                        ],
+                      );
+                    },
+                  ),
+                );
+              },
+              width: AppDimensions.width150,
+              height: AppDimensions.height150,
+              borderRadius: AppDimensions.radius08,
+              child: AppIconWidget(
+                iconData: Icons.add,
+                size: AppDimensions.iconSize50,
+                color: AppColors.gray02,
+              ),
             ),
           ),
         ),

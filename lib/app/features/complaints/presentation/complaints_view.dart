@@ -48,6 +48,7 @@ class _ComplaintsViewState extends ConsumerState<ComplaintsView> {
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
                 context.pop();
+                context.pop();
               },
             );
           },

@@ -1,12 +1,16 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/image_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
+import 'package:dio/dio.dart' as dio;
 import 'package:exif/exif.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:http/http.dart' as http;
 import 'package:image/image.dart' as img;
 import 'package:image/image.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -14,6 +18,9 @@ import 'package:image_cropping/image_cropping.dart' as ic;
 import 'package:image_picker/image_picker.dart';
 import 'package:image_size_getter/file_input.dart';
 import 'package:image_size_getter/image_size_getter.dart';
+import 'package:mime/mime.dart';
+import 'package:path/path.dart' as path;
+import 'package:path_provider/path_provider.dart';
 
 import '../../../features/generic/image_editor/core/utils/app_image_editor_utils.dart';
 import '../../log/app_log_utils.dart';
@@ -22,6 +29,104 @@ import 'app_file_utils.dart';
 
 abstract class AppImageVideoUtils {
   static final _picker = ImagePicker();
+
+  static Future<XFile?> xFileFromUrl({
+    required String url,
+  }) async {
+    final response = await http.get(
+      Uri.parse(
+        url,
+      ),
+    );
+
+    if (response.statusCode != 200) {
+      return null;
+    }
+
+    final tempDir = await getTemporaryDirectory();
+    final fileName = path.basename(
+      url,
+    );
+    final file = File(
+      '${tempDir.path}/$fileName',
+    );
+
+    await file.writeAsBytes(
+      response.bodyBytes,
+    );
+
+    return XFile(
+      file.path,
+    );
+  }
+
+  static Future<dio.MultipartFile> xFileToMultipartFile({
+    required XFile xFile,
+    String? requestVariableName,
+  }) async {
+    // final multipartFile = http.MultipartFile.fromPath(
+    //   requestVariableName ?? '',
+    //   xFile.path,
+    // );
+
+    final multipartFile = dio.MultipartFile.fromFile(
+      xFile.path,
+      filename: xFile.name,
+    );
+
+    return multipartFile;
+  }
+
+  static Future<XFile?> xFileToWebpXFileWithCompress({
+    required XFile originalFile,
+    int quality = 100, // 0 - 100
+    int maxWidth = 1920,
+    int maxHeight = 1080,
+  }) async {
+    try {
+      final tempDir = await getTemporaryDirectory();
+      final timestamp = DateTime.now().millisecondsSinceEpoch;
+      final webpPath = path.join(
+        tempDir.path,
+        'compressed_$timestamp.webp',
+      );
+
+      final result = await FlutterImageCompress.compressAndGetFile(
+        originalFile.path,
+        webpPath,
+        quality: quality,
+        format: CompressFormat.webp,
+        minWidth: maxWidth,
+        minHeight: maxHeight,
+      );
+
+      return result != null ? XFile(result.path, mimeType: 'image/webp') : null;
+    } catch (exception) {
+      AppPrintUtils.appPrint(
+        'Compression conversion failed: $exception',
+      );
+      return null;
+    }
+  }
+
+  static Future<String> xFileToBase64DataUrl({
+    required XFile file,
+  }) async {
+    final bytes = await File(
+      file.path,
+    ).readAsBytes();
+
+    final base64Data = base64Encode(
+      bytes,
+    );
+
+    final mimeType = lookupMimeType(
+          file.path,
+        ) ??
+        'image/jpeg';
+
+    return 'data:$mimeType;base64,$base64Data';
+  }
 
   static Future<List<XFile>> pickImagesFromGalleryForDesktop({
     required bool allowMultiple,
@@ -91,8 +196,10 @@ abstract class AppImageVideoUtils {
         return [];
       }
 
+      // TODO: Uncomment after fixing forceful webp from backend
       if (withCropping && pickedImages.length == 1 && alwaysShowImgEditor) {
         // Original, imageEditor might have bugs
+
         // final croppedImage = await ImageEditorUtils.imageEditor(
         //   file: pickedImages.first,
         // );

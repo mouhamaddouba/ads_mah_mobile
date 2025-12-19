@@ -116,7 +116,12 @@ class AdDetailsManageMyAdView extends ConsumerWidget {
                     color: AppColors.gray10,
                   ),
                   withBackground: true,
-                  onWidgetTap: () {},
+                  onWidgetTap: () async {
+                    final controller = ref.read(
+                      adDetailsControllerProvider.notifier,
+                    );
+                    await controller.editAd();
+                  },
                 ).addMargin(
                   top: AppDimensions.marginOrPadding10,
                 ),

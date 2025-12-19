@@ -6,11 +6,13 @@ import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitat
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec_value.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/values/enums/publish_ad/publish_ad_mode_enum.dart';
 import '../../../domain/entities/ad.dart';
 
 @immutable
 class PublishAdUiState {
   final PublishAdStepEnum step;
+  final PublishAdModeEnum mode;
   final AuthUserData user;
   final Ad ad;
   final bool isGiveAway;
@@ -27,9 +29,10 @@ class PublishAdUiState {
 
   final bool isLoadingUser;
   final bool isLoadingCategories;
-  final bool isCreatingAd;
+  final bool isUpsertingAd;
+  final bool isLoadingAd;
 
-  bool get isDoingOperation => isLoadingCategories || isCreatingAd;
+  bool get isLoading => isLoadingCategories || isLoadingUser || isLoadingAd;
 
   Category? get leafCategory {
     if (selectedCategoryLevelToCategory.isEmpty) {
@@ -52,6 +55,7 @@ class PublishAdUiState {
 
   const PublishAdUiState({
     required this.step,
+    required this.mode,
     required this.user,
     required this.ad,
     required this.isGiveAway,
@@ -66,12 +70,14 @@ class PublishAdUiState {
     required this.dependencyParentCategorySpecIdToChildrenIds,
     required this.isLoadingUser,
     required this.isLoadingCategories,
-    required this.isCreatingAd,
+    required this.isUpsertingAd,
+    required this.isLoadingAd,
   });
 
   PublishAdUiState.defaultObj()
       : this(
           step: PublishAdStepEnum.values.first,
+          mode: PublishAdModeEnum.values.first,
           user: AuthUserData.defaultObj(),
           ad: Ad.defaultObj(),
           isGiveAway: false,
@@ -86,11 +92,13 @@ class PublishAdUiState {
           dependencyParentCategorySpecIdToChildrenIds: {},
           isLoadingUser: true,
           isLoadingCategories: true,
-          isCreatingAd: false,
+          isUpsertingAd: false,
+          isLoadingAd: true,
         );
 
   PublishAdUiState copyWith({
     PublishAdStepEnum? step,
+    PublishAdModeEnum? mode,
     AuthUserData? user,
     Ad? ad,
     bool? isGiveAway,
@@ -105,10 +113,12 @@ class PublishAdUiState {
     Map<int, List<int>>? dependencyParentCategorySpecIdToChildrenIds,
     bool? isLoadingUser,
     bool? isLoadingCategories,
-    bool? isCreatingAd,
+    bool? isUpsertingAd,
+    bool? isLoadingAd,
   }) =>
       PublishAdUiState(
         step: step ?? this.step,
+        mode: mode ?? this.mode,
         user: user ?? this.user,
         ad: ad ?? this.ad,
         isGiveAway: isGiveAway ?? this.isGiveAway,
@@ -128,7 +138,8 @@ class PublishAdUiState {
             this.dependencyParentCategorySpecIdToChildrenIds,
         isLoadingUser: isLoadingUser ?? this.isLoadingUser,
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
-        isCreatingAd: isCreatingAd ?? this.isCreatingAd,
+        isUpsertingAd: isUpsertingAd ?? this.isUpsertingAd,
+        isLoadingAd: isLoadingAd ?? this.isLoadingAd,
       );
 
   bool isQuantitativeValueValid({

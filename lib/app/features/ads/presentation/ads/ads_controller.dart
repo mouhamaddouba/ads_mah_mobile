@@ -9,6 +9,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../core/values/enums/ad_status_enum.dart';
 import '../../core/values/enums/ad_widget_variation_enum.dart';
 import '../../core/values/enums/ads_sort_type_enum.dart';
+import '../../core/values/enums/publish_ad/publish_ad_mode_enum.dart';
 import '../../domain/entities/ad.dart';
 import '../../providers/ads_service_provider.dart';
 import 'ui/ads_ui_state.dart';
@@ -186,8 +187,8 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     Map<int, bool>? previous,
     Map<int, bool>? next,
   }) async {
-    // print(previous);
-    // print(next);
+    // AppPrintUtils.appPrint(previous);
+    // AppPrintUtils.appPrint(next);
 
     if (previous == next) {
       return;
@@ -209,7 +210,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
         },
       );
 
-    // print('without duplicates $withoutDuplicates');
+    // AppPrintUtils.appPrint('without duplicates $withoutDuplicates');
 
     // Nothing changed
     if (withoutDuplicates.isEmpty) {
@@ -232,13 +233,13 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       },
     ).toList();
 
-    // print('deleted ids $deletedIds');
+    // AppPrintUtils.appPrint('deleted ids $deletedIds');
 
     if (deletedIds.isNotEmpty) {
       removeAds(
         adIds: deletedIds,
       );
-      // print('deleted');
+      // AppPrintUtils.appPrint('deleted');
     }
   }
 
@@ -268,6 +269,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       ) async {
         state = state.copyWith(
           isLoadingAdViewModels: false,
+          viewModels: [],
         );
 
         await onFailure(
@@ -1160,6 +1162,22 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
 
     await onFinish(
       message,
+    );
+  }
+
+  Future<void> editAd({
+    required Ad ad,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    ref.adsToPublishAd(
+      mode: PublishAdModeEnum.edit,
+      ad: ad,
     );
   }
 

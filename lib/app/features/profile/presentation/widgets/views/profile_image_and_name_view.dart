@@ -26,7 +26,9 @@ class ProfileImageAndNameView extends StatelessWidget {
         ),
 
         // Name
-        ProfileNameView(),
+        Expanded(
+          child: ProfileNameView(),
+        ),
       ],
     );
   }

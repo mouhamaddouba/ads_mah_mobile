@@ -478,6 +478,21 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       (
         Failure failure,
       ) async {
+        final adsController = state.adsController;
+
+        adsController.updateAds(
+          ads: [],
+        );
+        adsController.updateTitle(
+          title: '',
+        );
+        adsController.updateAdsCount(
+          adsCount: 0,
+        );
+        adsController.updateActiveFilters(
+          activeFilters: [],
+        );
+
         state = state.copyWith(
           isLoadingFilteredAds: false,
           adsTotalCount: -1,

@@ -11,4 +11,7 @@ class GraphQLAdSpecField extends GraphQLField {
   static const value = GraphQLAdSpecField(
     name: 'value',
   );
+  static const categorySpecId = GraphQLAdSpecField(
+    name: 'categorySpecId',
+  );
 }

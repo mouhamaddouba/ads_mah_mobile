@@ -14,4 +14,7 @@ class GraphQLAdCategoryField extends GraphQLField {
   static const title = GraphQLAdCategoryField(
     name: 'title',
   );
+  static const hierarchyRank = GraphQLAdCategoryField(
+    name: 'hierarchyRank',
+  );
 }

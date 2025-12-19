@@ -1,13 +1,14 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../core/values/app_dimensions.dart';
 import 'app_image_widget.dart';
-import 'app_ripple_widget.dart';
 import 'app_text_widget.dart';
 
-class AppNoDataFoundWidget extends StatelessWidget {
+class AppNoDataFoundWidget extends ConsumerWidget {
   final String? image;
   final void Function()? onRefresh;
 
@@ -20,54 +21,49 @@ class AppNoDataFoundWidget extends StatelessWidget {
   @override
   Widget build(
     BuildContext context,
+    WidgetRef ref,
   ) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          // Image
-          if (image != null && onRefresh != null)
-            AppRippleWidget(
-              onTap: onRefresh,
-              child: Container(
-                height: AppDimensions.height150,
-                width: AppDimensions.width150,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                ),
-                child: AppImageWidget(
-                  path: image,
-                  // color: AppColors.primary,
-                ),
-              ),
-            ),
+    final appAssets = ref.read(
+      appAssetsProvider,
+    );
 
-          // Space
-          image != null && onRefresh != null
-              ? const SizedBox(
-                  height: AppDimensions.height20,
-                )
-              : const SizedBox.shrink(),
+    final image = this.image ?? appAssets.noDataDesert;
 
-          // Text
-          AppTextWidget(
-            context.localization.noDataFound,
-            textColor: context.theme.colorScheme.secondary,
-            fontSize: context.theme.textTheme.titleMedium!.fontSize!,
-            isFlexible: true,
-            withBackground: true,
-            backgroundColor: Colors.transparent,
-            onWidgetTap: onRefresh,
-            suffix: onRefresh == null
-                ? null
-                : AppIconWidget(
-                    iconData: Icons.refresh,
-                    color: context.theme.colorScheme.secondary,
-                  ),
-          ),
-        ],
-      ),
+    return Column(
+      spacing: AppDimensions.marginOrPadding10,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        // Tip
+        AppTextWidget(
+          context.localization.noDataFound,
+          fontSize: AppDimensions.fontSize20,
+        ),
+
+        // Image
+        // if (image != null && onRefresh != null)
+        AppImageWidget(
+          path: image,
+          height: AppDimensions.height300,
+          fit: BoxFit.fitWidth,
+          // color: AppColors.primary,
+        ),
+
+        // Refresh
+        AppTextWidget(
+          context.localization.refresh,
+          textColor: context.theme.colorScheme.primary,
+          fontSize: context.theme.textTheme.titleMedium!.fontSize!,
+          isFlexible: true,
+          withBackground: true,
+          onWidgetTap: onRefresh,
+          suffix: onRefresh == null
+              ? null
+              : AppIconWidget(
+                  iconData: Icons.refresh,
+                  color: context.theme.colorScheme.primary,
+                ),
+        ),
+      ],
     );
   }
 }

@@ -1,15 +1,25 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
+import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_status_enum.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
+import 'package:ads_mah_mobile/app/features/categories/core/values/enums/category_spec_type_enum.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category_spec.dart';
+import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitative_category_spec.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec_value.dart';
 import 'package:ads_mah_mobile/app/features/categories/providers/categories_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
+import 'package:dartz/dartz.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../core/values/enums/publish_ad/publish_ad_mode_enum.dart';
 import '../../core/values/enums/publish_ad/publish_ad_step_enum.dart';
 import '../../domain/entities/ad.dart';
+import '../../domain/entities/ad_image.dart';
 import '../../providers/ads_service_provider.dart';
 import 'ui/publish_ad_ui_state.dart';
 
@@ -58,6 +68,9 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   ///region Events
 
   Future<void> afterViewReady({
+    PublishAdModeEnum? mode,
+    Ad? ad,
+    bool isEdit = false,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -80,6 +93,178 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
         ),
       ],
     );
+
+    if (ad != null) {
+      state = state.copyWith(
+        ad: ad,
+      );
+
+      _selectCategoryViaAd();
+      _selectCategorySpecsViaAd();
+      await _fetchImagesViaAd();
+      _selectPriceAndGiveAwayViaAd();
+
+      //   final base64Images = await Future.wait(
+      //     ad.images!.map(
+      //       (
+      //         AdImage image,
+      //       ) async {
+      //         return await AppImageVideoUtils.xFileToBase64DataUrl(
+      //           file: image.file!,
+      //         );
+      //       },
+      //     ),
+      //   );
+    }
+
+    state = state.copyWith(
+      mode: mode,
+      isLoadingAd: false,
+    );
+  }
+
+  void _selectCategoryViaAd() {
+    final current = <int, Category>{};
+
+    final adCategory = state.categoryIdToCategory[state.ad.category!.id!];
+
+    Category? cat = adCategory;
+
+    current[cat!.hierarchyRank!] = cat;
+
+    while (cat != null) {
+      if (cat.parent == null) {
+        break;
+      }
+
+      cat = cat.parent;
+
+      final category = state.categoryIdToCategory[cat?.id!]!;
+
+      current[category.hierarchyRank!] = category;
+    }
+
+    final sorted = Map.fromEntries(
+      current.entries.toList()
+        ..sort(
+          (a, b) => a.key.compareTo(
+            b.key,
+          ),
+        ),
+    );
+
+    state = state.copyWith(
+      selectedCategoryLevelToCategory: sorted,
+    );
+  }
+
+  void _selectCategorySpecsViaAd() {
+    final adSpecs = state.ad.specs!;
+
+    for (final adSpec in adSpecs) {
+      final categorySpec = state.categorySpecIdToCategorySpec[adSpec.categorySpec.id]!;
+
+      if (categorySpec.type == CategorySpecTypeEnum.selectable) {
+        final selectableSpec = categorySpec as SelectableCategorySpec;
+
+        final value = selectableSpec.values!.firstWhere(
+          (
+            SelectableCategorySpecValue element,
+          ) {
+            return element.value == adSpec.value;
+          },
+        );
+
+        updateSelectableCategorySpecValue(
+          specId: selectableSpec.id!,
+          value: value,
+        );
+      } else if (categorySpec.type == CategorySpecTypeEnum.multiple) {
+        final multipleSpec = categorySpec as SelectableCategorySpec;
+
+        final stringValues = adSpec.value
+            .split(
+          '،', // ، NOT ,
+        )
+            .map(
+          (
+            String value,
+          ) {
+            return value.trim();
+          },
+        ).toList();
+
+        final values = multipleSpec.values!.where(
+          (
+            SelectableCategorySpecValue element,
+          ) {
+            return stringValues.contains(
+              element.value,
+            );
+          },
+        ).toList();
+
+        for (final value in values) {
+          updateMultipleCategorySpecValue(
+            specId: multipleSpec.id!,
+            value: value,
+          );
+        }
+      } else if (categorySpec.type == CategorySpecTypeEnum.quantitative) {
+        final quantitativeSpec = categorySpec as QuantitativeCategorySpec;
+
+        final value = double.tryParse(
+              adSpec.value,
+            )?.toString() ??
+            '';
+
+        updateQuantitativeCategorySpecValue(
+          specId: quantitativeSpec.id!,
+          value: value,
+        );
+      }
+    }
+  }
+
+  Future<void> _fetchImagesViaAd() async {
+    final images = state.ad.images;
+
+    final imagesWithXFiles = images == null
+        ? null
+        : await Future.wait(
+            images.map(
+              (
+                AdImage image,
+              ) async {
+                final uri = image.uri!;
+
+                final xFile = await AppImageVideoUtils.xFileFromUrl(
+                  url: uri,
+                );
+
+                return AdImage(
+                  uri: uri,
+                  file: xFile,
+                );
+              },
+            ),
+          );
+
+    state = state.copyWith(
+      ad: state.ad.copyWith(
+        images: imagesWithXFiles,
+      ),
+    );
+  }
+
+  void _selectPriceAndGiveAwayViaAd() {
+    final price = state.ad.price;
+
+    if (price == null) {
+      updateGiveAway(
+        isGiveAway: true,
+      );
+    }
   }
 
   /// region Steps
@@ -120,6 +305,24 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
+    if (state.mode == PublishAdModeEnum.create) {
+      await createAd(
+        onSuccess: onSuccess,
+        onFailure: onFailure,
+      );
+
+      return;
+    }
+
+    if (state.mode == PublishAdModeEnum.edit) {
+      await editAd(
+        onSuccess: onSuccess,
+        onFailure: onFailure,
+      );
+
+      return;
+    }
+
     await createAd(
       onSuccess: onSuccess,
       onFailure: onFailure,
@@ -201,7 +404,9 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
           categories,
         );
 
-        final categorySpecIdToCategorySpec = _mapCategorySpecIdToCategorySpec();
+        final categorySpecIdToCategorySpec = _mapCategorySpecIdToCategorySpec(
+          categories,
+        );
 
         final categoryIdToSiblingsIds = _mapCategoryIdToSiblingsIds(
           categories,
@@ -258,8 +463,12 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   }) async {
     // ref.updateLastSeenStatus();
 
+    final localization = ref.read(
+      appLocalizationsProvider,
+    );
+
     state = state.copyWith(
-      isCreatingAd: true,
+      isUpsertingAd: true,
     );
 
     final adsService = ref.read(
@@ -278,7 +487,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
         Failure failure,
       ) async {
         state = state.copyWith(
-          isCreatingAd: false,
+          isUpsertingAd: false,
         );
 
         await onFailure(
@@ -289,14 +498,175 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       (
         bool isSuccess,
       ) async {
-        state = state.copyWith(
-          isCreatingAd: false,
-        );
+        if (!isSuccess) {
+          state = state.copyWith(
+            isUpsertingAd: false,
+          );
 
-        // move to my ads
+          await onFailure(
+            localization.someErrorHappened,
+            DialogTypeEnum.error,
+          );
+
+          return;
+        }
 
         await onSuccess(
-          '',
+          localization.adPublishedSuccessfully,
+        );
+      },
+    );
+  }
+
+  Future<void> editAd({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    // ref.updateLastSeenStatus();
+
+    final localization = ref.read(
+      appLocalizationsProvider,
+    );
+
+    state = state.copyWith(
+      isUpsertingAd: true,
+    );
+
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+    final result = await adsService.updateAd(
+      ad: state.ad.copyWith(
+        category: state.leafCategory,
+      ),
+      selectableCategorySpecIdToValue: state.selectableCategorySpecIdToValue,
+      multipleCategorySpecIdToValues: state.multipleCategorySpecIdToValues,
+      quantitativeCategorySpecIdToValue: state.quantitativeCategorySpecIdToValue,
+    );
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isUpsertingAd: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        if (!isSuccess) {
+          state = state.copyWith(
+            isUpsertingAd: false,
+          );
+
+          await onFailure(
+            localization.someErrorHappened,
+            DialogTypeEnum.error,
+          );
+
+          return;
+        }
+
+        await onSuccess(
+          localization.adEditedSuccessfully,
+        );
+      },
+    );
+  }
+
+  Future<void> saveAsDraft({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    if (state.isUpsertingAd) {
+      return;
+    }
+
+    state = state.copyWith(
+      isUpsertingAd: true,
+    );
+
+    final localization = ref.read(
+      appLocalizationsProvider,
+    );
+
+    // ref.updateLastSeenStatus();
+
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+
+    final Either<Failure, bool> result;
+
+    if (state.mode == PublishAdModeEnum.create) {
+      result = await adsService.createAd(
+        ad: state.ad.copyWith(
+          category: state.leafCategory,
+        ),
+        status: AdStatusEnum.draft,
+        selectableCategorySpecIdToValue: state.selectableCategorySpecIdToValue,
+        multipleCategorySpecIdToValues: state.multipleCategorySpecIdToValues,
+        quantitativeCategorySpecIdToValue: state.quantitativeCategorySpecIdToValue,
+      );
+    } else {
+      // Draft
+      result = await adsService.updateAd(
+        ad: state.ad.copyWith(
+          category: state.leafCategory,
+        ),
+        status: AdStatusEnum.draft,
+        selectableCategorySpecIdToValue: state.selectableCategorySpecIdToValue,
+        multipleCategorySpecIdToValues: state.multipleCategorySpecIdToValues,
+        quantitativeCategorySpecIdToValue: state.quantitativeCategorySpecIdToValue,
+      );
+    }
+
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isUpsertingAd: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        bool isSuccess,
+      ) async {
+        if (!isSuccess) {
+          state = state.copyWith(
+            isUpsertingAd: false,
+          );
+
+          await onFailure(
+            localization.someErrorHappened,
+            DialogTypeEnum.error,
+          );
+
+          return;
+        }
+
+        await onSuccess(
+          localization.adSavedAsDraftSavedSuccessfully,
         );
       },
     );
@@ -317,7 +687,6 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   void updateGiveAway({
     required bool isGiveAway,
   }) {
-    // TODO: Fix provider building while widget tree is building
     state = state.copyWith(
       isGiveAway: isGiveAway,
       ad: state.ad.copyWith(
@@ -358,7 +727,9 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       selectedCategoryLevelToCategory: current,
     );
 
-    print(state.selectedCategoryLevelToCategory);
+    AppPrintUtils.appPrint(
+      state.selectedCategoryLevelToCategory,
+    );
   }
 
   Map<int, Category> _mapCategoryIdToCategory(
@@ -366,30 +737,53 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   ) {
     final categoryIdToCategory = <int, Category>{};
 
-    for (final category in categories) {
-      categoryIdToCategory[category.id!] = category;
-      if (category.children != null && category.children!.isNotEmpty) {
-        _mapCategoryIdToCategory(
-          category.children!,
-        );
+    void helper(
+      List<Category> nodes,
+    ) {
+      for (final category in nodes) {
+        categoryIdToCategory[category.id!] = category;
+
+        if (category.children.isNotNullOrEmpty) {
+          helper(
+            category.children!,
+          );
+        }
       }
     }
+
+    helper(
+      categories,
+    );
 
     return categoryIdToCategory;
   }
 
-  Map<int, CategorySpec> _mapCategorySpecIdToCategorySpec() {
+  Map<int, CategorySpec> _mapCategorySpecIdToCategorySpec(
+    List<Category> categories,
+  ) {
     final categorySpecIdToCategorySpec = <int, CategorySpec>{};
 
-    for (final category in state.categories) {
-      if (category.specs == null || category.specs!.isEmpty) {
-        continue;
-      }
+    void helper(
+      List<Category> nodes,
+    ) {
+      for (final category in nodes) {
+        if (category.specs != null) {
+          for (final spec in category.specs!) {
+            categorySpecIdToCategorySpec[spec.id!] = spec;
+          }
+        }
 
-      for (final spec in category.specs!) {
-        categorySpecIdToCategorySpec[spec.id!] = spec;
+        if (category.children.isNotNullOrEmpty) {
+          helper(
+            category.children!,
+          );
+        }
       }
     }
+
+    helper(
+      categories,
+    );
 
     return categorySpecIdToCategorySpec;
   }
@@ -468,7 +862,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       dependencyParentCategorySpecIdToChildrenIds: dependencyParentCategorySpecIdToChildrenIds,
     );
 
-    print('spec id to children ids: $dependencyParentCategorySpecIdToChildrenIds');
+    AppPrintUtils.appPrint('spec id to children ids: $dependencyParentCategorySpecIdToChildrenIds');
   }
 
   void _clearDependencySpecs({
@@ -529,7 +923,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       selectableCategorySpecIdToValue: current,
     );
 
-    print(state.selectableCategorySpecIdToValue);
+    AppPrintUtils.appPrint(state.selectableCategorySpecIdToValue);
   }
 
   void updateMultipleCategorySpecValue({
@@ -580,7 +974,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       multipleCategorySpecIdToValues: current,
     );
 
-    print(state.multipleCategorySpecIdToValues);
+    AppPrintUtils.appPrint(state.multipleCategorySpecIdToValues);
   }
 
   void updateQuantitativeCategorySpecValue({
@@ -601,7 +995,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       quantitativeCategorySpecIdToValue: current,
     );
 
-    print(state.quantitativeCategorySpecIdToValue);
+    AppPrintUtils.appPrint(state.quantitativeCategorySpecIdToValue);
   }
 
   ///endregion Events

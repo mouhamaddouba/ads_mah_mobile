@@ -149,6 +149,18 @@ abstract class AppLocalizations {
   /// **'Gallery'**
   String get gallery;
 
+  /// No description provided for @adDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad Details'**
+  String get adDetails;
+
+  /// No description provided for @userDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'User Details'**
+  String get userDetails;
+
   /// No description provided for @camera.
   ///
   /// In en, this message translates to:
@@ -340,6 +352,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Publish an ad'**
   String get publishAnAd;
+
+  /// No description provided for @adPublishedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad published successfully'**
+  String get adPublishedSuccessfully;
+
+  /// No description provided for @adEditedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad edited successfully'**
+  String get adEditedSuccessfully;
+
+  /// No description provided for @draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get draft;
+
+  /// No description provided for @finishAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish ad'**
+  String get finishAd;
+
+  /// No description provided for @doYouReallyWishToCancelPublishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you really wish to cancel publishing?'**
+  String get doYouReallyWishToCancelPublishing;
+
+  /// No description provided for @youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo.
+  ///
+  /// In en, this message translates to:
+  /// **'You can save your classified ad as a draft and finish it later through my ads page whenever you want, do you wish to do so?'**
+  String get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo;
+
+  /// No description provided for @saveAsDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as draft'**
+  String get saveAsDraft;
+
+  /// No description provided for @exitWithoutSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit without saving'**
+  String get exitWithoutSaving;
+
+  /// No description provided for @adSavedAsDraftSavedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad saved as draft saved successfully'**
+  String get adSavedAsDraftSavedSuccessfully;
 
   /// No description provided for @timeForSales.
   ///
@@ -1990,6 +2056,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Data found'**
   String get noDataFound;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
 
   /// No description provided for @version.
   ///

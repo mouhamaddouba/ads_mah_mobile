@@ -78,13 +78,13 @@ class HomeContent extends HookConsumerWidget {
           ),
         ),
 
-        // Categories
+        // Best categories
         SliverToBoxAdapter(
           child: AppContainerWidget(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Best categories title
+                // Title
                 AppTextWidget(
                   context.localization.bestCategories,
                   fontSize: AppDimensions.fontSize24,
@@ -95,7 +95,7 @@ class HomeContent extends HookConsumerWidget {
                   AppDimensions.marginOrPadding24,
                 ),
 
-                // Categories list
+                // List
                 const CategoriesView(),
               ],
             ),

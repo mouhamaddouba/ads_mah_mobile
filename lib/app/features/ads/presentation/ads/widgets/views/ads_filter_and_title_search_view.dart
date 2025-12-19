@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ads_filter_options_type_enum.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
@@ -42,6 +43,12 @@ class AdsFilterAndTitleSearchView extends ConsumerWidget {
       ),
     );
 
+    final categories = ref.watch(
+      adsSearchControllerProvider.select(
+        (value) => value.adsFilterData.categories,
+      ),
+    );
+
     final isLoadingFilteredAds = ref.watch(
       adsSearchControllerProvider.select(
         (value) => value.isLoadingFilteredAds,
@@ -80,37 +87,39 @@ class AdsFilterAndTitleSearchView extends ConsumerWidget {
                       size: AppDimensions.circleSize20,
                     ),
                   )
-                : AppButtonWidget(
-                    text: context.localization.filter,
-                    isGradient: false,
-                    color: context.theme.colorScheme.surface,
-                    isBordered: true,
-                    textColor: context.theme.colorScheme.onSurface,
-                    borderColor: context.theme.colorScheme.onSurface,
-                    fontWeight: FontWeight.w400,
-                    icon: AppIconWidget(
-                      iconData: Icons.tune_outlined,
-                      size: AppDimensions.iconSize20,
-                    ),
-                    onPressed: () {
-                      final isLoadingCategories = ref.read(
-                        adsSearchControllerProvider.select(
-                          (value) => value.adsFilterData.isLoadingCategories,
+                : categories.isNullOrEmpty
+                    ? const SizedBox.shrink()
+                    : AppButtonWidget(
+                        text: context.localization.filter,
+                        isGradient: false,
+                        color: context.theme.colorScheme.surface,
+                        isBordered: true,
+                        textColor: context.theme.colorScheme.onSurface,
+                        borderColor: context.theme.colorScheme.onSurface,
+                        fontWeight: FontWeight.w400,
+                        icon: AppIconWidget(
+                          iconData: Icons.tune_outlined,
+                          size: AppDimensions.iconSize20,
                         ),
-                      );
+                        onPressed: () {
+                          final isLoadingCategories = ref.read(
+                            adsSearchControllerProvider.select(
+                              (value) => value.adsFilterData.isLoadingCategories,
+                            ),
+                          );
 
-                      if (!isLoadingCategories) {
-                        final adsFilterController = ref.read(
-                          adsFilterControllerProvider.notifier,
-                        );
-                        adsFilterController.updateCurrentFilterOptions(
-                          currentFilterOptions: AdsFilterOptionsTypeEnum.root,
-                        );
+                          if (!isLoadingCategories) {
+                            final adsFilterController = ref.read(
+                              adsFilterControllerProvider.notifier,
+                            );
+                            adsFilterController.updateCurrentFilterOptions(
+                              currentFilterOptions: AdsFilterOptionsTypeEnum.root,
+                            );
 
-                        context.openEndDrawer();
-                      }
-                    },
-                  ),
+                            context.openEndDrawer();
+                          }
+                        },
+                      ),
           ),
       ],
     );

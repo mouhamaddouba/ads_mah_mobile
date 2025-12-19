@@ -7,6 +7,8 @@ import 'package:ads_mah_mobile/app/features/@application/products/presentation/p
 import 'package:ads_mah_mobile/app/features/@application/products/presentation/products_details/providers/product_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/@application/reviews/presentation/reviews/reviews_page.dart';
 import 'package:ads_mah_mobile/app/features/about/presentation/about_page.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/publish_ad/publish_ad_mode_enum.dart';
+import 'package:ads_mah_mobile/app/features/ads/domain/entities/ad.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/ad_details_controller.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/providers/ad_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/ads_controller.dart';
@@ -201,7 +203,14 @@ abstract class AppRouterRoutes {
         BuildContext context,
         GoRouterState state,
       ) {
-        return const PublishAdPage();
+        final extra = state.extra as Map<String, dynamic>?;
+        final mode = extra?[AppRouterKeys.publishAdMode] as PublishAdModeEnum?;
+        final ad = extra?[AppRouterKeys.ad] as Ad?;
+
+        return PublishAdPage(
+          mode: mode,
+          ad: ad,
+        );
       },
     ),
 

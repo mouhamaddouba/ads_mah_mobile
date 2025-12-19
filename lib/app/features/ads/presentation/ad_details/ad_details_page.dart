@@ -8,6 +8,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'ad_details_content.dart';
 import 'providers/ad_details_controller_provider.dart';
+import 'widgets/views/ad_details_app_bar_view.dart';
 import 'widgets/views/ad_details_bottom_bar_view.dart';
 
 class AdDetailsPage extends ConsumerStatefulWidget {
@@ -58,6 +59,12 @@ class _AdDetailsViewState extends ConsumerState<AdDetailsPage> {
   Widget build(
     BuildContext context,
   ) {
+    final isFailedLoading = ref.watch(
+      adDetailsControllerProvider.select(
+        (value) => value.isFailedLoading,
+      ),
+    );
+
     return
         // PopScope(
         // canPop: false,
@@ -76,9 +83,9 @@ class _AdDetailsViewState extends ConsumerState<AdDetailsPage> {
         // },
         // child:
         AppBasePage(
-      // appBar: const AdDetailsAppBarView(),
+      appBar: !isFailedLoading ? null : const AdDetailsAppBarView(),
       content: const AdDetailsContent(),
-      bottomNavigationBar: AdDetailsBottomBarView(),
+      bottomNavigationBar: isFailedLoading ? null : const AdDetailsBottomBarView(),
       withHorizontalPadding: false,
       backgroundColor: context.backgroundForSplashAndAuthPages,
       statusBarColor: context.backgroundForSplashAndAuthPages,

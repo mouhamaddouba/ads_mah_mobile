@@ -126,8 +126,12 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     final user = await authService.user;
 
     if (user == null) {
+      state = state.copyWith(
+        isLoadingCurrentUser: false,
+      );
+
       await onFailure(
-        '',
+        'Error fetching user',
         DialogTypeEnum.error,
       );
 
@@ -271,8 +275,8 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     Map<int, bool>? previous,
     Map<int, bool>? next,
   }) async {
-    // print(previous);
-    // print(next);
+    // AppPrintUtils.appPrint(previous);
+    // AppPrintUtils.appPrint(next);
 
     if (previous == next) {
       return;
@@ -294,7 +298,7 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
         },
       );
 
-    // print('without duplicates $withoutDuplicates');
+    // AppPrintUtils.appPrint('without duplicates $withoutDuplicates');
 
     // Nothing changed
     if (withoutDuplicates.isEmpty) {
@@ -333,8 +337,8 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     //   },
     // ).toList();
 
-    // print('added ids $addedIds');
-    // print('removed ids $removedIds');
+    // AppPrintUtils.appPrint('added ids $addedIds');
+    // AppPrintUtils.appPrint('removed ids $removedIds');
 
     await getFavoritedAds(
       onSuccess: (message) async {},
@@ -345,7 +349,7 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     //   removeFavoritedAds(
     //     adIds: removedIds,
     //   );
-    //   print('removed');
+    //   AppPrintUtils.appPrint('removed');
     // }
     //
     // if (addedIds.isNotEmpty) {
@@ -353,7 +357,7 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     //     onSuccess: (message) async {},
     //     onFailure: (message, dialogTypeEnum) async {},
     //   );
-    //   print('added');
+    //   AppPrintUtils.appPrint('added');
     // }
   }
 
@@ -361,8 +365,8 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     Map<int, bool>? previous,
     Map<int, bool>? next,
   }) async {
-    // print(previous);
-    // print(next);
+    // AppPrintUtils.appPrint(previous);
+    // AppPrintUtils.appPrint(next);
 
     if (previous == next) {
       return;
@@ -384,7 +388,7 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
         },
       );
 
-    // print('without duplicates $withoutDuplicates');
+    // AppPrintUtils.appPrint('without duplicates $withoutDuplicates');
 
     // Nothing changed
     if (withoutDuplicates.isEmpty) {
@@ -423,8 +427,8 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
       },
     ).toList();
 
-    // print('added ids $addedIds');
-    // print('removed ids $removedIds');
+    // AppPrintUtils.appPrint('added ids $addedIds');
+    // AppPrintUtils.appPrint('removed ids $removedIds');
 
     await getFollowedUsers(
       onSuccess: (message) async {},
@@ -435,7 +439,7 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     //   removeFollowedUsers(
     //     adIds: removedIds,
     //   );
-    //   print('removed');
+    //   AppPrintUtils.appPrint('removed');
     // }
     //
     // if (addedIds.isNotEmpty) {
@@ -443,7 +447,7 @@ class FavoriteAdsController extends AutoDisposeNotifier<FavoriteAdsUiState> {
     //     onSuccess: (message) async {},
     //     onFailure: (message, dialogTypeEnum) async {},
     //   );
-    //   print('added');
+    //   AppPrintUtils.appPrint('added');
     // }
   }
 

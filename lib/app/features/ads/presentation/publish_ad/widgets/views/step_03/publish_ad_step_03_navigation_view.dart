@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/providers/publish_ad_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
@@ -18,11 +19,11 @@ class PublishAdStep03NavigationView extends ConsumerWidget {
   ) {
     final images = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.ad.images!,
+        (value) => value.ad.images,
       ),
     );
 
-    final isAtLeastOneImageSelected = images.isNotEmpty;
+    final isAtLeastOneImageSelected = images.isNotNullOrEmpty;
 
     final isInputValid = isAtLeastOneImageSelected;
 

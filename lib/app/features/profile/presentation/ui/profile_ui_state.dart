@@ -28,7 +28,7 @@ class ProfileUiState {
     required this.currentUserInfo,
   });
 
-  ProfileUiState.defaultObj()
+  const ProfileUiState.defaultObj()
       : this(
           isLoading: false,
           user: null,

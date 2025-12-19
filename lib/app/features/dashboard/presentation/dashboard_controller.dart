@@ -151,7 +151,6 @@ class DashboardController extends Notifier<DashboardUiState> {
     int? selectableCategorySpecId,
     int? selectableCategorySpecSelectedValueId,
   }) {
-    //TODO: Currently testing if tracking will update automatically without pop scope thing
     ref.dashboardToAdsSearch(
       categoryId: categoryId,
       selectableCategorySpecId: selectableCategorySpecId,
@@ -174,8 +173,12 @@ class DashboardController extends Notifier<DashboardUiState> {
     final user = await authService.user;
 
     if (user == null) {
+      state = state.copyWith(
+        isLoadingCurrentUser: false,
+      );
+
       await onFailure(
-        '',
+        'Error fetching user',
         DialogTypeEnum.error,
       );
 
@@ -186,6 +189,7 @@ class DashboardController extends Notifier<DashboardUiState> {
       isLoadingCurrentUser: false,
       currentUser: user,
     );
+
     await onSuccess(
       '',
     );
@@ -276,15 +280,6 @@ class DashboardController extends Notifier<DashboardUiState> {
       value: pageKey,
     );
   }
-
-// TODO: Try to use this in provider to close drawer after going to a page
-// void closeDrawer({
-//   required BuildContext context,
-// }) {
-//   Scaffold.of(
-//     context,
-//   ).closeDrawer();
-// }
 
   ///endregion Events
 

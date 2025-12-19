@@ -7,6 +7,7 @@ import 'package:ads_mah_mobile/app/features/profile/presentation/widgets/profile
 import 'package:ads_mah_mobile/app/features/profile/presentation/widgets/views/profile_image_and_name_view.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -26,117 +27,138 @@ class ProfileContent extends ConsumerWidget {
       appAssetsProvider,
     );
 
-    return Scaffold(
-      backgroundColor: context.backgroundForSplashAndAuthPages,
-      body: ListView(
-        padding: EdgeInsetsDirectional.all(
+    final isLoading = ref.watch(
+      profileControllerProvider.select(
+        (value) => value.isLoading,
+      ),
+    );
+
+    final user = ref.watch(
+      profileControllerProvider.select(
+        (value) => value.user,
+      ),
+    );
+
+    // Loading
+    if (isLoading) {
+      return const Center(
+        child: AppProgressWidget(),
+      );
+    }
+
+    // No user
+    if (user == null) {
+      return const SizedBox.shrink();
+    }
+
+    return ListView(
+      padding: EdgeInsetsDirectional.all(
+        AppDimensions.marginOrPadding24,
+      ),
+      children: [
+        // Image and name
+        const ProfileImageAndNameView(),
+
+        // Space
+        const Gap(
           AppDimensions.marginOrPadding24,
         ),
-        children: [
-          // Image and name
-          const ProfileImageAndNameView(),
 
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding24,
-          ),
-
-          // My ads
-          ProfileSectionCardWidget(
-            imagePath: appAssets.classifiedAds,
-            title: context.localization.classifiedAds,
-            subTitle: context.localization.manageYourClassifiedAds,
-            onTap: () {
-              context.profileToMyAds();
-            },
-          ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding24,
-          ),
-
-          // Settings
-          ProfileSectionCardWidget(
-            imagePath: appAssets.settings,
-            title: context.localization.settings,
-            subTitle: context.localization.completeAndEditYourSettingsAndPreferences,
-            onTap: () {
-              context.profileToSettings();
-            },
-          ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding24,
-          ),
-
-          // Security
-          ProfileSectionCardWidget(
-            imagePath: appAssets.connectionAndSecurity,
-            title: context.localization.connectionAndSecurity,
-            subTitle: context.localization.protectYourAccountAndReviewSecurityLevel,
-            onTap: () {
-              context.profileToSecurity();
-            },
-          ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding24,
-          ),
-
-          // Logout
-          AppButtonWidget(
-            text: context.localization.logout,
-            isGradient: false,
-            onPressed: () async {
-              await context.showAlertDialog(
-                message: context.localization.areYouSureToLogoutAllYourDataWillBeDeleted,
-                dialogTypeEnum: DialogTypeEnum.warning,
-                onOk: () async {
-                  final controller = ref.read(
-                    profileControllerProvider.notifier,
-                  );
-                  controller.logout(
-                    onSuccess: (
-                      String message,
-                    ) async {},
-                    onFailure: (
-                      String message,
-                      DialogTypeEnum dialogTypeEnum,
-                    ) async {
-                      await context.showAlertDialog(
-                        message: message,
-                        dialogTypeEnum: DialogTypeEnum.error,
-                      );
-                    },
-                  );
-                },
-                onCancel: () {
-                  context.pop();
-                },
-              );
-            },
-          ),
-        ],
-
-        // SingleChildScrollView:
-        // child: Column(
-        //   children: [
-        // General info
-        // if (user != null) ProfileGeneralInfoView(),
+        // My ads
+        ProfileSectionCardWidget(
+          imagePath: appAssets.classifiedAds,
+          title: context.localization.classifiedAds,
+          subTitle: context.localization.manageYourClassifiedAds,
+          onTap: () {
+            context.profileToMyAds();
+          },
+        ),
 
         // Space
-        // if (user != null)
-        //   Gap(
-        //     AppDimensions.marginOrPadding16,
-        //   ),
-        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
+        ),
 
-        // ],
-        // ),
-      ),
+        // Settings
+        ProfileSectionCardWidget(
+          imagePath: appAssets.settings,
+          title: context.localization.settings,
+          subTitle: context.localization.completeAndEditYourSettingsAndPreferences,
+          onTap: () {
+            context.profileToSettings();
+          },
+        ),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
+        ),
+
+        // Security
+        ProfileSectionCardWidget(
+          imagePath: appAssets.connectionAndSecurity,
+          title: context.localization.connectionAndSecurity,
+          subTitle: context.localization.protectYourAccountAndReviewSecurityLevel,
+          onTap: () {
+            context.profileToSecurity();
+          },
+        ),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
+        ),
+
+        // Logout
+        AppButtonWidget(
+          text: context.localization.logout,
+          isGradient: false,
+          onPressed: () async {
+            await context.showAlertDialog(
+              message: context.localization.areYouSureToLogoutAllYourDataWillBeDeleted,
+              dialogTypeEnum: DialogTypeEnum.warning,
+              onOk: () async {
+                final controller = ref.read(
+                  profileControllerProvider.notifier,
+                );
+                controller.logout(
+                  onSuccess: (
+                    String message,
+                  ) async {},
+                  onFailure: (
+                    String message,
+                    DialogTypeEnum dialogTypeEnum,
+                  ) async {
+                    await context.showAlertDialog(
+                      message: message,
+                      dialogTypeEnum: DialogTypeEnum.error,
+                    );
+                  },
+                );
+              },
+              onCancel: () {
+                context.pop();
+              },
+            );
+          },
+        ),
+      ],
+
+      // SingleChildScrollView:
+      // child: Column(
+      //   children: [
+      // General info
+      // if (user != null) ProfileGeneralInfoView(),
+
+      // Space
+      // if (user != null)
+      //   Gap(
+      //     AppDimensions.marginOrPadding16,
+      //   ),
+      // Space
+
+      // ],
+      // ),
     );
   }
 }

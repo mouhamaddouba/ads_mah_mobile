@@ -14,9 +14,19 @@ class UserInfoDetailsUiState {
   final List<Category> categories;
   final bool isLoadingCurrentUser;
   final bool isLoadingUser;
+  final bool isFailedLoadingCurrentUser;
+  final bool isFailedLoadingUser;
   final bool isLoadingCategories;
   final String tabViewSelectedTabKey;
   final UserInfoDetailsRatingsFilterEnum selectedRatingFilter;
+
+  bool get isFailedLoading {
+    return isFailedLoadingCurrentUser || isFailedLoadingUser;
+  }
+
+  bool get isLoading {
+    return isLoadingCurrentUser || isLoadingUser;
+  }
 
   const UserInfoDetailsUiState({
     required this.currentUser,
@@ -24,6 +34,8 @@ class UserInfoDetailsUiState {
     required this.categories,
     required this.isLoadingCurrentUser,
     required this.isLoadingUser,
+    required this.isFailedLoadingCurrentUser,
+    required this.isFailedLoadingUser,
     required this.isLoadingCategories,
     required this.tabViewSelectedTabKey,
     required this.selectedRatingFilter,
@@ -36,6 +48,8 @@ class UserInfoDetailsUiState {
           categories: const [],
           isLoadingCurrentUser: true,
           isLoadingUser: true,
+          isFailedLoadingCurrentUser: false,
+          isFailedLoadingUser: false,
           isLoadingCategories: true,
           tabViewSelectedTabKey: UserInfoDetailsTabViewTabBarItemEnum.values.first.key,
           selectedRatingFilter: UserInfoDetailsRatingsFilterEnum.values.first,
@@ -47,6 +61,8 @@ class UserInfoDetailsUiState {
     List<Category>? categories,
     bool? isLoadingCurrentUser,
     bool? isLoadingUser,
+    bool? isFailedLoadingCurrentUser,
+    bool? isFailedLoadingUser,
     bool? isLoadingCategories,
     String? tabViewSelectedTabKey,
     UserInfoDetailsRatingsFilterEnum? selectedRatingFilter,
@@ -57,6 +73,8 @@ class UserInfoDetailsUiState {
         categories: categories ?? this.categories,
         isLoadingCurrentUser: isLoadingCurrentUser ?? this.isLoadingCurrentUser,
         isLoadingUser: isLoadingUser ?? this.isLoadingUser,
+        isFailedLoadingCurrentUser: isFailedLoadingCurrentUser ?? this.isFailedLoadingCurrentUser,
+        isFailedLoadingUser: isFailedLoadingUser ?? this.isFailedLoadingUser,
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
         tabViewSelectedTabKey: tabViewSelectedTabKey ?? this.tabViewSelectedTabKey,
         selectedRatingFilter: selectedRatingFilter ?? this.selectedRatingFilter,

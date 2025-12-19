@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
+import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
@@ -6,14 +10,17 @@ import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectabl
 import 'package:ads_mah_mobile/app/graph_ql/ads/graph_ql_ads_mutations.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../core/network/api_caller_provider.dart';
 import '../../graph_ql/ads/graph_ql_ads_queries.dart';
 import 'ads_service_helper.dart';
 import 'core/values/enums/ad_status_enum.dart';
 import 'core/values/enums/ad_type_enum.dart';
 import 'core/values/enums/ads_sort_type_enum.dart';
 import 'domain/entities/ad.dart';
+import 'domain/entities/ad_image.dart';
 import 'providers/ads_delete_changes_tracking_provider.dart';
 import 'providers/ads_favorite_changes_tracking_provider.dart';
 
@@ -53,8 +60,8 @@ class AdsService {
         userIdParameter: isWithUserIdParameter,
       ),
       variables: {
-        if (isWithCategoryIdParameter) 'categoryId': categoryIdParameterValue,
         if (isWithStatusParameter) 'status': statusParameterValue.key,
+        if (isWithCategoryIdParameter) 'categoryId': categoryIdParameterValue,
         if (isWithUserIdParameter) 'userId': userIdParameterValue,
       },
       onSuccess: (
@@ -237,6 +244,7 @@ class AdsService {
 
   Future<Either<Failure, bool>> createAd({
     required Ad ad,
+    AdStatusEnum status = AdStatusEnum.published,
     required Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue,
     required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues,
     required Map<int, String> quantitativeCategorySpecIdToValue,
@@ -245,40 +253,94 @@ class AdsService {
 
     late final Either<Failure, bool> eitherResult;
 
+    final multipartFiles = await Future.wait(
+      ad.images!.map(
+        (
+          AdImage image,
+        ) async {
+          final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
+            originalFile: image.file!,
+          );
+
+          return await AppImageVideoUtils.xFileToMultipartFile(
+            xFile: webp!,
+          );
+        },
+      ),
+    );
+
     final authService = ref.read(
       authServiceProvider,
     );
+    final token = await authService.token;
     final userId = (await authService.user)?.id ?? -1;
 
-    final graphQLService = ref.read(
-      graphQLServiceProvider,
-    );
-    await graphQLService.mutation(
-      path: AppUrls.authorized,
-      document: GraphQLAdsQueries.createAd(),
-      variables: {
-        'userId': userId,
-        'categoryId': ad.category!.id!,
-        'type': ad.type!.key,
-        'price': ad.price!,
-        'title': ad.title!,
-        'status': AdStatusEnum.published.key,
-        'description': ad.description,
-        'location': ad.location,
-        'categorySpecs': AdsServiceHelper.buildCategorySpecs(
-          category: ad.category!,
-          selectableValues: selectableCategorySpecIdToValue,
-          multipleValues: multipleCategorySpecIdToValues,
-          quantitativeValues: quantitativeCategorySpecIdToValue,
+    final data = FormData.fromMap(
+      {
+        'operations': jsonEncode(
+          {
+            'query': GraphQLAdsQueries.createAd(),
+            'variables': {
+              'userId': userId,
+              'categoryId': ad.category!.id!,
+              'type': ad.type!.key,
+              'price': ad.priceText!,
+              'title': ad.title!,
+              'status': status.key,
+              'description': ad.description!,
+              'location': ad.location!,
+              'files': List.generate(
+                multipartFiles.length,
+                (
+                  int index,
+                ) {
+                  return {}; // {} or null
+                },
+              ),
+              'categorySpecs': jsonEncode(
+                AdsServiceHelper.buildCategorySpecs(
+                  category: ad.category!,
+                  selectableValues: selectableCategorySpecIdToValue,
+                  multipleValues: multipleCategorySpecIdToValues,
+                  quantitativeValues: quantitativeCategorySpecIdToValue,
+                ),
+              ),
+            },
+          },
         ),
-        'images': null,
+        'operationName': 'createAd',
+        'map': jsonEncode(
+          {
+            for (int index = 0; index < multipartFiles.length; index++)
+              '$index': [
+                'variables.files.$index',
+              ],
+          },
+        ),
+        for (int index = 0; index < multipartFiles.length; index++) '$index': multipartFiles[index],
       },
+    );
+
+    AppPrintUtils.appPrint(data.fields);
+    AppPrintUtils.appPrint(data.files);
+
+    // ApiCaller
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.postFormData(
+      url: AppUrls.authorized,
+      token: token,
+      data: data,
       onSuccess: (
-        Map<String, dynamic> result,
+        dynamic result,
       ) async {
-        final createAdResponse = result['createAd'] as Map<String, dynamic>?;
+        final data = result['data'] as Map<String, dynamic>?;
+        final createAdResponse = data?['createAd'] as Map<String, dynamic>?;
         final status = createAdResponse?['status'] as String?;
         final message = createAdResponse?['message'] as String?;
+
+        AppPrintUtils.appPrint(result);
 
         if (status == 'success') {
           eitherResult = Right(
@@ -291,7 +353,209 @@ class AdsService {
           );
         }
       },
-      onFailure: (
+      onError: (
+        String? key,
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    // GraphQL
+    // final graphQLService = ref.read(
+    //   graphQLServiceProvider,
+    // );
+    // await graphQLService.mutation(
+    //   path: AppUrls.authorized,
+    //   document: GraphQLAdsQueries.createAd(),
+    //   variables: {
+    //     'userId': userId,
+    //     'categoryId': ad.category!.id!,
+    //     'type': ad.type!.key,
+    //     'price': ad.price!,
+    //     'title': ad.title!,
+    //     'status': AdStatusEnum.published.key,
+    //     'description': ad.description,
+    //     'location': ad.location,
+    //     'categorySpecs': AdsServiceHelper.buildCategorySpecs(
+    //       category: ad.category!,
+    //       selectableValues: selectableCategorySpecIdToValue,
+    //       multipleValues: multipleCategorySpecIdToValues,
+    //       quantitativeValues: quantitativeCategorySpecIdToValue,
+    //     ),
+    //     'images': multipartFiles,
+    //   },
+    //   onSuccess: (
+    //     Map<String, dynamic> result,
+    //   ) async {
+    //     final createAdResponse = result['createAd'] as Map<String, dynamic>?;
+    //     final status = createAdResponse?['status'] as String?;
+    //     final message = createAdResponse?['message'] as String?;
+    //
+    //     if (status == 'success') {
+    //       eitherResult = Right(
+    //         true,
+    //       );
+    //     }
+    //     if (status != 'success') {
+    //       eitherResult = Right(
+    //         false,
+    //       );
+    //     }
+    //   },
+    //   onFailure: (
+    //     String message,
+    //   ) async {
+    //     eitherResult = Left(
+    //       Failure(
+    //         message: message,
+    //       ),
+    //     );
+    //   },
+    // );
+
+    return eitherResult;
+  }
+
+  Future<Either<Failure, bool>> updateAd({
+    required Ad ad,
+    AdStatusEnum status = AdStatusEnum.published,
+    required Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue,
+    required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues,
+    required Map<int, String> quantitativeCategorySpecIdToValue,
+  }) async {
+    // ref.updateLastSeenStatus();
+
+    late final Either<Failure, bool> eitherResult;
+
+    final multipartFiles = await Future.wait(
+      ad.images!.map(
+        (
+          AdImage image,
+        ) async {
+          final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
+            originalFile: image.file!,
+          );
+
+          return await AppImageVideoUtils.xFileToMultipartFile(
+            xFile: webp!,
+          );
+        },
+      ),
+    );
+
+    final base64Images = await Future.wait(
+      ad.images!.map(
+        (
+          AdImage image,
+        ) async {
+          final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
+            originalFile: image.file!,
+          );
+
+          return await AppImageVideoUtils.xFileToBase64DataUrl(
+            file: webp!,
+          );
+        },
+      ),
+    );
+
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final token = await authService.token;
+    final userId = (await authService.user)?.id ?? -1;
+
+    final data = FormData.fromMap(
+      {
+        'operations': jsonEncode(
+          {
+            'query': GraphQLAdsQueries.updateAd(),
+            'variables': {
+              'id': ad.id,
+              'userId': userId,
+              'categoryId': ad.category!.id!,
+              'type': ad.type!.key,
+              'price': ad.priceText!,
+              'title': ad.title!,
+              'status': status.key,
+              'description': ad.description!,
+              'location': ad.location!,
+              'previews': jsonEncode(
+                [
+                  ...base64Images,
+                ],
+              ),
+              'files': List.generate(
+                multipartFiles.length,
+                (
+                  int index,
+                ) {
+                  return {}; // {} or null
+                },
+              ),
+              'categorySpecs': jsonEncode(
+                AdsServiceHelper.buildCategorySpecs(
+                  category: ad.category!,
+                  selectableValues: selectableCategorySpecIdToValue,
+                  multipleValues: multipleCategorySpecIdToValues,
+                  quantitativeValues: quantitativeCategorySpecIdToValue,
+                ),
+              ),
+            },
+          },
+        ),
+        'operationName': 'updateAd',
+        'map': jsonEncode(
+          {
+            for (int index = 0; index < multipartFiles.length; index++)
+              '$index': [
+                'variables.files.$index',
+              ],
+          },
+        ),
+        for (int index = 0; index < multipartFiles.length; index++) '$index': multipartFiles[index],
+      },
+    );
+
+    AppPrintUtils.appPrint(data.fields);
+    AppPrintUtils.appPrint(data.files);
+
+    // ApiCaller
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.postFormData(
+      url: AppUrls.authorized,
+      token: token,
+      data: data,
+      onSuccess: (
+        dynamic result,
+      ) async {
+        final data = result['data'] as Map<String, dynamic>?;
+        final updateAdResponse = data?['updateAd'] as Map<String, dynamic>?;
+        final status = updateAdResponse?['status'] as String?;
+        final message = updateAdResponse?['message'] as String?;
+
+        AppPrintUtils.appPrint(result);
+
+        if (status == 'success') {
+          eitherResult = Right(
+            true,
+          );
+        }
+        if (status != 'success') {
+          eitherResult = Right(
+            false,
+          );
+        }
+      },
+      onError: (
+        String? key,
         String message,
       ) async {
         eitherResult = Left(

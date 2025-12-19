@@ -77,6 +77,7 @@ class NotificationsController extends AutoDisposeNotifier<NotificationsUiState> 
       ) async {
         state = state.copyWith(
           isLoading: false,
+          viewModels: [],
         );
 
         await onFailure(

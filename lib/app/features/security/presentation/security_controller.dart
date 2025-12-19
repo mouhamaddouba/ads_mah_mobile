@@ -70,13 +70,8 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
 
     await _getAuthUser();
     await getConnectedDevices(
-      onSuccess: (
-        String message,
-      ) async {},
-      onFailure: (
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-      ) async {},
+      onSuccess: onSuccess,
+      onFailure: onFailure,
     );
   }
 

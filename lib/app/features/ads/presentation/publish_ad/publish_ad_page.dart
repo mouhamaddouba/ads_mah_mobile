@@ -6,13 +6,20 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../core/values/enums/publish_ad/publish_ad_mode_enum.dart';
+import '../../domain/entities/ad.dart';
 import 'providers/publish_ad_controller_provider.dart';
 import 'publish_ad_content.dart';
 import 'widgets/views/publish_ad_app_bar_view.dart';
 
 class PublishAdPage extends ConsumerStatefulWidget {
+  final PublishAdModeEnum? mode;
+  final Ad? ad;
+
   const PublishAdPage({
     super.key,
+    this.mode = PublishAdModeEnum.create,
+    this.ad,
   });
 
   @override
@@ -30,6 +37,8 @@ class _PublishAdPageState extends ConsumerState<PublishAdPage> {
           publishAdControllerProvider.notifier,
         );
         await controller.afterViewReady(
+          mode: widget.mode,
+          ad: widget.ad,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,
@@ -54,12 +63,24 @@ class _PublishAdPageState extends ConsumerState<PublishAdPage> {
   Widget build(
     BuildContext context,
   ) {
-    return AppBasePage(
-      appBar: const PublishAdAppBarView(),
-      content: const PublishAdContent(),
-      withHorizontalPadding: false,
-      backgroundColor: context.backgroundForSplashAndAuthPages,
-      statusBarColor: context.backgroundForSplashAndAuthPages,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (
+        bool didPop,
+        Object? result,
+      ) {
+        if (!didPop) {
+          // TODO: draft pop here
+          // context.pop();
+        }
+      },
+      child: AppBasePage(
+        appBar: const PublishAdAppBarView(),
+        content: const PublishAdContent(),
+        withHorizontalPadding: false,
+        backgroundColor: context.backgroundForSplashAndAuthPages,
+        statusBarColor: context.backgroundForSplashAndAuthPages,
+      ),
     );
   }
 }

@@ -18,19 +18,18 @@ class PublishAdStep03ImagesInputView extends ConsumerWidget {
   ) {
     final images = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.ad.images!,
+        (value) => value.ad.images,
       ),
     );
 
     return AppCustomAttachmentsWidget(
-      initialImages: images
-          .map(
-            (
-              AdImage adImage,
-            ) =>
-                adImage.file!, // maybe needs handling later on editing
-          )
-          .toList(),
+      initialImages: images?.map(
+        (
+          AdImage image,
+        ) {
+          return image.file!;
+        },
+      ).toList(),
       onChanged: (
         List<XFile> images,
       ) {

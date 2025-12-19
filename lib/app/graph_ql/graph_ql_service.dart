@@ -1,8 +1,9 @@
 import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
-import 'package:graphql_flutter/graphql_flutter.dart';
+import 'package:graphql/client.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class GraphQLService {
@@ -89,7 +90,23 @@ class GraphQLService {
     required Future<void> Function(
       String message,
     ) onFailure,
+    // Only for simulating errors after seconds
+    int? forceErrorAfterSeconds,
   }) async {
+    if (forceErrorAfterSeconds != null) {
+      await Future.delayed(
+        Duration(
+          seconds: forceErrorAfterSeconds,
+        ),
+      );
+
+      await onFailure(
+        'Forced error after $forceErrorAfterSeconds seconds',
+      );
+
+      return;
+    }
+
     try {
       final options = QueryOptions(
         document: gql(
@@ -97,7 +114,7 @@ class GraphQLService {
         ),
         variables: variables ?? {},
         queryRequestTimeout: Duration(
-          seconds: 30,
+          seconds: 60,
         ),
       );
       final client = await _getClient(
@@ -111,16 +128,23 @@ class GraphQLService {
 
       // document.log();
       // result.log();
-      print(variables);
-      print(document);
-      print(result);
+      AppPrintUtils.appPrint(
+        variables,
+      );
+      AppPrintUtils.appPrint(
+        document,
+      );
+      AppPrintUtils.appPrint(
+        result,
+      );
 
       if (result.hasException) {
         result.exception.toString().log();
 
         await onFailure(
-          'Query result exception: Data: ${result.data}',
+          'Query result exception: ${result.exception}',
         );
+
         return;
       }
 
@@ -128,6 +152,7 @@ class GraphQLService {
         await onFailure(
           'Query null data',
         );
+
         return;
       }
 
@@ -152,7 +177,23 @@ class GraphQLService {
     required Future<void> Function(
       String message,
     ) onFailure,
+    // Only for simulating errors after seconds
+    int? forceErrorAfterSeconds,
   }) async {
+    if (forceErrorAfterSeconds != null) {
+      await Future.delayed(
+        Duration(
+          seconds: forceErrorAfterSeconds,
+        ),
+      );
+
+      await onFailure(
+        'Forced error after $forceErrorAfterSeconds seconds',
+      );
+
+      return;
+    }
+
     try {
       final options = MutationOptions(
         document: gql(
@@ -160,7 +201,7 @@ class GraphQLService {
         ),
         variables: variables ?? {},
         queryRequestTimeout: Duration(
-          seconds: 30,
+          seconds: 60,
         ),
       );
       final client = await _getClient(
@@ -174,17 +215,18 @@ class GraphQLService {
 
       // document.log();
       // result.log();
-      // print(document);
-      print(variables);
-      print(document);
-      print(result);
+      // AppPrintUtils.appPrint(document);
+      AppPrintUtils.appPrint(variables);
+      AppPrintUtils.appPrint(document);
+      AppPrintUtils.appPrint(result);
 
       if (result.hasException) {
         result.exception.toString().log();
 
         await onFailure(
-          'Mutation result exception: Data: ${result.data}',
+          'Mutation result exception: ${result.exception}',
         );
+
         return;
       }
 
@@ -192,6 +234,7 @@ class GraphQLService {
         await onFailure(
           'Mutation null data',
         );
+
         return;
       }
 

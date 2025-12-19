@@ -30,6 +30,8 @@ abstract class AppRouterKeys {
   static const phoneNumber = 'phoneNumber';
   static const email = 'email';
   static const phoneNumberOrEmail = 'phoneNumberOrEmail';
+  static const ad = 'ad';
+  static const publishAdMode = 'publishAdMode';
   static const notificationId = 'notificationDetails';
   static const pointOfSaleId = 'pointOfSaleDetails';
   static const path = 'path';

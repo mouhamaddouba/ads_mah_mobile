@@ -36,6 +36,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gallery => 'Gallery';
 
   @override
+  String get adDetails => 'Ad Details';
+
+  @override
+  String get userDetails => 'User Details';
+
+  @override
   String get camera => 'Camera';
 
   @override
@@ -130,6 +136,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publishAnAd => 'Publish an ad';
+
+  @override
+  String get adPublishedSuccessfully => 'Ad published successfully';
+
+  @override
+  String get adEditedSuccessfully => 'Ad edited successfully';
+
+  @override
+  String get draft => 'Draft';
+
+  @override
+  String get finishAd => 'Finish ad';
+
+  @override
+  String get doYouReallyWishToCancelPublishing => 'Do you really wish to cancel publishing?';
+
+  @override
+  String get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo => 'You can save your classified ad as a draft and finish it later through my ads page whenever you want, do you wish to do so?';
+
+  @override
+  String get saveAsDraft => 'Save as draft';
+
+  @override
+  String get exitWithoutSaving => 'Exit without saving';
+
+  @override
+  String get adSavedAsDraftSavedSuccessfully => 'Ad saved as draft saved successfully';
 
   @override
   String get timeForSales => 'Time for sales!';
@@ -955,6 +988,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noDataFound => 'No Data found';
+
+  @override
+  String get refresh => 'Refresh';
 
   @override
   String get version => 'Version';

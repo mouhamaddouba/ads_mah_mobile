@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec_value.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_custom_drop_down_widget.dart';
@@ -21,7 +22,9 @@ class PublishAdStep02SelectableCategorySpecInputWidget extends HookConsumerWidge
     BuildContext context,
     WidgetRef ref,
   ) {
-    print('SELECTABLE BUILD $spec');
+    AppPrintUtils.appPrint(
+      'SELECTABLE BUILD $spec',
+    );
 
     // We have to use watch here because of categories dependencies (Widgets affect each other)
     final selectableCategorySpecIdToValue = ref.watch(

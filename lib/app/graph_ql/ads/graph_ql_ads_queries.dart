@@ -35,7 +35,9 @@ class GraphQLAdsQueries {
     bool? adTitleField,
     bool? adPriceField,
     bool? adLocationField,
+    bool? adDescriptionField,
     bool? adStatusField,
+    bool? adTypeField,
     bool? adFavoritesCountField,
     bool? adViewsField,
     bool? adIsFavoritedField,
@@ -48,6 +50,11 @@ class GraphQLAdsQueries {
     // Ad category
     bool? categoryIdField,
     bool? categoryTitleField,
+    bool? categoryHierarchyRankField,
+
+    // Ad specs
+    bool? specValueField,
+    bool? specCategorySpecIdField,
 
     // Ad boosts
     bool? boostsTypeField,
@@ -59,6 +66,11 @@ class GraphQLAdsQueries {
     final variables = <String>[];
     final arguments = <String>[];
 
+    if ((statusParameter == true) || (allParameters && statusParameter != false)) {
+      variables.add('\$status: String');
+      arguments.add('status: \$status');
+    }
+
     if ((categoryIdParameter == true) || (allParameters && categoryIdParameter != false)) {
       variables.add('\$categoryId: Int');
       arguments.add('categoryId: \$categoryId');
@@ -67,11 +79,6 @@ class GraphQLAdsQueries {
     if ((userIdParameter == true) || (allParameters && userIdParameter != false)) {
       variables.add('\$userId: Int');
       arguments.add('userId: \$userId');
-    }
-
-    if ((statusParameter == true) || (allParameters && statusParameter != false)) {
-      variables.add('\$status: String');
-      arguments.add('status: \$status');
     }
 
     final variableString = variables.join(', ');
@@ -93,8 +100,14 @@ class GraphQLAdsQueries {
     if ((adLocationField == true) || (allFields && adLocationField != false)) {
       fields.add(GraphQLAdField.location);
     }
+    if ((adDescriptionField == true) || (allFields && adDescriptionField != false)) {
+      fields.add(GraphQLAdField.description);
+    }
     if ((adStatusField == true) || (allFields && adStatusField != false)) {
       fields.add(GraphQLAdField.status);
+    }
+    if ((adTypeField == true) || (allFields && adTypeField != false)) {
+      fields.add(GraphQLAdField.type);
     }
     if ((adFavoritesCountField == true) || (allFields && adFavoritesCountField != false)) {
       fields.add(GraphQLAdField.favoritesCount);
@@ -123,6 +136,17 @@ class GraphQLAdsQueries {
     }
     if ((categoryTitleField == true) || (allFields && categoryTitleField != false)) {
       fields.add(GraphQLAdCategoryField.title);
+    }
+    if ((categoryHierarchyRankField == true) || (allFields && categoryHierarchyRankField != false)) {
+      fields.add(GraphQLAdCategoryField.hierarchyRank);
+    }
+
+    // Ad specs
+    if ((specValueField == true) || (allFields && specValueField != false)) {
+      fields.add(GraphQLAdSpecField.value);
+    }
+    if ((specCategorySpecIdField == true) || (allFields && specCategorySpecIdField != false)) {
+      fields.add(GraphQLAdSpecField.categorySpecId);
     }
 
     // Ad boosts
@@ -155,6 +179,7 @@ $selectedFields
     bool? adIdField,
     bool? adExistingChatIdField,
     bool? adTitleField,
+    bool? adTypeField,
     bool? adPriceField,
     bool? adLocationField,
     bool? adStatusField,
@@ -178,6 +203,7 @@ $selectedFields
     // Ad category
     bool? categoryIdField,
     bool? categoryTitleField,
+    bool? categoryHierarchyRankField,
 
     // Ad parent category
     bool? parentCategoryIdField,
@@ -185,8 +211,10 @@ $selectedFields
 
     // Ad specs
     bool? specValueField,
+    bool? specCategorySpecIdField,
 
     // Ad spec category
+    bool? specCategoryIdField,
     bool? specCategoryTitleField,
     bool? specCategoryValueTypeField,
     bool? specCategoryMeasurementUnitField,
@@ -237,6 +265,9 @@ $selectedFields
     }
     if ((adPriceField == true) || (allFields && adPriceField != false)) {
       fields.add(GraphQLAdField.price);
+    }
+    if ((adTypeField == true) || (allFields && adTypeField != false)) {
+      fields.add(GraphQLAdField.type);
     }
     if ((adLocationField == true) || (allFields && adLocationField != false)) {
       fields.add(GraphQLAdField.location);
@@ -292,6 +323,9 @@ $selectedFields
     if ((categoryTitleField == true) || (allFields && categoryTitleField != false)) {
       fields.add(GraphQLAdCategoryField.title);
     }
+    if ((categoryHierarchyRankField == true) || (allFields && categoryHierarchyRankField != false)) {
+      fields.add(GraphQLAdCategoryField.hierarchyRank);
+    }
 
     // Ad parent category
     if ((parentCategoryIdField == true) || (allFields && parentCategoryIdField != false)) {
@@ -305,8 +339,14 @@ $selectedFields
     if ((specValueField == true) || (allFields && specValueField != false)) {
       fields.add(GraphQLAdSpecField.value);
     }
+    if ((specCategorySpecIdField == true) || (allFields && specCategorySpecIdField != false)) {
+      fields.add(GraphQLAdSpecField.categorySpecId);
+    }
 
     // Ad spec category
+    if ((specCategoryIdField == true) || (allFields && specCategoryIdField != false)) {
+      fields.add(GraphQLAdSpecCategorySpecField.id);
+    }
     if ((specCategoryTitleField == true) || (allFields && specCategoryTitleField != false)) {
       fields.add(GraphQLAdSpecCategorySpecField.title);
     }
@@ -579,8 +619,55 @@ $selectedFields
     variables.add('\$categoryId: Int!');
     arguments.add('categoryId: \$categoryId');
 
+    variables.add('\$type: String!');
+    arguments.add('type: \$type');
+
+    variables.add('\$price: String!');
+    arguments.add('price: \$price');
+
+    variables.add('\$title: String!');
+    arguments.add('title: \$title');
+
+    variables.add('\$status: String!');
+    arguments.add('status: \$status');
+
+    variables.add('\$description: String!');
+    arguments.add('description: \$description');
+
+    variables.add('\$location: String!');
+    arguments.add('location: \$location');
+
     variables.add('\$categorySpecs: [String!]');
     arguments.add('categorySpecs: \$categorySpecs');
+
+    variables.add('\$files: [Upload!]!');
+    arguments.add('images: \$files');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+mutation createAd($variableString) {
+  createAd($argumentString) {
+    status
+    message    
+  }
+}''';
+  }
+
+  static String updateAd() {
+    // Parameters
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$id: Int!');
+    arguments.add('id: \$id');
+
+    variables.add('\$userId: Int!');
+    arguments.add('userId: \$userId');
+
+    variables.add('\$categoryId: Int!');
+    arguments.add('categoryId: \$categoryId');
 
     variables.add('\$type: String!');
     arguments.add('type: \$type');
@@ -600,15 +687,21 @@ $selectedFields
     variables.add('\$location: String!');
     arguments.add('location: \$location');
 
-    variables.add('\$images: [Upload!]!');
-    arguments.add('images: \$images');
+    variables.add('\$categorySpecs: [String!]');
+    arguments.add('categorySpecs: \$categorySpecs');
+
+    variables.add('\$files: [Upload!]!');
+    arguments.add('images: \$files');
+
+    variables.add('\$previews: [String!]!');
+    arguments.add('imagePreviews: \$previews');
 
     final variableString = variables.join(', ');
     final argumentString = arguments.join(', ');
 
     return '''
-query createAd($variableString) {
-  createAd($argumentString) {
+mutation updateAd($variableString) {
+  updateAd($argumentString) {
     status
     message    
   }

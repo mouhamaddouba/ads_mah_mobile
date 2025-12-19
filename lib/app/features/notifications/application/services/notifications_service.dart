@@ -24,6 +24,7 @@ class NotificationsService {
       graphQLServiceProvider,
     );
     await graphQLService.query(
+      forceErrorAfterSeconds: 2,
       path: AppUrls.authorized,
       document: GraphQLNotificationsQueries.announcements(),
       onSuccess: (

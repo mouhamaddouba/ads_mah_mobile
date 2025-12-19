@@ -1,5 +1,4 @@
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
@@ -109,7 +108,7 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
       ),
     );
 
-    // print('spec id to children ids: $selectedCategoryFilterSpecIdToChildrenDependencySpecIds');
+    // AppPrintUtils.appPrint('spec id to children ids: $selectedCategoryFilterSpecIdToChildrenDependencySpecIds');
   }
 
   void _clearDependencySpecs({
@@ -168,7 +167,7 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
       ),
     );
 
-    // print(state.selectableCategorySpecIdToValue);
+    // AppPrintUtils.appPrint(state.selectableCategorySpecIdToValue);
   }
 
   void updateMultipleCategorySpecValue({
@@ -218,7 +217,7 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
       ),
     );
 
-    // print(state.multipleCategorySpecIdToValues);
+    // AppPrintUtils.appPrint(state.multipleCategorySpecIdToValues);
   }
 
   void updateQuantitativeCategorySpecMinAndMaxValues({
@@ -241,7 +240,7 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
       ),
     );
 
-    // print(state.quantitativeCategorySpecIdToMinAndMaxValues);
+    // AppPrintUtils.appPrint(state.quantitativeCategorySpecIdToMinAndMaxValues);
   }
 
   void updateSelectedAdTypesFilter({

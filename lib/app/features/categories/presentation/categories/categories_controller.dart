@@ -87,7 +87,6 @@ class CategoriesController extends AutoDisposeNotifier<CategoriesUiState> {
   void toAdsSearch({
     required int categoryId,
   }) {
-    //TODO: Currently testing if tracking will update automatically without pop scope thing
     ref.categoriesToAdsSearch(
       categoryId: categoryId,
     );
@@ -116,6 +115,7 @@ class CategoriesController extends AutoDisposeNotifier<CategoriesUiState> {
       ) async {
         state = state.copyWith(
           isLoadingCategoryViewModels: false,
+          viewModels: [],
         );
 
         await onFailure(

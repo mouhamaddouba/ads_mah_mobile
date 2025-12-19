@@ -64,8 +64,8 @@ class ComplaintsReasonsInputView extends ConsumerWidget {
         }() ??
         reasonChildrenWithChoose.first;
 
-    // print('CURRENT SELECTED REASON ID $selectedReasonId');
-    // print('CURRENT SELECTED REASON $selectedReason');
+    // AppPrintUtils.appPrint('CURRENT SELECTED REASON ID $selectedReasonId');
+    // AppPrintUtils.appPrint('CURRENT SELECTED REASON $selectedReason');
 
     return AppLabelValueWidget(
       label: context.localization.reason,

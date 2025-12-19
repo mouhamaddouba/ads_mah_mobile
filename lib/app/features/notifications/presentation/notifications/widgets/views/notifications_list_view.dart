@@ -1,7 +1,12 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/notifications/presentation/notifications/providers/notifications_controller_provider.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_no_data_found_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/notification_widget_view_model_provider.dart';
@@ -23,29 +28,29 @@ class NotificationsListView extends HookConsumerWidget {
       ),
     );
 
-    // if (viewModels.isNullOrEmpty) {
-    //   return AppNoDataFoundWidget(
-    //     onRefresh: () {
-    //       final controller = ref.read(
-    //         notificationsControllerProvider.notifier,
-    //       );
-    //       controller.refresh(
-    //         onFailure: (
-    //           String message,
-    //           DialogTypeEnum dialogTypeEnum,
-    //         ) async {
-    //           await context.showAlertDialog(
-    //             message: message,
-    //             dialogTypeEnum: dialogTypeEnum,
-    //             onOk: () {
-    //               context.pop();
-    //             },
-    //           );
-    //         },
-    //       );
-    //     },
-    //   );
-    // }
+    if (viewModels.isNullOrEmpty) {
+      return AppNoDataFoundWidget(
+        onRefresh: () {
+          final controller = ref.read(
+            notificationsControllerProvider.notifier,
+          );
+          controller.refresh(
+            onFailure: (
+              String message,
+              DialogTypeEnum dialogTypeEnum,
+            ) async {
+              await context.showAlertDialog(
+                message: message,
+                dialogTypeEnum: dialogTypeEnum,
+                onOk: () {
+                  context.pop();
+                },
+              );
+            },
+          );
+        },
+      );
+    }
 
     // final scrollController = useScrollController();
 

@@ -6,6 +6,7 @@ import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/values/enums/ad_status_enum.dart';
+import '../../core/values/enums/publish_ad/publish_ad_mode_enum.dart';
 import '../../domain/entities/ad.dart';
 import '../../providers/ads_service_provider.dart';
 import 'ui/ad_details_ui_state.dart';
@@ -152,6 +153,7 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
       ) async {
         state = state.copyWith(
           isLoadingAdDetailsViewModel: false,
+          isFailedLoading: true,
         );
 
         await onFailure(
@@ -354,6 +356,17 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
           );
         }
       },
+    );
+  }
+
+  Future<void> editAd() async {
+    if (state.isDoingManageAdOperation) {
+      return;
+    }
+
+    ref.adDetailsToPublishAd(
+      ad: state.viewModel.data,
+      mode: PublishAdModeEnum.edit,
     );
   }
 

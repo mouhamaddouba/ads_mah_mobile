@@ -65,44 +65,45 @@ class ManageAdControlsWidget extends ConsumerWidget {
           ),
 
         // Toggle status
-        AppButtonWidget(
-          text: status == AdStatusEnum.published
-              ? context.localization.temporarilyPauseAdPublication
-              : context.localization.resumeAdPublication,
-          isGradient: false,
-          color: status == AdStatusEnum.published
-              ? context.theme.colorScheme.secondary
-              : context.theme.colorScheme.primary,
-          textColor: status == AdStatusEnum.published
-              ? context.theme.colorScheme.onSurface
-              : context.theme.colorScheme.onPrimary,
-          onPressed: () async {
-            final controller = ref.read(
-              adsControllerProvider.notifier,
-            );
-            await controller.toggleAdsStatuses(
-              ads: [
-                viewModel.data,
-              ],
-              onFinish: (
-                String message,
-              ) async {
-                context.showToast(
-                  message,
-                );
-              },
-              onSuccess: (
-                String message,
-              ) async {},
-              onFailure: (
-                String message,
-                DialogTypeEnum dialogTypeEnum,
-              ) async {},
-            );
-          },
-        ).addMargin(
-          bottom: AppDimensions.marginOrPadding10,
-        ),
+        if (status != AdStatusEnum.draft)
+          AppButtonWidget(
+            text: status == AdStatusEnum.published
+                ? context.localization.temporarilyPauseAdPublication
+                : context.localization.resumeAdPublication,
+            isGradient: false,
+            color: status == AdStatusEnum.published
+                ? context.theme.colorScheme.secondary
+                : context.theme.colorScheme.primary,
+            textColor: status == AdStatusEnum.published
+                ? context.theme.colorScheme.onSurface
+                : context.theme.colorScheme.onPrimary,
+            onPressed: () async {
+              final controller = ref.read(
+                adsControllerProvider.notifier,
+              );
+              await controller.toggleAdsStatuses(
+                ads: [
+                  viewModel.data,
+                ],
+                onFinish: (
+                  String message,
+                ) async {
+                  context.showToast(
+                    message,
+                  );
+                },
+                onSuccess: (
+                  String message,
+                ) async {},
+                onFailure: (
+                  String message,
+                  DialogTypeEnum dialogTypeEnum,
+                ) async {},
+              );
+            },
+          ).addMargin(
+            bottom: AppDimensions.marginOrPadding10,
+          ),
 
         // Edit
         if (status == AdStatusEnum.published)
@@ -111,7 +112,31 @@ class ManageAdControlsWidget extends ConsumerWidget {
             isGradient: false,
             color: context.theme.colorScheme.secondary,
             textColor: context.theme.colorScheme.onSurface,
-            onPressed: () {},
+            onPressed: () async {
+              final controller = ref.read(
+                adsControllerProvider.notifier,
+              );
+              await controller.editAd(
+                ad: viewModel.data,
+                onSuccess: (
+                  String message,
+                ) async {},
+                onFailure: (
+                  String message,
+                  DialogTypeEnum dialogTypeEnum,
+                ) async {},
+              );
+            },
+          ).addMargin(
+            bottom: AppDimensions.marginOrPadding10,
+          ),
+
+        // Finish ad
+        if (status == AdStatusEnum.draft)
+          AppButtonWidget(
+            text: context.localization.finishAd,
+            isGradient: false,
+            onPressed: () async {},
           ).addMargin(
             bottom: AppDimensions.marginOrPadding10,
           ),

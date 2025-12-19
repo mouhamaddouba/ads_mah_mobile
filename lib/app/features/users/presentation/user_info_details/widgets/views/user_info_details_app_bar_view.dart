@@ -18,9 +18,15 @@ class UserInfoDetailsAppBarView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isLoadingUser = ref.watch(
+    final isLoading = ref.watch(
       userInfoDetailsControllerProvider.select(
-        (value) => value.isLoadingUser,
+        (value) => value.isLoading,
+      ),
+    );
+
+    final isFailedLoading = ref.watch(
+      userInfoDetailsControllerProvider.select(
+        (value) => value.isFailedLoading,
       ),
     );
 
@@ -40,10 +46,13 @@ class UserInfoDetailsAppBarView extends ConsumerWidget {
           AppDimensions.marginOrPadding10,
         ),
 
+        // Title
         AppSkeletonizerWidget(
-          isLoading: isLoadingUser,
+          isLoading: isLoading,
           child: AppTextWidget(
-            username ?? context.localization.user,
+            isFailedLoading
+                ? context.localization.userDetails
+                : username ?? context.localization.userDetails,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             // textColor: context.theme.textTheme.headlineSmall!.color,

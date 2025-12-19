@@ -19,4 +19,9 @@ class AdImage {
           : '${AppUrls.serverUrl}/images/640x320/${json['uri'] as String?}',
     );
   }
+
+  @override
+  String toString() {
+    return 'AdImage($uri ${file})';
+  }
 }

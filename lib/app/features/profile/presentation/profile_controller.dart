@@ -1,20 +1,22 @@
+import 'dart:convert';
+
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
+import 'package:ads_mah_mobile/app/core/network/api_caller_provider.dart';
 import 'package:ads_mah_mobile/app/core/use_case/use_case.dart';
+import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/auth_info_profile_data.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/providers/auth_info_profile_use_case_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
-import 'package:ads_mah_mobile/app/graph_ql/graph_ql_utils.dart';
 import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_mutations.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
+import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../core/network/api_caller_provider.dart';
 import '../../../core/values/constants/app_urls.dart';
 import '../../auth/domain/entities/auth_tokens_data.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
@@ -78,7 +80,10 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
   }) async {
     // ref.updateLastSeenStatus();
 
-    await getAuthUserData();
+    await getAuthUserData(
+      onSuccess: onSuccess,
+      onFailure: onFailure,
+    );
   }
 
   Future<void> logout({
@@ -216,89 +221,6 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
     );
   }
 
-  Future<bool> getUser({
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) async {
-    bool gotUser = false;
-
-    state = state.copyWith(
-      isLoading: false,
-    );
-
-    final apiCaller = ref.read(
-      apiCallerProvider,
-    );
-
-    await apiCaller.get(
-      url: AppUrls.user,
-      token: '',
-      onSuccess: (
-        dynamic data,
-      ) async {
-        state = state.copyWith(
-          isLoading: false,
-        );
-
-        gotUser = true;
-      },
-      onError: (
-        String? key,
-        String message,
-      ) async {
-        state = state.copyWith(
-          isLoading: false,
-        );
-
-        // NEEDS TO BE FIXED LATER
-        if (message is Map<String, dynamic>) {
-          print("it is a map");
-          print(message);
-          print(message.toString());
-        }
-
-        if (message is int) {
-          print("it is a int");
-          print(message);
-          print(message.toString());
-        }
-
-        if (message is String) {
-          print("it is a string");
-          print(message);
-          print(message.toString());
-        }
-
-        // if (key != null) {
-        //   key.runtimeType.log();
-        // }
-
-        // if (key == 'emailExists' || message.contains('emailExists')) {
-        //   // Email exists 422
-        //   state = state.copyWith(
-        //     isEmailExists: true,
-        //     isSendingPincode: false,
-        //   );
-        // } else {
-        //   // Other failure
-        //   state = state.copyWith(
-        //     isEmailExists: false,
-        //     isSendingPincode: false,
-        //   );
-        // }
-
-        await onFailure(
-          message,
-          DialogTypeEnum.error,
-        );
-      },
-    );
-
-    return gotUser;
-  }
-
   Future<void> getAuthInfoProfile({
     required Future<void> Function(
       String message,
@@ -373,7 +295,15 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
     );
   }
 
-  Future<void> getAuthUserData() async {
+  Future<void> getAuthUserData({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+  }) async {
     state = state.copyWith(
       isLoading: true,
     );
@@ -382,10 +312,10 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       appLocalizationsProvider,
     );
 
-    ref.showLoading(
-      title: localization.pleaseWait,
-      description: localization.loading,
-    );
+    // ref.showLoading(
+    //   title: localization.pleaseWait,
+    //   description: localization.loading,
+    // );
 
     final authService = ref.read(
       authServiceProvider,
@@ -393,12 +323,27 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
     final user = await authService.user;
 
+    if (user == null) {
+      state = state.copyWith(
+        isLoading: false,
+      );
+
+      // ref.hideLoading();
+
+      await onFailure(
+        'Error fetching user',
+        DialogTypeEnum.error,
+      );
+
+      return;
+    }
+
     state = state.copyWith(
       isLoading: false,
       user: user,
     );
 
-    ref.hideLoading();
+    // ref.hideLoading();
   }
 
   void deleteImage() {
@@ -517,113 +462,50 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
     // USING API CALLER
 
-    // final apiCaller = ref.read(
-    //   apiCallerProvider,
-    // );
-    //
-    // final authService = ref.read(
-    //   authServiceProvider,
-    // );
-    // final token = await authService.token;
-    //
-    // await apiCaller.postFormData(
-    //   url: AppUrls.authorized,
-    //   token: token,
-    //   data: FormData.fromMap(
-    //     {
-    //       'operations': jsonEncode(
-    //         {
-    //           'query': GraphQLUsersMutations.updateProfilePic(
-    //             userId: state.user?.id ?? -1,
-    //           ),
-    //           'variables': {
-    //             'file': {}, // {}
-    //           },
-    //         },
-    //       ),
-    //       'operationName': 'updateProfilePic',
-    //       'map': jsonEncode(
-    //         {
-    //           'file': [
-    //             'variables.file',
-    //           ],
-    //         },
-    //       ),
-    //       'file': await GraphQLUtils.xFileToMultipartFile(
-    //         xFile: xFile,
-    //       ),
-    //     },
-    //   ),
-    //   onSuccess: (
-    //     dynamic result,
-    //   ) async {
-    //     final data = result['data'] as Map<String, dynamic>?;
-    //     final updateProfilePic = data?['updateProfilePic'] as Map<String, dynamic>?;
-    //     final status = updateProfilePic?['status'] as String?;
-    //     final message = updateProfilePic?['message'] as String?;
-    //
-    //     if (status == 'success') {
-    //       state = state.copyWith(
-    //         isUploading: false,
-    //         user: state.user?.copyWith(),
-    //       );
-    //
-    //       final localizations = ref.read(
-    //         appLocalizationsProvider,
-    //       );
-    //
-    //       await onSuccess(
-    //         localizations.profilePictureUpdatedSuccessfully,
-    //       );
-    //     } else {
-    //       state = state.copyWith(
-    //         isUploading: false,
-    //       );
-    //
-    //       await onFailure(
-    //         message ?? 'Data error',
-    //         DialogTypeEnum.error,
-    //       );
-    //     }
-    //   },
-    //   onError: (
-    //     String? key,
-    //     String message,
-    //   ) async {
-    //     state = state.copyWith(
-    //       isUploading: false,
-    //     );
-    //
-    //     await onFailure(
-    //       message,
-    //       DialogTypeEnum.error,
-    //     );
-    //   },
-    // );
-
-    // USING GRAPHQL
-
-    final graphQLService = ref.read(
-      graphQLServiceProvider,
+    final apiCaller = ref.read(
+      apiCallerProvider,
     );
 
-    await graphQLService.mutation(
-      path: AppUrls.authorized,
-      document: GraphQLUsersMutations.updateProfilePic(
-        userId: state.user?.id ?? -1,
-      ),
-      variables: {
-        'file': await GraphQLUtils.xFileToMultipartFile(
-          xFile: xFile,
-          requestVariableName: 'file',
-        ),
-      },
-      onSuccess: (
-        Map<String, dynamic> result,
-      ) async {
-        print(result);
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final token = await authService.token;
 
-        final updateProfilePic = result['updateProfilePic'] as Map<String, dynamic>?;
+    final multipartFile = await AppImageVideoUtils.xFileToMultipartFile(
+      xFile: xFile,
+    );
+
+    await apiCaller.postFormData(
+      url: AppUrls.authorized,
+      token: token,
+      data: FormData.fromMap(
+        {
+          'operations': jsonEncode(
+            {
+              'query': GraphQLUsersMutations.updateProfilePic(
+                userId: state.user?.id ?? -1,
+              ),
+              'variables': {
+                'file': {}, // {} or null
+              },
+            },
+          ),
+          'operationName': 'updateProfilePic',
+          'map': jsonEncode(
+            {
+              'file': [
+                'variables.file',
+              ],
+            },
+          ),
+          'file': multipartFile,
+        },
+      ),
+      onSuccess: (
+        dynamic result,
+      ) async {
+        final data = result['data'] as Map<String, dynamic>?;
+        final updateProfilePic = data?['updateProfilePic'] as Map<String, dynamic>?;
         final status = updateProfilePic?['status'] as String?;
         final message = updateProfilePic?['message'] as String?;
 
@@ -651,7 +533,8 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
           );
         }
       },
-      onFailure: (
+      onError: (
+        String? key,
         String message,
       ) async {
         state = state.copyWith(
@@ -664,6 +547,70 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         );
       },
     );
+
+    // USING GRAPHQL
+
+    // final graphQLService = ref.read(
+    //   graphQLServiceProvider,
+    // );
+    //
+    // await graphQLService.mutation(
+    //   path: AppUrls.authorized,
+    //   document: GraphQLUsersMutations.updateProfilePic(
+    //     userId: state.user?.id ?? -1,
+    //   ),
+    //   variables: {
+    //     'file': await GraphQLUtils.xFileToMultipartFile(
+    //       xFile: xFile,
+    //       requestVariableName: 'file',
+    //     ),
+    //   },
+    //   onSuccess: (
+    //     Map<String, dynamic> result,
+    //   ) async {
+    //     AppPrintUtils.appPrint(result);
+    //
+    //     final updateProfilePic = result['updateProfilePic'] as Map<String, dynamic>?;
+    //     final status = updateProfilePic?['status'] as String?;
+    //     final message = updateProfilePic?['message'] as String?;
+    //
+    //     if (status == 'success') {
+    //       state = state.copyWith(
+    //         isUploading: false,
+    //         user: state.user?.copyWith(),
+    //       );
+    //
+    //       final localizations = ref.read(
+    //         appLocalizationsProvider,
+    //       );
+    //
+    //       await onSuccess(
+    //         localizations.profilePictureUpdatedSuccessfully,
+    //       );
+    //     } else {
+    //       state = state.copyWith(
+    //         isUploading: false,
+    //       );
+    //
+    //       await onFailure(
+    //         message ?? 'Data error',
+    //         DialogTypeEnum.error,
+    //       );
+    //     }
+    //   },
+    //   onFailure: (
+    //     String message,
+    //   ) async {
+    //     state = state.copyWith(
+    //       isUploading: false,
+    //     );
+    //
+    //     await onFailure(
+    //       message,
+    //       DialogTypeEnum.error,
+    //     );
+    //   },
+    // );
   }
 
   ///endregion Events
