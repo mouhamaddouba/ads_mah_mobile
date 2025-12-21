@@ -5,13 +5,13 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../core/values/constants/auth_constants.dart';
 
-final authPeriodicUpdateLastSeenProvider = NotifierProvider<_AuthPeriodicUpdateLastSeen, bool>(
+final authPeriodicUpdateProvider = NotifierProvider<_AuthPeriodicUpdate, bool>(
   () {
-    return _AuthPeriodicUpdateLastSeen();
+    return _AuthPeriodicUpdate();
   },
 );
 
-class _AuthPeriodicUpdateLastSeen extends Notifier<bool> {
+class _AuthPeriodicUpdate extends Notifier<bool> {
   @override
   bool build() {
     return false;
@@ -33,6 +33,7 @@ class _AuthPeriodicUpdateLastSeen extends Notifier<bool> {
       (
         Timer timer,
       ) async {
+        await authService.userFromApiOnly;
         await authService.updateLastSeenStatus();
       },
     );

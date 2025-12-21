@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/network/api_caller_provider.dart';
 import 'package:ads_mah_mobile/app/core/use_case/use_case.dart';
@@ -10,10 +11,13 @@ import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider
 import 'package:ads_mah_mobile/app/features/auth_info/domain/entities/auth_info_profile_data.dart';
 import 'package:ads_mah_mobile/app/features/auth_info/providers/auth_info_profile_use_case_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
 import 'package:ads_mah_mobile/app/graph_ql/users/graph_ql_users_mutations.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -321,7 +325,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       authServiceProvider,
     );
 
-    final user = await authService.user;
+    final user = await authService.userFromApiOnly;
 
     if (user == null) {
       state = state.copyWith(
@@ -346,12 +350,12 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
     // ref.hideLoading();
   }
 
-  void deleteImage() {
-    state = state.copyWith(
-      user: state.user?.copyWith(),
-      isSubmitButtonEnabled: true,
-    );
-  }
+  // void deleteImage() {
+  //   state = state.copyWith(
+  //     user: state.user?.copyWith(),
+  //     isSubmitButtonEnabled: true,
+  //   );
+  // }
 
   Future<void> updateUser({
     required AuthUserData? user,
@@ -442,25 +446,17 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
   //   );
   // }
 
-  Future<void> upload({
+  Future<void> updateProfilePicture({
+    required BuildContext context,
     required XFile xFile,
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-    required Future<void> Function(
-      String message,
-    ) onSuccess,
   }) async {
-    if (state.isUploading) {
+    if (state.isEditing) {
       return;
     }
 
     state = state.copyWith(
       isUploading: true,
     );
-
-    // USING API CALLER
 
     final apiCaller = ref.read(
       apiCallerProvider,
@@ -471,8 +467,12 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
     );
     final token = await authService.token;
 
+    final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
+      originalFile: xFile,
+    );
+
     final multipartFile = await AppImageVideoUtils.xFileToMultipartFile(
-      xFile: xFile,
+      xFile: webp!,
     );
 
     await apiCaller.postFormData(
@@ -510,26 +510,30 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         final message = updateProfilePic?['message'] as String?;
 
         if (status == 'success') {
-          state = state.copyWith(
-            isUploading: false,
-            user: state.user?.copyWith(),
-          );
+          final user = await authService.userFromApiOnly;
 
           final localizations = ref.read(
             appLocalizationsProvider,
           );
 
-          await onSuccess(
+          context.pop();
+
+          context.showToast(
             localizations.profilePictureUpdatedSuccessfully,
+          );
+
+          state = state.copyWith(
+            isUploading: false,
+            user: user,
           );
         } else {
           state = state.copyWith(
             isUploading: false,
           );
 
-          await onFailure(
-            message ?? 'Data error',
-            DialogTypeEnum.error,
+          await context.showAlertDialog(
+            message: message ?? 'Data error',
+            dialogTypeEnum: DialogTypeEnum.error,
           );
         }
       },
@@ -541,76 +545,87 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
           isUploading: false,
         );
 
-        await onFailure(
-          message,
-          DialogTypeEnum.error,
+        await context.showAlertDialog(
+          message: message,
+          dialogTypeEnum: DialogTypeEnum.error,
         );
       },
     );
+  }
 
-    // USING GRAPHQL
+  Future<void> deleteProfilePicture({
+    required BuildContext context,
+  }) async {
+    if (state.isEditing) {
+      return;
+    }
 
-    // final graphQLService = ref.read(
-    //   graphQLServiceProvider,
-    // );
-    //
-    // await graphQLService.mutation(
-    //   path: AppUrls.authorized,
-    //   document: GraphQLUsersMutations.updateProfilePic(
-    //     userId: state.user?.id ?? -1,
-    //   ),
-    //   variables: {
-    //     'file': await GraphQLUtils.xFileToMultipartFile(
-    //       xFile: xFile,
-    //       requestVariableName: 'file',
-    //     ),
-    //   },
-    //   onSuccess: (
-    //     Map<String, dynamic> result,
-    //   ) async {
-    //     AppPrintUtils.appPrint(result);
-    //
-    //     final updateProfilePic = result['updateProfilePic'] as Map<String, dynamic>?;
-    //     final status = updateProfilePic?['status'] as String?;
-    //     final message = updateProfilePic?['message'] as String?;
-    //
-    //     if (status == 'success') {
-    //       state = state.copyWith(
-    //         isUploading: false,
-    //         user: state.user?.copyWith(),
-    //       );
-    //
-    //       final localizations = ref.read(
-    //         appLocalizationsProvider,
-    //       );
-    //
-    //       await onSuccess(
-    //         localizations.profilePictureUpdatedSuccessfully,
-    //       );
-    //     } else {
-    //       state = state.copyWith(
-    //         isUploading: false,
-    //       );
-    //
-    //       await onFailure(
-    //         message ?? 'Data error',
-    //         DialogTypeEnum.error,
-    //       );
-    //     }
-    //   },
-    //   onFailure: (
-    //     String message,
-    //   ) async {
-    //     state = state.copyWith(
-    //       isUploading: false,
-    //     );
-    //
-    //     await onFailure(
-    //       message,
-    //       DialogTypeEnum.error,
-    //     );
-    //   },
-    // );
+    state = state.copyWith(
+      isDeleting: true,
+    );
+
+    final authService = ref.read(
+      authServiceProvider,
+    );
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+
+    await graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLUsersMutations.deleteProfilePic(),
+      variables: {
+        'id': state.user?.id ?? -1,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final deleteProfilePicResponse = result['deleteProfilePic'] as Map<String, dynamic>?;
+        final status = deleteProfilePicResponse?['status'] as String?;
+        final message = deleteProfilePicResponse?['message'] as String?;
+
+        if (status == 'success') {
+          final user = await authService.userFromApiOnly;
+
+          final localizations = ref.read(
+            appLocalizationsProvider,
+          );
+
+          context.pop();
+
+          context.showToast(
+            localizations.profilePictureRemovedSuccessfully,
+          );
+
+          state = state.copyWith(
+            isDeleting: false,
+            user: user,
+          );
+        } else {
+          state = state.copyWith(
+            isDeleting: false,
+          );
+
+          await context.showAlertDialog(
+            message: message ?? 'Data error',
+            dialogTypeEnum: DialogTypeEnum.error,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        state = state.copyWith(
+          isDeleting: false,
+        );
+
+        await context.showAlertDialog(
+          message: message,
+          dialogTypeEnum: DialogTypeEnum.error,
+        );
+      },
+    );
   }
 
   ///endregion Events

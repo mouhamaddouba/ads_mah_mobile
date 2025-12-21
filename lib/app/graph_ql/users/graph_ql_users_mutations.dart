@@ -131,6 +131,26 @@ class GraphQLUsersMutations {
     ''';
   }
 
+  static String deleteProfilePic() {
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$id: Int!');
+    arguments.add('id: \$id');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation deleteProfilePic($variableString) {
+        deleteProfilePic($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
+
   static String deleteUser({
     bool all = false,
     bool? id,

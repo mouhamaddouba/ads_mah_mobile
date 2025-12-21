@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_validation_utils.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/enums/date_time_type_enum.dart';
 import 'package:intl/intl.dart';
 
@@ -105,6 +106,14 @@ class AuthUserData {
         formatType: DateTimeTypeEnum.dateFormat06,
       );
 
+  String? get profilePictureFullUrl {
+    if (profilePictureUri.isNullOrEmpty) {
+      return null;
+    }
+
+    return '${AppUrls.serverUrl}/storage/$profilePictureUri';
+  }
+
   static String passwordUpdatedAtCustomFormatFromNow() {
     final formatted = DateFormat(
       'yyyy-MM-dd HH:mm:ss',
@@ -182,7 +191,7 @@ class AuthUserData {
         residenceLocation: json['address'] ?? '',
         isOnlineVisible: json['is_online'],
         isTwoFactorAuthEnabled: json['mfa_required'],
-        profilePictureUri: json['profile_pic'],
+        profilePictureUri: json['profile_pic'] as String?,
       );
 
   Map<String, dynamic> toJson() => {

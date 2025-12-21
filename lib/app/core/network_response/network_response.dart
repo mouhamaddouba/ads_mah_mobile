@@ -4,7 +4,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 const networkResponseRequiredKeys = [
-  'data',
+  // 'data',
+  'isSuccess',
   'key',
   'message',
 ];
@@ -31,7 +32,7 @@ class NetworkResponse<T> {
     T Function(Map<String, dynamic> json)? fromJsonT,
   ]) =>
       NetworkResponse(
-        isSuccess: json['isSuccess'],
+        isSuccess: json['isSuccess'] as bool? ?? false,
         key: json['key'] ?? '',
         message: json['message'] ?? '',
         paging: json['paging'] == null
@@ -129,7 +130,10 @@ class Paging {
 
   factory Paging.defaultObj() => Paging(
         totalRecords: 0,
-        pageSize: kIsWeb || Platform.isWindows || Platform.isMacOS || Platform.isLinux || Platform.isFuchsia ? 16 : 8,
+        pageSize:
+            kIsWeb || Platform.isWindows || Platform.isMacOS || Platform.isLinux || Platform.isFuchsia
+                ? 16
+                : 8,
         pageNumber: 1,
         firstPage: -1,
         lastPage: -1,
@@ -176,7 +180,7 @@ class Paging {
         totalPages: json['totalPages'],
         firstItem: json['firstItem'],
         lastItem: json['lastItem'],
-        withPaging: json['withPaging'],
+        withPaging: json['withPaging'] as bool? ?? false,
       );
 
   Map<String, dynamic> toJson() => {

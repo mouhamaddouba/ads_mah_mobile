@@ -43,7 +43,7 @@ class AppNoDataFoundWidget extends ConsumerWidget {
         // if (image != null && onRefresh != null)
         AppImageWidget(
           path: image,
-          height: AppDimensions.height300,
+          height: AppDimensions.height150,
           fit: BoxFit.fitWidth,
           // color: AppColors.primary,
         ),

@@ -34,9 +34,9 @@ class ApiCaller {
   }) {
     _dio = Dio(
       BaseOptions(
-        followRedirects: false,
+        followRedirects: true,
         validateStatus: (int? status) {
-          return status != null && status >= 200 && status < 300;
+          return status != null && status >= 200 && status < 500;
         },
         baseUrl: AppUrls.apiUrl,
         connectTimeout: const Duration(
@@ -127,15 +127,16 @@ class ApiCaller {
     ) onError,
     Function(int sent, int total)? onSendProgress,
     Function(int sent, int total)? onReceiveProgress,
-  }) async =>
-      await _call(
-        actionCallback: () async {
-          final requestOptions = await _getRequestOptions(
-            token: token,
-            responseType: ResponseType.json,
-          );
+  }) async {
+    return await _call(
+      actionCallback: () async {
+        final requestOptions = await _getRequestOptions(
+          token: token,
+          responseType: ResponseType.json,
+        );
 
-          return _dio.post(
+        try {
+          final response = await _dio.post(
             url,
             data: data,
             queryParameters: queryParameters,
@@ -144,10 +145,19 @@ class ApiCaller {
             onSendProgress: onSendProgress,
             onReceiveProgress: onReceiveProgress,
           );
-        },
-        onSuccess: onSuccess,
-        onError: onError,
-      );
+
+          return response;
+        } catch (exception, stackTrace) {
+          Error.throwWithStackTrace(
+            exception,
+            stackTrace,
+          );
+        }
+      },
+      onSuccess: onSuccess,
+      onError: onError,
+    );
+  }
 
   Future<void> delete({
     required String token,
@@ -494,7 +504,18 @@ class ApiCaller {
 
       rethrow;
     } on DioException catch (exception, stackTrace) {
-      if (exception.response?.statusCode == AppStatusCodeEnum.badRequest.code) {
+      // ADDED BY AZEZY
+      if (exception.type == DioExceptionType.receiveTimeout ||
+          exception.type == DioExceptionType.sendTimeout ||
+          exception.type == DioExceptionType.connectionTimeout) {
+        onError(
+          null,
+          'Request timeout',
+        );
+
+        return;
+        // END ADDED BY AZEZY
+      } else if (exception.response?.statusCode == AppStatusCodeEnum.badRequest.code) {
         final message = _processApiErrors(
           response: exception.response?.data ?? <String, dynamic>{},
         );
@@ -513,7 +534,9 @@ class ApiCaller {
         onError: onError,
       );
 
-      rethrow;
+      // CHANGED BY AZEZY
+      // rethrow;
+      return;
     } on Exception catch (exception, stackTrace) {
       _exceptionHandling(
         exception: exception,
@@ -539,6 +562,7 @@ class ApiCaller {
 
     final requestOptions = options ?? Options();
     requestOptions.headers = requestOptions.headers ?? {};
+    requestOptions.headers!['Accept'] = 'application/json';
     requestOptions.headers!['culture'] = 'ar-SA';
     requestOptions.headers!.addAll(
       authorizationHeaders,

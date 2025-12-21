@@ -166,13 +166,13 @@ class ProfileGeneralInfoImageView extends HookConsumerWidget {
             start: AppDimensions.zero,
             child: AppIconWidget(
               onTap: () {
-                final controller = ref.read(
-                  profileControllerProvider.notifier,
-                );
+                // final controller = ref.read(
+                //   profileControllerProvider.notifier,
+                // );
 
-                controller.deleteImage();
+                // controller.deleteImage();
 
-                imageState.value = null;
+                // imageState.value = null;
               },
               iconData: Icons.clear,
               color: context.theme.colorScheme.onPrimary,

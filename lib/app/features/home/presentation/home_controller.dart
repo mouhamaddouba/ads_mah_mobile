@@ -1,7 +1,6 @@
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/@application/category_types/domain/entities/category_type.dart';
 import 'package:ads_mah_mobile/app/features/@application/category_types/providers/category_types_get_all_use_case_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
@@ -85,6 +84,25 @@ class HomeController extends AutoDisposeNotifier<HomeUiState> {
           onFailure: onFailure,
         ),
       ],
+    );
+  }
+
+  Future<void> refresh({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isLoadingCategoryTitles: true,
+      categoryIdToCategoryTitle: {},
+    );
+
+    _getHomeCategoryIdToCategoryTitle(
+      onSuccess: (
+        String message,
+      ) async {},
+      onFailure: onFailure,
     );
   }
 

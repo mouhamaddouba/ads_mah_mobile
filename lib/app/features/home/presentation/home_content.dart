@@ -4,11 +4,14 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/ads_controller.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_refresh_indicator_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../ads/presentation/ads/ads_view.dart';
@@ -50,111 +53,132 @@ class HomeContent extends HookConsumerWidget {
       );
     }
 
-    return CustomScrollView(
-      controller: scrollController,
-      slivers: [
-        // AppBar
-        HomeAppBarView(
-          openDrawer: openDrawer,
-          scrollController: scrollController,
-        ),
-
-        // Space
-        SliverToBoxAdapter(
-          child: const Gap(
-            AppDimensions.marginOrPadding16,
+    return AppRefreshIndicatorWidget(
+      onRefresh: () async {
+        final controller = ref.read(
+          homeControllerProvider.notifier,
+        );
+        await controller.refresh(
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                context.pop();
+              },
+            );
+          },
+        );
+      },
+      child: CustomScrollView(
+        controller: scrollController,
+        slivers: [
+          // AppBar
+          HomeAppBarView(
+            openDrawer: openDrawer,
+            scrollController: scrollController,
           ),
-        ),
 
-        // Post an ad
-        SliverToBoxAdapter(
-          child: HomePostAnAdView(),
-        ),
-
-        // Space
-        SliverToBoxAdapter(
-          child: const Gap(
-            AppDimensions.marginOrPadding16,
-          ),
-        ),
-
-        // Best categories
-        SliverToBoxAdapter(
-          child: AppContainerWidget(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Title
-                AppTextWidget(
-                  context.localization.bestCategories,
-                  fontSize: AppDimensions.fontSize24,
-                ),
-
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding24,
-                ),
-
-                // List
-                const CategoriesView(),
-              ],
+          // Space
+          SliverToBoxAdapter(
+            child: const Gap(
+              AppDimensions.marginOrPadding16,
             ),
           ),
-        ),
 
-        // Space
-        SliverToBoxAdapter(
-          child: const Gap(
-            AppDimensions.marginOrPadding16,
+          // Post an ad
+          SliverToBoxAdapter(
+            child: HomePostAnAdView(),
           ),
-        ),
 
-        // Ads
-        SliverToBoxAdapter(
-          child: AppContainerWidget(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Latest ads title
-                AppTextWidget(
-                  context.localization.latestAds,
-                  fontSize: AppDimensions.fontSize24,
-                ),
+          // Space
+          SliverToBoxAdapter(
+            child: const Gap(
+              AppDimensions.marginOrPadding16,
+            ),
+          ),
 
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding24,
-                ),
+          // Best categories
+          SliverToBoxAdapter(
+            child: AppContainerWidget(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Title
+                  AppTextWidget(
+                    context.localization.bestCategories,
+                    fontSize: AppDimensions.fontSize24,
+                  ),
 
-                ...categoryIdToCategoryTitle.entries.map(
-                  (
-                    MapEntry<int, String> categoryIdToTitle,
-                  ) {
-                    return ProviderScope(
-                      overrides: [
-                        adsControllerProvider.overrideWith(
-                          () => AdsController(),
+                  // Space
+                  const Gap(
+                    AppDimensions.marginOrPadding24,
+                  ),
+
+                  // List
+                  const CategoriesView(),
+                ],
+              ),
+            ),
+          ),
+
+          // Space
+          SliverToBoxAdapter(
+            child: const Gap(
+              AppDimensions.marginOrPadding16,
+            ),
+          ),
+
+          // Ads
+          SliverToBoxAdapter(
+            child: AppContainerWidget(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Latest ads title
+                  AppTextWidget(
+                    context.localization.latestAds,
+                    fontSize: AppDimensions.fontSize24,
+                  ),
+
+                  // Space
+                  const Gap(
+                    AppDimensions.marginOrPadding24,
+                  ),
+
+                  ...categoryIdToCategoryTitle.entries.map(
+                    (
+                      MapEntry<int, String> categoryIdToTitle,
+                    ) {
+                      return ProviderScope(
+                        overrides: [
+                          adsControllerProvider.overrideWith(
+                            () => AdsController(),
+                          ),
+                        ],
+                        child: AdsView(
+                          title: categoryIdToTitle.value,
+                          categoryId: categoryIdToTitle.key,
+                        ).addMargin(
+                          bottom: AppDimensions.marginOrPadding24,
                         ),
-                      ],
-                      child: AdsView(
-                        title: categoryIdToTitle.value,
-                        categoryId: categoryIdToTitle.key,
-                      ).addMargin(
-                        bottom: AppDimensions.marginOrPadding24,
-                      ),
-                    );
-                  },
-                ),
-              ],
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
 
-        // Categories
-        // SliverToBoxAdapter(
-        //   child: HomeCategoriesSelectView(),
-        // ),
-      ],
+          // Categories
+          // SliverToBoxAdapter(
+          //   child: HomeCategoriesSelectView(),
+          // ),
+        ],
+      ),
     );
   }
 }

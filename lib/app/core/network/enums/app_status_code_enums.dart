@@ -29,6 +29,10 @@ enum AppStatusCodeEnum {
     code: 409,
     messageKey: 'conflict',
   ),
+  unprocessableEntity(
+    code: 422,
+    messageKey: 'unprocessableEntity',
+  ),
   internalServerError(
     code: 500,
     messageKey: 'internalServerError',

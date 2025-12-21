@@ -6,7 +6,7 @@ import 'package:ads_mah_mobile/app/features/dashboard/presentation/routing/dashb
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../auth/providers/auth_periodic_update_last_seen_provider.dart';
+import '../../auth/providers/auth_periodic_update_provider.dart';
 import '../core/enum/dashboard_options_type_enum.dart';
 import '../core/enum/dashboard_page_enum.dart';
 import 'ui/dashboard_ui_state.dart';
@@ -64,10 +64,10 @@ class DashboardController extends Notifier<DashboardUiState> {
       String message,
     ) onSuccess,
   }) async {
-    final authPeriodicUpdateLastSeen = ref.read(
-      authPeriodicUpdateLastSeenProvider.notifier,
+    final authPeriodicUpdateNotifier = ref.read(
+      authPeriodicUpdateProvider.notifier,
     );
-    authPeriodicUpdateLastSeen.start();
+    authPeriodicUpdateNotifier.start();
 
     final authService = ref.read(
       authServiceProvider,
@@ -77,7 +77,7 @@ class DashboardController extends Notifier<DashboardUiState> {
     await Future.wait(
       [
         if (!isGuest)
-          _getCurrentUser(
+          _getCurrentUserFromApi(
             onSuccess: onSuccess,
             onFailure: onFailure,
           ),
@@ -158,7 +158,7 @@ class DashboardController extends Notifier<DashboardUiState> {
     );
   }
 
-  Future<void> _getCurrentUser({
+  Future<void> _getCurrentUserFromApi({
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -170,7 +170,7 @@ class DashboardController extends Notifier<DashboardUiState> {
     final authService = ref.read(
       authServiceProvider,
     );
-    final user = await authService.user;
+    final user = await authService.userFromApiOnly;
 
     if (user == null) {
       state = state.copyWith(

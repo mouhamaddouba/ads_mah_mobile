@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/image_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
+import 'package:ads_mah_mobile/app/features/generic/image_cropper/core/utils/app_image_cropper_utils.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:exif/exif.dart';
 import 'package:flutter/material.dart';
@@ -100,7 +101,12 @@ abstract class AppImageVideoUtils {
         minHeight: maxHeight,
       );
 
-      return result != null ? XFile(result.path, mimeType: 'image/webp') : null;
+      return result != null
+          ? XFile(
+              result.path,
+              mimeType: 'image/webp',
+            )
+          : null;
     } catch (exception) {
       AppPrintUtils.appPrint(
         'Compression conversion failed: $exception',
@@ -221,6 +227,25 @@ abstract class AppImageVideoUtils {
     }
 
     return [];
+  }
+
+  static Future<XFile?> cropImageWithImageCropper({
+    required XFile file,
+  }) async {
+    try {
+      final croppedImage = await ImageCropperUtils.imageCropper(
+        file: file,
+      );
+
+      return croppedImage;
+    } catch (error, stackTrace) {
+      AppLogUtils.errorLog(
+        message: 'Image cropper error',
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
   }
 
   static Future<List<XFile>> _pickImages({
@@ -629,8 +654,9 @@ abstract class AppImageVideoUtils {
             toolbarTitle: 'Cropper',
             toolbarColor: context.theme.colorScheme.primary,
             toolbarWidgetColor: context.theme.colorScheme.surface,
-            initAspectRatio: CropAspectRatioPreset.original,
-            lockAspectRatio: false,
+            initAspectRatio: CropAspectRatioPreset.square,
+            lockAspectRatio: true,
+            cropStyle: CropStyle.circle,
           ),
           IOSUiSettings(
             title: 'Cropper',

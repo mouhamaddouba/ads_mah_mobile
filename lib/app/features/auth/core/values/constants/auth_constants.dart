@@ -8,4 +8,5 @@ final class AuthConstants {
   static const userBioMaxCharacters = 1000;
   static const resendCodeExpirationSeconds = 60 * 2;
   static const updateLastSeenIntervalSeconds = 60;
+  static const profilePictureFileMaxSizeMegaBytes = 9;
 }

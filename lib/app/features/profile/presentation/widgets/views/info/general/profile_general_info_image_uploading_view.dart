@@ -35,13 +35,13 @@ class ProfileGeneralInfoImageUploadingView extends ConsumerWidget {
 
     if (sentFromUploadingImage == totalFromUploadingImage) {
       return const AppProgressWidget(
-        size: AppDimensions.spinSize150,
+        size: AppDimensions.spinSize100,
       );
     }
 
     return AppPercentIndicatorWidget(
       percent: percent,
-      radius: AppDimensions.spinSize150 / 2,
+      radius: AppDimensions.spinSize100 / 2,
       fontSize: AppDimensions.fontSize16,
       color: context.theme.textTheme.titleMedium!.color,
     );

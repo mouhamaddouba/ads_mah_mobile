@@ -1181,6 +1181,22 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     );
   }
 
+  Future<void> finishDraftAd({
+    required Ad ad,
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    ref.adsToPublishAd(
+      mode: PublishAdModeEnum.draftFinish,
+      ad: ad,
+    );
+  }
+
   Future<void> deleteAds({
     required List<Ad> ads,
     required Future<void> Function(

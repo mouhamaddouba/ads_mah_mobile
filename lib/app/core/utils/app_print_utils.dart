@@ -1,5 +1,3 @@
-
-
 final class AppPrintUtils {
   const AppPrintUtils._();
 
@@ -7,6 +5,6 @@ final class AppPrintUtils {
     Object? object,
   ) {
     // object?.log();
-    print(object);
+    // print(object);
   }
 }

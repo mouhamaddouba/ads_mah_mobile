@@ -136,7 +136,21 @@ class ManageAdControlsWidget extends ConsumerWidget {
           AppButtonWidget(
             text: context.localization.finishAd,
             isGradient: false,
-            onPressed: () async {},
+            onPressed: () async {
+              final controller = ref.read(
+                adsControllerProvider.notifier,
+              );
+              await controller.finishDraftAd(
+                ad: viewModel.data,
+                onSuccess: (
+                  String message,
+                ) async {},
+                onFailure: (
+                  String message,
+                  DialogTypeEnum dialogTypeEnum,
+                ) async {},
+              );
+            },
           ).addMargin(
             bottom: AppDimensions.marginOrPadding10,
           ),

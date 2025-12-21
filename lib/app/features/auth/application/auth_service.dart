@@ -8,6 +8,7 @@ import 'package:ads_mah_mobile/app/core/storage/app_storage.dart';
 import 'package:ads_mah_mobile/app/core/storage/app_storage_provider.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_device_info_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/media/app_file_utils.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_user_provider.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/core/enum/dashboard_page_enum.dart';
 import 'package:ads_mah_mobile/app/features/dashboard/presentation/providers/dashboard_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
@@ -42,6 +43,10 @@ class AuthService {
     // await saveIsGuest(
     //   value: false,
     // );
+
+    ref.invalidate(
+      authUserProvider,
+    );
 
     return appStorage.writeSecure(
       key: AppStorageKeys.authUserData,

@@ -68,10 +68,14 @@ class _PublishAdPageState extends ConsumerState<PublishAdPage> {
       onPopInvokedWithResult: (
         bool didPop,
         Object? result,
-      ) {
+      ) async {
         if (!didPop) {
-          // TODO: draft pop here
-          // context.pop();
+          final controller = ref.read(
+            publishAdControllerProvider.notifier,
+          );
+          await controller.saveAsDraftPop(
+            context: context,
+          );
         }
       },
       child: AppBasePage(

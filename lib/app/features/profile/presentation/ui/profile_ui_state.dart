@@ -14,6 +14,11 @@ class ProfileUiState {
   final int sentFromUploadingImage;
   final int totalFromUploadingImage;
   final bool isUploading;
+  final bool isDeleting;
+
+  bool get isEditing {
+    return isUploading || isDeleting;
+  }
 
   final AuthUserInfoEnum currentUserInfo;
 
@@ -25,6 +30,7 @@ class ProfileUiState {
     required this.sentFromUploadingImage,
     required this.totalFromUploadingImage,
     required this.isUploading,
+    required this.isDeleting,
     required this.currentUserInfo,
   });
 
@@ -37,6 +43,7 @@ class ProfileUiState {
           sentFromUploadingImage: 0,
           totalFromUploadingImage: 0,
           isUploading: false,
+          isDeleting: false,
           currentUserInfo: AuthUserInfoEnum.employee,
         );
 
@@ -48,6 +55,7 @@ class ProfileUiState {
     int? sentFromUploadingImage,
     int? totalFromUploadingImage,
     bool? isUploading,
+    bool? isDeleting,
     AuthUserInfoEnum? currentUserInfo,
   }) =>
       ProfileUiState(
@@ -58,6 +66,7 @@ class ProfileUiState {
         sentFromUploadingImage: sentFromUploadingImage ?? this.sentFromUploadingImage,
         totalFromUploadingImage: totalFromUploadingImage ?? this.totalFromUploadingImage,
         isUploading: isUploading ?? this.isUploading,
+        isDeleting: isDeleting ?? this.isDeleting,
         currentUserInfo: currentUserInfo ?? this.currentUserInfo,
       );
 }

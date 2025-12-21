@@ -51,6 +51,7 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
     );
 
     return GridView.count(
+      physics: const NeverScrollableScrollPhysics(),
       crossAxisCount: 2,
       padding: EdgeInsets.zero,
       cacheExtent: AppDimensions.width150,

@@ -1,5 +1,7 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_status_enum.dart';
@@ -14,6 +16,7 @@ import 'package:ads_mah_mobile/app/features/categories/providers/categories_serv
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:dartz/dartz.dart';
+import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/values/enums/publish_ad/publish_ad_mode_enum.dart';
@@ -22,6 +25,7 @@ import '../../domain/entities/ad.dart';
 import '../../domain/entities/ad_image.dart';
 import '../../providers/ads_service_provider.dart';
 import 'ui/publish_ad_ui_state.dart';
+import 'widgets/views/publish_ad_save_as_draft_pop_view.dart';
 
 class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   @override
@@ -159,9 +163,13 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   }
 
   void _selectCategorySpecsViaAd() {
-    final adSpecs = state.ad.specs!;
+    final adSpecs = state.ad.specs;
 
-    for (final adSpec in adSpecs) {
+    if (adSpecs.isNullOrEmpty) {
+      return;
+    }
+
+    for (final adSpec in adSpecs!) {
       final categorySpec = state.categorySpecIdToCategorySpec[adSpec.categorySpec.id]!;
 
       if (categorySpec.type == CategorySpecTypeEnum.selectable) {
@@ -267,6 +275,30 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     }
   }
 
+  Future<void> saveAsDraftPop({
+    required BuildContext context,
+  }) async {
+    final isNotModeEdit = state.mode != PublishAdModeEnum.edit;
+    final isNotLoading = !state.isLoading;
+    final isNotUpsertingAd = !state.isUpsertingAd;
+    final isCategoryChosen = state.leafCategory != null;
+    final isTitleChosen = state.ad.isTitleValid;
+
+    final isAbleToSaveAsDraft =
+        isNotLoading && isNotModeEdit && isNotUpsertingAd && isCategoryChosen && isTitleChosen;
+
+    if (!isAbleToSaveAsDraft) {
+      ref.router.pop();
+      return;
+    }
+
+    await context.showAlertDialog(
+      dialogTypeEnum: DialogTypeEnum.neutral,
+      onClose: () {},
+      content: const PublishAdSaveAsDraftPopView(),
+    );
+  }
+
   /// region Steps
   Future<void> step01Next() async {
     goToNextStep();
@@ -310,23 +342,13 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
         onSuccess: onSuccess,
         onFailure: onFailure,
       );
-
-      return;
-    }
-
-    if (state.mode == PublishAdModeEnum.edit) {
+    } else {
+      // Edit / Finish draft
       await editAd(
         onSuccess: onSuccess,
         onFailure: onFailure,
       );
-
-      return;
     }
-
-    await createAd(
-      onSuccess: onSuccess,
-      onFailure: onFailure,
-    );
   }
 
   Future<void> step05Back() async {

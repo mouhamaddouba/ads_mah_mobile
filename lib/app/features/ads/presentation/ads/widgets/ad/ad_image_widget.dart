@@ -76,6 +76,10 @@ class AdImageWidget extends ConsumerWidget {
         AdWidgetVariationEnum.manage => AppDimensions.radius08,
       },
       onPressed: () {
+        if (status == AdStatusEnum.draft) {
+          return;
+        }
+
         final controller = ref.read(
           adsControllerProvider.notifier,
         );

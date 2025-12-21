@@ -26,6 +26,7 @@ import 'package:ads_mah_mobile/app/features/auth/presentation/login/login_page.d
 import 'package:ads_mah_mobile/app/features/auth/presentation/register/register_page.dart';
 import 'package:ads_mah_mobile/app/features/contact_us/presentation/contact_us_page.dart';
 import 'package:ads_mah_mobile/app/features/generic/code_scanner/presentation/code_scanner_page.dart';
+import 'package:ads_mah_mobile/app/features/generic/image_cropper/image_cropper_page.dart';
 import 'package:ads_mah_mobile/app/features/generic/map/presentation/map_page.dart';
 import 'package:ads_mah_mobile/app/features/notifications/presentation/notifications/notifications_page.dart';
 import 'package:ads_mah_mobile/app/features/notifications/presentation/notifications_details/notification_details_page.dart';
@@ -691,6 +692,30 @@ abstract class AppRouterRoutes {
           return ImageEditorPage(
             file: file,
             caption: caption,
+          );
+        }
+
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
+    ),
+
+    // Image cropper
+    GoRoute(
+      path: AppRouterEnum.imageCropper.path,
+      name: AppRouterEnum.imageCropper.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          final file = extra[AppRouterKeys.file] as File;
+
+          return ImageCropperPage(
+            file: file,
           );
         }
 

@@ -135,6 +135,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get publish => 'نشر';
 
   @override
+  String get profilePicture => 'صورة الحساب';
+
+  @override
+  String get addImage => 'إضافة صورة';
+
+  @override
+  String get crop => 'اقتصاص';
+
+  @override
+  String get addingAProfilePictureHelpsEnhancingTrustWhenDealingWithOtherUsers => 'تساعد خطوة إضافة صورة إلى حسابك إلى تعزيز الثقة والموثوقية عند التعامل مع المستخدمين الآخرين';
+
+  @override
+  String get yourProfilePictureNeedsToFollowTheCommonCommunityRules => 'يجب أن تكون صورة حسابك مطابقة للأحكام والأعراف الاجتماعية السائدة';
+
+  @override
+  String get profilePictureMaxSize => 'الحد الأقصى لحجم ملف صورة الحساب';
+
+  @override
+  String get megaBytes => 'MB';
+
+  @override
   String get publishAnAd => 'إنشر إعلانا';
 
   @override
@@ -166,6 +187,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get timeForSales => 'حان وقت المبيع!';
+
+  @override
+  String get changeImage => 'تغيير الصورة';
+
+  @override
+  String get removeImage => 'إزالة الصورة';
 
   @override
   String get gettingStarted => 'فلنبدأ بالأساسيات';

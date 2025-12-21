@@ -347,6 +347,48 @@ abstract class AppLocalizations {
   /// **'Publish'**
   String get publish;
 
+  /// No description provided for @profilePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile picture'**
+  String get profilePicture;
+
+  /// No description provided for @addImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add image'**
+  String get addImage;
+
+  /// No description provided for @crop.
+  ///
+  /// In en, this message translates to:
+  /// **'crop'**
+  String get crop;
+
+  /// No description provided for @addingAProfilePictureHelpsEnhancingTrustWhenDealingWithOtherUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding a profile picture helps enhancing trust when dealing with other users'**
+  String get addingAProfilePictureHelpsEnhancingTrustWhenDealingWithOtherUsers;
+
+  /// No description provided for @yourProfilePictureNeedsToFollowTheCommonCommunityRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile picture needs to follow the common community rules'**
+  String get yourProfilePictureNeedsToFollowTheCommonCommunityRules;
+
+  /// No description provided for @profilePictureMaxSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile picture max size'**
+  String get profilePictureMaxSize;
+
+  /// No description provided for @megaBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'MB'**
+  String get megaBytes;
+
   /// No description provided for @publishAnAd.
   ///
   /// In en, this message translates to:
@@ -412,6 +454,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time for sales!'**
   String get timeForSales;
+
+  /// No description provided for @changeImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change image'**
+  String get changeImage;
+
+  /// No description provided for @removeImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove image'**
+  String get removeImage;
 
   /// No description provided for @gettingStarted.
   ///

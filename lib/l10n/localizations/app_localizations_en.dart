@@ -135,6 +135,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publish => 'Publish';
 
   @override
+  String get profilePicture => 'Profile picture';
+
+  @override
+  String get addImage => 'Add image';
+
+  @override
+  String get crop => 'crop';
+
+  @override
+  String get addingAProfilePictureHelpsEnhancingTrustWhenDealingWithOtherUsers => 'Adding a profile picture helps enhancing trust when dealing with other users';
+
+  @override
+  String get yourProfilePictureNeedsToFollowTheCommonCommunityRules => 'Your profile picture needs to follow the common community rules';
+
+  @override
+  String get profilePictureMaxSize => 'Profile picture max size';
+
+  @override
+  String get megaBytes => 'MB';
+
+  @override
   String get publishAnAd => 'Publish an ad';
 
   @override
@@ -166,6 +187,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timeForSales => 'Time for sales!';
+
+  @override
+  String get changeImage => 'Change image';
+
+  @override
+  String get removeImage => 'Remove image';
 
   @override
   String get gettingStarted => 'Getting started';

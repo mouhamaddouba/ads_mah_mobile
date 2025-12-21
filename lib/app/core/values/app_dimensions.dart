@@ -252,6 +252,7 @@ abstract class AppDimensions {
   static const spinSize30 = 30.0;
   static const spinSize40 = 40.0;
   static const spinSize50 = 50.0;
+  static const spinSize100 = 100.0;
   static const spinSize150 = 150.0;
 
   static const height01 = 1.0;
@@ -307,6 +308,7 @@ abstract class AppDimensions {
   static const height280 = 280.0;
   static const height300 = 300.0;
   static const height400 = 400.0;
+  static const height500 = 500.0;
   static const height700 = 700.0;
 
   static const width01 = 01.0;
@@ -358,6 +360,7 @@ abstract class AppDimensions {
   static const width304 = 304.0;
   static const height330 = 330.0;
   static const width400 = 400.0;
+  static const width500 = 500.0;
 
   static const offset02 = 02.0;
   static const offset03 = 03.0;

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
@@ -253,21 +254,23 @@ class AdsService {
 
     late final Either<Failure, bool> eitherResult;
 
-    final multipartFiles = await Future.wait(
-      ad.images!.map(
-        (
-          AdImage image,
-        ) async {
-          final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
-            originalFile: image.file!,
-          );
+    final multipartFiles = ad.images.isNullOrEmpty
+        ? null
+        : await Future.wait(
+            ad.images!.map(
+              (
+                AdImage image,
+              ) async {
+                final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
+                  originalFile: image.file!,
+                );
 
-          return await AppImageVideoUtils.xFileToMultipartFile(
-            xFile: webp!,
+                return await AppImageVideoUtils.xFileToMultipartFile(
+                  xFile: webp!,
+                );
+              },
+            ),
           );
-        },
-      ),
-    );
 
     final authService = ref.read(
       authServiceProvider,
@@ -289,14 +292,16 @@ class AdsService {
               'status': status.key,
               'description': ad.description!,
               'location': ad.location!,
-              'files': List.generate(
-                multipartFiles.length,
-                (
-                  int index,
-                ) {
-                  return {}; // {} or null
-                },
-              ),
+              'files': multipartFiles.isNullOrEmpty
+                  ? []
+                  : List.generate(
+                      multipartFiles!.length,
+                      (
+                        int index,
+                      ) {
+                        return {}; // {} or null
+                      },
+                    ),
               'categorySpecs': jsonEncode(
                 AdsServiceHelper.buildCategorySpecs(
                   category: ad.category!,
@@ -311,13 +316,15 @@ class AdsService {
         'operationName': 'createAd',
         'map': jsonEncode(
           {
-            for (int index = 0; index < multipartFiles.length; index++)
-              '$index': [
-                'variables.files.$index',
-              ],
+            if (multipartFiles.isNotNullOrEmpty)
+              for (int index = 0; index < multipartFiles!.length; index++)
+                '$index': [
+                  'variables.files.$index',
+                ],
           },
         ),
-        for (int index = 0; index < multipartFiles.length; index++) '$index': multipartFiles[index],
+        if (multipartFiles.isNotNullOrEmpty)
+          for (int index = 0; index < multipartFiles!.length; index++) '$index': multipartFiles[index],
       },
     );
 
@@ -432,37 +439,41 @@ class AdsService {
 
     late final Either<Failure, bool> eitherResult;
 
-    final multipartFiles = await Future.wait(
-      ad.images!.map(
-        (
-          AdImage image,
-        ) async {
-          final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
-            originalFile: image.file!,
+    final multipartFiles = ad.images.isNullOrEmpty
+        ? null
+        : await Future.wait(
+            ad.images!.map(
+              (
+                AdImage image,
+              ) async {
+                final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
+                  originalFile: image.file!,
+                );
+
+                return await AppImageVideoUtils.xFileToMultipartFile(
+                  xFile: webp!,
+                );
+              },
+            ),
           );
 
-          return await AppImageVideoUtils.xFileToMultipartFile(
-            xFile: webp!,
-          );
-        },
-      ),
-    );
+    final base64Images = ad.images.isNullOrEmpty
+        ? null
+        : await Future.wait(
+            ad.images!.map(
+              (
+                AdImage image,
+              ) async {
+                final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
+                  originalFile: image.file!,
+                );
 
-    final base64Images = await Future.wait(
-      ad.images!.map(
-        (
-          AdImage image,
-        ) async {
-          final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
-            originalFile: image.file!,
+                return await AppImageVideoUtils.xFileToBase64DataUrl(
+                  file: webp!,
+                );
+              },
+            ),
           );
-
-          return await AppImageVideoUtils.xFileToBase64DataUrl(
-            file: webp!,
-          );
-        },
-      ),
-    );
 
     final authService = ref.read(
       authServiceProvider,
@@ -487,17 +498,19 @@ class AdsService {
               'location': ad.location!,
               'previews': jsonEncode(
                 [
-                  ...base64Images,
+                  ...?base64Images,
                 ],
               ),
-              'files': List.generate(
-                multipartFiles.length,
-                (
-                  int index,
-                ) {
-                  return {}; // {} or null
-                },
-              ),
+              'files': multipartFiles.isNullOrEmpty
+                  ? []
+                  : List.generate(
+                      multipartFiles!.length,
+                      (
+                        int index,
+                      ) {
+                        return {}; // {} or null
+                      },
+                    ),
               'categorySpecs': jsonEncode(
                 AdsServiceHelper.buildCategorySpecs(
                   category: ad.category!,
@@ -512,13 +525,15 @@ class AdsService {
         'operationName': 'updateAd',
         'map': jsonEncode(
           {
-            for (int index = 0; index < multipartFiles.length; index++)
-              '$index': [
-                'variables.files.$index',
-              ],
+            if (multipartFiles.isNotNullOrEmpty)
+              for (int index = 0; index < multipartFiles!.length; index++)
+                '$index': [
+                  'variables.files.$index',
+                ],
           },
         ),
-        for (int index = 0; index < multipartFiles.length; index++) '$index': multipartFiles[index],
+        if (multipartFiles.isNotNullOrEmpty)
+          for (int index = 0; index < multipartFiles!.length; index++) '$index': multipartFiles[index],
       },
     );
 

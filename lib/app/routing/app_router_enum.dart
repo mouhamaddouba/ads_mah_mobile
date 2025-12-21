@@ -251,6 +251,12 @@ enum AppRouterEnum {
     name: 'imageEditor',
   ),
 
+  // Image cropper
+  imageCropper(
+    path: '/imageCropper',
+    name: 'imageCropper',
+  ),
+
   // Video player
   videoPlayer(
     path: '/videoPlayer',
