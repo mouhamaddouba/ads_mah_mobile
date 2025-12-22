@@ -5,6 +5,6 @@ final class AppPrintUtils {
     Object? object,
   ) {
     // object?.log();
-    // print(object);
+    print(object);
   }
 }

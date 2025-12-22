@@ -325,7 +325,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       authServiceProvider,
     );
 
-    final user = await authService.userFromApiOnly;
+    final user = await authService.user;
 
     if (user == null) {
       state = state.copyWith(

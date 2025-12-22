@@ -22,17 +22,22 @@ class _AuthPeriodicUpdate extends Notifier<bool> {
       return;
     }
 
-    final authService = ref.read(
-      authServiceProvider,
-    );
-
     Timer.periodic(
       const Duration(
-        seconds: AuthConstants.updateLastSeenIntervalSeconds,
+        seconds: AuthConstants.userPeriodicUpdateIntervalSeconds,
       ),
       (
         Timer timer,
       ) async {
+        final authService = ref.read(
+          authServiceProvider,
+        );
+
+        final isGuest = authService.isGuest;
+        if (isGuest) {
+          return;
+        }
+
         await authService.userFromApiOnly;
         await authService.updateLastSeenStatus();
       },

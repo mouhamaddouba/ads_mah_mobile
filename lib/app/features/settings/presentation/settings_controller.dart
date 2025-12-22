@@ -173,9 +173,18 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
             email: state.isEditingEmail ? state.newEmail : state.user.email,
           );
 
+          final authService = ref.read(
+            authServiceProvider,
+          );
+
+          // To trigger an update
+          // final user = await authService.userFromApiOnly;
+
           state = state.copyWith(
             userBeforeUpdate: userWithPotentiallyEditedEmail,
             user: userWithPotentiallyEditedEmail,
+            // userBeforeUpdate: user,
+            // user: user,
             newEmail: '',
             isEditingAccountInformation: false,
             isEditingEmail: false,
@@ -194,9 +203,6 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
               localizations.onlineStatusVisibilityEdittedSuccessfully,
           };
 
-          final authService = ref.read(
-            authServiceProvider,
-          );
           await authService.saveAuthUserData(
             authUserData: userWithPotentiallyEditedEmail,
           );

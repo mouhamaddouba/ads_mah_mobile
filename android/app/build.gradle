@@ -32,6 +32,10 @@ if (keystorePropertiesFile.exists()) {
 
 def flutterNdkVersion = localProperties.getProperty('flutter.ndkVersion', '27.0.12077973')
 
+dependencies {
+    implementation "com.squareup.okhttp3:okhttp:4.12.0"
+}
+
 android {
     namespace = "com.novers.tarboosh"
     compileSdk = 36
@@ -55,13 +59,6 @@ android {
     }
 
     signingConfigs {
-//        flavorNameExample {
-//            keyAlias keystoreProperties['flavorNameExampleKeyAlias']
-//            keyPassword keystoreProperties['flavorNameExampleKeyPassword']
-//            storeFile file(keystoreProperties['flavorNameExampleStoreFile'])
-//            storePassword keystoreProperties['flavorNameExampleStorePassword']
-//        }
-
         tarboosh {
             keyAlias keystoreProperties['tarbooshKeyAlias']
             keyPassword keystoreProperties['tarbooshKeyPassword']
@@ -78,6 +75,10 @@ android {
         }
 
         release {
+            ndk {
+                debugSymbolLevel 'FULL'   // or 'SYMBOL_TABLE'
+            }
+
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
@@ -90,20 +91,11 @@ android {
 
     flavorDimensions "app"
     productFlavors {
-//        flavorNameExample {
-//            dimension "app"
-//            applicationId "com.novers.example.name.flavor"
-//            versionCode 1
-//            versionName "1.0.0"
-//            resValue "string", "app_name", "Flavor Name Example"
-//            signingConfig signingConfigs.flavorNameExample
-//        }
-
         tarboosh {
             dimension "app"
             applicationId "com.novers.tarboosh"
             versionCode 1
-            versionName "1.0.0"
+            versionName "1.0.0.0"
             resValue "string", "app_name", "Tarboosh"
             signingConfig signingConfigs.tarboosh
         }

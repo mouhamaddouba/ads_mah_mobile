@@ -68,6 +68,11 @@ class LoginContent extends StatelessWidget {
           const LoginBrowseAsGuestView(),
 
           // Space
+          const Gap(
+            AppDimensions.marginOrPadding30,
+          ),
+
+          // Space
           // const Gap(
           //   AppDimensions.marginOrPadding16,
           // ),
