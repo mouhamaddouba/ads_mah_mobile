@@ -6,6 +6,7 @@ import 'package:ads_mah_mobile/app/features/profile/presentation/routing/profile
 import 'package:ads_mah_mobile/app/features/profile/presentation/widgets/profile_section_card_widget.dart';
 import 'package:ads_mah_mobile/app/features/profile/presentation/widgets/views/profile_image_and_name_view.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +58,20 @@ class ProfileContent extends ConsumerWidget {
       ),
       children: [
         // Image and name
-        const ProfileImageAndNameView(),
+        AppContainerWidget(
+          // border: Border.all(
+          //   width: AppDimensions.borderWidth,
+          //   color: AppColors.gray03,
+          // ),
+          shadowBottom: true,
+          shadowTop: true,
+          shadowStart: true,
+          shadowEnd: true,
+          padding: const EdgeInsetsDirectional.all(
+            AppDimensions.marginOrPadding16,
+          ),
+          child: const ProfileImageAndNameView(),
+        ),
 
         // Space
         const Gap(
@@ -79,13 +93,13 @@ class ProfileContent extends ConsumerWidget {
           AppDimensions.marginOrPadding24,
         ),
 
-        // Settings
+        // Security
         ProfileSectionCardWidget(
-          imagePath: appAssets.settings,
-          title: context.localization.settings,
-          subTitle: context.localization.completeAndEditYourSettingsAndPreferences,
+          imagePath: appAssets.connectionAndSecurity,
+          title: context.localization.connectionAndSecurity,
+          subTitle: context.localization.protectYourAccountAndReviewSecurityLevel,
           onTap: () {
-            context.profileToSettings();
+            context.profileToSecurity();
           },
         ),
 
@@ -94,13 +108,13 @@ class ProfileContent extends ConsumerWidget {
           AppDimensions.marginOrPadding24,
         ),
 
-        // Security
+        // Settings
         ProfileSectionCardWidget(
-          imagePath: appAssets.connectionAndSecurity,
-          title: context.localization.connectionAndSecurity,
-          subTitle: context.localization.protectYourAccountAndReviewSecurityLevel,
+          imagePath: appAssets.settings,
+          title: context.localization.settings,
+          subTitle: context.localization.completeAndEditYourSettingsAndPreferences,
           onTap: () {
-            context.profileToSecurity();
+            context.profileToSettings();
           },
         ),
 

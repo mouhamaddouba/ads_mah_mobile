@@ -1,8 +1,9 @@
 import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/features/notifications/presentation/notifications/providers/notifications_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
@@ -62,8 +63,8 @@ class NotificationWidget extends ConsumerWidget {
     return AppSkeletonizerWidget(
       isLoading: isLoading,
       child: AppRippleWidget(
-        highlightColor: context.theme.colorScheme.primary.applyOpacity(
-          value: 0.1,
+        highlightColor: AppColors.gray03.applyOpacity(
+          value: AppConstants.opacity_02,
         ),
         child: Row(
           children: [

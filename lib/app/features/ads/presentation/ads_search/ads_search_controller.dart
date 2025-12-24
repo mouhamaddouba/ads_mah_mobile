@@ -585,7 +585,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
         );
         adsController.updateTitle(
           title:
-              '${localizations.classifiedAdsFor} ${(category.id == -1 || category.title.isNullOrEmpty) ? localizations.allCategories : category.title}',
+              '${localizations.classifiedAdsWithoutThe} - ${(category.id == -1 || category.title.isNullOrEmpty) ? localizations.allCategories : category.title}',
         );
         adsController.updateAdsCount(
           adsCount: adsCountAndFilteredAds.value1,

@@ -301,6 +301,14 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
 
   /// region Steps
   Future<void> step01Next() async {
+    if ((state.leafCategory?.specs).isNullOrEmpty) {
+      goToStep(
+        order: PublishAdStepEnum.step03.order,
+      );
+
+      return;
+    }
+
     goToNextStep();
   }
 
@@ -859,6 +867,10 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
 
   void mapLeafCategorySpecToChildrenDependency() {
     final dependencyParentCategorySpecIdToChildrenIds = <int, List<int>>{};
+
+    if ((state.leafCategory?.specs).isNullOrEmpty) {
+      return;
+    }
 
     for (final spec in state.leafCategory!.specs!) {
       if (spec is! SelectableCategorySpec) {

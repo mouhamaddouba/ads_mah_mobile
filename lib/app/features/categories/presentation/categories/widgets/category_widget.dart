@@ -1,9 +1,12 @@
+import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_overlay_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
@@ -84,11 +87,11 @@ class CategoryWidget extends ConsumerWidget {
           AppSkeletonizerWidget(
             isLoading: isLoadingCategoryViewModels,
             isIgnore: true,
-            child: AppContainerWidget(
-              width: AppDimensions.width200,
-              height: AppDimensions.height120,
-              color: AppColors.transparent,
-              onTap: () {
+            child: AppRippleWidget(
+              highlightColor: AppColors.gray03.applyOpacity(
+                value: AppConstants.opacity_02,
+              ),
+              onTap: () async {
                 final controller = ref.read(
                   categoriesControllerProvider.notifier,
                 );
@@ -96,6 +99,11 @@ class CategoryWidget extends ConsumerWidget {
                   categoryId: viewModel.data.id!,
                 );
               },
+              child: AppContainerWidget(
+                width: AppDimensions.width200,
+                height: AppDimensions.height120,
+                color: AppColors.transparent,
+              ),
             ),
           ),
         ],

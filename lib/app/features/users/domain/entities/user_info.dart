@@ -1,7 +1,9 @@
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_format_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/ads/domain/entities/ad.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/values/constants/users_constants.dart';
@@ -21,6 +23,26 @@ class UserInfo {
   final List<Ad>? postedAds;
   final List<UserInfo>? followers;
   final List<UserInfoReview>? reviews;
+
+  String? lastSeenSince({
+    required WidgetRef ref,
+  }) {
+    if (lastSeenAt.isNullOrEmpty) {
+      return null;
+    }
+
+    final dateTime = DateTime.parse(
+      lastSeenAt!.replaceFirst(
+        ' ',
+        'T',
+      ),
+    );
+
+    return AppFormatUtils.timeAgo(
+      ref: ref,
+      dateTime: dateTime,
+    );
+  }
 
   bool? get isOnlineByLastSeenAt {
     if (lastSeenAt.isNullOrEmpty) {

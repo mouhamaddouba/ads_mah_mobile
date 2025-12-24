@@ -61,7 +61,7 @@ class ProfileImageEditView extends ConsumerWidget {
             path: image ?? appAssets.user,
             backgroundColor: image != null ? null : AppColors.gray10,
             isPadding: image == null,
-            paddingValue: image != null ? AppDimensions.zero : AppDimensions.marginOrPadding20,
+            paddingValue: image != null ? AppDimensions.zero : AppDimensions.marginOrPadding30,
             fit: BoxFit.cover,
             isRounded: true,
             isCircle: true,

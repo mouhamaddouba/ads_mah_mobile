@@ -1,4 +1,3 @@
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -27,15 +26,15 @@ class ProfileSectionCardWidget extends StatelessWidget {
   ) {
     return AppContainerWidget(
       onTap: onTap,
-      // shadowTop: true,
-      // shadowBottom: true,
-      // shadowStart: true,
-      // shadowEnd: true,
+      shadowTop: true,
+      shadowBottom: true,
+      shadowStart: true,
+      shadowEnd: true,
       width: double.infinity,
-      border: Border.all(
-        width: AppDimensions.borderWidth,
-        color: AppColors.gray03,
-      ),
+      // border: Border.all(
+      //   width: AppDimensions.borderWidth,
+      //   color: AppColors.gray03,
+      // ),
       // color: context.theme.cardColor,
       // color: AppColors.fillingSecondary,
       borderRadius: AppDimensions.radius08,

@@ -38,7 +38,7 @@ class PublishAdStep05DescriptionInputView extends HookConsumerWidget {
     final isDescriptionEmpty = descriptionTextEditingController.text.isEmpty;
 
     return AppLabelValueWidget(
-      label: context.localization.adDescription,
+      label: context.localization.classifiedAdDescription,
       valueWidget: AppTextFieldWidget(
         text: description,
         textController: descriptionTextEditingController,

@@ -80,7 +80,9 @@ class UserInfoWidget extends ConsumerWidget {
     final postedAdCount = viewModel.data.postedAdCount;
     final bio = viewModel.data.bio;
     final memberSince = viewModel.data.memberSince;
-    final lastSeenAt = viewModel.data.lastSeenAt;
+    final lastSeenSince = viewModel.data.lastSeenSince(
+      ref: ref,
+    );
     final address = viewModel.data.address;
     final isOnline = viewModel.data.isOnlineByLastSeenAt;
     final id = viewModel.data.id;
@@ -348,7 +350,7 @@ class UserInfoWidget extends ConsumerWidget {
           AppSkeletonizerWidget(
             isLoading: isLoading,
             child: AppTextWidget(
-              '${context.localization.lastSeenAt} $lastSeenAt',
+              '${context.localization.lastSeenSince} $lastSeenSince',
               textColor: AppColors.gray02,
               prefix: AppIconWidget(
                 iconData: Icons.history,

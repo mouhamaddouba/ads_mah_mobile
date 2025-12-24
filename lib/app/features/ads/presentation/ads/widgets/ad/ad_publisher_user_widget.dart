@@ -65,7 +65,7 @@ class AdPublisherUserWidget extends ConsumerWidget {
         ),
 
         // Rating
-        if (aggregateRating != null && aggregateRating > 0)
+        if (reviewsCount != null && reviewsCount > 0)
           ...() {
             // Space
             return [

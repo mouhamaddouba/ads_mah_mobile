@@ -42,7 +42,9 @@ class UserInfoDetailsPublishedAdsAdsListView extends ConsumerWidget {
           ) {
             return sortType == AdsSortTypeEnum.popular ||
                 sortType == AdsSortTypeEnum.saveLatest ||
-                sortType == AdsSortTypeEnum.saveOldest;
+                sortType == AdsSortTypeEnum.saveOldest ||
+                sortType == AdsSortTypeEnum.oldest ||
+                sortType == AdsSortTypeEnum.priceDescending;
           },
         ),
       isWithSort: true,

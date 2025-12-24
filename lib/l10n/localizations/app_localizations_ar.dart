@@ -144,7 +144,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get crop => 'اقتصاص';
 
   @override
-  String get addingAProfilePictureHelpsEnhancingTrustWhenDealingWithOtherUsers => 'تساعد خطوة إضافة صورة إلى حسابك إلى تعزيز الثقة والموثوقية عند التعامل مع المستخدمين الآخرين';
+  String get addingAProfilePictureHelpsEnhancingTrustWhenDealingWithOtherUsers => 'تساعد خطوة إضافة صورة لحسابك على تعزيز الثقة وإضفاء الموثوقية عند التعامل مع المستخدمين الآخرين';
+
+  @override
+  String get acceptedFormats => 'الصيغ المقبولة';
 
   @override
   String get yourProfilePictureNeedsToFollowTheCommonCommunityRules => 'يجب أن تكون صورة حسابك مطابقة للأحكام والأعراف الاجتماعية السائدة';
@@ -153,10 +156,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profilePictureMaxSize => 'الحد الأقصى لحجم ملف صورة الحساب';
 
   @override
-  String get megaBytes => 'MB';
+  String get megaBytes => 'ميغابايت';
 
   @override
-  String get publishAnAd => 'إنشر إعلانا';
+  String get publishAnAd => 'إنشر إعلان';
 
   @override
   String get adPublishedSuccessfully => 'تم نشر الإعلان بنجاح';
@@ -174,19 +177,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get doYouReallyWishToCancelPublishing => 'هل تريد حقا إلغاء النشر؟';
 
   @override
-  String get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo => 'يمكنك حفظ الإعلان المبوب كمسودة وإكماله لاحقا عبر صفحة إعلاناتي عندما تشاء، هل ترغب في ذلك؟';
+  String get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo => 'يمكنك حفظ الإعلان المبوب كـ مسودة وإكماله لاحقا عبر صفحة إعلاناتي حيثما تشاء؛ هل ترغب في ذلك؟';
 
   @override
-  String get saveAsDraft => 'حفظ كمسودة';
+  String get saveAsDraft => 'حفظ كـ مسودة';
 
   @override
-  String get exitWithoutSaving => 'الخروج دون حفظ';
+  String get exitWithoutSaving => 'خروج دون حفظ';
 
   @override
   String get adSavedAsDraftSavedSuccessfully => 'تم حفظ الإعلان كمسودة بنجاح';
 
   @override
-  String get timeForSales => 'حان وقت المبيع!';
+  String get timeForSales => 'حان الوقت للبيع!';
 
   @override
   String get changeImage => 'تغيير الصورة';
@@ -198,13 +201,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gettingStarted => 'فلنبدأ بالأساسيات';
 
   @override
-  String get tellUsMore => 'أخبرنا بالمزيد';
+  String get tarbooshPlatformForClassifiedAds => 'منصة طربوش للإعلانات المبوبة';
 
   @override
-  String get addImages => 'أضف صورا';
+  String get tellUsMore => 'أخبرنا أكثر';
 
   @override
-  String get addRelevantImagesForYourClassifiedAd => 'أضف صورا ذات صلة بالإعلان المبوب';
+  String get addImages => 'أضف صوراً';
+
+  @override
+  String get addRelevantImagesForYourClassifiedAd => 'أضف صور ذات صلة بالإعلان المبوب';
 
   @override
   String get primaryImage => 'الصورة الرئيسية';
@@ -216,10 +222,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nameYourPrice => 'حدد سعرك';
 
   @override
-  String get donationGiveAway => 'تبرع (وهب)';
+  String get donationGiveAway => 'أريد التبرع به (وهبة)';
 
   @override
-  String get freeGiveAway => 'مجاني (وهب)';
+  String get freeGiveAway => 'مجاني (وهبة)';
 
   @override
   String get describeYourAdAccurately => 'صف إعلانك بدقة';
@@ -249,7 +255,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get submit => 'موافق';
 
   @override
-  String get automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn => 'تسهل المراجعات الآلية عملية تعزيز الثقة بين المستخدمين وإن لم يترك أحد الطرفين مراجعة بالمثل، حيث أنه يتم ترك تقييم إيجابي تجاه المستخدم عقب مرور 15 يوما على تقديم مراجعة له تجاه طرف عملية بيع أو شراء';
+  String get automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn => 'تسهّل المراجعات الآلية عملية تعزيز الثقة بين المستخدمين وإن لم يترك أحد الطرفين مراجعة بالمثل، حيث أنه يتم ترك تقييم إيجابي تجاه المستخدم عقب مرور 15 يوماً على تقديم مراجعة له تجاه طرف عملية بيع أو شراء';
 
   @override
   String get createANewAccount => 'إنشاء حساب جديد';
@@ -318,6 +324,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get twoFactorAuthenticationDisabledSuccessfully => 'تم تعطيل التحقق بخطوتين بنجاح';
 
   @override
+  String get myProfile => 'حسابي';
+
+  @override
   String get profile => 'الحساب';
 
   @override
@@ -375,7 +384,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appSettings => 'إعدادات التطبيق';
 
   @override
-  String get checkThisPageRegularlyToAlwaysStayUpToDate => 'تفقد هذه الصفحة بشكل منتظم للطلاع على كل جديد!';
+  String get checkThisPageRegularlyToAlwaysStayUpToDate => 'تفقد هذه الصفحة بشكل منتظم للإطلاع على كل جديد!';
 
   @override
   String get completeAndEditYourSettingsAndPreferences => 'إتمام وتعديل المعلومات الشخصية وضبط التفضيلات';
@@ -384,10 +393,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get classifiedAds => 'الإعلانات المبوبة';
 
   @override
-  String get classifiedAdsCount => 'إعلانات مبوبة';
+  String get classifiedAdsWithoutThe => 'إعلانات مبوبة';
 
   @override
-  String get classifiedAdsFor => 'إعلانات مبوبة لـ';
+  String get classifiedAdsCount => 'إعلانات مبوبة';
 
   @override
   String get allCategories => 'كافة الأصناف';
@@ -396,7 +405,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get clear => 'مسح';
 
   @override
-  String get manageYourClassifiedAds => 'إدارة إعلاناتك المبوبة المنشورة';
+  String get manageYourClassifiedAds => 'إدارة إعلاناتي المبوبة المنشورة';
 
   @override
   String get connectionAndSecurity => 'الاتصال والحماية';
@@ -433,6 +442,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chooseTeam => 'اختر فريق:';
+
+  @override
+  String get chooseFile => 'اختر ملف';
 
   @override
   String get college => 'الكليات';
@@ -540,7 +552,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get videos => 'الفيديوهات';
 
   @override
-  String get favorites => 'المفضلة';
+  String get favorites => 'المفضلات';
 
   @override
   String get corrects => 'التصحيحات';
@@ -696,7 +708,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get search => 'ابحث';
 
   @override
-  String get filterAndSearch => 'التصفية والبحث';
+  String get theSearch => 'البحث';
 
   @override
   String get tagsOfFile => 'تاغات الملف';
@@ -747,6 +759,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ratings => 'التقييمات';
 
   @override
+  String get reviews => 'المراجعات';
+
+  @override
   String get note => 'ملاحظة';
 
   @override
@@ -757,6 +772,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get save => 'حفظ';
+
+  @override
+  String get saveChanges => 'حفظ التعديلات';
 
   @override
   String get answers => 'الإجابات';
@@ -1251,6 +1269,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lastSeenAt => 'آخر نشاط عند';
 
   @override
+  String get lastSeenSince => 'آخر نشاط منذ';
+
+  @override
+  String get second => 'ثانية';
+
+  @override
+  String get hour => 'ساعة';
+
+  @override
   String get invalidInfo => 'التفاصيل غير صالحة';
 
   @override
@@ -1275,10 +1302,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get popular => 'الأكثر رواجا';
 
   @override
-  String get sort => 'ترتيب';
+  String get sort => 'فرز';
 
   @override
-  String get sortBy => 'ترتيب حسب';
+  String get sortBy => 'فرز حسب';
 
   @override
   String get latest => 'الأحدث';
@@ -1287,7 +1314,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get oldest => 'الأقدم';
 
   @override
-  String get ratingsArePublishedAfter => 'تنشر التقييمات عقب 15 يوما من إتمام عملية البيع أو الشراء، وتم ترتيبها حسب التاريخ من الأقدم إلى الأحدث';
+  String get ratingsArePublishedAfter => 'تنشر المراجعات عقب 15 يوماً من إتمام عملية البيع أو الشراء. تم تصنيفها حسب التاريخ من الأقدم إلى الأحدث';
 
   @override
   String get membersRatings => 'تقييمات الأعضاء';
@@ -1320,7 +1347,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get priceDescending => 'السعر تنازليا';
 
   @override
-  String get reportThisAd => 'إبلاغ عن هذا الإعلان';
+  String get reportThisAd => 'إبلاغ عن الإعلان';
 
   @override
   String get adsThatMightCatchYourInterest => 'إعلانات قد تثير اهتمامك';
@@ -1383,10 +1410,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adTitle => 'عنوان الإعلان';
 
   @override
+  String get classifiedAdTitle => 'عنوان الإعلان المبوب';
+
+  @override
   String get adDescription => 'وصف الإعلان';
 
   @override
-  String get supply => 'عرض';
+  String get classifiedAdDescription => 'وصف الإعلان المبوب';
+
+  @override
+  String get supply => 'معروض';
 
   @override
   String get youHave => 'لديك';
@@ -1398,7 +1431,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get youAreLookingFor => 'أنت تبحث عن';
 
   @override
-  String get demand => 'طلب';
+  String get demand => 'مطلوب';
 
   @override
   String get categories => 'الأصناف';

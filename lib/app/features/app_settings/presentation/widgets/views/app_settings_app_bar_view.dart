@@ -45,7 +45,7 @@ class AppSettingsAppBarView extends StatelessWidget {
 
             // Title
             AppTextWidget(
-              context.localization.settings,
+              context.localization.appSettings,
               textAlign: TextAlign.start,
               fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
               textColor: context.theme.textTheme.headlineSmall!.color,

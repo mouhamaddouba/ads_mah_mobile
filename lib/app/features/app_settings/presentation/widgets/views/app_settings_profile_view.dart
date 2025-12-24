@@ -24,7 +24,7 @@ class AppSettingsProfileView extends ConsumerWidget {
     );
 
     return AppListTileWidget(
-      title: context.localization.profile,
+      title: context.localization.myProfile,
       titleColor: isGuest ? context.theme.disabledColor : null,
       prefix: AppIconWidget(
         iconData: Icons.person_2_outlined,

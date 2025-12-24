@@ -24,8 +24,9 @@ class AdsSearchAppBarView extends StatelessWidget {
           AppDimensions.marginOrPadding10,
         ),
 
+        // Title
         AppTextWidget(
-          context.localization.filterAndSearch,
+          context.localization.theSearch,
           textAlign: TextAlign.start,
           fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
           // textColor: context.theme.textTheme.headlineSmall!.color,

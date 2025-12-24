@@ -28,7 +28,7 @@ class ProfileAppBarView extends StatelessWidget {
         // Title
         Expanded(
           child: AppTextWidget(
-            context.localization.profile,
+            context.localization.myProfile,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             // textColor: context.theme.textTheme.headlineSmall!.color,

@@ -86,6 +86,26 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
           spacing: AppDimensions.zero,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Title
+            AppTextWidget(
+              context.localization.tarbooshPlatformForClassifiedAds,
+              fontSize: AppDimensions.fontSize20,
+            ).addMargin(
+              start: AppDimensions.marginOrPadding10,
+            ),
+
+            // Space
+            const Gap(
+              AppDimensions.marginOrPadding10,
+            ),
+
+            // Divider
+            const AppDividerWidget(
+              color: AppColors.gray03,
+              top: AppDimensions.marginOrPadding10,
+              bottom: AppDimensions.marginOrPadding10,
+            ),
+
             // Publish Ad
             DrawerItemWidget(
               drawerItem: DrawerItem(

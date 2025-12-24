@@ -48,7 +48,7 @@ class LoginPasswordFieldView extends HookConsumerWidget {
     );
 
     return AppLabelValueWidget(
-      label: context.localization.newPassword,
+      label: context.localization.password,
       valueWidget: AppTextFieldWidget(
         text: password,
         textController: passwordTextEditingController,

@@ -40,7 +40,7 @@ class UserInfoDetailsRatingsFilterChipWidget extends ConsumerWidget {
 
     final filterName = switch (filter) {
       UserInfoDetailsRatingsFilterEnum.all => context.localization.all,
-      UserInfoDetailsRatingsFilterEnum.members => context.localization.membersRatings,
+      UserInfoDetailsRatingsFilterEnum.members => context.localization.membersOnly,
       UserInfoDetailsRatingsFilterEnum.ratingWithComment => context.localization.ratingWithComment,
     };
 

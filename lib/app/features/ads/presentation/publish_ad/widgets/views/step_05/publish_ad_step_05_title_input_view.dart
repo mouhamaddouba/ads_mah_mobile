@@ -38,7 +38,7 @@ class PublishAdStep05TitleInputView extends HookConsumerWidget {
     final isTitleEmpty = publishAdTitleTextEditingController.text.isEmpty;
 
     return AppLabelValueWidget(
-      label: context.localization.adTitle,
+      label: context.localization.classifiedAdTitle,
       valueWidget: AppTextFieldWidget(
         text: publishAdTitle,
         textController: publishAdTitleTextEditingController,

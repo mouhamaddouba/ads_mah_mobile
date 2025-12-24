@@ -13,7 +13,7 @@ class AdsSearchAdsListView extends StatelessWidget {
     BuildContext context,
   ) {
     return AdsView(
-      title: context.localization.classifiedAdsFor,
+      title: context.localization.classifiedAds,
       isTitleBeforeAds: true,
       adsCount: 0,
       widgetVariation: AdWidgetVariationEnum.vertical,

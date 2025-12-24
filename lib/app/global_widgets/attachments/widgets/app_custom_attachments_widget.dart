@@ -2,6 +2,7 @@ import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/list_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/features/generic/file_picker_sheet/file_picker_sheet_view.dart';
 import 'package:ads_mah_mobile/app/features/generic/image_editor/core/utils/app_image_editor_utils.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
@@ -234,6 +235,14 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
               ],
             ),
             child: AppContainerWidget(
+              width: AppDimensions.width150,
+              height: AppDimensions.height150,
+              borderRadius: AppDimensions.radius08,
+              child: AppIconWidget(
+                iconData: Icons.add,
+                size: AppDimensions.iconSize50,
+                color: AppColors.gray02,
+              ),
               onTap: () async {
                 await context.showAppModalBottomSheet(
                   isScrollControlled: false,
@@ -257,14 +266,6 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
                   ),
                 );
               },
-              width: AppDimensions.width150,
-              height: AppDimensions.height150,
-              borderRadius: AppDimensions.radius08,
-              child: AppIconWidget(
-                iconData: Icons.add,
-                size: AppDimensions.iconSize50,
-                color: AppColors.gray02,
-              ),
             ),
           ),
         ),

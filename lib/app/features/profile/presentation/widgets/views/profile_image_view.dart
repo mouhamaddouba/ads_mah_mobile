@@ -10,9 +10,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/riverpod/app_async_value_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../providers/profile_controller_provider.dart';
 import 'profile_image_add_view.dart';
 import 'profile_image_edit_view.dart';
 
@@ -88,26 +86,30 @@ class ProfileImageView extends ConsumerWidget {
               ),
             ),
 
-            // Edit image
+            // Add/Edit image
             PositionedDirectional(
               bottom: AppDimensions.zero,
               end: AppDimensions.zero,
-              child: AppIconWidget(
-                iconData: MdiIcons.camera,
-                color: context.theme.colorScheme.onPrimary,
-                size: AppDimensions.iconSize20,
-                onTap: () async {
-                  await context.showAlertDialog(
-                    dialogTypeEnum: DialogTypeEnum.neutral,
-                    content: profilePictureUrl == null
-                        ? const ProfileImageAddView()
-                        : const ProfileImageEditView(),
-                    onClose: () {},
-                  );
-                },
-                withBackground: true,
-                backgroundColor: context.theme.colorScheme.primary,
-                backgroundSize: AppDimensions.iconSize30,
+              child: Material(
+                elevation: AppDimensions.elevation04,
+                shape: CircleBorder(),
+                child: AppIconWidget(
+                  iconData: profilePictureUrl == null ? Icons.add : Icons.edit_outlined,
+                  withBackground: true,
+                  backgroundColor: context.theme.colorScheme.surface,
+                  backgroundSize: AppDimensions.iconSize30,
+                  color: context.theme.colorScheme.onSurface,
+                  size: AppDimensions.iconSize20,
+                  onTap: () async {
+                    await context.showAlertDialog(
+                      dialogTypeEnum: DialogTypeEnum.neutral,
+                      content: profilePictureUrl == null
+                          ? const ProfileImageAddView()
+                          : const ProfileImageEditView(),
+                      onClose: () {},
+                    );
+                  },
+                ),
               ),
             ),
           ],

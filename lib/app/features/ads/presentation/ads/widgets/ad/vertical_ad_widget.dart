@@ -34,6 +34,7 @@ class VerticalAdWidget extends ConsumerWidget {
 
     return AppContainerWidget(
       padding: EdgeInsetsDirectional.zero,
+      color: AppColors.transparent,
       height: AppDimensions.height200,
       border: Border.all(
         color: AppColors.gray03,

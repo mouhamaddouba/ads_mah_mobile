@@ -1,3 +1,6 @@
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+import 'package:intl/intl.dart';
+
 import 'user_info.dart';
 
 class UserInfoReview {
@@ -12,6 +15,25 @@ class UserInfoReview {
     this.createdAt,
     this.user,
   });
+
+  String? get parsedCreatedAt {
+    if (createdAt.isNullOrEmpty) {
+      return null;
+    }
+
+    final format = DateFormat(
+      "yyyy-MM-dd HH:mm:ss",
+    );
+    final dateTime = format.parse(
+      createdAt!,
+    );
+
+    return DateFormat(
+      'dd/MM/yyyy',
+    ).format(
+      dateTime,
+    );
+  }
 
   UserInfoReview.defaultObj()
       : this(

@@ -1,6 +1,8 @@
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -32,15 +34,16 @@ class HorizontalAdWidget extends ConsumerWidget {
     );
 
     final user = viewModel.data.user;
-    final userProfilePictureUri = user?.profilePictureUri;
-    final username = user?.username;
     final title = viewModel.data.title;
     final price = viewModel.data.price;
     final location = viewModel.data.location;
     final formattedPublishedAt = viewModel.data.formattedPublishedAt!;
 
-    return SizedBox(
+    return AppContainerWidget(
       width: AppDimensions.width225,
+      padding: EdgeInsetsDirectional.zero,
+      color: AppColors.transparent,
+      borderRadius: AppDimensions.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

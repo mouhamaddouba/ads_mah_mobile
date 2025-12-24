@@ -18,6 +18,8 @@ import 'fields/graph_ql_ad_relevant_ad_image_field.dart';
 import 'fields/graph_ql_ad_spec_category_spec_field.dart';
 import 'fields/graph_ql_ad_spec_field.dart';
 import 'fields/graph_ql_ad_user_field.dart';
+import 'fields/graph_ql_ad_user_others_review_field.dart';
+import 'fields/graph_ql_ad_user_others_review_user_field.dart';
 
 class GraphQLAdsQueries {
   static String ads({
@@ -46,6 +48,15 @@ class GraphQLAdsQueries {
     // Ad user
     bool? userUsernameField,
     bool? userProfilePicField,
+    bool? userAggregateRatingField,
+
+    // Ad user others reviews
+    bool? userOthersReviewsRatingField,
+    bool? userOthersReviewsTextField,
+    bool? userOthersReviewsCreatedAtField,
+
+    // Ad user others reviews user
+    bool? userOthersReviewsUserUsernameField,
 
     // Ad category
     bool? categoryIdField,
@@ -129,6 +140,27 @@ class GraphQLAdsQueries {
     if ((userProfilePicField == true) || (allFields && userProfilePicField != false)) {
       fields.add(GraphQLAdUserField.profilePic);
     }
+    if ((userAggregateRatingField == true) || (allFields && userAggregateRatingField != false)) {
+      fields.add(GraphQLAdUserField.aggregateRating);
+    }
+
+    // Ad user others reviews
+    if ((userOthersReviewsRatingField == true) || (allFields && userOthersReviewsRatingField != false)) {
+      fields.add(GraphQLAdUserOthersReviewField.rating);
+    }
+    if ((userOthersReviewsTextField == true) || (allFields && userOthersReviewsTextField != false)) {
+      fields.add(GraphQLAdUserOthersReviewField.text);
+    }
+    if ((userOthersReviewsCreatedAtField == true) ||
+        (allFields && userOthersReviewsCreatedAtField != false)) {
+      fields.add(GraphQLAdUserOthersReviewField.createdAt);
+    }
+
+    // Ad user others reviews user
+    if ((userOthersReviewsUserUsernameField == true) ||
+        (allFields && userOthersReviewsUserUsernameField != false)) {
+      fields.add(GraphQLAdUserOthersReviewUserField.username);
+    }
 
     // Ad category
     if ((categoryIdField == true) || (allFields && categoryIdField != false)) {
@@ -196,6 +228,15 @@ $selectedFields
     bool? userLastSeenAtField,
     bool? userPostedAdCountField,
     bool? userIsOnlineField,
+    bool? userAggregateRatingField,
+
+    // Ad user others reviews
+    bool? userOthersReviewsRatingField,
+    bool? userOthersReviewsTextField,
+    bool? userOthersReviewsCreatedAtField,
+
+    // Ad user others reviews user
+    bool? userOthersReviewsUserUsernameField,
 
     // Ad user followers
     bool? userFollowerIdField,
@@ -309,6 +350,27 @@ $selectedFields
     }
     if ((userIsOnlineField == true) || (allFields && userIsOnlineField != false)) {
       fields.add(GraphQLAdUserField.isOnline);
+    }
+    if ((userAggregateRatingField == true) || (allFields && userAggregateRatingField != false)) {
+      fields.add(GraphQLAdUserField.aggregateRating);
+    }
+
+    // Ad user others reviews
+    if ((userOthersReviewsRatingField == true) || (allFields && userOthersReviewsRatingField != false)) {
+      fields.add(GraphQLAdUserOthersReviewField.rating);
+    }
+    if ((userOthersReviewsTextField == true) || (allFields && userOthersReviewsTextField != false)) {
+      fields.add(GraphQLAdUserOthersReviewField.text);
+    }
+    if ((userOthersReviewsCreatedAtField == true) ||
+        (allFields && userOthersReviewsCreatedAtField != false)) {
+      fields.add(GraphQLAdUserOthersReviewField.createdAt);
+    }
+
+    // Ad user others reviews user
+    if ((userOthersReviewsUserUsernameField == true) ||
+        (allFields && userOthersReviewsUserUsernameField != false)) {
+      fields.add(GraphQLAdUserOthersReviewUserField.username);
     }
 
     // Ad user followers

@@ -77,39 +77,41 @@ class AdFavoriteButtonWidget extends HookConsumerWidget {
             ),
 
           // Heart
-          AppIconWidget(
-            iconData: isFavorited ? Icons.favorite : Icons.favorite_outline,
-            color: isFavorited ? AppColors.red01 : context.theme.colorScheme.onSurface,
-            size: AppDimensions.iconSize20,
-            onTap: () async {
-              final controller = ref.read(
-                adsControllerProvider.notifier,
-              );
-              await controller.toggleFavorite(
-                ad: ad,
-                currentIsFavorited: isFavorited,
-                onStart: () async {
-                  isTogglingState.value = true;
-                },
-                onSuccess: (
-                  String message,
-                ) async {
-                  isTogglingState.value = false;
-                },
-                onFailure: (
-                  String message,
-                  DialogTypeEnum dialogTypeEnum,
-                ) async {
-                  isTogglingState.value = false;
+          GestureDetector(
+            child: AppIconWidget(
+              iconData: isFavorited ? Icons.favorite : Icons.favorite_outline,
+              color: isFavorited ? AppColors.red01 : context.theme.colorScheme.onSurface,
+              size: AppDimensions.iconSize20,
+              onTap: () async {
+                final controller = ref.read(
+                  adsControllerProvider.notifier,
+                );
+                await controller.toggleFavorite(
+                  ad: ad,
+                  currentIsFavorited: isFavorited,
+                  onStart: () async {
+                    isTogglingState.value = true;
+                  },
+                  onSuccess: (
+                    String message,
+                  ) async {
+                    isTogglingState.value = false;
+                  },
+                  onFailure: (
+                    String message,
+                    DialogTypeEnum dialogTypeEnum,
+                  ) async {
+                    isTogglingState.value = false;
 
-                  await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: dialogTypeEnum,
-                    onOk: () => context.pop(),
-                  );
-                },
-              );
-            },
+                    await context.showAlertDialog(
+                      message: message,
+                      dialogTypeEnum: dialogTypeEnum,
+                      onOk: () => context.pop(),
+                    );
+                  },
+                );
+              },
+            ),
           ),
         ],
       ),

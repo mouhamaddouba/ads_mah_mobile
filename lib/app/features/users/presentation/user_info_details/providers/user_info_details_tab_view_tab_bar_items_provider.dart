@@ -30,7 +30,7 @@ final userInfoDetailsTabViewTabBarItemsProvider =
 
       // Ratings
       UserInfoDetailsTabViewTabBarItemEnum.item02.key: AppTabBarItem(
-        text: '${localizations.ratings} (${user.reviews?.length ?? 0})',
+        text: '${localizations.reviews} (${user.reviews?.length ?? 0})',
       ),
     };
   },

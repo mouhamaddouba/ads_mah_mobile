@@ -61,7 +61,6 @@ class AdImageWidget extends ConsumerWidget {
     final adImages = viewModel.data.images;
     final adFirstImageUri = adImages?.firstOrNull?.uri;
     final boosts = viewModel.data.boosts;
-    final adId = viewModel.data.id!;
     final status = viewModel.data.status;
 
     final imageWidget = AppImageWidget(
@@ -74,18 +73,6 @@ class AdImageWidget extends ConsumerWidget {
         AdWidgetVariationEnum.horizontal => AppDimensions.radius08,
         AdWidgetVariationEnum.vertical => AppDimensions.zero,
         AdWidgetVariationEnum.manage => AppDimensions.radius08,
-      },
-      onPressed: () {
-        if (status == AdStatusEnum.draft) {
-          return;
-        }
-
-        final controller = ref.read(
-          adsControllerProvider.notifier,
-        );
-        controller.toAdDetails(
-          adId: adId,
-        );
       },
     );
 
@@ -132,6 +119,10 @@ class AdImageWidget extends ConsumerWidget {
                       (
                         AdBoost boost,
                       ) {
+                        if (boost.type == AdBoostTypeEnum.special) {
+                          return const SizedBox.shrink();
+                        }
+
                         return AppSkeletonizerWidget(
                           isLoading: isLoadingAdViewModels,
                           isIgnore: true,

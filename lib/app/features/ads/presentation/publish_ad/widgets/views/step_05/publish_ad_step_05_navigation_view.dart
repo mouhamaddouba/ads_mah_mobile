@@ -84,7 +84,7 @@ class PublishAdStep05NavigationView extends ConsumerWidget {
           child: AppButtonWidget(
             text: switch (mode) {
               PublishAdModeEnum.create => context.localization.publish,
-              PublishAdModeEnum.edit => context.localization.save,
+              PublishAdModeEnum.edit => context.localization.saveChanges,
               PublishAdModeEnum.draftFinish => context.localization.publish,
             },
             disabled: !isInputValid,

@@ -371,6 +371,12 @@ abstract class AppLocalizations {
   /// **'Adding a profile picture helps enhancing trust when dealing with other users'**
   String get addingAProfilePictureHelpsEnhancingTrustWhenDealingWithOtherUsers;
 
+  /// No description provided for @acceptedFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted formats'**
+  String get acceptedFormats;
+
   /// No description provided for @yourProfilePictureNeedsToFollowTheCommonCommunityRules.
   ///
   /// In en, this message translates to:
@@ -386,7 +392,7 @@ abstract class AppLocalizations {
   /// No description provided for @megaBytes.
   ///
   /// In en, this message translates to:
-  /// **'MB'**
+  /// **'Mega bytes'**
   String get megaBytes;
 
   /// No description provided for @publishAnAd.
@@ -428,7 +434,7 @@ abstract class AppLocalizations {
   /// No description provided for @youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo.
   ///
   /// In en, this message translates to:
-  /// **'You can save your classified ad as a draft and finish it later through my ads page whenever you want, do you wish to do so?'**
+  /// **'You can save your classified ad as a draft and finish it later through my ads page whenever you want; do you wish to do so?'**
   String get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo;
 
   /// No description provided for @saveAsDraft.
@@ -473,6 +479,12 @@ abstract class AppLocalizations {
   /// **'Getting started'**
   String get gettingStarted;
 
+  /// No description provided for @tarbooshPlatformForClassifiedAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Tarboosh Platform For Classified Ads'**
+  String get tarbooshPlatformForClassifiedAds;
+
   /// No description provided for @tellUsMore.
   ///
   /// In en, this message translates to:
@@ -512,7 +524,7 @@ abstract class AppLocalizations {
   /// No description provided for @donationGiveAway.
   ///
   /// In en, this message translates to:
-  /// **'Donation (Give away)'**
+  /// **'I want to donate it (Give away)'**
   String get donationGiveAway;
 
   /// No description provided for @freeGiveAway.
@@ -713,6 +725,12 @@ abstract class AppLocalizations {
   /// **'Two-factor authentication disabled successfully'**
   String get twoFactorAuthenticationDisabledSuccessfully;
 
+  /// No description provided for @myProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get myProfile;
+
   /// No description provided for @profile.
   ///
   /// In en, this message translates to:
@@ -845,17 +863,17 @@ abstract class AppLocalizations {
   /// **'Classified ads'**
   String get classifiedAds;
 
+  /// No description provided for @classifiedAdsWithoutThe.
+  ///
+  /// In en, this message translates to:
+  /// **'Classified ads'**
+  String get classifiedAdsWithoutThe;
+
   /// No description provided for @classifiedAdsCount.
   ///
   /// In en, this message translates to:
   /// **'Classified ads'**
   String get classifiedAdsCount;
-
-  /// No description provided for @classifiedAdsFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Classified ads for'**
-  String get classifiedAdsFor;
 
   /// No description provided for @allCategories.
   ///
@@ -946,6 +964,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose team'**
   String get chooseTeam;
+
+  /// No description provided for @chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get chooseFile;
 
   /// No description provided for @college.
   ///
@@ -1469,11 +1493,11 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get search;
 
-  /// No description provided for @filterAndSearch.
+  /// No description provided for @theSearch.
   ///
   /// In en, this message translates to:
-  /// **'Filter and Search'**
-  String get filterAndSearch;
+  /// **'Search'**
+  String get theSearch;
 
   /// No description provided for @tagsOfFile.
   ///
@@ -1571,6 +1595,12 @@ abstract class AppLocalizations {
   /// **'Ratings'**
   String get ratings;
 
+  /// No description provided for @reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviews;
+
   /// No description provided for @note.
   ///
   /// In en, this message translates to:
@@ -1594,6 +1624,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
 
   /// No description provided for @answers.
   ///
@@ -2579,6 +2615,24 @@ abstract class AppLocalizations {
   /// **'Last seen at'**
   String get lastSeenAt;
 
+  /// No description provided for @lastSeenSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen since'**
+  String get lastSeenSince;
+
+  /// No description provided for @second.
+  ///
+  /// In en, this message translates to:
+  /// **'second'**
+  String get second;
+
+  /// No description provided for @hour.
+  ///
+  /// In en, this message translates to:
+  /// **'hour'**
+  String get hour;
+
   /// No description provided for @invalidInfo.
   ///
   /// In en, this message translates to:
@@ -2843,11 +2897,23 @@ abstract class AppLocalizations {
   /// **'Ad title'**
   String get adTitle;
 
+  /// No description provided for @classifiedAdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Classified ad title'**
+  String get classifiedAdTitle;
+
   /// No description provided for @adDescription.
   ///
   /// In en, this message translates to:
   /// **'Ad description'**
   String get adDescription;
+
+  /// No description provided for @classifiedAdDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Classified ad description'**
+  String get classifiedAdDescription;
 
   /// No description provided for @supply.
   ///

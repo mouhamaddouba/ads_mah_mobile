@@ -1,4 +1,7 @@
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
+
+import '../../../l10n/providers/app_localizations_provider.dart';
 
 final class AppFormatUtils {
   const AppFormatUtils._();
@@ -12,5 +15,49 @@ final class AppFormatUtils {
     return formatter.format(
       price,
     );
+  }
+
+  static String timeAgo({
+    required WidgetRef ref,
+    required DateTime dateTime,
+    DateTime? now,
+  }) {
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    final reference = now ?? DateTime.now();
+    final diff = reference.difference(
+      dateTime,
+    );
+
+    if (diff.inSeconds < 60) {
+      return '${diff.inSeconds} ${localizations.second}';
+    }
+
+    if (diff.inMinutes < 60) {
+      return '${diff.inMinutes} ${localizations.minute}';
+    }
+
+    if (diff.inHours < 24) {
+      return '${diff.inHours} ${localizations.hour}';
+    }
+
+    if (diff.inDays < 7) {
+      return '${diff.inDays} ${localizations.day}';
+    }
+
+    if (diff.inDays < 30) {
+      final weeks = diff.inDays ~/ 7;
+      return '$weeks ${localizations.week}';
+    }
+
+    if (diff.inDays < 365) {
+      final months = diff.inDays ~/ 30;
+      return '$months ${localizations.month}';
+    }
+
+    final years = diff.inDays ~/ 365;
+    return '$years ${localizations.year}';
   }
 }

@@ -69,7 +69,7 @@ class DashboardCategoryDrawerView extends ConsumerWidget {
                   child: AppTextWidget(
                     selectedCategory?.title ?? context.localization.category,
                     fontWeight: FontWeight.w800,
-                    textColor: context.theme.colorScheme.primary,
+                    // textColor: context.theme.colorScheme.primary,
                   ),
                 ),
               ],

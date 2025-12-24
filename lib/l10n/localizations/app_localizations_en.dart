@@ -147,13 +147,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addingAProfilePictureHelpsEnhancingTrustWhenDealingWithOtherUsers => 'Adding a profile picture helps enhancing trust when dealing with other users';
 
   @override
+  String get acceptedFormats => 'Accepted formats';
+
+  @override
   String get yourProfilePictureNeedsToFollowTheCommonCommunityRules => 'Your profile picture needs to follow the common community rules';
 
   @override
   String get profilePictureMaxSize => 'Profile picture max size';
 
   @override
-  String get megaBytes => 'MB';
+  String get megaBytes => 'Mega bytes';
 
   @override
   String get publishAnAd => 'Publish an ad';
@@ -174,7 +177,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get doYouReallyWishToCancelPublishing => 'Do you really wish to cancel publishing?';
 
   @override
-  String get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo => 'You can save your classified ad as a draft and finish it later through my ads page whenever you want, do you wish to do so?';
+  String get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo => 'You can save your classified ad as a draft and finish it later through my ads page whenever you want; do you wish to do so?';
 
   @override
   String get saveAsDraft => 'Save as draft';
@@ -198,6 +201,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gettingStarted => 'Getting started';
 
   @override
+  String get tarbooshPlatformForClassifiedAds => 'Tarboosh Platform For Classified Ads';
+
+  @override
   String get tellUsMore => 'Tell us more';
 
   @override
@@ -216,7 +222,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nameYourPrice => 'Name your price';
 
   @override
-  String get donationGiveAway => 'Donation (Give away)';
+  String get donationGiveAway => 'I want to donate it (Give away)';
 
   @override
   String get freeGiveAway => 'Free (Give away)';
@@ -318,6 +324,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get twoFactorAuthenticationDisabledSuccessfully => 'Two-factor authentication disabled successfully';
 
   @override
+  String get myProfile => 'My profile';
+
+  @override
   String get profile => 'Profile';
 
   @override
@@ -384,10 +393,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classifiedAds => 'Classified ads';
 
   @override
-  String get classifiedAdsCount => 'Classified ads';
+  String get classifiedAdsWithoutThe => 'Classified ads';
 
   @override
-  String get classifiedAdsFor => 'Classified ads for';
+  String get classifiedAdsCount => 'Classified ads';
 
   @override
   String get allCategories => 'All categories';
@@ -433,6 +442,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseTeam => 'Choose team';
+
+  @override
+  String get chooseFile => 'Choose file';
 
   @override
   String get college => 'College';
@@ -696,7 +708,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search => 'Search';
 
   @override
-  String get filterAndSearch => 'Filter and Search';
+  String get theSearch => 'Search';
 
   @override
   String get tagsOfFile => 'Tags of file';
@@ -747,6 +759,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ratings => 'Ratings';
 
   @override
+  String get reviews => 'Reviews';
+
+  @override
   String get note => 'Note';
 
   @override
@@ -757,6 +772,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get save => 'Save';
+
+  @override
+  String get saveChanges => 'Save changes';
 
   @override
   String get answers => 'Answers';
@@ -1251,6 +1269,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lastSeenAt => 'Last seen at';
 
   @override
+  String get lastSeenSince => 'Last seen since';
+
+  @override
+  String get second => 'second';
+
+  @override
+  String get hour => 'hour';
+
+  @override
   String get invalidInfo => 'Invalid info';
 
   @override
@@ -1383,7 +1410,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adTitle => 'Ad title';
 
   @override
+  String get classifiedAdTitle => 'Classified ad title';
+
+  @override
   String get adDescription => 'Ad description';
+
+  @override
+  String get classifiedAdDescription => 'Classified ad description';
 
   @override
   String get supply => 'Supply';

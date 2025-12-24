@@ -29,4 +29,7 @@ class GraphQLAdUserField extends GraphQLField {
   static const isOnline = GraphQLAdUserField(
     name: 'isOnline',
   );
+  static const aggregateRating = GraphQLAdUserField(
+    name: 'aggregateRating',
+  );
 }

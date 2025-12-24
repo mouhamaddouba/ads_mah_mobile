@@ -80,7 +80,7 @@ class UserInfoDetailsRatingsRatingWidget extends ConsumerWidget {
 
               // Time
               AppTextWidget(
-                review.createdAt ?? context.localization.dateTime,
+                review.parsedCreatedAt ?? context.localization.dateTime,
                 fontSize: AppDimensions.fontSize14,
                 textColor: AppColors.gray02,
               ),

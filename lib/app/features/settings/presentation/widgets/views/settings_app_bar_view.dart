@@ -29,7 +29,7 @@ class SettingsAppBarView extends StatelessWidget {
         Expanded(
           // Profile
           child: AppTextWidget(
-            '${context.localization.profile} / ',
+            '${context.localization.myProfile} / ',
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,

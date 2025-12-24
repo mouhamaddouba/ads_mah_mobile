@@ -58,7 +58,7 @@ class ProfileImageAddView extends ConsumerWidget {
               path: appAssets.user,
               backgroundColor: AppColors.gray10,
               isPadding: true,
-              paddingValue: AppDimensions.marginOrPadding20,
+              paddingValue: AppDimensions.marginOrPadding30,
               fit: BoxFit.cover,
               isRounded: true,
               isCircle: true,
@@ -106,7 +106,18 @@ class ProfileImageAddView extends ConsumerWidget {
 
         // Space
         const Gap(
-          AppDimensions.marginOrPadding04,
+          AppDimensions.marginOrPadding10,
+        ),
+
+        // Tip
+        AppTextWidget(
+          '${context.localization.acceptedFormats}: jpeg ${context.localization.comma} jpg ${context.localization.comma} png',
+          textColor: AppColors.gray02,
+        ),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding10,
         ),
 
         // Tip
