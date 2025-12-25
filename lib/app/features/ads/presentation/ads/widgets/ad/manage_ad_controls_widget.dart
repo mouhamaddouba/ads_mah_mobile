@@ -56,122 +56,35 @@ class ManageAdControlsWidget extends ConsumerWidget {
       children: [
         // Sell faster
         if (status == AdStatusEnum.published)
-          AppButtonWidget(
-            text: context.localization.sellFaster,
-            isGradient: false,
-            onPressed: () {},
-          ).addMargin(
-            bottom: AppDimensions.marginOrPadding10,
+          GestureDetector(
+            child: AppButtonWidget(
+              text: context.localization.sellFaster,
+              isGradient: false,
+              onPressed: () {},
+            ).addMargin(
+              bottom: AppDimensions.marginOrPadding10,
+            ),
           ),
 
         // Toggle status
         if (status != AdStatusEnum.draft)
-          AppButtonWidget(
-            text: status == AdStatusEnum.published
-                ? context.localization.temporarilyPauseAdPublication
-                : context.localization.resumeAdPublication,
-            isGradient: false,
-            color: status == AdStatusEnum.published
-                ? context.theme.colorScheme.secondary
-                : context.theme.colorScheme.primary,
-            textColor: status == AdStatusEnum.published
-                ? context.theme.colorScheme.onSurface
-                : context.theme.colorScheme.onPrimary,
-            onPressed: () async {
-              final controller = ref.read(
-                adsControllerProvider.notifier,
-              );
-              await controller.toggleAdsStatuses(
-                ads: [
-                  viewModel.data,
-                ],
-                onFinish: (
-                  String message,
-                ) async {
-                  context.showToast(
-                    message,
-                  );
-                },
-                onSuccess: (
-                  String message,
-                ) async {},
-                onFailure: (
-                  String message,
-                  DialogTypeEnum dialogTypeEnum,
-                ) async {},
-              );
-            },
-          ).addMargin(
-            bottom: AppDimensions.marginOrPadding10,
-          ),
-
-        // Edit
-        if (status == AdStatusEnum.published)
-          AppButtonWidget(
-            text: context.localization.edit,
-            isGradient: false,
-            color: context.theme.colorScheme.secondary,
-            textColor: context.theme.colorScheme.onSurface,
-            onPressed: () async {
-              final controller = ref.read(
-                adsControllerProvider.notifier,
-              );
-              await controller.editAd(
-                ad: viewModel.data,
-                onSuccess: (
-                  String message,
-                ) async {},
-                onFailure: (
-                  String message,
-                  DialogTypeEnum dialogTypeEnum,
-                ) async {},
-              );
-            },
-          ).addMargin(
-            bottom: AppDimensions.marginOrPadding10,
-          ),
-
-        // Finish ad
-        if (status == AdStatusEnum.draft)
-          AppButtonWidget(
-            text: context.localization.finishAd,
-            isGradient: false,
-            onPressed: () async {
-              final controller = ref.read(
-                adsControllerProvider.notifier,
-              );
-              await controller.finishDraftAd(
-                ad: viewModel.data,
-                onSuccess: (
-                  String message,
-                ) async {},
-                onFailure: (
-                  String message,
-                  DialogTypeEnum dialogTypeEnum,
-                ) async {},
-              );
-            },
-          ).addMargin(
-            bottom: AppDimensions.marginOrPadding10,
-          ),
-
-        // Delete
-        AppButtonWidget(
-          text: context.localization.delete,
-          isGradient: false,
-          color: context.theme.colorScheme.secondary,
-          textColor: context.theme.colorScheme.error,
-          onPressed: () async {
-            await context.showAlertDialog(
-              dialogTypeEnum: DialogTypeEnum.neutral,
-              content: const AdsManageControlsDeleteView(),
-              onOk: () async {
-                context.pop();
-
+          GestureDetector(
+            child: AppButtonWidget(
+              text: status == AdStatusEnum.published
+                  ? context.localization.temporarilyPauseAdPublication
+                  : context.localization.resumeAdPublication,
+              isGradient: false,
+              color: status == AdStatusEnum.published
+                  ? context.theme.colorScheme.secondary
+                  : context.theme.colorScheme.primary,
+              textColor: status == AdStatusEnum.published
+                  ? context.theme.colorScheme.onSurface
+                  : context.theme.colorScheme.onPrimary,
+              onPressed: () async {
                 final controller = ref.read(
                   adsControllerProvider.notifier,
                 );
-                await controller.deleteAds(
+                await controller.toggleAdsStatuses(
                   ads: [
                     viewModel.data,
                   ],
@@ -191,11 +104,108 @@ class ManageAdControlsWidget extends ConsumerWidget {
                   ) async {},
                 );
               },
-              onCancel: () {
-                context.pop();
+            ).addMargin(
+              bottom: AppDimensions.marginOrPadding10,
+            ),
+          ),
+
+        // Edit
+        if (status == AdStatusEnum.published)
+          GestureDetector(
+            child: AppButtonWidget(
+              text: context.localization.edit,
+              isGradient: false,
+              color: context.theme.colorScheme.secondary,
+              textColor: context.theme.colorScheme.onSurface,
+              onPressed: () async {
+                final controller = ref.read(
+                  adsControllerProvider.notifier,
+                );
+                await controller.editAd(
+                  ad: viewModel.data,
+                  onSuccess: (
+                    String message,
+                  ) async {},
+                  onFailure: (
+                    String message,
+                    DialogTypeEnum dialogTypeEnum,
+                  ) async {},
+                );
               },
-            );
-          },
+            ).addMargin(
+              bottom: AppDimensions.marginOrPadding10,
+            ),
+          ),
+
+        // Finish ad
+        if (status == AdStatusEnum.draft)
+          GestureDetector(
+            child: AppButtonWidget(
+              text: context.localization.finishAd,
+              isGradient: false,
+              onPressed: () async {
+                final controller = ref.read(
+                  adsControllerProvider.notifier,
+                );
+                await controller.finishDraftAd(
+                  ad: viewModel.data,
+                  onSuccess: (
+                    String message,
+                  ) async {},
+                  onFailure: (
+                    String message,
+                    DialogTypeEnum dialogTypeEnum,
+                  ) async {},
+                );
+              },
+            ).addMargin(
+              bottom: AppDimensions.marginOrPadding10,
+            ),
+          ),
+
+        // Delete
+        GestureDetector(
+          child: AppButtonWidget(
+            text: context.localization.delete,
+            isGradient: false,
+            color: context.theme.colorScheme.secondary,
+            textColor: context.theme.colorScheme.error,
+            onPressed: () async {
+              await context.showAlertDialog(
+                dialogTypeEnum: DialogTypeEnum.neutral,
+                content: const AdsManageControlsDeleteView(),
+                onOk: () async {
+                  context.pop();
+
+                  final controller = ref.read(
+                    adsControllerProvider.notifier,
+                  );
+                  await controller.deleteAds(
+                    ads: [
+                      viewModel.data,
+                    ],
+                    onFinish: (
+                      String message,
+                    ) async {
+                      context.showToast(
+                        message,
+                      );
+                    },
+                    onSuccess: (
+                      String message,
+                    ) async {},
+                    onFailure: (
+                      String message,
+                      DialogTypeEnum dialogTypeEnum,
+                    ) async {},
+                  );
+                },
+                onCancel: () {
+                  context.pop();
+                },
+              );
+            },
+          ),
         ),
       ],
     );

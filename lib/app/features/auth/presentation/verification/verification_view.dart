@@ -25,14 +25,14 @@ class VerificationView extends StatefulHookConsumerWidget {
   final void Function()? onCodeSent;
   final void Function()? onCodeNotSent;
   final void Function(
-      String pinCode,
-      )? onVerified;
+    String pinCode,
+  )? onVerified;
   final void Function()? onNotVerified;
   final void Function()? onBack;
 
   final void Function(
-      bool isEmailVerified,
-      )? onEmailVerifiedChanged;
+    bool isEmailVerified,
+  )? onEmailVerifiedChanged;
 
   const VerificationView({
     super.key,
@@ -71,8 +71,10 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
           onVerified: widget.onVerified,
           onNotVerified: widget.onNotVerified,
           onBack: widget.onBack,
-          onFailure: (String message,
-              DialogTypeEnum dialogTypeEnum,) async {
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
             await context.showAlertDialog(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
@@ -84,7 +86,9 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
   }
 
   @override
-  Widget build(BuildContext context,) {
+  Widget build(
+    BuildContext context,
+  ) {
     // Only declared here to pass it as parameter
     final pinCodeTextEditingController = useVerificationPinCode(
       ref: ref,

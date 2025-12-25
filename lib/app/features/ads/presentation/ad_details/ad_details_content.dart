@@ -171,28 +171,33 @@ class AdDetailsContent extends ConsumerWidget {
 
               // Ad specs title
               if (!isLoadingAdDetailsViewModel)
-                AppTextWidget(
-                  context.localization.specs,
-                  fontSize: AppDimensions.fontSize24,
-                ),
+                if (viewModel.data.specs.isNotNullOrEmpty)
+                  AppTextWidget(
+                    context.localization.specs,
+                    fontSize: AppDimensions.fontSize24,
+                  ),
 
               // Space
               if (!isLoadingAdDetailsViewModel)
-                const Gap(
-                  AppDimensions.marginOrPadding24,
-                ),
+                if (viewModel.data.specs.isNotNullOrEmpty)
+                  const Gap(
+                    AppDimensions.marginOrPadding24,
+                  ),
 
               // Ad Specs
               if (!isLoadingAdDetailsViewModel)
-                AdSpecsView(
-                  specs: viewModel.data.specs!,
-                ),
+                if (viewModel.data.specs.isNotNullOrEmpty)
+                  AdSpecsView(
+                    specs: viewModel.data.specs!,
+                  ),
 
               // Divider
-              const AppDividerWidget(
-                color: AppColors.gray03,
-                height: AppDimensions.marginOrPadding60,
-              ),
+              if (!isLoadingAdDetailsViewModel)
+                if (viewModel.data.specs.isNotNullOrEmpty)
+                  const AppDividerWidget(
+                    color: AppColors.gray03,
+                    height: AppDimensions.marginOrPadding60,
+                  ),
 
               // Ad location
               // AdDetailsAdLocationView(),

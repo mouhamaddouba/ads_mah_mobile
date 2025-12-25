@@ -47,6 +47,7 @@ class ManageAdWidget extends ConsumerWidget {
     final status = viewModel.data.status!;
 
     return AppContainerWidget(
+      color: AppColors.transparent,
       padding: const EdgeInsetsDirectional.symmetric(
         vertical: AppDimensions.marginOrPadding24,
         horizontal: AppDimensions.marginOrPadding10,

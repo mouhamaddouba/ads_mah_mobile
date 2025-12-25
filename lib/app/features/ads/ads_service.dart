@@ -5,11 +5,13 @@ import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.
 import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/constants/ads_constants.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec_value.dart';
 import 'package:ads_mah_mobile/app/graph_ql/ads/graph_ql_ads_mutations.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service_provider.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -251,8 +253,15 @@ class AdsService {
     required Map<int, String> quantitativeCategorySpecIdToValue,
   }) async {
     // ref.updateLastSeenStatus();
-
     late final Either<Failure, bool> eitherResult;
+
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    bool isAnyImageAboveSize = false;
+    bool isAnyWebpNull = false;
+    bool isAnyMultipartFileNull = false;
 
     final multipartFiles = ad.images.isNullOrEmpty
         ? null
@@ -263,14 +272,65 @@ class AdsService {
               ) async {
                 final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
                   originalFile: image.file!,
+                  maxWidth: AdsConstants.webpMaxImageWidth,
+                  maxHeight: AdsConstants.webpMaxImageHeight,
                 );
 
-                return await AppImageVideoUtils.xFileToMultipartFile(
+                if (webp == null) {
+                  isAnyWebpNull = true;
+                  return null;
+                }
+
+                final imageSize = await webp?.length();
+                if (imageSize != null) {
+                  if (imageSize > (AdsConstants.maxImageSizeMegaBytes * 1024 * 1024)) {
+                    isAnyImageAboveSize = true;
+                  }
+                }
+
+                final multipartFile = await AppImageVideoUtils.xFileToMultipartFile(
                   xFile: webp!,
                 );
+
+                if (multipartFile == null) {
+                  isAnyMultipartFileNull = true;
+                }
+
+                return multipartFile;
               },
             ),
           );
+
+    if (isAnyImageAboveSize) {
+      eitherResult = Left(
+        Failure(
+          message:
+              '${localizations.youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs} ${AdsConstants.maxImageSizeMegaBytes} ${localizations.megaBytes}',
+        ),
+      );
+
+      return eitherResult;
+    }
+
+    if (isAnyWebpNull) {
+      eitherResult = Left(
+        Failure(
+          message: localizations.someErrorHappened,
+        ),
+      );
+
+      return eitherResult;
+    }
+
+    if (isAnyMultipartFileNull) {
+      eitherResult = Left(
+        Failure(
+          message: localizations.someErrorHappened,
+        ),
+      );
+
+      return eitherResult;
+    }
 
     final authService = ref.read(
       authServiceProvider,
@@ -439,6 +499,14 @@ class AdsService {
 
     late final Either<Failure, bool> eitherResult;
 
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    bool isAnyImageAboveSize = false;
+    bool isAnyWebpNull = false;
+    bool isAnyMultipartFileNull = false;
+
     final multipartFiles = ad.images.isNullOrEmpty
         ? null
         : await Future.wait(
@@ -448,14 +516,65 @@ class AdsService {
               ) async {
                 final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
                   originalFile: image.file!,
+                  maxWidth: AdsConstants.webpMaxImageWidth,
+                  maxHeight: AdsConstants.webpMaxImageHeight,
                 );
 
-                return await AppImageVideoUtils.xFileToMultipartFile(
+                if (webp == null) {
+                  isAnyWebpNull = true;
+                  return null;
+                }
+
+                final imageSize = await webp?.length();
+                if (imageSize != null) {
+                  if (imageSize > (AdsConstants.maxImageSizeMegaBytes * 1024 * 1024)) {
+                    isAnyImageAboveSize = true;
+                  }
+                }
+
+                final multipartFile = await AppImageVideoUtils.xFileToMultipartFile(
                   xFile: webp!,
                 );
+
+                if (multipartFile == null) {
+                  isAnyMultipartFileNull = true;
+                }
+
+                return multipartFile;
               },
             ),
           );
+
+    if (isAnyImageAboveSize) {
+      eitherResult = Left(
+        Failure(
+          message:
+              '${localizations.youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs} ${AdsConstants.maxImageSizeMegaBytes} ${localizations.megaBytes}',
+        ),
+      );
+
+      return eitherResult;
+    }
+
+    if (isAnyWebpNull) {
+      eitherResult = Left(
+        Failure(
+          message: localizations.someErrorHappened,
+        ),
+      );
+
+      return eitherResult;
+    }
+
+    if (isAnyMultipartFileNull) {
+      eitherResult = Left(
+        Failure(
+          message: localizations.someErrorHappened,
+        ),
+      );
+
+      return eitherResult;
+    }
 
     final base64Images = ad.images.isNullOrEmpty
         ? null
@@ -466,6 +585,8 @@ class AdsService {
               ) async {
                 final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
                   originalFile: image.file!,
+                  maxWidth: AdsConstants.webpMaxImageWidth,
+                  maxHeight: AdsConstants.webpMaxImageHeight,
                 );
 
                 return await AppImageVideoUtils.xFileToBase64DataUrl(
@@ -556,7 +677,9 @@ class AdsService {
         final status = updateAdResponse?['status'] as String?;
         final message = updateAdResponse?['message'] as String?;
 
-        AppPrintUtils.appPrint(result);
+        AppPrintUtils.appPrint(
+          result,
+        );
 
         if (status == 'success') {
           eitherResult = Right(

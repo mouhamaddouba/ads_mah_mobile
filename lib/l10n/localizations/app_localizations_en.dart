@@ -348,7 +348,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locationOfResidenceHelpsShowingRelativeAds => 'Location of residence helps showing you relative ads';
 
   @override
-  String get locationOfResidence => 'Location of residence';
+  String get locationOfResidence => 'Location';
+
+  @override
+  String get youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs => 'You uploaded an image that is above the max size constraint which is';
 
   @override
   String get improvingContentRelativityOptional => 'Improving content relativity (Optional)';
@@ -853,6 +856,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteMyAccount => 'Delete my account';
 
   @override
   String get comments => 'Comments';

@@ -61,18 +61,41 @@ abstract class AppImageVideoUtils {
     );
   }
 
-  static Future<dio.MultipartFile> xFileToMultipartFile({
+  static Future<dio.MultipartFile?> xFileToMultipartFile({
     required XFile xFile,
     String? requestVariableName,
   }) async {
-    // final multipartFile = http.MultipartFile.fromPath(
-    //   requestVariableName ?? '',
-    //   xFile.path,
-    // );
+    if (xFile.path.isEmpty) {
+      AppPrintUtils.appPrint(
+        'XFile path is empty',
+      );
+      return null;
+    }
+
+    final file = File(
+      xFile.path,
+    );
+
+    if (!await file.exists()) {
+      AppPrintUtils.appPrint(
+        'File does not exist: ${xFile.path}',
+      );
+      return null;
+    }
+
+    final length = await file.length();
+    if (length == 0) {
+      AppPrintUtils.appPrint(
+        'File is empty: ${xFile.path}',
+      );
+      return null;
+    }
 
     final multipartFile = dio.MultipartFile.fromFile(
-      xFile.path,
-      filename: xFile.name,
+      file.path,
+      filename: path.basename(
+        file.path,
+      ),
     );
 
     return multipartFile;

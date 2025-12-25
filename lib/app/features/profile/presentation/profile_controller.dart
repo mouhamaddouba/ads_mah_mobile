@@ -22,6 +22,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/values/constants/app_urls.dart';
+import '../../ads/core/values/constants/ads_constants.dart';
 import '../../auth/domain/entities/auth_tokens_data.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
 import '../../auth_info/domain/entities/auth_info_data.dart';
@@ -457,6 +458,51 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       isUploading: true,
     );
 
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
+      originalFile: xFile,
+      maxWidth: AdsConstants.webpMaxImageWidth,
+      maxHeight: AdsConstants.webpMaxImageHeight,
+    );
+
+    if (webp == null) {
+      state = state.copyWith(
+        isUploading: false,
+      );
+
+      await context.showAlertDialog(
+        message: localizations.someErrorHappened,
+        dialogTypeEnum: DialogTypeEnum.error,
+      );
+
+      return;
+    }
+
+    final imageSize = await webp?.length();
+
+    if (imageSize != null) {
+      if (imageSize > (AdsConstants.maxImageSizeMegaBytes * 1024 * 1024)) {
+        state = state.copyWith(
+          isUploading: false,
+        );
+
+        await context.showAlertDialog(
+          message:
+              '${localizations.youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs} ${AdsConstants.maxImageSizeMegaBytes} ${localizations.megaBytes}',
+          dialogTypeEnum: DialogTypeEnum.error,
+        );
+
+        return;
+      }
+    }
+
+    final multipartFile = await AppImageVideoUtils.xFileToMultipartFile(
+      xFile: webp!,
+    );
+
     final apiCaller = ref.read(
       apiCallerProvider,
     );
@@ -465,14 +511,6 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       authServiceProvider,
     );
     final token = await authService.token;
-
-    final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
-      originalFile: xFile,
-    );
-
-    final multipartFile = await AppImageVideoUtils.xFileToMultipartFile(
-      xFile: webp!,
-    );
 
     await apiCaller.postFormData(
       url: AppUrls.authorized,

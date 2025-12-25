@@ -40,13 +40,13 @@ class ApiCaller {
         },
         baseUrl: AppUrls.apiUrl,
         connectTimeout: const Duration(
-          seconds: 60,
+          seconds: 120,
         ),
         receiveTimeout: const Duration(
-          seconds: 60,
+          seconds: 120,
         ),
         sendTimeout: const Duration(
-          seconds: 60,
+          seconds: 120,
         ),
         responseType: ResponseType.json,
         headers: {

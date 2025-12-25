@@ -16,19 +16,17 @@ class SettingsDeleteAccountSaveView extends ConsumerWidget {
   });
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
+  Widget build(BuildContext context,
+      WidgetRef ref,) {
     final isDeletingUser = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.isDeletingUser,
+            (value) => value.isDeletingUser,
       ),
     );
 
     final isDoingOperation = ref.watch(
       settingsControllerProvider.select(
-        (value) => value.isDoingOperation,
+            (value) => value.isDoingOperation,
       ),
     );
 
@@ -47,7 +45,7 @@ class SettingsDeleteAccountSaveView extends ConsumerWidget {
 
     // Save button
     return AppButtonWidget(
-      text: context.localization.delete,
+      text: context.localization.deleteMyAccount,
       color: AppColors.black01,
       disabled: !isAllowedToEdit,
       isGradient: false,
@@ -62,17 +60,13 @@ class SettingsDeleteAccountSaveView extends ConsumerWidget {
               settingsControllerProvider.notifier,
             );
             controller.deleteUser(
-              onSuccess: (
-                String message,
-              ) async {
+              onSuccess: (String message,) async {
                 context.showToast(
                   message,
                 );
               },
-              onFailure: (
-                String message,
-                DialogTypeEnum dialogTypeEnum,
-              ) async {
+              onFailure: (String message,
+                  DialogTypeEnum dialogTypeEnum,) async {
                 await context.showAlertDialog(
                   message: message,
                   dialogTypeEnum: DialogTypeEnum.error,

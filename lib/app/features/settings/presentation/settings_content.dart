@@ -136,7 +136,7 @@ class SettingsContent extends ConsumerWidget {
 
         // Delete account title
         AppTextWidget(
-          context.localization.deleteAccount,
+          context.localization.deleteMyAccount,
           textAlign: TextAlign.start,
           fontSize: AppDimensions.fontSize20,
           textColor: context.theme.textTheme.headlineSmall!.color,

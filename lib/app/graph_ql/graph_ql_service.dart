@@ -59,7 +59,7 @@ class GraphQLService {
       config: SocketClientConfig(
         autoReconnect: true,
         inactivityTimeout: Duration(
-          seconds: 30,
+          seconds: 120,
         ),
       ),
     );
@@ -114,7 +114,7 @@ class GraphQLService {
         ),
         variables: variables ?? {},
         queryRequestTimeout: Duration(
-          seconds: 60,
+          seconds: 120,
         ),
       );
       final client = await _getClient(
@@ -201,7 +201,7 @@ class GraphQLService {
         ),
         variables: variables ?? {},
         queryRequestTimeout: Duration(
-          seconds: 60,
+          seconds: 120,
         ),
       );
       final client = await _getClient(

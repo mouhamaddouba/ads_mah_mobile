@@ -348,7 +348,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationOfResidenceHelpsShowingRelativeAds => 'يساعد عنوان السكن في عرض إعلانات مبوبة ذات صلة';
 
   @override
-  String get locationOfResidence => 'عنوان السكن';
+  String get locationOfResidence => 'العنوان';
+
+  @override
+  String get youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs => 'لقد قمت برفع صورة أكبر من الحجم الأقصى المحدد وهو';
 
   @override
   String get improvingContentRelativityOptional => 'تحسين صلة المحتوى (اختياري)';
@@ -612,7 +615,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get exams => 'الدورات';
 
   @override
-  String get thereAre => 'هنالك';
+  String get thereAre => 'هناك';
 
   @override
   String get devicesConnectedToYourAccount => 'جهاز/أجهزة متصلة بحسابك';
@@ -853,6 +856,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteMyAccount => 'حذف حسابي';
 
   @override
   String get comments => 'التعليقات';
@@ -2432,7 +2438,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whoAreWe => 'من نحن';
 
   @override
-  String get onlineStatusVisibilityTip => 'يسمح هذا الخيار للمستخدمين الآخرين بمعرفة إذا ما كنت متصلا الآن وفقا لآخر ظهور لك على التطبيق، تظهر هذه المعلومة ضمن إعلاناتك المبوبة والمحادثات واستمارة التواصل وملفك الشخصي';
+  String get onlineStatusVisibilityTip => 'تسمح هذه الحالة لأعضاء المنصة بمعرفة فيما إن كنت متصل الآن وفقاً لآخر ظهور لك على المنصة. سوف تكون هذه المعلومات ظاهرة على إعلاناتك المبوبة وأثناء المراسلة وفي استمارة التواصل وملف حسابك الشخصي.';
 
   @override
   String get title => 'العنوان';

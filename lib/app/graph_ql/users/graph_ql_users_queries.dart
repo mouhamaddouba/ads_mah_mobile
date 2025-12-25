@@ -46,6 +46,7 @@ class GraphQLUsersQueries {
 
     // Connected devices fields
     bool? deviceIdField,
+    bool? deviceDeviceTypeField,
     bool? deviceSessionTitleField,
     bool? deviceAdditionalInfoField,
     bool? deviceIsCurrentField,
@@ -190,6 +191,9 @@ class GraphQLUsersQueries {
     // Connected devices
     if ((deviceIdField == true) || (allFields == true && deviceIdField != false)) {
       fields.add(GraphQLUserConnectedDeviceField.id);
+    }
+    if ((deviceDeviceTypeField == true) || (allFields == true && deviceDeviceTypeField != false)) {
+      fields.add(GraphQLUserConnectedDeviceField.deviceType);
     }
     if ((deviceSessionTitleField == true) || (allFields == true && deviceSessionTitleField != false)) {
       fields.add(GraphQLUserConnectedDeviceField.sessionTitle);

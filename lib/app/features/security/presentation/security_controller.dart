@@ -374,6 +374,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       document: GraphQLUsersQueries.user(
         allParameters: true,
         deviceIdField: true,
+        deviceDeviceTypeField: true,
         deviceSessionTitleField: true,
         deviceAdditionalInfoField: true,
         deviceIsCurrentField: true,

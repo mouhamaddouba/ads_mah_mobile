@@ -776,8 +776,14 @@ abstract class AppLocalizations {
   /// No description provided for @locationOfResidence.
   ///
   /// In en, this message translates to:
-  /// **'Location of residence'**
+  /// **'Location'**
   String get locationOfResidence;
+
+  /// No description provided for @youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs.
+  ///
+  /// In en, this message translates to:
+  /// **'You uploaded an image that is above the max size constraint which is'**
+  String get youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs;
 
   /// No description provided for @improvingContentRelativityOptional.
   ///
@@ -1786,6 +1792,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete account'**
   String get deleteAccount;
+
+  /// No description provided for @deleteMyAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteMyAccount;
 
   /// No description provided for @comments.
   ///

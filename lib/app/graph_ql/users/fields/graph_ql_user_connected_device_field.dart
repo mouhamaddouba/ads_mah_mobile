@@ -11,6 +11,9 @@ class GraphQLUserConnectedDeviceField extends GraphQLField {
   static const id = GraphQLUserConnectedDeviceField(
     name: 'id',
   );
+  static const deviceType = GraphQLUserConnectedDeviceField(
+    name: 'deviceType',
+  );
   static const sessionTitle = GraphQLUserConnectedDeviceField(
     name: 'sessionTitle',
   );

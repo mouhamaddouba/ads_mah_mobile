@@ -19,19 +19,19 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
     final state = _onInit();
 
     ref.onResume(
-          () {
+      () {
         _onResume();
       },
     );
 
     ref.onCancel(
-          () {
+      () {
         _onCancel();
       },
     );
 
     ref.onDispose(
-          () {
+      () {
         _onDispose();
       },
     );
@@ -63,14 +63,14 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
     required void Function()? onCodeSent,
     required void Function()? onCodeNotSent,
     required void Function(
-        String pinCode,
-        )? onVerified,
+      String pinCode,
+    )? onVerified,
     required void Function()? onNotVerified,
     required void Function()? onBack,
     required Future<void> Function(
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-        ) onFailure,
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
   }) async {
     state = state.copyWith(
       email: email,
@@ -121,7 +121,9 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
             'purpose': state.purpose.key,
           },
         ),
-        onSuccess: (dynamic data,) async {
+        onSuccess: (
+          dynamic data,
+        ) async {
           state = state.copyWith(
             isSendingPinCode: false,
           );
@@ -134,8 +136,10 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
 
           state.onCodeSent?.call();
         },
-        onError: (String? key,
-            String message,) async {
+        onError: (
+          String? key,
+          String message,
+        ) async {
           state = state.copyWith(
             // isEmailExists: false,
             isSendingPinCode: false,
@@ -191,7 +195,9 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
             'token': state.pinCode,
           },
         ),
-        onSuccess: (dynamic data,) async {
+        onSuccess: (
+          dynamic data,
+        ) async {
           if (data is Map<String, dynamic> && data[AppConstants.status] == true) {
             // _stopCodeResendTimer();
             state = state.copyWith(
@@ -210,8 +216,10 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
             );
           }
         },
-        onError: (String? key,
-            String message,) async {
+        onError: (
+          String? key,
+          String message,
+        ) async {
           state = state.copyWith(
             isVerifyingEmail: false,
             isEmailVerified: false,
@@ -242,7 +250,7 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
       const Duration(
         seconds: 1,
       ),
-          (timer) {
+      (timer) {
         final remainingSeconds = seconds - timer.tick;
 
         if (remainingSeconds >= 0) {
@@ -270,9 +278,9 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
     );
   }
 
-///endregion Events
+  ///endregion Events
 
-///region Private functions
+  ///region Private functions
 
 // Future<void> _resendCode({
 //   required bool byEmail,
@@ -325,5 +333,5 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
 //   );
 // }
 
-///endregion Private functions
+  ///endregion Private functions
 }

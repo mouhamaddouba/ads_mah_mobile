@@ -1,9 +1,11 @@
+import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/features/complaints/core/values/enums/complaint_target_type_enum.dart';
 import 'package:ads_mah_mobile/app/features/complaints/presentation/complaints_view.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
@@ -11,6 +13,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
@@ -84,12 +87,14 @@ class UserInfoWidget extends ConsumerWidget {
       ref: ref,
     );
     final address = viewModel.data.address;
+    final isOnlineVisibilityActivated = viewModel.data.isOnlineVisibilityActivated;
     final isOnline = viewModel.data.isOnlineByLastSeenAt;
     final id = viewModel.data.id;
     final aggregateRating = viewModel.data.aggregateRating;
     final reviews = viewModel.data.reviews;
 
-    final isOnlineIndicatorVisible = isCurrentUser || (isOnline ?? false);
+    final isOnlineIndicatorVisible =
+        isCurrentUser || ((isOnlineVisibilityActivated ?? true) && (isOnline ?? false));
     final isPostedAdsCountVisible = isWithPostedAdCount;
     final isComplaintVisible = isWithComplaint && !isCurrentUser;
     final isGoToUserProfileVisible = isWithGoToUserProfile;
@@ -124,14 +129,6 @@ class UserInfoWidget extends ConsumerWidget {
                     isCenter: true,
                     fit: BoxFit.cover,
                     disablePreview: false,
-                    onPressed: () {
-                      final controller = ref.read(
-                        usersInfoControllerProvider.notifier,
-                      );
-                      controller.toUserDetails(
-                        userId: id ?? -1,
-                      );
-                    },
                   ),
                 ),
 
@@ -170,14 +167,6 @@ class UserInfoWidget extends ConsumerWidget {
                       username ?? context.localization.username,
                       fontWeight: FontWeight.w800,
                       maxLines: 1,
-                      onTap: () {
-                        final controller = ref.read(
-                          usersInfoControllerProvider.notifier,
-                        );
-                        controller.toUserDetails(
-                          userId: id ?? -1,
-                        );
-                      },
                     ),
                   ),
 
@@ -282,18 +271,9 @@ class UserInfoWidget extends ConsumerWidget {
               AppSkeletonizerWidget(
                 isLoading: isLoading,
                 isIgnore: true,
-                child: AppIconButtonWidget(
+                child: AppIconWidget(
                   iconData: Icons.arrow_forward_ios,
                   color: context.theme.colorScheme.onSurface,
-                  onTap: () {
-                    final controller = ref.read(
-                      usersInfoControllerProvider.notifier,
-                    );
-                    controller.toUserDetails(
-                      userId: id ?? -1,
-                    );
-                  },
-                  isCircular: true,
                 ),
               ),
 
@@ -380,17 +360,31 @@ class UserInfoWidget extends ConsumerWidget {
       ],
     );
 
-    return !isWithBorder
-        ? content
-        : AppContainerWidget(
-            padding: EdgeInsetsDirectional.all(
-              AppDimensions.marginOrPadding16,
+    return AppRippleWidget(
+      highlightColor: AppColors.gray03.applyOpacity(
+        value: AppConstants.opacity_02,
+      ),
+      onTap: () {
+        final controller = ref.read(
+          usersInfoControllerProvider.notifier,
+        );
+        controller.toUserDetails(
+          userId: id ?? -1,
+        );
+      },
+      child: !isWithBorder
+          ? content
+          : AppContainerWidget(
+              color: AppColors.transparent,
+              padding: EdgeInsetsDirectional.all(
+                AppDimensions.marginOrPadding16,
+              ),
+              border: Border.all(
+                width: AppDimensions.borderWidth,
+                color: AppColors.gray03,
+              ),
+              child: content,
             ),
-            border: Border.all(
-              width: AppDimensions.borderWidth,
-              color: AppColors.gray03,
-            ),
-            child: content,
-          );
+    );
   }
 }

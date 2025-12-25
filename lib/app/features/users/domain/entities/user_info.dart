@@ -17,7 +17,7 @@ class UserInfo {
   final String? lastSeenAt;
   final int? postedAdCount;
   final int? aggregateRating;
-  final bool? isOnline;
+  final bool? isOnlineVisibilityActivated;
   final String? bio;
   final String? address;
   final List<Ad>? postedAds;
@@ -137,7 +137,7 @@ class UserInfo {
     this.lastSeenAt,
     this.postedAdCount,
     this.aggregateRating,
-    this.isOnline,
+    this.isOnlineVisibilityActivated,
     this.bio,
     this.address,
     this.postedAds,
@@ -171,7 +171,7 @@ class UserInfo {
           lastSeenAt: '',
           postedAdCount: -1,
           aggregateRating: -1,
-          isOnline: false,
+          isOnlineVisibilityActivated: true,
           bio: '',
           address: '',
           postedAds: const [],
@@ -237,7 +237,8 @@ class UserInfo {
       lastSeenAt: json['lastSeenAt'] as String?,
       postedAdCount: json['postedAdCount'] as int?,
       aggregateRating: json['aggregateRating'] as int?,
-      isOnline: (json['isOnline'] as String?) == null ? null : (json['isOnline'] as String) == '1',
+      isOnlineVisibilityActivated:
+          (json['isOnline'] as String?) == null ? null : (json['isOnline'] as String) == '1',
       bio: json['bio'] as String?,
       address: json['address'] as String?,
       postedAds: postedAds,
@@ -256,7 +257,7 @@ class UserInfo {
     int? aggregateRating,
     List<UserInfo>? followers,
     List<UserInfoReview>? reviews,
-    bool? isOnline,
+    bool? isOnlineVisibilityActivated,
   }) =>
       UserInfo(
         id: id ?? this.id,
@@ -268,6 +269,6 @@ class UserInfo {
         aggregateRating: aggregateRating ?? this.aggregateRating,
         followers: followers ?? this.followers,
         reviews: reviews ?? this.reviews,
-        isOnline: isOnline ?? this.isOnline,
+        isOnlineVisibilityActivated: isOnlineVisibilityActivated ?? this.isOnlineVisibilityActivated,
       );
 }
