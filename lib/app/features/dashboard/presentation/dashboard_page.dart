@@ -70,8 +70,8 @@ class DashboardPageState extends ConsumerState<DashboardPage> {
           }
 
           context.showAlertDialog(
-            message: context.localization.areYouSureToLogoutAllYourDataWillBeDeleted,
-            dialogTypeEnum: DialogTypeEnum.primary,
+            message: context.localization.areYouSureToExitTheApp,
+            dialogTypeEnum: DialogTypeEnum.neutral,
             onOk: () {
               exit(
                 0,

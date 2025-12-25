@@ -51,7 +51,7 @@ extension HomeRoutingRef on Ref {
   }
 
   void homeToLogin() {
-    router.goNamed(
+    router.pushNamed(
       AppRouterEnum.login.name,
     );
   }

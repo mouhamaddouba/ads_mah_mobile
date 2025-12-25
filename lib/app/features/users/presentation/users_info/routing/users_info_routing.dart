@@ -20,7 +20,7 @@ extension UsersInfoRouting on BuildContext {
 
 extension UsersInfoRoutingRef on Ref {
   void usersInfoToLogin() {
-    router.goNamed(
+    router.pushNamed(
       AppRouterEnum.login.name,
     );
   }

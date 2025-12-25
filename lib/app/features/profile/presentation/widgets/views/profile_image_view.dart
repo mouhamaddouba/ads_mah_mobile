@@ -90,9 +90,22 @@ class ProfileImageView extends ConsumerWidget {
             PositionedDirectional(
               bottom: AppDimensions.zero,
               end: AppDimensions.zero,
-              child: Material(
-                elevation: AppDimensions.elevation04,
-                shape: CircleBorder(),
+              child: Container(
+                width: AppDimensions.width30,
+                height: AppDimensions.height30,
+                padding: EdgeInsetsDirectional.zero,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadiusDirectional.circular(
+                    AppDimensions.radius30,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.gray08,
+                      spreadRadius: AppDimensions.radius05,
+                      blurRadius: AppDimensions.radius05,
+                    ),
+                  ],
+                ),
                 child: AppIconWidget(
                   iconData: profilePictureUrl == null ? Icons.add : Icons.edit_outlined,
                   withBackground: true,

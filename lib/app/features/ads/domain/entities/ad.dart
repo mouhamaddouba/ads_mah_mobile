@@ -31,7 +31,7 @@ class Ad {
   final List<AdSpec>? specs;
   final List<Ad>? relevantAds;
 
-  double? get price {
+  int? get price {
     final isValid = AdValidationUtils.isQuantitativeValueValid(
       value: priceText,
     );
@@ -40,7 +40,7 @@ class Ad {
       return null;
     }
 
-    return double.parse(
+    return int.parse(
       priceText!,
     );
   }
@@ -121,7 +121,7 @@ class Ad {
             categoryMap,
           );
 
-    final priceOrZero = (json['price'] as int?)?.toDouble();
+    final priceOrZero = (json['price'] as int?)?.toInt();
     final price = priceOrZero == null
         ? null
         : priceOrZero <= 0

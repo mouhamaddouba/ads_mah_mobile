@@ -43,7 +43,7 @@ extension DashboardRouting on BuildContext {
   }
 
   void toLogin() {
-    goNamed(
+    pushNamed(
       AppRouterEnum.login.name,
     );
   }

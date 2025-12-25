@@ -31,7 +31,7 @@ class RegisterStep04View extends StatelessWidget {
         AppTextWidget(
           context.localization.locationOfResidenceHelpsShowingRelativeAds,
           fontSize: AppDimensions.fontSize14,
-          textColor: AppColors.yellow01,
+          textColor: AppColors.orange01,
           textAlign: TextAlign.center,
           fontWeight: FontWeight.w800,
         ),

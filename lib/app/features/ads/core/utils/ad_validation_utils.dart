@@ -8,13 +8,13 @@ final class AdValidationUtils {
       return false;
     }
 
-    return title.isNotEmpty && title.length > 3;
+    return title.isNotEmpty;
   }
 
   static bool isDescriptionValid({
     required String? description,
   }) =>
-      description != null && description.isNotEmpty && description.length > 3;
+      description != null && description.isNotEmpty;
 
   static bool isQuantitativeValueValid({
     required String? value,
@@ -23,7 +23,7 @@ final class AdValidationUtils {
       return false;
     }
 
-    final parsedValue = double.tryParse(
+    final parsedValue = int.tryParse(
       value,
     );
 

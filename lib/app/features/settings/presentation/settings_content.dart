@@ -113,7 +113,7 @@ class SettingsContent extends ConsumerWidget {
 
         // Online status visibility title
         AppTextWidget(
-          context.localization.onlineStatusVisibility,
+          context.localization.online,
           textAlign: TextAlign.start,
           fontSize: AppDimensions.fontSize20,
           textColor: context.theme.textTheme.headlineSmall!.color,

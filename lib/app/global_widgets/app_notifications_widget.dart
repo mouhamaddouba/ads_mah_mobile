@@ -107,7 +107,7 @@ class AppNotificationsWidget extends ConsumerWidget {
     final isGuest = authService.isGuest;
 
     if (isGuest) {
-      context.goNamed(
+      context.pushNamed(
         AppRouterEnum.login.name,
       );
 

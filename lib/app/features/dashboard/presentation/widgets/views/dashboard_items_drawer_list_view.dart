@@ -183,11 +183,12 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
               ),
             ),
 
-            // App settings
+            // About app
             DrawerItemWidget(
               drawerItem: DrawerItem(
-                iconData: Icons.settings_outlined,
-                title: context.localization.appSettings,
+                // iconData: Icons.settings_outlined,
+                iconData: Icons.info_outline,
+                title: context.localization.about,
                 onTap: () async {
                   final controller = ref.read(
                     dashboardControllerProvider.notifier,

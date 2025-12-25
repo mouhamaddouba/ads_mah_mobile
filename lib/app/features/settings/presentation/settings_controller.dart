@@ -213,6 +213,9 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
         } else {
           state = state.copyWith(
             isEditingAccountInformation: false,
+            isEditingEmail: false,
+            isEditingResidenceLocation: false,
+            isEditingOnlineStatusVisibility: false,
           );
 
           await onFailure(
@@ -303,7 +306,8 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
               );
             },
           );
-          ref.settingsToLogin();
+
+          ref.settingsToDashboard();
         } else {
           state = state.copyWith(
             isDeletingUser: false,

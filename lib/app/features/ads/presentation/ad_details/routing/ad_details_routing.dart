@@ -17,7 +17,7 @@ extension AdDetailsRouting on BuildContext {
 
 extension AdDetailsRoutingRef on Ref {
   void adDetailsToLogin() {
-    router.goNamed(
+    router.pushNamed(
       AppRouterEnum.login.name,
     );
   }

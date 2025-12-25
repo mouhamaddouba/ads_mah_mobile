@@ -15,21 +15,6 @@ class AuthNextStepService {
       Failure failure,
     ) onFailure,
   }) async {
-    // final authService = ref.read(
-    //   authServiceProvider,
-    // );
-
-    // final isLoggedIn = authService.isLoggedIn;
-    // final isGuest = authService.isGuest;
-
-    // if (!isLoggedIn) {
-    //   ref.router.goNamed(
-    //     AppRouterEnum.login.name,
-    //   );
-    //
-    //   return;
-    // }
-
     final isConnected = await AppNetworkUtilsImpl.instance.isConnected;
     if (!isConnected) {
       onSuccess();
@@ -50,6 +35,14 @@ class AuthNextStepService {
       // );
 
       ///endregion Settings
+
+      // final authService = ref.read(
+      //   authServiceProvider,
+      // );
+      //
+      // final isLoggedIn = authService.isLoggedIn;
+      //
+      // if (isLoggedIn) {}
 
       onSuccess();
 

@@ -1209,6 +1209,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get followedUsers => 'Followed users';
 
   @override
+  String get usersThatIFollow => 'Followed users';
+
+  @override
   String get filterBy => 'Filter by';
 
   @override
@@ -1276,6 +1279,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hour => 'hour';
+
+  @override
+  String get seconds => 'seconds';
+
+  @override
+  String get minutes => 'minutes';
+
+  @override
+  String get days => 'days';
+
+  @override
+  String get months => 'months';
+
+  @override
+  String get years => 'years';
 
   @override
   String get invalidInfo => 'Invalid info';
@@ -1552,6 +1570,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get areYouSureToLogoutAllYourDataWillBeDeleted => 'Are you sure to logout? all your data will be deleted.';
+
+  @override
+  String get areYouSureToExitTheApp => 'Are you sure to exit the app?';
+
+  @override
+  String get areYouSureToLogout => 'Are you sure to log out?';
 
   @override
   String get defaultUnavailableMessage => 'Content is not available';
@@ -2400,6 +2424,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onlineStatusVisibility => 'Online status visibility';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get whoAreWe => 'Who are we';
 
   @override
   String get onlineStatusVisibilityTip => 'This setting allows other users to view if you\'re currently online depending on your last presence in the app, this information will be shown on your classified ads, chats, contact forms and your profile';

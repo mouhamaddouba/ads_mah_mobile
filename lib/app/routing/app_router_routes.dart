@@ -348,7 +348,16 @@ abstract class AppRouterRoutes {
         BuildContext context,
         GoRouterState state,
       ) {
-        return const DashboardPage();
+        // return ProviderScope(
+        //   overrides: [
+        //     dashboardControllerProvider.overrideWith(
+        //       () => DashboardController(),
+        //     ),
+        //   ],
+        //   child:const DashboardPage(),
+        // );
+
+        return DashboardPage();
       },
     ),
 

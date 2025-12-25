@@ -181,62 +181,61 @@ class UserInfoWidget extends ConsumerWidget {
                     ),
                   ),
 
-                  // Space
-                  const Gap(
-                    AppDimensions.marginOrPadding10,
-                  ),
-
-                  Row(
-                    children: [
-                      // Ratings star icon
-                      AppSkeletonizerWidget(
-                        isLoading: isLoading,
-                        child: AppIconWidget(
-                          iconData: Icons.star,
-                          color: AppColors.yellow01,
-                        ),
-                      ),
-
-                      // Space
-                      const Gap(
-                        AppDimensions.marginOrPadding04,
-                      ),
-
-                      // Ratings number
-                      AppSkeletonizerWidget(
-                        isLoading: isLoading,
-                        child: AppTextWidget(
-                          '${aggregateRating?.toStringAsFixed(
-                                1,
-                              ) ?? 0}',
-                          fontWeight: FontWeight.w800,
-                          children: [
-                            AppTextWidget(
-                              ' (${reviews?.length ?? 0})',
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      // Space
-                      const Gap(
-                        AppDimensions.marginOrPadding04,
-                      ),
-
-                      // Posted ads count
-                      if (isPostedAdsCountVisible)
-                        Expanded(
-                          child: AppSkeletonizerWidget(
-                            isLoading: isLoading,
-                            child: AppTextWidget(
-                              '$postedAdCount ${context.localization.classifiedAdsCount}',
-                              textColor: AppColors.gray02,
-                              maxLines: 1,
-                            ),
+                  // Reviews
+                  if (!(aggregateRating == null || aggregateRating == 0))
+                    Row(
+                      children: [
+                        // Ratings star icon
+                        AppSkeletonizerWidget(
+                          isLoading: isLoading,
+                          child: AppIconWidget(
+                            iconData: Icons.star,
+                            color: AppColors.yellow01,
                           ),
                         ),
-                    ],
-                  ),
+
+                        // Space
+                        const Gap(
+                          AppDimensions.marginOrPadding04,
+                        ),
+
+                        // Ratings number
+                        AppSkeletonizerWidget(
+                          isLoading: isLoading,
+                          child: AppTextWidget(
+                            '${aggregateRating?.toStringAsFixed(
+                                  1,
+                                ) ?? 0}',
+                            fontWeight: FontWeight.w800,
+                            children: [
+                              AppTextWidget(
+                                ' (${reviews?.length ?? 0})',
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // Space
+                        const Gap(
+                          AppDimensions.marginOrPadding04,
+                        ),
+
+                        // Posted ads count
+                        if (isPostedAdsCountVisible)
+                          Expanded(
+                            child: AppSkeletonizerWidget(
+                              isLoading: isLoading,
+                              child: AppTextWidget(
+                                '$postedAdCount ${context.localization.classifiedAdsCount}',
+                                textColor: AppColors.gray02,
+                                maxLines: 1,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ).addMargin(
+                      top: AppDimensions.marginOrPadding10,
+                    ),
                 ],
               ),
             ),

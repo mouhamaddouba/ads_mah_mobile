@@ -159,7 +159,7 @@ class PublishAdUiState {
       }
     }
 
-    final quantitativeValue = double.tryParse(
+    final quantitativeValue = int.tryParse(
       value,
     );
 

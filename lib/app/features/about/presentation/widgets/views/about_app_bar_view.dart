@@ -28,7 +28,7 @@ class AboutAppBarView extends StatelessWidget {
         // Title
         Expanded(
           child: AppTextWidget(
-            context.localization.about,
+            context.localization.whoAreWe,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,

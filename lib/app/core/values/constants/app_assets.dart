@@ -110,6 +110,8 @@ class AppAssets {
 
   String get noDataDesert => '$_imagesFlavors/img_no_data_desert.png';
 
+  // String get noDataDesert => '$_svgsFlavors/img_no_data_desert.svg';
+
   String noversLogo({
     required String themeModeName,
   }) =>

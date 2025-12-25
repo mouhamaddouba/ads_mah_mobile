@@ -46,7 +46,7 @@ class SettingsOnlineStatusVisibilityInputView extends ConsumerWidget {
         AppSwitchWidget(
           isEnabled: isAllowedToEdit,
           initialValue: isOnlineVisible,
-          text: context.localization.onlineStatusVisibility,
+          text: context.localization.online,
           onChanged: (
             bool value,
           ) {

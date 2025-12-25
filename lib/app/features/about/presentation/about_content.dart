@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../global_widgets/app_text_widget.dart';
 import 'widgets/views/about_html_view.dart';
 import 'widgets/views/about_novers_logo_view.dart';
 
@@ -55,6 +56,17 @@ class AboutContent extends StatelessWidget {
 
           // Novers logo
           const AboutNoversLogoView(),
+
+          // Space
+          const Gap(
+            AppDimensions.marginOrPadding40,
+          ),
+
+          // Text
+          AppTextWidget(
+            'text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ',
+            fontSize: AppDimensions.fontSize20,
+          ),
 
           // Space
           const Gap(

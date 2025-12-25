@@ -32,32 +32,32 @@ final class AppFormatUtils {
     );
 
     if (diff.inSeconds < 60) {
-      return '${diff.inSeconds} ${localizations.second}';
+      return '${diff.inSeconds + 1} ${localizations.seconds}';
     }
 
     if (diff.inMinutes < 60) {
-      return '${diff.inMinutes} ${localizations.minute}';
+      return '${diff.inMinutes + 1} ${localizations.minutes}';
     }
 
     if (diff.inHours < 24) {
-      return '${diff.inHours} ${localizations.hour}';
-    }
-
-    if (diff.inDays < 7) {
-      return '${diff.inDays} ${localizations.day}';
+      return '${diff.inHours + 1} ${localizations.hour}';
     }
 
     if (diff.inDays < 30) {
-      final weeks = diff.inDays ~/ 7;
-      return '$weeks ${localizations.week}';
+      return '${diff.inDays + 1} ${localizations.days}';
     }
+
+    // if (diff.inDays < 30) {
+    //   final weeks = diff.inDays ~/ 7;
+    //   return '$weeks ${localizations.week}';
+    // }
 
     if (diff.inDays < 365) {
       final months = diff.inDays ~/ 30;
-      return '$months ${localizations.month}';
+      return '${months + 1} ${localizations.months}';
     }
 
     final years = diff.inDays ~/ 365;
-    return '$years ${localizations.year}';
+    return '${years + 1} ${localizations.years}';
   }
 }

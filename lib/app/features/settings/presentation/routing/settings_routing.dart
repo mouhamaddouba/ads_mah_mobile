@@ -18,4 +18,10 @@ extension SettingsRoutingRef on Ref {
       AppRouterEnum.login.name,
     );
   }
+
+  void settingsToDashboard() {
+    router.replaceNamed(
+      AppRouterEnum.dashboard.name,
+    );
+  }
 }

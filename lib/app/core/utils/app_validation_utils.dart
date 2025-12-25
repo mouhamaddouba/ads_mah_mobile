@@ -21,27 +21,27 @@ final class AppValidationUtils {
   static bool isUsernameValid({
     required String username,
   }) =>
-      username.length > 3;
+      username.isNotEmpty;
 
   static bool isFirstNameValid({
     required String firstName,
   }) =>
-      firstName.length > 3;
+      firstName.isNotEmpty;
 
   static bool isLastNameValid({
     required String lastName,
   }) =>
-      lastName.length > 3;
+      lastName.isNotEmpty;
 
   static bool isResidenceLocationValid({
     required String residenceLocation,
   }) =>
-      residenceLocation.isEmpty || residenceLocation.length > 3;
+      true;
 
   static bool isBioValid({
     required String bio,
   }) =>
-      bio.isEmpty || bio.length > 3;
+      true;
 
   /// 18 years old or more
   static bool isDateOfBirthValid({

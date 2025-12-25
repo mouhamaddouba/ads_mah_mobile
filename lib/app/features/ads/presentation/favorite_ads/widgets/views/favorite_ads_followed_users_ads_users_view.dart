@@ -27,9 +27,6 @@ class FavoriteAdsFollowedUsersAdsUsersView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    // TODO: continue here, first check ad details to see how user info is not displaying stars and number of ads if no rating, also check here if
-    // if followed users arent getting the data of aggregate rating and other things
-
     final currentUser = ref.read(
       favoriteAdsControllerProvider.select(
         (value) => value.currentUser,
@@ -42,7 +39,7 @@ class FavoriteAdsFollowedUsersAdsUsersView extends ConsumerWidget {
         children: [
           // Title
           AppTextWidget(
-            context.localization.followedUsers,
+            context.localization.usersThatIFollow,
             textAlign: TextAlign.start,
             fontSize: AppDimensions.fontSize20,
             textColor: context.theme.textTheme.bodySmall!.color,

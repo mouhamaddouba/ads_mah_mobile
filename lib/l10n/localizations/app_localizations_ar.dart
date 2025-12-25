@@ -1209,6 +1209,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get followedUsers => 'المستخدمين المتابعين';
 
   @override
+  String get usersThatIFollow => 'المستخدمين الذين أتابعهم';
+
+  @override
   String get filterBy => 'تصفية حسب';
 
   @override
@@ -1276,6 +1279,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hour => 'ساعة';
+
+  @override
+  String get seconds => 'ثواني';
+
+  @override
+  String get minutes => 'دقائق';
+
+  @override
+  String get days => 'أيام';
+
+  @override
+  String get months => 'أشهر';
+
+  @override
+  String get years => 'سنوات';
 
   @override
   String get invalidInfo => 'التفاصيل غير صالحة';
@@ -1552,6 +1570,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get areYouSureToLogoutAllYourDataWillBeDeleted => 'هل أنت متأكد من تسجيل الخروج؟ سيتم محو جميع البيانات.';
+
+  @override
+  String get areYouSureToExitTheApp => 'هل أنت متأكد من الخروج من التطبيق؟';
+
+  @override
+  String get areYouSureToLogout => 'هل أنت متأكد من تسجيل الخروج؟';
 
   @override
   String get defaultUnavailableMessage => 'المحتوى غير متاح';
@@ -2400,6 +2424,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onlineStatusVisibility => 'ظهور حالة متصل الآن للآخرين';
+
+  @override
+  String get online => 'متصل الآن';
+
+  @override
+  String get whoAreWe => 'من نحن';
 
   @override
   String get onlineStatusVisibilityTip => 'يسمح هذا الخيار للمستخدمين الآخرين بمعرفة إذا ما كنت متصلا الآن وفقا لآخر ظهور لك على التطبيق، تظهر هذه المعلومة ضمن إعلاناتك المبوبة والمحادثات واستمارة التواصل وملفك الشخصي';

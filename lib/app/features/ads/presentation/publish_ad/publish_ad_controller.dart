@@ -221,7 +221,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       } else if (categorySpec.type == CategorySpecTypeEnum.quantitative) {
         final quantitativeSpec = categorySpec as QuantitativeCategorySpec;
 
-        final value = double.tryParse(
+        final value = int.tryParse(
               adSpec.value,
             )?.toString() ??
             '';
@@ -1029,7 +1029,9 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       quantitativeCategorySpecIdToValue: current,
     );
 
-    AppPrintUtils.appPrint(state.quantitativeCategorySpecIdToValue);
+    AppPrintUtils.appPrint(
+      state.quantitativeCategorySpecIdToValue,
+    );
   }
 
   ///endregion Events

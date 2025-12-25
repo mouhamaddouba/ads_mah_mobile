@@ -3,9 +3,9 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
-import 'widgets/views/app_settings_about_view.dart';
 import 'widgets/views/app_settings_privacy_and_policy_view.dart';
 import 'widgets/views/app_settings_terms_and_conditions_view.dart';
+import 'widgets/views/app_settings_who_are_we_view.dart';
 
 class AppSettingsContent extends StatelessWidget {
   const AppSettingsContent({
@@ -57,7 +57,12 @@ class AppSettingsContent extends StatelessWidget {
           // ),
 
           // About
-          const AppSettingsAboutView().addMargin(
+          // const AppSettingsAboutView().addMargin(
+          //   bottom: AppDimensions.marginOrPadding10,
+          // ),
+
+          // Who are we
+          const AppSettingsWhoAreWeView().addMargin(
             bottom: AppDimensions.marginOrPadding10,
           ),
 

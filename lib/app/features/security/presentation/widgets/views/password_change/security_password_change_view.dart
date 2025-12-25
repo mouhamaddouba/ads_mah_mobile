@@ -101,14 +101,14 @@ class SecurityPasswordChangeView extends ConsumerWidget {
         AppTextWidget(
           '${context.localization.note}: ',
           textAlign: TextAlign.center,
-          textColor: AppColors.yellow01,
+          textColor: AppColors.orange01,
           fontSize: AppDimensions.fontSize14,
           fontWeight: FontWeight.w800,
           children: [
             AppTextWidget(
               context.localization.youWillBeLoggedOutOfAllOtherLoggedInDevices,
               textAlign: TextAlign.center,
-              textColor: AppColors.yellow01,
+              textColor: AppColors.orange01,
               fontSize: AppDimensions.fontSize14,
               fontWeight: FontWeight.w600,
             ),

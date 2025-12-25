@@ -30,8 +30,8 @@ class SettingsOnlineStatusVisibilityView extends StatelessWidget {
         AppTextWidget(
           context.localization.onlineStatusVisibilityTip,
           fontSize: AppDimensions.fontSize14,
-          textColor: AppColors.yellow01,
-          textAlign: TextAlign.center,
+          textColor: AppColors.orange01,
+          // textAlign: TextAlign.center,
           fontWeight: FontWeight.w800,
         ),
       ],

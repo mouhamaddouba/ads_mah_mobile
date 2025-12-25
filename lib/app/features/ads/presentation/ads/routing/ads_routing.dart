@@ -34,7 +34,7 @@ extension AdsRouting on BuildContext {
 
 extension AdsRoutingRef on Ref {
   void adsToLogin() {
-    router.goNamed(
+    router.pushNamed(
       AppRouterEnum.login.name,
     );
   }

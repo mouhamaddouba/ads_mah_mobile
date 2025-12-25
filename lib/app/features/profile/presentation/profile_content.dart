@@ -129,8 +129,8 @@ class ProfileContent extends ConsumerWidget {
           isGradient: false,
           onPressed: () async {
             await context.showAlertDialog(
-              message: context.localization.areYouSureToLogoutAllYourDataWillBeDeleted,
-              dialogTypeEnum: DialogTypeEnum.warning,
+              message: context.localization.areYouSureToLogout,
+              dialogTypeEnum: DialogTypeEnum.neutral,
               onOk: () async {
                 final controller = ref.read(
                   profileControllerProvider.notifier,

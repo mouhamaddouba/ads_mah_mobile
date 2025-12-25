@@ -106,11 +106,10 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
     final authService = ref.read(
       authServiceProvider,
     );
-
     await authService.logout(
       onSuccess: () async {
-        ref.router.goNamed(
-          AppRouterEnum.login.name,
+        ref.router.replaceNamed(
+          AppRouterEnum.dashboard.name,
         );
 
         await onSuccess(

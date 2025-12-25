@@ -4,8 +4,8 @@ import '../../core/values/enums/category_spec_type_enum.dart';
 import 'category_spec.dart';
 
 class QuantitativeCategorySpec extends CategorySpec {
-  final double? minValueConstraint;
-  final double? maxValueConstraint;
+  final int? minValueConstraint;
+  final int? maxValueConstraint;
   final String? measurementUnit;
 
   @override
@@ -54,11 +54,11 @@ class QuantitativeCategorySpec extends CategorySpec {
 
     final minValueConstraint = quantativeValueConstraintsMap == null
         ? null
-        : (quantativeValueConstraintsMap['min'] as int?)?.toDouble();
+        : (quantativeValueConstraintsMap['min'] as int?)?.toInt();
 
     final maxValueConstraint = quantativeValueConstraintsMap == null
         ? null
-        : (quantativeValueConstraintsMap['max'] as int?)?.toDouble();
+        : (quantativeValueConstraintsMap['max'] as int?)?.toInt();
 
     return QuantitativeCategorySpec(
       id: json['id'] as int?,
@@ -78,8 +78,8 @@ class QuantitativeCategorySpec extends CategorySpec {
     bool? featuredAsChildCategory,
     bool? isAbleToSpecifyWhenAdIsDemand,
     bool? isRequired,
-    double? minValueConstraint,
-    double? maxValueConstraint,
+    int? minValueConstraint,
+    int? maxValueConstraint,
     String? measurementUnit,
   }) {
     return QuantitativeCategorySpec(

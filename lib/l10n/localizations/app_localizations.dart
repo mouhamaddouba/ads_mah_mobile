@@ -2495,6 +2495,12 @@ abstract class AppLocalizations {
   /// **'Followed users'**
   String get followedUsers;
 
+  /// No description provided for @usersThatIFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Followed users'**
+  String get usersThatIFollow;
+
   /// No description provided for @filterBy.
   ///
   /// In en, this message translates to:
@@ -2632,6 +2638,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'hour'**
   String get hour;
+
+  /// No description provided for @seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'seconds'**
+  String get seconds;
+
+  /// No description provided for @minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes'**
+  String get minutes;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get days;
+
+  /// No description provided for @months.
+  ///
+  /// In en, this message translates to:
+  /// **'months'**
+  String get months;
+
+  /// No description provided for @years.
+  ///
+  /// In en, this message translates to:
+  /// **'years'**
+  String get years;
 
   /// No description provided for @invalidInfo.
   ///
@@ -3184,6 +3220,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure to logout? all your data will be deleted.'**
   String get areYouSureToLogoutAllYourDataWillBeDeleted;
+
+  /// No description provided for @areYouSureToExitTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure to exit the app?'**
+  String get areYouSureToExitTheApp;
+
+  /// No description provided for @areYouSureToLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure to log out?'**
+  String get areYouSureToLogout;
 
   /// No description provided for @defaultUnavailableMessage.
   ///
@@ -4876,6 +4924,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Online status visibility'**
   String get onlineStatusVisibility;
+
+  /// No description provided for @online.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get online;
+
+  /// No description provided for @whoAreWe.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are we'**
+  String get whoAreWe;
 
   /// No description provided for @onlineStatusVisibilityTip.
   ///
