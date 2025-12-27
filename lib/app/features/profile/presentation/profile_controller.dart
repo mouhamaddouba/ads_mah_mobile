@@ -474,9 +474,11 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       );
 
       await context.showAlertDialog(
-        message: localizations.someErrorHappened,
-        dialogTypeEnum: DialogTypeEnum.error,
-      );
+          message: localizations.someErrorHappened,
+          dialogTypeEnum: DialogTypeEnum.error,
+          onOk: () {
+            context.pop();
+          });
 
       return;
     }
@@ -490,10 +492,12 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         );
 
         await context.showAlertDialog(
-          message:
-              '${localizations.youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs} ${AdsConstants.maxImageSizeMegaBytes} ${localizations.megaBytes}',
-          dialogTypeEnum: DialogTypeEnum.error,
-        );
+            message:
+                '${localizations.youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs} ${AdsConstants.maxImageSizeMegaBytes} ${localizations.megaBytes}',
+            dialogTypeEnum: DialogTypeEnum.error,
+            onOk: () {
+              context.pop();
+            });
 
         return;
       }
@@ -569,9 +573,11 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
           );
 
           await context.showAlertDialog(
-            message: message ?? 'Data error',
-            dialogTypeEnum: DialogTypeEnum.error,
-          );
+              message: message ?? 'Data error',
+              dialogTypeEnum: DialogTypeEnum.error,
+              onOk: () {
+                context.pop();
+              });
         }
       },
       onError: (
@@ -583,9 +589,11 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         );
 
         await context.showAlertDialog(
-          message: message,
-          dialogTypeEnum: DialogTypeEnum.error,
-        );
+            message: message,
+            dialogTypeEnum: DialogTypeEnum.error,
+            onOk: () {
+              context.pop();
+            });
       },
     );
   }
@@ -645,9 +653,11 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
           );
 
           await context.showAlertDialog(
-            message: message ?? 'Data error',
-            dialogTypeEnum: DialogTypeEnum.error,
-          );
+              message: message ?? 'Data error',
+              dialogTypeEnum: DialogTypeEnum.error,
+              onOk: () {
+                context.pop();
+              });
         }
       },
       onFailure: (
@@ -658,9 +668,11 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         );
 
         await context.showAlertDialog(
-          message: message,
-          dialogTypeEnum: DialogTypeEnum.error,
-        );
+            message: message,
+            dialogTypeEnum: DialogTypeEnum.error,
+            onOk: () {
+              context.pop();
+            });
       },
     );
   }

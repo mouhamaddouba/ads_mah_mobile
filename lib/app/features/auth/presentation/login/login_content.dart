@@ -1,9 +1,7 @@
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
-import 'widgets/views/login_browse_as_guest_view.dart';
 import 'widgets/views/login_container_view.dart';
 import 'widgets/views/login_logo_view.dart';
 import 'widgets/views/login_register_view.dart';
@@ -57,15 +55,15 @@ class LoginContent extends StatelessWidget {
           const LoginRegisterView(),
 
           // Space
-          const AppDividerWidget(
-            top: AppDimensions.marginOrPadding30,
-            bottom: AppDimensions.marginOrPadding30,
-            indent: AppDimensions.marginOrPadding30,
-            endIndent: AppDimensions.marginOrPadding30,
-          ),
+          // const AppDividerWidget(
+          //   top: AppDimensions.marginOrPadding30,
+          //   bottom: AppDimensions.marginOrPadding30,
+          //   indent: AppDimensions.marginOrPadding30,
+          //   endIndent: AppDimensions.marginOrPadding30,
+          // ),
 
           // Browse as guest
-          const LoginBrowseAsGuestView(),
+          // const LoginBrowseAsGuestView(),
 
           // Space
           const Gap(

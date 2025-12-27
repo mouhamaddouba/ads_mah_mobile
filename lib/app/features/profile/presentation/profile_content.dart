@@ -144,9 +144,11 @@ class ProfileContent extends ConsumerWidget {
                     DialogTypeEnum dialogTypeEnum,
                   ) async {
                     await context.showAlertDialog(
-                      message: message,
-                      dialogTypeEnum: DialogTypeEnum.error,
-                    );
+                        message: message,
+                        dialogTypeEnum: DialogTypeEnum.error,
+                        onOk: () {
+                          context.pop();
+                        });
                   },
                 );
               },

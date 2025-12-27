@@ -23,11 +23,11 @@ extension ForgotPasswordRoutingContext on BuildContext {
     );
   }
 
-  void forgotPasswordToLogin() {
-    goNamed(
-      AppRouterEnum.login.name,
-    );
-  }
+// void forgotPasswordToLogin() {
+//   goNamed(
+//     AppRouterEnum.login.name,
+//   );
+// }
 }
 
 extension ForgotPasswordRoutingRef on Ref {
@@ -55,9 +55,9 @@ extension ForgotPasswordRoutingRef on Ref {
     );
   }
 
-  void forgotPasswordToLogin() {
-    router.goNamed(
-      AppRouterEnum.login.name,
-    );
-  }
+// void forgotPasswordToLogin() {
+//   router.goNamed(
+//     AppRouterEnum.login.name,
+//   );
+// }
 }

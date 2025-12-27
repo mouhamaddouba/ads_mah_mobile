@@ -921,11 +921,6 @@ class AdsService {
   }) async {
     late final Either<Failure, bool> eitherResult;
 
-    final authService = ref.read(
-      authServiceProvider,
-    );
-    final userId = (await authService.user)?.id ?? -1;
-
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );

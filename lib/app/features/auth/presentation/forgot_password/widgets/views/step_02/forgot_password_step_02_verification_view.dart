@@ -11,18 +11,22 @@ class ForgotPasswordStep02VerificationView extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context,
-      WidgetRef ref,) {
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
     final email = ref.read(
       forgotPasswordControllerProvider.select(
-            (value) => value.user.email,
+        (value) => value.user.email,
       ),
     );
 
     return VerificationView(
       email: email,
       purpose: AuthOneTimePasswordPurposeEnum.resetPassword,
-      onVerified: (String pinCode,) {
+      onVerified: (
+        String pinCode,
+      ) {
         final controller = ref.read(
           forgotPasswordControllerProvider.notifier,
         );

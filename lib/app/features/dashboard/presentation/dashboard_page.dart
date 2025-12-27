@@ -44,6 +44,9 @@ class DashboardPageState extends ConsumerState<DashboardPage> {
             await context.showAlertDialog(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                context.pop();
+              },
             );
           },
         );

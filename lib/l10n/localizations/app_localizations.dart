@@ -2639,6 +2639,174 @@ abstract class AppLocalizations {
   /// **'Last seen since'**
   String get lastSeenSince;
 
+  /// No description provided for @secondSingular.
+  ///
+  /// In en, this message translates to:
+  /// **'a second'**
+  String get secondSingular;
+
+  /// No description provided for @secondsPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'seconds'**
+  String get secondsPlural;
+
+  /// No description provided for @secondsArabicFixPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'seconds'**
+  String get secondsArabicFixPlural;
+
+  /// No description provided for @secondsTwoPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'a couple seconds'**
+  String get secondsTwoPlural;
+
+  /// No description provided for @minuteSingular.
+  ///
+  /// In en, this message translates to:
+  /// **'a minute'**
+  String get minuteSingular;
+
+  /// No description provided for @minutesPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes'**
+  String get minutesPlural;
+
+  /// No description provided for @minutesArabicFixPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes'**
+  String get minutesArabicFixPlural;
+
+  /// No description provided for @minutesTwoPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'a couple minutes'**
+  String get minutesTwoPlural;
+
+  /// No description provided for @hourSingular.
+  ///
+  /// In en, this message translates to:
+  /// **'an hour'**
+  String get hourSingular;
+
+  /// No description provided for @hoursPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get hoursPlural;
+
+  /// No description provided for @hoursArabicFixPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get hoursArabicFixPlural;
+
+  /// No description provided for @hoursTwoPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'a couple hours'**
+  String get hoursTwoPlural;
+
+  /// No description provided for @daySingular.
+  ///
+  /// In en, this message translates to:
+  /// **'a day'**
+  String get daySingular;
+
+  /// No description provided for @daysPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get daysPlural;
+
+  /// No description provided for @daysArabicFixPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get daysArabicFixPlural;
+
+  /// No description provided for @daysTwoPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'a couple days'**
+  String get daysTwoPlural;
+
+  /// No description provided for @weekSingular.
+  ///
+  /// In en, this message translates to:
+  /// **'a week'**
+  String get weekSingular;
+
+  /// No description provided for @weeksPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'weeks'**
+  String get weeksPlural;
+
+  /// No description provided for @weeksArabicFixPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'weeks'**
+  String get weeksArabicFixPlural;
+
+  /// No description provided for @weeksTwoPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'a couple weeks'**
+  String get weeksTwoPlural;
+
+  /// No description provided for @monthSingular.
+  ///
+  /// In en, this message translates to:
+  /// **'a month'**
+  String get monthSingular;
+
+  /// No description provided for @monthsPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'months'**
+  String get monthsPlural;
+
+  /// No description provided for @monthsArabicFixPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'months'**
+  String get monthsArabicFixPlural;
+
+  /// No description provided for @monthsTwoPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'a couple months'**
+  String get monthsTwoPlural;
+
+  /// No description provided for @yearSingular.
+  ///
+  /// In en, this message translates to:
+  /// **'a year'**
+  String get yearSingular;
+
+  /// No description provided for @yearsPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'years'**
+  String get yearsPlural;
+
+  /// No description provided for @yearsArabicFixPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'years'**
+  String get yearsArabicFixPlural;
+
+  /// No description provided for @yearsTwoPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'a couple years'**
+  String get yearsTwoPlural;
+
   /// No description provided for @second.
   ///
   /// In en, this message translates to:

@@ -64,15 +64,15 @@ class VerificationControlsView extends ConsumerWidget {
       spacing: AppDimensions.marginOrPadding10,
       children: [
         // Back
-        if (onBack != null && !isCodeResendTimerActive)
+        if (onBack != null
+            // && !isCodeResendTimerActive
+            )
           Expanded(
             flex: 1,
             child: AppButtonWidget(
               text: context.localization.back,
-              textColor: context.theme.colorScheme.primary,
-              color: context.theme.colorScheme.surface,
-              isBordered: true,
-              borderColor: context.theme.colorScheme.primary,
+              textColor: context.theme.colorScheme.onSurface,
+              color: context.theme.colorScheme.secondary,
               isGradient: false,
               onPressed: () {
                 onBack!();

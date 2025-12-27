@@ -1,8 +1,8 @@
 import 'package:ads_mah_mobile/app/core/env/env_configs.dart';
 import 'package:ads_mah_mobile/app/core/env/env_configs_keys.dart';
 import 'package:ads_mah_mobile/app/core/notifications/fcm/fcm_initializer.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_package_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:get_storage/get_storage.dart';
@@ -34,6 +34,13 @@ Future<void> main() async {
   await _initStorage();
 
   // NoScreenshot.instance.screenshotOff();
+
+  // Lock orientation to portrait
+  await SystemChrome.setPreferredOrientations(
+    [
+      DeviceOrientation.portraitUp,
+    ],
+  );
 
   FlutterNativeSplash.remove();
 

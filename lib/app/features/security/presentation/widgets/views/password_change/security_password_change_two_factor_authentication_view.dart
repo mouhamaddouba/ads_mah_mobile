@@ -73,8 +73,11 @@ class SecurityPasswordChangeTwoFactorAuthenticationView extends ConsumerWidget {
                 DialogTypeEnum dialogTypeEnum,
               ) async {
                 await context.showAlertDialog(
-                  message: message,
-                );
+                    message: message,
+                    dialogTypeEnum: dialogTypeEnum,
+                    onOk: () {
+                      context.pop();
+                    });
               },
             );
           },

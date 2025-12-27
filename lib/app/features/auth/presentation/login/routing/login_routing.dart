@@ -13,7 +13,7 @@ extension LoginRoutingContext on BuildContext {
   }
 
   void loginToRegister() {
-    goNamed(
+    pushNamed(
       AppRouterEnum.register.name,
     );
   }
@@ -32,7 +32,7 @@ extension LoginRoutingContext on BuildContext {
   }
 
   void loginToForgotPassword() {
-    goNamed(
+    pushNamed(
       AppRouterEnum.forgotPassword.name,
     );
   }
@@ -52,7 +52,7 @@ extension LoginRoutingRef on Ref {
   }
 
   void loginToRegister() {
-    router.goNamed(
+    router.pushNamed(
       AppRouterEnum.register.name,
     );
   }

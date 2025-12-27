@@ -22,42 +22,95 @@ final class AppFormatUtils {
     required DateTime dateTime,
     DateTime? now,
   }) {
+    int ceilDiv(
+      int value,
+      int divisor,
+    ) {
+      return (value / divisor).ceil();
+    }
+
     final localizations = ref.read(
       appLocalizationsProvider,
     );
 
     final reference = now ?? DateTime.now();
-    final diff = reference.difference(
-      dateTime,
+    final diffSeconds = reference
+        .difference(
+          dateTime,
+        )
+        .inSeconds
+        .abs();
+
+    // Seconds
+    if (diffSeconds < 60) {
+      final v = diffSeconds == 0 ? 1 : diffSeconds;
+      if (v == 1) return localizations.secondSingular;
+      if (v == 2) return localizations.secondsTwoPlural;
+      if (v <= 10) return '$v ${localizations.secondsArabicFixPlural}';
+      return '$v ${localizations.secondsPlural}';
+    }
+
+    // Minutes
+    final minutes = ceilDiv(
+      diffSeconds,
+      60,
     );
-
-    if (diff.inSeconds < 60) {
-      return '${diff.inSeconds + 1} ${localizations.seconds}';
+    if (minutes < 60) {
+      final v = minutes;
+      if (v == 1) return localizations.minuteSingular;
+      if (v == 2) return localizations.minutesTwoPlural;
+      if (v <= 10) return '$v ${localizations.minutesArabicFixPlural}';
+      return '$v ${localizations.minutesPlural}';
     }
 
-    if (diff.inMinutes < 60) {
-      return '${diff.inMinutes + 1} ${localizations.minutes}';
+    // Hours
+    final hours = ceilDiv(
+      diffSeconds,
+      3600,
+    );
+    if (hours < 24) {
+      final v = hours;
+      if (v == 1) return localizations.hourSingular;
+      if (v == 2) return localizations.hoursTwoPlural;
+      if (v <= 10) return '$v ${localizations.hoursArabicFixPlural}';
+      return '$v ${localizations.hoursPlural}';
     }
 
-    if (diff.inHours < 24) {
-      return '${diff.inHours + 1} ${localizations.hour}';
+    // Days
+    final days = ceilDiv(
+      diffSeconds,
+      86400,
+    );
+    if (days < 30) {
+      final v = days;
+      if (v == 1) return localizations.daySingular;
+      if (v == 2) return localizations.daysTwoPlural;
+      if (v <= 10) return '$v ${localizations.daysArabicFixPlural}';
+      return '$v ${localizations.daysPlural}';
     }
 
-    if (diff.inDays < 30) {
-      return '${diff.inDays + 1} ${localizations.days}';
+    // Months (approx)
+    final months = ceilDiv(
+      days,
+      30,
+    );
+    if (months < 12) {
+      final v = months;
+      if (v == 1) return localizations.monthSingular;
+      if (v == 2) return localizations.monthsTwoPlural;
+      if (v <= 10) return '$v ${localizations.monthsArabicFixPlural}';
+      return '$v ${localizations.monthsPlural}';
     }
 
-    // if (diff.inDays < 30) {
-    //   final weeks = diff.inDays ~/ 7;
-    //   return '$weeks ${localizations.week}';
-    // }
-
-    if (diff.inDays < 365) {
-      final months = diff.inDays ~/ 30;
-      return '${months + 1} ${localizations.months}';
-    }
-
-    final years = diff.inDays ~/ 365;
-    return '${years + 1} ${localizations.years}';
+    // Years
+    final years = ceilDiv(
+      days,
+      365,
+    );
+    final v = years;
+    if (v == 1) return localizations.yearSingular;
+    if (v == 2) return localizations.yearsTwoPlural;
+    if (v <= 10) return '$v ${localizations.yearsArabicFixPlural}';
+    return '$v ${localizations.yearsPlural}';
   }
 }

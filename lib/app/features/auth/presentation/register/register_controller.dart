@@ -1,8 +1,8 @@
 import 'dart:async';
 
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_register_step_enum.dart';
-import 'package:ads_mah_mobile/app/features/auth/presentation/register/routing/register_routing.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -95,7 +95,8 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
     );
 
     if (registered) {
-      ref.registerToLogin();
+      // ref.registerToLogin();
+      ref.router.pop();
     }
   }
 

@@ -5,6 +5,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/values/enums/settings_type_enum.dart';
@@ -101,7 +102,12 @@ class SettingsAccountInformationSaveView extends HookConsumerWidget {
     );
     final bioChanged = userBeforeUpdate.bio != bio;
 
-    final userDataChanged = personalTitleChanged || firstNameChanged || lastNameChanged || usernameChanged || dateOfBirthChanged || bioChanged;
+    final userDataChanged = personalTitleChanged ||
+        firstNameChanged ||
+        lastNameChanged ||
+        usernameChanged ||
+        dateOfBirthChanged ||
+        bioChanged;
 
     final isEditingAccountInformation = ref.watch(
       settingsControllerProvider.select(
@@ -117,7 +123,12 @@ class SettingsAccountInformationSaveView extends HookConsumerWidget {
       ),
     );
 
-    final isInputValid = userDataChanged && isFirstNameValid && isLastNameValid && isUsernameValid && isDateOfBirthValid && isBioValid;
+    final isInputValid = userDataChanged &&
+        isFirstNameValid &&
+        isLastNameValid &&
+        isUsernameValid &&
+        isDateOfBirthValid &&
+        isBioValid;
     final isAllowedToEdit = isInputValid && !isDoingOperation;
 
     // Loading circle
@@ -152,9 +163,11 @@ class SettingsAccountInformationSaveView extends HookConsumerWidget {
             DialogTypeEnum dialogTypeEnum,
           ) async {
             await context.showAlertDialog(
-              message: message,
-              dialogTypeEnum: dialogTypeEnum,
-            );
+                message: message,
+                dialogTypeEnum: dialogTypeEnum,
+                onOk: () {
+                  context.pop();
+                });
           },
         );
       },

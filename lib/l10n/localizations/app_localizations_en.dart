@@ -1281,6 +1281,90 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lastSeenSince => 'Last seen since';
 
   @override
+  String get secondSingular => 'a second';
+
+  @override
+  String get secondsPlural => 'seconds';
+
+  @override
+  String get secondsArabicFixPlural => 'seconds';
+
+  @override
+  String get secondsTwoPlural => 'a couple seconds';
+
+  @override
+  String get minuteSingular => 'a minute';
+
+  @override
+  String get minutesPlural => 'minutes';
+
+  @override
+  String get minutesArabicFixPlural => 'minutes';
+
+  @override
+  String get minutesTwoPlural => 'a couple minutes';
+
+  @override
+  String get hourSingular => 'an hour';
+
+  @override
+  String get hoursPlural => 'hours';
+
+  @override
+  String get hoursArabicFixPlural => 'hours';
+
+  @override
+  String get hoursTwoPlural => 'a couple hours';
+
+  @override
+  String get daySingular => 'a day';
+
+  @override
+  String get daysPlural => 'days';
+
+  @override
+  String get daysArabicFixPlural => 'days';
+
+  @override
+  String get daysTwoPlural => 'a couple days';
+
+  @override
+  String get weekSingular => 'a week';
+
+  @override
+  String get weeksPlural => 'weeks';
+
+  @override
+  String get weeksArabicFixPlural => 'weeks';
+
+  @override
+  String get weeksTwoPlural => 'a couple weeks';
+
+  @override
+  String get monthSingular => 'a month';
+
+  @override
+  String get monthsPlural => 'months';
+
+  @override
+  String get monthsArabicFixPlural => 'months';
+
+  @override
+  String get monthsTwoPlural => 'a couple months';
+
+  @override
+  String get yearSingular => 'a year';
+
+  @override
+  String get yearsPlural => 'years';
+
+  @override
+  String get yearsArabicFixPlural => 'years';
+
+  @override
+  String get yearsTwoPlural => 'a couple years';
+
+  @override
   String get second => 'second';
 
   @override

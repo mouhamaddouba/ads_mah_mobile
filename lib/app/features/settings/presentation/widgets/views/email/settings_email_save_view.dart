@@ -91,9 +91,11 @@ class SettingsEmailSaveView extends ConsumerWidget {
             DialogTypeEnum dialogTypeEnum,
           ) async {
             await context.showAlertDialog(
-              message: message,
-              dialogTypeEnum: dialogTypeEnum,
-            );
+                message: message,
+                dialogTypeEnum: dialogTypeEnum,
+                onOk: () {
+                  context.pop();
+                });
           },
         );
       },

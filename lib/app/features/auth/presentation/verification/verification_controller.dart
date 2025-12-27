@@ -107,11 +107,10 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
       isSendingPinCode: true,
     );
 
-    final apiCaller = ref.read(
-      apiCallerProvider,
-    );
-
     try {
+      final apiCaller = ref.read(
+        apiCallerProvider,
+      );
       await apiCaller.postFormData(
         url: AppUrls.otp,
         token: '',
@@ -239,30 +238,30 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
   void _startCodeResendTimer({
     required int seconds,
   }) {
-    state.copyWith(
+    state.timer?.cancel();
+
+    state = state.copyWith(
       isCodeResendTimerActive: true,
       remainingCodeResendTimerSeconds: seconds,
-    );
+      timer: Timer.periodic(
+        const Duration(
+          seconds: 1,
+        ),
+        (
+          Timer _timer,
+        ) {
+          final remainingSeconds = seconds - _timer.tick;
 
-    // state = state.copyWith(
-    //     codeResendTimer:
-    Timer.periodic(
-      const Duration(
-        seconds: 1,
+          if (remainingSeconds >= 0) {
+            state = state.copyWith(
+              isCodeResendTimerActive: remainingSeconds > 0,
+              remainingCodeResendTimerSeconds: remainingSeconds,
+            );
+          } else {
+            state.timer?.cancel();
+          }
+        },
       ),
-      (timer) {
-        final remainingSeconds = seconds - timer.tick;
-
-        if (remainingSeconds >= 0) {
-          state = state.copyWith(
-            isCodeResendTimerActive: remainingSeconds > 0,
-            remainingCodeResendTimerSeconds: remainingSeconds,
-          );
-        } else {
-          timer.cancel();
-        }
-      },
-      // )
     );
   }
 

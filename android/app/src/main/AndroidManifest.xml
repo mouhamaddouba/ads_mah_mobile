@@ -29,24 +29,25 @@
 
 
     <application
-        android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name">
+            android:name="${applicationName}"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name">
 
         <activity
-            android:name=".MainActivity"
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
-            android:enableOnBackInvokedCallback="true"
-            android:exported="true"
-            android:hardwareAccelerated="true"
-            android:launchMode="singleTask"
-            android:taskAffinity=""
-            android:theme="@style/LaunchTheme"
-            android:windowSoftInputMode="adjustResize">
+                android:name=".MainActivity"
+                android:screenOrientation="portrait"
+                android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+                android:enableOnBackInvokedCallback="true"
+                android:exported="true"
+                android:hardwareAccelerated="true"
+                android:launchMode="singleTask"
+                android:taskAffinity=""
+                android:theme="@style/LaunchTheme"
+                android:windowSoftInputMode="adjustResize">
 
             <meta-data
-                android:name="io.flutter.embedding.android.NormalTheme"
-                android:resource="@style/NormalTheme" />
+                    android:name="io.flutter.embedding.android.NormalTheme"
+                    android:resource="@style/NormalTheme" />
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -54,42 +55,42 @@
             </intent-filter>
 
             <meta-data
-                android:name="flutter_deeplinking_enabled"
-                android:value="true" />
+                    android:name="flutter_deeplinking_enabled"
+                    android:value="true" />
 
-<!--            <intent-filter android:autoVerify="true">-->
+            <!--            <intent-filter android:autoVerify="true">-->
 
-<!--                <action android:name="android.intent.action.VIEW" />-->
+            <!--                <action android:name="android.intent.action.VIEW" />-->
 
-<!--                <category android:name="android.intent.category.DEFAULT" />-->
-<!--                <category android:name="android.intent.category.BROWSABLE" />-->
+            <!--                <category android:name="android.intent.category.DEFAULT" />-->
+            <!--                <category android:name="android.intent.category.BROWSABLE" />-->
 
-<!--                <data android:scheme="http" />-->
-<!--                <data android:scheme="https" />-->
-<!--                <data android:host="nifty-mendeleev.152-53-19-168.plesk.page" />-->
+            <!--                <data android:scheme="http" />-->
+            <!--                <data android:scheme="https" />-->
+            <!--                <data android:host="nifty-mendeleev.152-53-19-168.plesk.page" />-->
 
-<!--                &lt;!&ndash; https://nifty-mendeleev.152-53-19-168.plesk.page/maintenanceOrderDetails?deviceInfo=deviceName_Name,deviceType_Type,manufacturer_Manufacturer,serialNumber_SN,installationDate_2024-12-13T19:08:49.8906062Z &ndash;&gt;-->
-<!--                <data android:pathPattern="/maintenanceOrderDetails" />-->
-<!--                &lt;!&ndash; https://nifty-mendeleev.152-53-19-168.plesk.page/maintenanceOrders/1234 &ndash;&gt;-->
-<!--                <data android:pathPattern="/maintenanceOrders/.*" />-->
+            <!--                &lt;!&ndash; https://nifty-mendeleev.152-53-19-168.plesk.page/maintenanceOrderDetails?deviceInfo=deviceName_Name,deviceType_Type,manufacturer_Manufacturer,serialNumber_SN,installationDate_2024-12-13T19:08:49.8906062Z &ndash;&gt;-->
+            <!--                <data android:pathPattern="/maintenanceOrderDetails" />-->
+            <!--                &lt;!&ndash; https://nifty-mendeleev.152-53-19-168.plesk.page/maintenanceOrders/1234 &ndash;&gt;-->
+            <!--                <data android:pathPattern="/maintenanceOrders/.*" />-->
 
-<!--            </intent-filter>-->
+            <!--            </intent-filter>-->
 
         </activity>
 
         <activity
-            android:name="com.yalantis.ucrop.UCropActivity"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+                android:name="com.yalantis.ucrop.UCropActivity"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
 
         <meta-data
-            android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyCEbRUDAvy7CNUMi5_o61CI5wv7gwv6mZ4" />
+                android:name="com.google.android.geo.API_KEY"
+                android:value="AIzaSyCEbRUDAvy7CNUMi5_o61CI5wv7gwv6mZ4" />
 
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
-            android:name="flutterEmbedding"
-            android:value="2" />
+                android:name="flutterEmbedding"
+                android:value="2" />
 
     </application>
 

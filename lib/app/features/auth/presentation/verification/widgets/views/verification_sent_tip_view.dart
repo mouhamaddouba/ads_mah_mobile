@@ -18,7 +18,7 @@ class VerificationSentTipView extends StatelessWidget {
   ) {
     return AppTextWidget(
       '${context.localization.weSentASixDigitCodeToYourEmail}${isMessageWithCheckSpam ? ', ${context.localization.pleaseCheckSpam}' : ''}',
-      textAlign: TextAlign.center,
+      // textAlign: TextAlign.center,
       fontSize: AppDimensions.fontSize14,
       fontWeight: FontWeight.w800,
       textColor: AppColors.orange01,

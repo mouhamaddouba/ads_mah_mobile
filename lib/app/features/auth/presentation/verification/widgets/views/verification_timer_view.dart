@@ -54,17 +54,12 @@ class VerificationTimerView extends ConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(
-        top: AppDimensions.marginOrPadding10,
-      ),
-      child: AppTextWidget(
-        '${context.localization.pinCodeIsValidFor} ${remainingCodeResendTimerSeconds.formatSecondsToMinutesAndSeconds}',
-        textAlign: TextAlign.center,
-        fontSize: AppDimensions.fontSize14,
-        fontWeight: FontWeight.w800,
-        textColor: context.theme.textTheme.bodySmall!.color,
-      ),
+    return AppTextWidget(
+      '${context.localization.pinCodeIsValidFor} ${remainingCodeResendTimerSeconds.formatSecondsToMinutesAndSeconds}',
+      textAlign: TextAlign.center,
+      fontSize: AppDimensions.fontSize14,
+      fontWeight: FontWeight.w800,
+      textColor: context.theme.textTheme.bodySmall!.color,
     );
   }
 }

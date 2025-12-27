@@ -103,6 +103,9 @@ class PublishAdSaveAsDraftPopView extends ConsumerWidget {
                           await context.showAlertDialog(
                             message: message,
                             dialogTypeEnum: dialogTypeEnum,
+                            onOk: () {
+                              context.pop();
+                            },
                           );
                         },
                       );

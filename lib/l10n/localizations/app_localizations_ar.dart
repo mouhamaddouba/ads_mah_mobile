@@ -1281,6 +1281,90 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lastSeenSince => 'آخر نشاط منذ';
 
   @override
+  String get secondSingular => 'ثانية';
+
+  @override
+  String get secondsPlural => 'ثانية';
+
+  @override
+  String get secondsArabicFixPlural => 'ثوانٍ';
+
+  @override
+  String get secondsTwoPlural => 'ثانيتان';
+
+  @override
+  String get minuteSingular => 'دقيقة';
+
+  @override
+  String get minutesPlural => 'دقيقة';
+
+  @override
+  String get minutesArabicFixPlural => 'دقائق';
+
+  @override
+  String get minutesTwoPlural => 'دقيقتان';
+
+  @override
+  String get hourSingular => 'ساعة';
+
+  @override
+  String get hoursPlural => 'ساعة';
+
+  @override
+  String get hoursArabicFixPlural => 'ساعات';
+
+  @override
+  String get hoursTwoPlural => 'ساعتان';
+
+  @override
+  String get daySingular => 'يوم';
+
+  @override
+  String get daysPlural => 'يوماً';
+
+  @override
+  String get daysArabicFixPlural => 'أيام';
+
+  @override
+  String get daysTwoPlural => 'يومان';
+
+  @override
+  String get weekSingular => 'أسبوع';
+
+  @override
+  String get weeksPlural => 'أسبوعاً';
+
+  @override
+  String get weeksArabicFixPlural => 'أسابيع';
+
+  @override
+  String get weeksTwoPlural => 'أسبوعان';
+
+  @override
+  String get monthSingular => 'شهر';
+
+  @override
+  String get monthsPlural => 'شهراً';
+
+  @override
+  String get monthsArabicFixPlural => 'أشهر';
+
+  @override
+  String get monthsTwoPlural => 'شهران';
+
+  @override
+  String get yearSingular => 'سنة';
+
+  @override
+  String get yearsPlural => 'سنة';
+
+  @override
+  String get yearsArabicFixPlural => 'سنوات';
+
+  @override
+  String get yearsTwoPlural => 'سنتان';
+
+  @override
   String get second => 'ثانية';
 
   @override

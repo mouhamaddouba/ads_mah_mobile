@@ -2,10 +2,8 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
-import 'widgets/views/forgot_password_logo_view.dart';
 import 'widgets/views/forgot_password_step_description_view.dart';
 import 'widgets/views/forgot_password_steps_container_view.dart';
-import 'widgets/views/forgot_password_title_view.dart';
 
 class ForgotPasswordContent extends StatelessWidget {
   const ForgotPasswordContent({
@@ -22,21 +20,13 @@ class ForgotPasswordContent extends StatelessWidget {
       ),
       child: ListView(
         children: [
-          // Logo
-          ForgotPasswordLogoView(),
-
-          // Space
-          Gap(
-            AppDimensions.marginOrPadding50,
-          ),
-
-          // Title and step order
-          ForgotPasswordTitleView(),
-
-          // Space
-          Gap(
-            AppDimensions.marginOrPadding10,
-          ),
+          // // Logo
+          // ForgotPasswordLogoView(),
+          //
+          // // Space
+          // Gap(
+          //   AppDimensions.marginOrPadding50,
+          // ),
 
           // Step description
           ForgotPasswordStepDescriptionView(),

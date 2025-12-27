@@ -51,7 +51,7 @@ extension DashboardRouting on BuildContext {
 
 extension DashboardRoutingRef on Ref {
   void dashboardToLogin() {
-    router.goNamed(
+    router.pushNamed(
       AppRouterEnum.login.name,
     );
   }
