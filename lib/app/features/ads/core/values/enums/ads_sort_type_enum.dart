@@ -15,10 +15,10 @@ enum AdsSortTypeEnum {
     key: 'priceDesc',
   ),
   saveLatest(
-    key: 'PENDING',
+    key: 'saveLatest',
   ),
   saveOldest(
-    key: 'PENDING',
+    key: 'saveOldest',
   ),
   ;
 

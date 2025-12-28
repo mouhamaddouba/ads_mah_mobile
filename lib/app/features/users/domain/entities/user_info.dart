@@ -184,6 +184,7 @@ class UserInfo {
   ) {
     final postedAdsMaps = (json['postedAds'] as List?)?.cast<Map<String, dynamic>>();
     List<Ad>? postedAds;
+
     if (postedAdsMaps != null && postedAdsMaps.isNotEmpty) {
       postedAds = postedAdsMaps.map(
         (
@@ -199,6 +200,7 @@ class UserInfo {
 
     final followersMaps = (json['followers'] as List?)?.cast<Map<String, dynamic>>();
     List<UserInfo>? followers;
+
     if (followersMaps != null && followersMaps.isNotEmpty) {
       followers = followersMaps.map(
         (

@@ -107,11 +107,12 @@ class SecurityPasswordChangeSubmitView extends ConsumerWidget {
             DialogTypeEnum dialogTypeEnum,
           ) async {
             await context.showAlertDialog(
-                message: message,
-                dialogTypeEnum: dialogTypeEnum,
-                onOk: () {
-                  context.pop();
-                });
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                context.pop();
+              },
+            );
           },
         );
       },

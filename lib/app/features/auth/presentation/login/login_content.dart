@@ -4,8 +4,6 @@ import 'package:gap/gap.dart';
 
 import 'widgets/views/login_container_view.dart';
 import 'widgets/views/login_logo_view.dart';
-import 'widgets/views/login_register_view.dart';
-import 'widgets/views/login_title_view.dart';
 
 class LoginContent extends StatelessWidget {
   const LoginContent({
@@ -36,12 +34,12 @@ class LoginContent extends StatelessWidget {
           ),
 
           // Title
-          const LoginTitleView(),
+          // const LoginTitleView(),
 
           // Space
-          const Gap(
-            AppDimensions.marginOrPadding30,
-          ),
+          // const Gap(
+          //   AppDimensions.marginOrPadding30,
+          // ),
 
           // Container
           const LoginContainerView(),
@@ -52,7 +50,7 @@ class LoginContent extends StatelessWidget {
           ),
 
           // Register
-          const LoginRegisterView(),
+          // const LoginRegisterView(),
 
           // Space
           // const AppDividerWidget(

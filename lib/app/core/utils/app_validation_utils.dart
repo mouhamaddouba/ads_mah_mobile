@@ -1,3 +1,5 @@
+import 'package:ads_mah_mobile/app/features/auth/core/values/constants/auth_constants.dart';
+
 final class AppValidationUtils {
   const AppValidationUtils._();
 
@@ -71,5 +73,5 @@ final class AppValidationUtils {
   static bool isPasswordValid({
     required String password,
   }) =>
-      password.length > 3;
+      password.length >= AuthConstants.weakPasswordLength;
 }

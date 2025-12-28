@@ -83,7 +83,7 @@ class MyAdsExpiredAdsListView extends ConsumerWidget {
         // Publish ad
         IntrinsicWidth(
           child: AppButtonWidget(
-            text: context.localization.publishAd,
+            text: context.localization.publishAnAd,
             padding: EdgeInsetsDirectional.symmetric(
               horizontal: AppDimensions.marginOrPadding10,
             ),

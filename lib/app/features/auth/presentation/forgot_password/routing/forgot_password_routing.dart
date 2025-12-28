@@ -55,6 +55,12 @@ extension ForgotPasswordRoutingRef on Ref {
     );
   }
 
+  void forgotPasswordToDashboard() {
+    router.replaceNamed(
+      AppRouterEnum.dashboard.name,
+    );
+  }
+
 // void forgotPasswordToLogin() {
 //   router.goNamed(
 //     AppRouterEnum.login.name,

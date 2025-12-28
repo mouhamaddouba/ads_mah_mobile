@@ -59,8 +59,8 @@ class _UserInfoDetailsViewState extends ConsumerState<UserInfoDetailsPage> {
     BuildContext context,
   ) {
     return AppBasePage(
-      content: const UserInfoDetailsContent(),
       appBar: UserInfoDetailsAppBarView(),
+      content: const UserInfoDetailsContent(),
       withHorizontalPadding: false,
       backgroundColor: context.backgroundForSplashAndAuthPages,
       statusBarColor: context.backgroundForSplashAndAuthPages,

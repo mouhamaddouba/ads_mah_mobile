@@ -13,9 +13,9 @@ extension SecurityRouting on BuildContext {
 }
 
 extension SecurityRoutingRef on Ref {
-  void securityToLogin() {
-    router.goNamed(
-      AppRouterEnum.login.name,
+  void securityToDashboard() {
+    router.replaceNamed(
+      AppRouterEnum.dashboard.name,
     );
   }
 }

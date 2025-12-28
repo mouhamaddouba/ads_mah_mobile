@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,10 @@ class AdDetailsAdLocationChipView extends ConsumerWidget {
       ),
     );
 
+    final appAssets = ref.read(
+      appAssetsProvider,
+    );
+
     final location = viewModel.data.location!;
 
     return AppTextWidget(
@@ -31,9 +36,11 @@ class AdDetailsAdLocationChipView extends ConsumerWidget {
       fontWeight: FontWeight.w600,
       isChip: true,
       withBackground: true,
-      backgroundColor: AppColors.blue02,
+      backgroundColor: AppColors.blue04,
+      backgroundHorizontalPadding: AppDimensions.marginOrPadding10,
       prefix: AppIconWidget(
-        iconData: Icons.my_location,
+        // iconData: Icons.my_location,
+        iconPath: appAssets.location,
         size: AppDimensions.iconSize18,
       ),
       isFlexible: true,

@@ -274,28 +274,20 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
       onSuccess: (
         Map<String, dynamic> result,
       ) async {
-        final deleteUser = result['deleteUser'];
+        final deleteUser = result['deleteUser'] as Map<String, dynamic>?;
         final status = deleteUser?['status'] as String?;
         final message = deleteUser?['message'] as String?;
 
         if (status == 'success') {
-          state = state.copyWith(
-            userBeforeUpdate: state.user,
-            isDeletingUser: false,
-          );
-
           final localizations = ref.read(
             appLocalizationsProvider,
-          );
-
-          await onSuccess(
-            localizations.accountDeletedSuccessfully,
           );
 
           final authService = ref.read(
             authServiceProvider,
           );
           await authService.logout(
+            isDeleteLogout: true,
             onSuccess: () {},
             onFailure: (
               String message,
@@ -305,6 +297,14 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
                 DialogTypeEnum.error,
               );
             },
+          );
+
+          state = state.copyWith(
+            isDeletingUser: false,
+          );
+
+          await onSuccess(
+            localizations.accountDeletedSuccessfully,
           );
 
           ref.settingsToDashboard();

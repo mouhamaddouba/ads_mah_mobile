@@ -1,10 +1,13 @@
+import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_icon_button_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -89,34 +92,50 @@ class SecurityTwoFactorAuthenticationStep01View extends StatelessWidget {
               ),
             );
 
-            return AppContainerWidget(
+            return AppRippleWidget(
               color: AppColors.fillingSecondary,
-              child: Row(
-                children: [
-                  // Send verification code via email to enable
-                  Expanded(
-                    child: AppTextWidget(
-                      '${context.localization.sendVerificationCodeViaEmailToEnableOrDisable}\n$email',
-                      textAlign: TextAlign.start,
-                      fontSize: AppDimensions.fontSize16,
-                      fontWeight: FontWeight.w400,
-                      textColor: context.theme.textTheme.bodySmall!.color,
+              highlightColor: AppColors.gray03.applyOpacity(
+                value: AppConstants.opacity_02,
+              ),
+              onTap: () {
+                final controller = ref.read(
+                  securityControllerProvider.notifier,
+                );
+                controller.updateTwoFactorAuthenticationStep(
+                  twoFactorAuthStep: SecurityTwoFactorAuthenticationStepEnum.step02,
+                );
+              },
+              child: AppContainerWidget(
+                color: AppColors.transparent,
+                child: Row(
+                  children: [
+                    // Send verification code via email to enable
+                    Expanded(
+                      child: AppTextWidget(
+                        '${context.localization.sendVerificationCodeViaEmailToEnableOrDisable}\n$email',
+                        textAlign: TextAlign.start,
+                        fontSize: AppDimensions.fontSize16,
+                        fontWeight: FontWeight.w400,
+                        textColor: context.theme.textTheme.bodySmall!.color,
+                      ),
                     ),
-                  ),
 
-                  // Arrow button
-                  AppIconButtonWidget(
-                    onTap: () {
-                      final controller = ref.read(
-                        securityControllerProvider.notifier,
-                      );
-                      controller.updateTwoFactorAuthenticationStep(
-                        twoFactorAuthStep: SecurityTwoFactorAuthenticationStepEnum.step02,
-                      );
-                    },
-                    iconData: Icons.arrow_forward,
-                  ),
-                ],
+                    // Space
+                    const Gap(
+                      AppDimensions.marginOrPadding10,
+                    ),
+
+                    // Arrow button
+                    AppIconWidget(
+                      iconData: Icons.arrow_forward,
+                      color: context.theme.colorScheme.primary,
+                      withBackground: true,
+                      backgroundColor: context.theme.colorScheme.surface,
+                      backgroundSize: AppDimensions.iconSize40,
+                      backgroundRadius: AppDimensions.radius06,
+                    ),
+                  ],
+                ),
               ),
             );
           },

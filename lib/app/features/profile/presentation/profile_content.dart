@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/features/profile/presentation/providers/profile_controller_provider.dart';
@@ -59,14 +60,14 @@ class ProfileContent extends ConsumerWidget {
       children: [
         // Image and name
         AppContainerWidget(
-          // border: Border.all(
-          //   width: AppDimensions.borderWidth,
-          //   color: AppColors.gray03,
-          // ),
-          shadowBottom: true,
-          shadowTop: true,
-          shadowStart: true,
-          shadowEnd: true,
+          border: Border.all(
+            width: AppDimensions.borderWidth,
+            color: AppColors.gray03,
+          ),
+          // shadowBottom: true,
+          // shadowTop: true,
+          // shadowStart: true,
+          // shadowEnd: true,
           padding: const EdgeInsetsDirectional.all(
             AppDimensions.marginOrPadding16,
           ),
@@ -127,6 +128,10 @@ class ProfileContent extends ConsumerWidget {
         AppButtonWidget(
           text: context.localization.logout,
           isGradient: false,
+          isBordered: true,
+          borderColor: context.theme.colorScheme.onSurface,
+          textColor: context.theme.colorScheme.onSurface,
+          color: AppColors.transparent,
           onPressed: () async {
             await context.showAlertDialog(
               message: context.localization.areYouSureToLogout,

@@ -15,6 +15,17 @@ class LoginRegisterView extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
+    // return AppTextWidget(
+    //   context.localization.dontHaveAnAccountRegister,
+    //   textColor: context.theme.colorScheme.primary,
+    //   fontWeight: FontWeight.w500,
+    //   fontSize: AppDimensions.fontSize12,
+    //   isFlexible: true,
+    //   onTap: () {
+    //     context.loginToRegister();
+    //   },
+    // );
+
     return Column(
       children: [
         // Don't have an account
@@ -27,7 +38,7 @@ class LoginRegisterView extends StatelessWidget {
 
         // Space
         const Gap(
-          AppDimensions.marginOrPadding04,
+          AppDimensions.marginOrPadding10,
         ),
 
         // To register

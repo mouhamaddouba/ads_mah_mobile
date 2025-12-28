@@ -3,6 +3,7 @@ import 'package:ads_mah_mobile/app/features/auth/presentation/register/widgets/v
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
+import 'widgets/views/register_logo_view.dart';
 import 'widgets/views/register_step_order_and_description_view.dart';
 
 class RegisterContent extends StatelessWidget {
@@ -20,13 +21,18 @@ class RegisterContent extends StatelessWidget {
       ),
       child: ListView(
         children: const [
-          // // Logo
-          // RegisterLogoView(),
-          //
-          // // Space
-          // Gap(
-          //   AppDimensions.marginOrPadding30,
-          // ),
+          // Space
+          Gap(
+            AppDimensions.spaceAboveLogoInAuthPages,
+          ),
+
+          // Logo
+          RegisterLogoView(),
+
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding30,
+          ),
 
           // Step description
           RegisterStepDescriptionView(),

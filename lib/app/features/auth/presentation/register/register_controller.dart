@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_register_step_enum.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/register/routing/register_routing.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -86,18 +88,15 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
     goToPreviousStep();
   }
 
-  void step05Next() async {
-    final registered = await register(
-      onFailure: (
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-      ) async {},
+  void step05Next({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    await register(
+      onFailure: onFailure,
     );
-
-    if (registered) {
-      // ref.registerToLogin();
-      ref.router.pop();
-    }
   }
 
   void step05Back() {
@@ -138,14 +137,12 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
     }
   }
 
-  Future<bool> register({
+  Future<void> register({
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    bool registered = false;
-
     // final localizations = ref.read(
     //   appLocalizationsProvider,
     // );
@@ -193,11 +190,10 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
       isRegistering: true,
     );
 
-    final apiCaller = ref.read(
-      apiCallerProvider,
-    );
-
     try {
+      final apiCaller = ref.read(
+        apiCallerProvider,
+      );
       await apiCaller.postFormData(
         url: AppUrls.register,
         token: '',
@@ -218,11 +214,31 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
         onSuccess: (
           dynamic data,
         ) async {
-          state = state.copyWith(
-            isRegistering: false,
+          final authService = ref.read(
+            authServiceProvider,
           );
+          await authService.login(
+            email: state.user.email,
+            password: state.password,
+            onSuccess: (
+              isTwoFactorAuthenticationRequired,
+              message,
+            ) async {
+              ref.router.pop();
+              ref.registerToDashboard();
+            },
+            onFailure: (
+              String message,
+              DialogTypeEnum dialogTypeEnum,
+            ) async {
+              // ref.registerToLogin();
+              ref.router.pop();
 
-          registered = true;
+              state = state.copyWith(
+                isRegistering: false,
+              );
+            },
+          );
         },
         onError: (
           String? key,
@@ -243,8 +259,6 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
         isRegistering: false,
       );
     }
-
-    return registered;
 
     /// region Original register via registerUseCase
     // final registerUseCase = ref.read(

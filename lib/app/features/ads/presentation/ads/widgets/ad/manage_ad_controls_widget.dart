@@ -71,8 +71,8 @@ class ManageAdControlsWidget extends ConsumerWidget {
           GestureDetector(
             child: AppButtonWidget(
               text: status == AdStatusEnum.published
-                  ? context.localization.temporarilyPauseAdPublication
-                  : context.localization.resumeAdPublication,
+                  ? context.localization.temporarilyPausePublication
+                  : context.localization.resumePublication,
               isGradient: false,
               color: status == AdStatusEnum.published
                   ? context.theme.colorScheme.secondary

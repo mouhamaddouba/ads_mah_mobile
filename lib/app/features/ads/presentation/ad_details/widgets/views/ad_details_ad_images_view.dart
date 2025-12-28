@@ -112,7 +112,7 @@ class AdDetailsAdImagesView extends HookConsumerWidget {
               isChip: true,
               backgroundColor: context.theme.colorScheme.primary,
               prefix: AppIconWidget(
-                iconData: MdiIcons.camera,
+                iconData: MdiIcons.cameraOutline,
                 size: AppDimensions.iconSize20,
                 color: context.theme.colorScheme.onPrimary,
               ),

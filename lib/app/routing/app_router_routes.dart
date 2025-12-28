@@ -314,9 +314,12 @@ abstract class AppRouterRoutes {
         BuildContext context,
         GoRouterState state,
       ) {
-        final adId = state.pathParameters[AppRouterKeys.userId];
+        final userId = state.pathParameters[AppRouterKeys.userId];
+        final userIdInt = int.tryParse(
+          userId ?? '',
+        );
 
-        if (adId == null) {
+        if (userIdInt == null) {
           return const AppErrorWidget(
             message: 'Path parameter error, user ID needed',
           );
@@ -332,9 +335,7 @@ abstract class AppRouterRoutes {
             ),
           ],
           child: UserInfoDetailsPage(
-            id: int.parse(
-              adId,
-            ),
+            id: userIdInt,
           ),
         );
       },

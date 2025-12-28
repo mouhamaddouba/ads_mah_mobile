@@ -11,8 +11,8 @@ import '../../providers/ad_widget_view_model_provider.dart';
 import 'ad_image_widget.dart';
 import 'ad_location_widget.dart';
 import 'ad_price_widget.dart';
-import 'ad_published_time_widget.dart';
 import 'ad_publisher_user_widget.dart';
+import 'ad_timestamp_widget.dart';
 import 'ad_title_widget.dart';
 
 class HorizontalAdWidget extends ConsumerWidget {
@@ -84,9 +84,7 @@ class HorizontalAdWidget extends ConsumerWidget {
             ),
 
           // Publish time
-          AdPublishedTimeWidget(
-            formattedPublishedAt: formattedPublishedAt,
-          ).addMargin(
+          const AdTimestampWidget().addMargin(
             bottom: AppDimensions.marginOrPadding04,
           ),
         ],

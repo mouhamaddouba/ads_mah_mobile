@@ -44,10 +44,14 @@ class AdDetailsManageMyAdView extends ConsumerWidget {
       padding: EdgeInsetsDirectional.all(
         AppDimensions.marginOrPadding16,
       ),
-      border: Border.all(
-        width: AppDimensions.borderWidth,
-        color: AppColors.gray03,
-      ),
+      shadowBottom: true,
+      shadowTop: true,
+      shadowStart: true,
+      shadowEnd: true,
+      // border: Border.all(
+      //   width: AppDimensions.borderWidth,
+      //   color: AppColors.gray03,
+      // ),
       child: Column(
         children: [
           // Manage my ad title
@@ -80,7 +84,7 @@ class AdDetailsManageMyAdView extends ConsumerWidget {
                 fontWeight: FontWeight.w800,
                 prefix: AppIconWidget(
                   iconData: status == AdStatusEnum.published
-                      ? Icons.pause_outlined
+                      ? Icons.pause_circle_outlined
                       : Icons.play_arrow_outlined,
                   color: AppColors.gray10,
                 ),
@@ -129,11 +133,13 @@ class AdDetailsManageMyAdView extends ConsumerWidget {
               // Delete ad
               AppTextWidget(
                 context.localization.deleteAd,
-                textColor: AppColors.red01,
+                // textColor: AppColors.red01,
+                textColor: AppColors.gray10,
                 fontWeight: FontWeight.w800,
                 prefix: AppIconWidget(
                   iconData: Icons.delete_outlined,
-                  color: AppColors.red01,
+                  // color: AppColors.red01,
+                  color: AppColors.gray10,
                 ),
                 withBackground: true,
                 onWidgetTap: () async {

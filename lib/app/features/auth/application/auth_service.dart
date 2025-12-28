@@ -315,11 +315,49 @@ class AuthService {
   }
 
   Future<void> logout({
+    bool isDeleteLogout = false,
     required void Function() onSuccess,
     required void Function(
       String message,
     ) onFailure,
   }) async {
+    Future<void> logoutRemoveData() async {
+      final subscribedTopics = await FcmTopicsUtils.getAll();
+
+      await FcmTopicsUtils.unSubscribeTopics(
+        topics: subscribedTopics,
+      );
+
+      await appStorage.removeAll();
+      await appStorage.removeAllSecure();
+
+      final path = AppFileUtils.getLearningDirectoryPath();
+      await AppFileUtils.deleteDirectory(
+        path,
+      );
+
+      await AppHiveUtils.clearBoxes(
+        appHiveAdapters: AppHiveAdapterEnum.all,
+        encryptionCipher: AppHiveConstants.encryptionCipher,
+        path: AppHiveConstants.path,
+        prefix: AppHiveConstants.prefix,
+        suffix: AppHiveConstants.suffix,
+      );
+
+      final dashboardController = ref.read(
+        dashboardControllerProvider.notifier,
+      );
+      dashboardController.updateSelectedPageKey(
+        value: DashboardPageEnum.home.key,
+      );
+    }
+
+    if (isDeleteLogout) {
+      await logoutRemoveData();
+      onSuccess();
+      return;
+    }
+
     final apiCaller = ref.read(
       apiCallerProvider,
     );
@@ -330,34 +368,7 @@ class AuthService {
       onSuccess: (
         dynamic data,
       ) async {
-        final subscribedTopics = await FcmTopicsUtils.getAll();
-
-        await FcmTopicsUtils.unSubscribeTopics(
-          topics: subscribedTopics,
-        );
-
-        await appStorage.removeAll();
-        await appStorage.removeAllSecure();
-
-        final path = AppFileUtils.getLearningDirectoryPath();
-        await AppFileUtils.deleteDirectory(
-          path,
-        );
-
-        await AppHiveUtils.clearBoxes(
-          appHiveAdapters: AppHiveAdapterEnum.all,
-          encryptionCipher: AppHiveConstants.encryptionCipher,
-          path: AppHiveConstants.path,
-          prefix: AppHiveConstants.prefix,
-          suffix: AppHiveConstants.suffix,
-        );
-
-        final dashboardController = ref.read(
-          dashboardControllerProvider.notifier,
-        );
-        dashboardController.updateSelectedPageKey(
-          value: DashboardPageEnum.home.key,
-        );
+        await logoutRemoveData();
 
         onSuccess();
       },

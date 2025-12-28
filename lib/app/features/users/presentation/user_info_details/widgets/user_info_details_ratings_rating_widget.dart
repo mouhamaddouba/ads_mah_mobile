@@ -66,8 +66,8 @@ class UserInfoDetailsRatingsRatingWidget extends ConsumerWidget {
 
               // Star icon
               AppIconWidget(
-                iconData: Icons.star,
-                color: AppColors.yellow01,
+                iconData: Icons.star_rounded,
+                color: AppColors.yellow03,
               ),
 
               // Rating

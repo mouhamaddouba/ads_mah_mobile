@@ -75,14 +75,14 @@ class AdPublisherUserWidget extends ConsumerWidget {
 
               // Rating
               AppIconWidget(
-                iconData: Icons.star,
-                color: AppColors.yellow01,
+                iconData: Icons.star_rounded,
+                color: AppColors.yellow03,
               ),
 
               // Ratings number
               AppTextWidget(
                 '${aggregateRating?.toStringAsFixed(
-                      1,
+                      0,
                     ) ?? 0}',
                 fontWeight: FontWeight.w800,
                 children: [

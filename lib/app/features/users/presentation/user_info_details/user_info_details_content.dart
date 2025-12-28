@@ -42,7 +42,7 @@ class UserInfoDetailsContent extends ConsumerWidget {
       ),
     );
 
-    final isCurrentUserDetails = user.id == currentUser.id;
+    final isCurrentUserDetails = user.id == currentUser?.id;
 
     // No data
     if (isFailedLoading) {
@@ -59,7 +59,7 @@ class UserInfoDetailsContent extends ConsumerWidget {
           UserInfoWidget(
             isCurrentUser: isCurrentUserDetails,
             userInfo: user,
-            currentUserId: currentUser.id,
+            currentUserId: currentUser?.id,
             isWithComplaint: true,
             isWithFollow: true,
             isWithGoToUserProfile: false,

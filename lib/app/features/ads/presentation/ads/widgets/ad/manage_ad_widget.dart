@@ -14,7 +14,7 @@ import '../../providers/ad_widget_view_model_provider.dart';
 import 'ad_check_box_widget.dart';
 import 'ad_image_widget.dart';
 import 'ad_price_widget.dart';
-import 'ad_published_time_widget.dart';
+import 'ad_timestamp_widget.dart';
 import 'ad_title_widget.dart';
 import 'manage_ad_controls_widget.dart';
 import 'manage_ad_stats_widget.dart';
@@ -110,9 +110,7 @@ class ManageAdWidget extends ConsumerWidget {
                       const Spacer(),
 
                       // Publish time
-                      AdPublishedTimeWidget(
-                        formattedPublishedAt: formattedPublishedAt,
-                      ).addMargin(
+                      const AdTimestampWidget().addMargin(
                         bottom: AppDimensions.marginOrPadding04,
                       ),
                     ],
@@ -135,16 +133,17 @@ class ManageAdWidget extends ConsumerWidget {
           const ManageAdControlsWidget(),
 
           // Divider
-          AppDividerWidget(
-            color: AppColors.gray03,
-            top: AppDimensions.marginOrPadding24,
-            bottom: AppDimensions.marginOrPadding24,
-            indent: AppDimensions.marginOrPadding24,
-            endIndent: AppDimensions.marginOrPadding24,
-          ),
+          if (status != AdStatusEnum.draft)
+            AppDividerWidget(
+              color: AppColors.gray03,
+              top: AppDimensions.marginOrPadding24,
+              bottom: AppDimensions.marginOrPadding24,
+              indent: AppDimensions.marginOrPadding24,
+              endIndent: AppDimensions.marginOrPadding24,
+            ),
 
           // Stats
-          const ManageAdStatsWidget(),
+          if (status != AdStatusEnum.draft) const ManageAdStatsWidget(),
         ],
       ),
     );

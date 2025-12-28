@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
@@ -42,12 +43,12 @@ class AdsFilterActiveFilterChipWidget extends ConsumerWidget {
           // radius: AppDimensions.radius06,
           isChip: true,
           withBackground: true,
-          backgroundColor: AppColors.blue02,
+          backgroundColor: AppColors.blue03,
           backgroundRadius: AppDimensions.radius06,
-          // suffix: AppIconWidget(
-          //   iconData: Icons.arrow_forward_ios,
-          //   size: AppDimensions.iconSize20,
-          // ),
+          suffix: AppIconWidget(
+            iconData: Icons.arrow_forward_ios,
+            size: AppDimensions.iconSize20,
+          ),
           onWidgetTap: () {
             final isLoadingCategories = ref.read(
               adsSearchControllerProvider.select(

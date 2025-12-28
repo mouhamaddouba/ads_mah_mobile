@@ -7,7 +7,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 extension LoginRoutingContext on BuildContext {
   void loginToDashboard() {
-    goNamed(
+    replaceNamed(
       AppRouterEnum.dashboard.name,
     );
   }
@@ -46,7 +46,7 @@ extension LoginRoutingContext on BuildContext {
 
 extension LoginRoutingRef on Ref {
   void loginToDashboard() {
-    router.goNamed(
+    router.replaceNamed(
       AppRouterEnum.dashboard.name,
     );
   }

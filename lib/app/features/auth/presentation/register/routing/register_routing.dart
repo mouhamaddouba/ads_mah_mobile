@@ -47,6 +47,12 @@ extension RegisterRoutingRef on Ref {
     );
   }
 
+  void registerToDashboard() {
+    router.replaceNamed(
+      AppRouterEnum.dashboard.name,
+    );
+  }
+
   void toConfirmAccount({
     required String phoneNumber,
     required String email,

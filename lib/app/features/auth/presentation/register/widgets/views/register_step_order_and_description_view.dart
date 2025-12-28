@@ -29,9 +29,9 @@ class RegisterStepDescriptionView extends ConsumerWidget {
         switch (step) {
           AuthRegisterStepEnum.step01 => context.localization.pleaseEnterYourEmail,
           AuthRegisterStepEnum.step02 => context.localization.emailVerification,
-          AuthRegisterStepEnum.step03 => context.localization.personalInformation,
-          AuthRegisterStepEnum.step04 => context.localization.improvingContentRelativityOptional,
-          AuthRegisterStepEnum.step05 => context.localization.password,
+          AuthRegisterStepEnum.step03 => context.localization.pleaseEnterYourPersonalInformation,
+          AuthRegisterStepEnum.step04 => context.localization.pleaseEnterYourAddressForBetterContent,
+          AuthRegisterStepEnum.step05 => context.localization.pleaseEnterYourNewPassword,
         },
         textColor: context.theme.colorScheme.onSurface,
         fontSize: AppDimensions.fontSize14,

@@ -26,6 +26,15 @@ class GraphQLAdAdField extends GraphQLField {
   static const isFavorited = GraphQLAdAdField(
     name: 'isFavorited',
   );
+  static const createdAt = GraphQLAdAdField(
+    name: 'createdAt',
+  );
+  static const formattedCreatedAt = GraphQLAdAdField(
+    name: 'formattedCreatedAt',
+  );
+  static const publishedAt = GraphQLAdAdField(
+    name: 'publishedAt',
+  );
   static const formattedPublishedAt = GraphQLAdAdField(
     name: 'formattedPublishedAt',
   );

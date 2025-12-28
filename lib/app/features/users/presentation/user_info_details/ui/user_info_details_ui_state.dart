@@ -9,7 +9,7 @@ import '../../../core/values/enums/user_info_details_tab_view_tab_bar_item_enum.
 
 @immutable
 class UserInfoDetailsUiState {
-  final AuthUserData currentUser;
+  final AuthUserData? currentUser;
   final UserInfo user;
   final List<Category> categories;
   final bool isLoadingCurrentUser;
@@ -43,7 +43,7 @@ class UserInfoDetailsUiState {
 
   UserInfoDetailsUiState.defaultObj()
       : this(
-          currentUser: AuthUserData.defaultObj(),
+          currentUser: null,
           user: UserInfoViewModel.defaultObj().data,
           categories: const [],
           isLoadingCurrentUser: true,

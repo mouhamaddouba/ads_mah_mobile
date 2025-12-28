@@ -6,7 +6,6 @@ import '../../providers/forgot_password_controller_provider.dart';
 import 'step_01/forgot_password_step_01_view.dart';
 import 'step_02/forgot_password_step_02_view.dart';
 import 'step_03/forgot_password_step_03_view.dart';
-import 'step_04/forgot_password_step_04_view.dart';
 
 class ForgotPasswordStepsContainerView extends StatelessWidget {
   const ForgotPasswordStepsContainerView({
@@ -36,7 +35,7 @@ class ForgotPasswordStepsContainerView extends StatelessWidget {
               AuthForgotPasswordStepEnum.step01 => const ForgotPasswordStep01View(),
               AuthForgotPasswordStepEnum.step02 => const ForgotPasswordStep02View(),
               AuthForgotPasswordStepEnum.step03 => const ForgotPasswordStep03View(),
-              AuthForgotPasswordStepEnum.step04 => const ForgotPasswordStep04View(),
+              // AuthForgotPasswordStepEnum.step04 => const ForgotPasswordStep04View(),
             };
           },
         ),

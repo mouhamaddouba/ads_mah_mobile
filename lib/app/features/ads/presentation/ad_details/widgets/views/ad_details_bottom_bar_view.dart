@@ -60,7 +60,7 @@ class AdDetailsBottomBarView extends ConsumerWidget {
         // Manage my ad
         if (!isLoadingAdDetailsViewModel && isCurrentUserAd) {
           return AppButtonWidget(
-            text: context.localization.manageMyClassifiedAd,
+            text: context.localization.manage,
             isGradient: false,
             isBordered: true,
             borderColor: context.theme.colorScheme.onSurface,

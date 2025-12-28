@@ -23,6 +23,7 @@ class Ad {
   final AdStatusEnum? status;
   final bool? isFavorited;
   final DateTime? createdAt;
+  final String? formattedCreatedAt;
   final DateTime? publishedAt;
   final String? formattedPublishedAt;
   final int? existingChatId;
@@ -71,6 +72,7 @@ class Ad {
     this.status,
     this.isFavorited,
     this.createdAt,
+    this.formattedCreatedAt,
     this.publishedAt,
     this.formattedPublishedAt,
     this.existingChatId,
@@ -95,6 +97,7 @@ class Ad {
           status: AdStatusEnum.values.first,
           isFavorited: false,
           createdAt: DateTime.now(),
+          formattedCreatedAt: '',
           publishedAt: DateTime.now(),
           formattedPublishedAt: '',
           existingChatId: -1,
@@ -107,6 +110,8 @@ class Ad {
   factory Ad.fromJson(
     Map<String, dynamic> json,
   ) {
+    print('TESTING AD');
+
     final userMap = json['user'] as Map<String, dynamic>?;
     final user = userMap == null
         ? null
@@ -129,6 +134,7 @@ class Ad {
             : priceOrZero;
 
     final boostsMaps = (json['boosts'] as List?)?.cast<Map<String, dynamic>>();
+
     List<AdBoost>? boosts;
     if (boostsMaps != null && boostsMaps.isNotEmpty) {
       boosts = boostsMaps.map(
@@ -244,6 +250,7 @@ class Ad {
       createdAt: _parseStupidDate(
         json['createdAt'] as String?,
       ),
+      formattedCreatedAt: json['formattedCreatedAt'] as String?,
       publishedAt: _parseStupidDate(
         json['publishedAt'] as String?,
       ),
@@ -270,6 +277,7 @@ class Ad {
     AdStatusEnum? status,
     bool? isFavorited,
     DateTime? createdAt,
+    String? formattedCreatedAt,
     DateTime? publishedAt,
     String? formattedPublishedAt,
     int? existingChatId,
@@ -292,6 +300,7 @@ class Ad {
         status: status ?? this.status,
         isFavorited: isFavorited ?? this.isFavorited,
         createdAt: createdAt ?? this.createdAt,
+        formattedCreatedAt: formattedCreatedAt ?? this.formattedCreatedAt,
         publishedAt: publishedAt ?? this.publishedAt,
         formattedPublishedAt: formattedPublishedAt ?? this.formattedPublishedAt,
         existingChatId: existingChatId ?? this.existingChatId,

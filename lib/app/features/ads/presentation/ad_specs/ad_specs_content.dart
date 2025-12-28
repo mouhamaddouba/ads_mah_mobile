@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +31,10 @@ class AdSpecsContent extends ConsumerWidget {
         (
           int index,
         ) {
+          if (viewModels[index].data.value.isNullOrEmpty) {
+            return const SizedBox.shrink();
+          }
+
           return ProviderScope(
             overrides: [
               adSpecWidgetViewModelProvider.overrideWithValue(

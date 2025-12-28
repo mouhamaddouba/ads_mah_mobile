@@ -11,10 +11,10 @@ enum AuthForgotPasswordStepEnum {
     key: 'step03',
     displayOrder: 3,
   ),
-  step04(
-    key: 'step04',
-    displayOrder: 4,
-  ),
+  // step04(
+  //   key: 'step04',
+  //   displayOrder: 4,
+  // ),
   ;
 
   final String key;

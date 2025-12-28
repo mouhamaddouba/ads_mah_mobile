@@ -38,7 +38,7 @@ class UserInfoWidget extends ConsumerWidget {
   final bool isWithLastSeenAtForced;
   final bool isWithLastSeenAt;
   final bool isWithAddress;
-  final int currentUserId;
+  final int? currentUserId;
   final void Function(
     int userId,
     bool newIsFollowed,
@@ -60,7 +60,7 @@ class UserInfoWidget extends ConsumerWidget {
     this.isWithLastSeenAtForced = false,
     this.isWithLastSeenAt = false,
     this.isWithAddress = false,
-    required this.currentUserId,
+    this.currentUserId,
     this.onUserFollowToggled,
     this.isLoading = false,
   });
@@ -178,8 +178,8 @@ class UserInfoWidget extends ConsumerWidget {
                         AppSkeletonizerWidget(
                           isLoading: isLoading,
                           child: AppIconWidget(
-                            iconData: Icons.star,
-                            color: AppColors.yellow01,
+                            iconData: Icons.star_rounded,
+                            color: AppColors.yellow03,
                           ),
                         ),
 
@@ -193,7 +193,7 @@ class UserInfoWidget extends ConsumerWidget {
                           isLoading: isLoading,
                           child: AppTextWidget(
                             '${aggregateRating?.toStringAsFixed(
-                                  1,
+                                  0,
                                 ) ?? 0}',
                             fontWeight: FontWeight.w800,
                             children: [
@@ -216,7 +216,7 @@ class UserInfoWidget extends ConsumerWidget {
                               isLoading: isLoading,
                               child: AppTextWidget(
                                 '$postedAdCount ${context.localization.classifiedAdsCount}',
-                                textColor: AppColors.gray02,
+                                textColor: AppColors.gray10,
                                 maxLines: 1,
                               ),
                             ),
@@ -284,7 +284,7 @@ class UserInfoWidget extends ConsumerWidget {
                 isIgnore: true,
                 child: UserInfoFollowButtonWidget(
                   userInfo: userInfo,
-                  currentUserId: currentUserId,
+                  currentUserId: currentUserId ?? -1,
                   onUserFollowToggled: onUserFollowToggled,
                 ),
               ),
@@ -313,11 +313,11 @@ class UserInfoWidget extends ConsumerWidget {
             isLoading: isLoading,
             child: AppTextWidget(
               '${context.localization.memberSince} $memberSince',
-              textColor: AppColors.gray02,
+              textColor: AppColors.gray10,
               prefix: AppIconWidget(
-                iconData: Icons.event_available,
+                iconData: Icons.event,
                 size: AppDimensions.iconSize20,
-                color: AppColors.gray02,
+                color: AppColors.gray05,
               ),
             ).addMargin(
               top: AppDimensions.marginOrPadding10,
@@ -330,11 +330,11 @@ class UserInfoWidget extends ConsumerWidget {
             isLoading: isLoading,
             child: AppTextWidget(
               '${context.localization.lastSeenSince} $lastSeenSince',
-              textColor: AppColors.gray02,
+              textColor: AppColors.gray10,
               prefix: AppIconWidget(
                 iconData: Icons.history,
                 size: AppDimensions.iconSize20,
-                color: AppColors.gray02,
+                color: AppColors.gray05,
               ),
             ).addMargin(
               top: AppDimensions.marginOrPadding10,
@@ -347,11 +347,11 @@ class UserInfoWidget extends ConsumerWidget {
             isLoading: isLoading,
             child: AppTextWidget(
               address ?? context.localization.address,
-              textColor: AppColors.gray02,
+              textColor: AppColors.gray10,
               prefix: AppIconWidget(
                 iconData: Icons.location_on_outlined,
                 size: AppDimensions.iconSize20,
-                color: AppColors.gray02,
+                color: AppColors.gray05,
               ),
             ).addMargin(
               top: AppDimensions.marginOrPadding10,

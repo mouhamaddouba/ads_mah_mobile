@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 
 import 'login_fields_view.dart';
 import 'login_forgot_password_view.dart';
+import 'login_register_view.dart';
 import 'login_submit_view.dart';
 
 class LoginContainerView extends StatelessWidget {
@@ -25,8 +26,19 @@ class LoginContainerView extends StatelessWidget {
           AppDimensions.marginOrPadding10,
         ),
 
+        // const Row(
+        //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //   children: [
+        //     // Create account
+        //     LoginRegisterView(),
+        //
+        //     // Forgot password
+        //     LoginForgotPasswordView(),
+        //   ],
+        // ),
+
         // Forgot password
-        const Align(
+        Align(
           alignment: AlignmentDirectional.centerEnd,
           child: LoginForgotPasswordView(),
         ),
@@ -38,6 +50,14 @@ class LoginContainerView extends StatelessWidget {
 
         // Submit view
         const LoginSubmitView(),
+
+        // Space
+        const Gap(
+          AppDimensions.marginOrPadding24,
+        ),
+
+        // Create account
+        LoginRegisterView(),
       ],
     );
   }

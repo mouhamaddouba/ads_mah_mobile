@@ -32,6 +32,11 @@ class AppAssets {
   static const boltBordered = '$_iconsCommon/ic_bolt_bordered.svg';
   static const boltSolid = '$_iconsCommon/ic_bolt_solid.svg';
 
+  // String get checkboxList => '$_iconsCommon/ic_checkbox_list.svg';
+  String get checkboxList => '$_iconsCommon/ic_checkbox_list.png';
+
+  String get location => '$_iconsCommon/ic_location.png';
+
   // Flags
   static const syriaFlag = '$_iconsCommonFlags/syria.svg';
   static const lebanonFlag = '$_iconsCommonFlags/lebanon.svg';

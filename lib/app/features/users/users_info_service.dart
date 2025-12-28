@@ -110,6 +110,7 @@ class UsersInfoService {
     // Connected devices fields
     bool? deviceIdField,
     bool? deviceSessionTitleField,
+    bool? deviceDeviceTypeField,
     bool? deviceAdditionalInfoField,
     bool? deviceIsCurrentField,
   }) async {
@@ -168,6 +169,7 @@ class UsersInfoService {
 
         // Connected devices fields
         deviceIdField: deviceIdField,
+        deviceDeviceTypeField: deviceDeviceTypeField,
         deviceSessionTitleField: deviceSessionTitleField,
         deviceAdditionalInfoField: deviceAdditionalInfoField,
         deviceIsCurrentField: deviceIsCurrentField,

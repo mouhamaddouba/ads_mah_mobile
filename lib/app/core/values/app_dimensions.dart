@@ -151,6 +151,7 @@ abstract class AppDimensions {
   static const iconSize40 = 40.0;
   static const iconSize44 = 44.0;
   static const iconSize46 = 46.0;
+  static const iconSize48 = 48.0;
   static const iconSize50 = 50.0;
   static const iconSize60 = 60.0;
   static const iconSize64 = 64.0;

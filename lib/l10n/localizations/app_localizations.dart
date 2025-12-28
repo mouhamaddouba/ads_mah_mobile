@@ -656,7 +656,7 @@ abstract class AppLocalizations {
   /// No description provided for @dontHaveAnAccountRegister.
   ///
   /// In en, this message translates to:
-  /// **'Don\'t have an account? Register'**
+  /// **'Don\'t have an account? Register now!'**
   String get dontHaveAnAccountRegister;
 
   /// No description provided for @confirmAccount.
@@ -791,6 +791,12 @@ abstract class AppLocalizations {
   /// **'Improving content relativity (Optional)'**
   String get improvingContentRelativityOptional;
 
+  /// No description provided for @pleaseEnterYourAddressForBetterContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your address for better content (Optional)'**
+  String get pleaseEnterYourAddressForBetterContent;
+
   /// No description provided for @firstName.
   ///
   /// In en, this message translates to:
@@ -874,6 +880,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classified ads'**
   String get classifiedAdsWithoutThe;
+
+  /// No description provided for @classifiedAdsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Classified ads for'**
+  String get classifiedAdsFor;
 
   /// No description provided for @classifiedAdsCount.
   ///
@@ -2012,7 +2024,7 @@ abstract class AppLocalizations {
   /// No description provided for @emailVerification.
   ///
   /// In en, this message translates to:
-  /// **'Email verification'**
+  /// **'Email verification.'**
   String get emailVerification;
 
   /// No description provided for @phoneNumberConfirmation.
@@ -3017,6 +3029,24 @@ abstract class AppLocalizations {
   /// **'Resume ad publication'**
   String get resumeAdPublication;
 
+  /// No description provided for @temporarilyPausePublication.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporarily pause publication'**
+  String get temporarilyPausePublication;
+
+  /// No description provided for @resumePublication.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume publication'**
+  String get resumePublication;
+
+  /// No description provided for @accountCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created successfully'**
+  String get accountCreatedSuccessfully;
+
   /// No description provided for @thisProcessIsIrreversibleAreYouSureYouWantToProceed.
   ///
   /// In en, this message translates to:
@@ -3268,6 +3298,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Address'**
   String get address;
+
+  /// No description provided for @residenceAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get residenceAddress;
 
   /// No description provided for @addressInfo.
   ///
@@ -4043,6 +4079,12 @@ abstract class AppLocalizations {
   /// **'Created at'**
   String get createdAt;
 
+  /// No description provided for @wasCreatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Created at'**
+  String get wasCreatedAt;
+
   /// No description provided for @asap.
   ///
   /// In en, this message translates to:
@@ -4138,6 +4180,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Personal information'**
   String get personalInformation;
+
+  /// No description provided for @pleaseEnterYourPersonalInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your personal information'**
+  String get pleaseEnterYourPersonalInformation;
+
+  /// No description provided for @pleaseEnterYourNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your new password'**
+  String get pleaseEnterYourNewPassword;
+
+  /// No description provided for @pleaseEnterYourNewPasswordInTheFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your new password in the fields'**
+  String get pleaseEnterYourNewPasswordInTheFields;
 
   /// No description provided for @processing.
   ///

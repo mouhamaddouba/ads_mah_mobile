@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
@@ -58,6 +59,10 @@ class FavoriteAdsFollowedUsersAdsView extends StatelessWidget {
               child: AppButtonWidget(
                 text: context.localization.showFollowedUsers,
                 isGradient: false,
+                color: AppColors.transparent,
+                isBordered: true,
+                borderColor: context.theme.colorScheme.onSurface,
+                textColor: context.theme.colorScheme.onSurface,
                 padding: EdgeInsetsDirectional.symmetric(
                   horizontal: AppDimensions.marginOrPadding10,
                 ),

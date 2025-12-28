@@ -2,6 +2,7 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
+import 'widgets/views/forgot_password_logo_view.dart';
 import 'widgets/views/forgot_password_step_description_view.dart';
 import 'widgets/views/forgot_password_steps_container_view.dart';
 
@@ -20,24 +21,29 @@ class ForgotPasswordContent extends StatelessWidget {
       ),
       child: ListView(
         children: [
-          // // Logo
-          // ForgotPasswordLogoView(),
-          //
-          // // Space
-          // Gap(
-          //   AppDimensions.marginOrPadding50,
-          // ),
+          // Space
+          const Gap(
+            AppDimensions.spaceAboveLogoInAuthPages,
+          ),
 
-          // Step description
-          ForgotPasswordStepDescriptionView(),
+          // Logo
+          const ForgotPasswordLogoView(),
 
           // Space
-          Gap(
+          const Gap(
+            AppDimensions.marginOrPadding50,
+          ),
+
+          // Step description
+          const ForgotPasswordStepDescriptionView(),
+
+          // Space
+          const Gap(
             AppDimensions.marginOrPadding30,
           ),
 
           // Steps container
-          ForgotPasswordStepsContainerView(),
+          const ForgotPasswordStepsContainerView(),
 
           // Space
           // Gap(
@@ -48,7 +54,7 @@ class ForgotPasswordContent extends StatelessWidget {
           // ForgotPasswordContactUsView(),
 
           // Space
-          Gap(
+          const Gap(
             AppDimensions.marginOrPadding16,
           ),
         ],

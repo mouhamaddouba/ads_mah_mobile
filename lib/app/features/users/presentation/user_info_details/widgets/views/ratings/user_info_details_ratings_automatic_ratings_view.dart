@@ -16,25 +16,23 @@ class UserInfoDetailsRatingsAutomaticRatingsView extends ConsumerWidget {
   });
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
+  Widget build(BuildContext context,
+      WidgetRef ref,) {
     final isLoadingUser = ref.watch(
       userInfoDetailsControllerProvider.select(
-        (value) => value.isLoadingUser,
+            (value) => value.isLoadingUser,
       ),
     );
 
     final automaticReviewsCount = ref.watch(
       userInfoDetailsControllerProvider.select(
-        (value) => value.user.automaticReviews?.length,
+            (value) => value.user.automaticReviews?.length,
       ),
     );
 
     final automaticReviewsAverage = ref.watch(
       userInfoDetailsControllerProvider.select(
-        (value) => value.user.automaticReviewsAverage,
+            (value) => value.user.automaticReviewsAverage,
       ),
     );
 
@@ -60,8 +58,8 @@ class UserInfoDetailsRatingsAutomaticRatingsView extends ConsumerWidget {
 
           // Star icon
           AppIconWidget(
-            iconData: Icons.star,
-            color: AppColors.yellow01,
+            iconData: Icons.star_rounded,
+            color: AppColors.yellow03,
           ),
 
           // Space
@@ -72,8 +70,8 @@ class UserInfoDetailsRatingsAutomaticRatingsView extends ConsumerWidget {
           // Ratings number
           AppTextWidget(
             '${automaticReviewsAverage?.toStringAsFixed(
-                  1,
-                ) ?? 0}',
+              0,
+            ) ?? 0}',
             fontSize: AppDimensions.fontSize18,
             fontWeight: FontWeight.w800,
           ),

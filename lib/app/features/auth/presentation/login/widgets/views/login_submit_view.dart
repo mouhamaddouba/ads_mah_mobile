@@ -55,7 +55,6 @@ class LoginSubmitView extends ConsumerWidget {
         final controller = ref.read(
           loginControllerProvider.notifier,
         );
-
         controller.login(
           onSuccess: (
             bool isTwoFactorAuthenticationRequired,

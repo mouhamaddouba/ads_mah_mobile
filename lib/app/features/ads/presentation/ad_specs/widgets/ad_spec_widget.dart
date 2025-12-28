@@ -23,7 +23,7 @@ class AdSpecWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final appAssets = ref.watch(
+    final appAssets = ref.read(
       appAssetsProvider,
     );
 
@@ -55,8 +55,9 @@ class AdSpecWidget extends ConsumerWidget {
       children: [
         // Icon
         AppIconWidget(
-          iconData: Icons.list,
-          size: AppDimensions.iconSize20,
+          // iconData: Icons.list,
+          iconPath: appAssets.checkboxList,
+          // size: AppDimensions.iconSize20,
           withBackground: true,
           backgroundSize: AppDimensions.iconSize30,
           backgroundColor: AppColors.fillingSecondary,
@@ -74,7 +75,7 @@ class AdSpecWidget extends ConsumerWidget {
               // Category spec title
               AppTextWidget(
                 categorySpecTitle,
-                textColor: AppColors.gray02,
+                textColor: AppColors.gray10,
               ),
 
               // Space

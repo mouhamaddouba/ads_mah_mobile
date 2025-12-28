@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/forgot_password/routing/forgot_password_routing.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -70,19 +72,6 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
   void step02Back() {
     state = ForgotPasswordUiState.defaultObj();
     goToPreviousStep();
-  }
-
-  void step03Next() async {
-    final hasResetPassword = await resetPassword(
-      onFailure: (
-        message,
-        dialogTypeEnum,
-      ) async {},
-    );
-
-    if (hasResetPassword) {
-      goToNextStep();
-    }
   }
 
   void step03Back() {
@@ -216,14 +205,16 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
     /// endregion Original forgotPassword
   }
 
-  Future<bool> resetPassword({
+  Future<void> resetPassword({
+    required Future<void> Function(
+      bool isTwoFactorAuthenticationRequired,
+      String message,
+    ) onSuccess,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    bool hasResetPassword = false;
-
     state = state.copyWith(
       isResettingPassword: true,
     );
@@ -231,7 +222,6 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
     final apiCaller = ref.read(
       apiCallerProvider,
     );
-
     await apiCaller.postFormData(
       url: AppUrls.resetPassword,
       token: '',
@@ -245,11 +235,39 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
       onSuccess: (
         dynamic data,
       ) async {
-        state = state.copyWith(
-          isResettingPassword: false,
+        final authService = ref.read(
+          authServiceProvider,
         );
+        await authService.login(
+          email: state.user.email,
+          password: state.password,
+          onSuccess: (
+            isTwoFactorAuthenticationRequired,
+            message,
+          ) async {
+            if (isTwoFactorAuthenticationRequired) {
+              await onSuccess(
+                isTwoFactorAuthenticationRequired,
+                'Two factor authentication required',
+              );
+              return;
+            }
 
-        hasResetPassword = true;
+            ref.router.pop();
+            ref.forgotPasswordToDashboard();
+          },
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            // ref.registerToLogin();
+            ref.router.pop();
+
+            state = state.copyWith(
+              isResettingPassword: false,
+            );
+          },
+        );
       },
       onError: (
         String? key,
@@ -265,8 +283,45 @@ class ForgotPasswordController extends AutoDisposeNotifier<ForgotPasswordUiState
         );
       },
     );
+  }
 
-    return hasResetPassword;
+  Future<void> login2FA({
+    required String pinCodeForTwoFactorAuthentication,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    await authService.login(
+      email: state.user.email,
+      password: state.password,
+      pinCodeForTwoFactorAuthentication: pinCodeForTwoFactorAuthentication,
+      onSuccess: (
+        bool isTwoFactorAuthenticationRequired,
+        String message,
+      ) async {
+        ref.router.pop();
+        ref.forgotPasswordToDashboard();
+      },
+      onFailure: (
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+      ) async {
+        state = state.copyWith(
+          isResettingPassword: false,
+        );
+
+        // ref.securityToDashboard();
+
+        await onFailure(
+          message,
+          DialogTypeEnum.error,
+        );
+      },
+    );
   }
 
   Future<void> updateUser({

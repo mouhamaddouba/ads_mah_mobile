@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -74,14 +75,25 @@ class RegisterStep05NavigationView extends ConsumerWidget {
         Expanded(
           flex: 2,
           child: AppButtonWidget(
-            text: context.localization.next,
+            text: context.localization.createAccount,
             disabled: !isInputValid,
             isGradient: false,
             onPressed: () {
               final controller = ref.read(
                 registerControllerProvider.notifier,
               );
-              controller.step05Next();
+              controller.step05Next(
+                onFailure: (
+                  String message,
+                  DialogTypeEnum dialogTypeEnum,
+                ) async {
+                  context.showAlertDialog(
+                    dialogTypeEnum: dialogTypeEnum,
+                    message: message,
+                    onClose: () {},
+                  );
+                },
+              );
             },
           ),
         ),

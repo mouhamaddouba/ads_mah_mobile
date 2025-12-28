@@ -18,7 +18,8 @@ abstract class Theme01FlavorsColorsDark {
   static final onPrimaryFixedVariantTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.3);
 
   // static final secondaryTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.4);
-  static final secondaryTarboosh = Color(0xFFFFEEEE);
+  // static final secondaryTarboosh = Color(0xFFFFEEEE);
+  static final secondaryTarboosh = AppColors.gray11;
   static final onSecondaryTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.9);
   static final secondaryContainerTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.6);
   static final onSecondaryContainerTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.8);

@@ -74,11 +74,12 @@ class SettingsDeleteAccountSaveView extends ConsumerWidget {
                 DialogTypeEnum dialogTypeEnum,
               ) async {
                 await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: DialogTypeEnum.error,
-                    onOk: () {
-                      context.pop();
-                    });
+                  message: message,
+                  dialogTypeEnum: DialogTypeEnum.error,
+                  onOk: () {
+                    context.pop();
+                  },
+                );
               },
             );
           },

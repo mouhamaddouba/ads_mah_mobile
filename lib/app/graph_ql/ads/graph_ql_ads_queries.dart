@@ -43,7 +43,10 @@ class GraphQLAdsQueries {
     bool? adFavoritesCountField,
     bool? adViewsField,
     bool? adIsFavoritedField,
+    bool? adPublishedAtField,
     bool? adFormattedPublishedAtField,
+    bool? adCreatedAtField,
+    bool? adFormattedCreatedAt,
 
     // Ad user
     bool? userUsernameField,
@@ -129,8 +132,17 @@ class GraphQLAdsQueries {
     if ((adIsFavoritedField == true) || (allFields && adIsFavoritedField != false)) {
       fields.add(GraphQLAdField.isFavorited);
     }
+    if ((adPublishedAtField == true) || (allFields && adPublishedAtField != false)) {
+      fields.add(GraphQLAdField.publishedAt);
+    }
     if ((adFormattedPublishedAtField == true) || (allFields && adFormattedPublishedAtField != false)) {
       fields.add(GraphQLAdField.formattedPublishedAt);
+    }
+    if ((adCreatedAtField == true) || (allFields && adCreatedAtField != false)) {
+      fields.add(GraphQLAdField.createdAt);
+    }
+    if ((adFormattedCreatedAt == true) || (allFields && adFormattedCreatedAt != false)) {
+      fields.add(GraphQLAdField.formattedCreatedAt);
     }
 
     // Ad user
@@ -218,6 +230,9 @@ $selectedFields
     bool? adDescriptionField,
     bool? adIsFavoritedField,
     bool? adFavoritesCountField,
+    bool? adCreatedAtField,
+    bool? adFormattedCreatedAt,
+    bool? adPublishedAtField,
     bool? adFormattedPublishedAtField,
 
     // Ad user
@@ -325,8 +340,17 @@ $selectedFields
     if ((adFavoritesCountField == true) || (allFields && adFavoritesCountField != false)) {
       fields.add(GraphQLAdField.favoritesCount);
     }
+    if ((adPublishedAtField == true) || (allFields && adPublishedAtField != false)) {
+      fields.add(GraphQLAdField.publishedAt);
+    }
     if ((adFormattedPublishedAtField == true) || (allFields && adFormattedPublishedAtField != false)) {
       fields.add(GraphQLAdField.formattedPublishedAt);
+    }
+    if ((adCreatedAtField == true) || (allFields && adCreatedAtField != false)) {
+      fields.add(GraphQLAdField.createdAt);
+    }
+    if ((adFormattedCreatedAt == true) || (allFields && adFormattedCreatedAt != false)) {
+      fields.add(GraphQLAdField.formattedCreatedAt);
     }
 
     // Ad user
@@ -486,6 +510,7 @@ $selectedFields
     bool? adStatusField,
     bool? adIsFavoritedField,
     bool? adCreatedAtField,
+    bool? adFormattedCreatedAtField,
     bool? adPublishedAtField,
     bool? adFormattedPublishedAtField,
 
@@ -530,6 +555,9 @@ $selectedFields
     if ((adCreatedAtField == true) || (allFields && adCreatedAtField != false)) {
       fields.add(GraphQLAdField.createdAt);
     }
+    if ((adFormattedCreatedAtField == true) || (allFields && adFormattedCreatedAtField != false)) {
+      fields.add(GraphQLAdField.createdAt);
+    }
     if ((adPublishedAtField == true) || (allFields && adPublishedAtField != false)) {
       fields.add(GraphQLAdField.publishedAt);
     }
@@ -571,6 +599,9 @@ $selectedFields
     bool? adsAdLocationField,
     bool? adsAdStatusField,
     bool? adsAdIsFavoritedField,
+    bool? adsAdCreatedAtField,
+    bool? adsAdFormattedCreatedAtField,
+    bool? adsAdPublishedAtField,
     bool? adsAdFormattedPublishedAtField,
 
     // ads ad user
@@ -631,6 +662,15 @@ $selectedFields
     }
     if ((adsAdIsFavoritedField == true) || (allFields && adsAdIsFavoritedField != false)) {
       fields.add(GraphQLAdAdField.isFavorited);
+    }
+    if ((adsAdCreatedAtField == true) || (allFields && adsAdCreatedAtField != false)) {
+      fields.add(GraphQLAdAdField.createdAt);
+    }
+    if ((adsAdFormattedCreatedAtField == true) || (allFields && adsAdFormattedCreatedAtField != false)) {
+      fields.add(GraphQLAdAdField.formattedCreatedAt);
+    }
+    if ((adsAdPublishedAtField == true) || (allFields && adsAdPublishedAtField != false)) {
+      fields.add(GraphQLAdAdField.publishedAt);
     }
     if ((adsAdFormattedPublishedAtField == true) ||
         (allFields && adsAdFormattedPublishedAtField != false)) {

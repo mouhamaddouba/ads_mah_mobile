@@ -288,7 +288,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get haveAnAccount => 'Have an account? Login';
 
   @override
-  String get dontHaveAnAccountRegister => 'Don\'t have an account? Register';
+  String get dontHaveAnAccountRegister => 'Don\'t have an account? Register now!';
 
   @override
   String get confirmAccount => 'Confirm account';
@@ -357,6 +357,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get improvingContentRelativityOptional => 'Improving content relativity (Optional)';
 
   @override
+  String get pleaseEnterYourAddressForBetterContent => 'Please enter your address for better content (Optional)';
+
+  @override
   String get firstName => 'First name';
 
   @override
@@ -397,6 +400,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classifiedAdsWithoutThe => 'Classified ads';
+
+  @override
+  String get classifiedAdsFor => 'Classified ads for';
 
   @override
   String get classifiedAdsCount => 'Classified ads';
@@ -966,7 +972,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailConfirmation => 'Email confirmation';
 
   @override
-  String get emailVerification => 'Email verification';
+  String get emailVerification => 'Email verification.';
 
   @override
   String get phoneNumberConfirmation => 'Phone number confirmation';
@@ -1470,6 +1476,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resumeAdPublication => 'Resume ad publication';
 
   @override
+  String get temporarilyPausePublication => 'Temporarily pause publication';
+
+  @override
+  String get resumePublication => 'Resume publication';
+
+  @override
+  String get accountCreatedSuccessfully => 'Account created successfully';
+
+  @override
   String get thisProcessIsIrreversibleAreYouSureYouWantToProceed => 'This process is irreversible, are you sure you want to proceed?';
 
   @override
@@ -1594,6 +1609,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get address => 'Address';
+
+  @override
+  String get residenceAddress => 'Address';
 
   @override
   String get addressInfo => 'Address info';
@@ -1983,6 +2001,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createdAt => 'Created at';
 
   @override
+  String get wasCreatedAt => 'Created at';
+
+  @override
   String get asap => 'As soon as possible';
 
   @override
@@ -2029,6 +2050,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personalInformation => 'Personal information';
+
+  @override
+  String get pleaseEnterYourPersonalInformation => 'Please enter your personal information';
+
+  @override
+  String get pleaseEnterYourNewPassword => 'Please enter your new password';
+
+  @override
+  String get pleaseEnterYourNewPasswordInTheFields => 'Please enter your new password in the fields';
 
   @override
   String get processing => 'Processing';

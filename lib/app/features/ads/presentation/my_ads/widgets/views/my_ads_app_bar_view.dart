@@ -24,44 +24,29 @@ class MyAdsAppBarView extends StatelessWidget {
           AppDimensions.marginOrPadding10,
         ),
 
-        AppTextWidget(
-          context.localization.myAds,
-          textAlign: TextAlign.start,
-          fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-          // textColor: context.theme.textTheme.headlineSmall!.color,
-          // textColor: context.theme.colorScheme.primary,
-          fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-          maxLines: 1,
-        ),
-
         // Breadcrumb nav
-        // Expanded(
-        //   // Profile
-        //   child: AppTextWidget(
-        //     '${context.localization.profile} / ',
-        //     textAlign: TextAlign.start,
-        //     fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-        //     textColor: context.theme.textTheme.headlineSmall!.color,
-        //     fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-        //     maxLines: 1,
-        //     onTap: () {
-        //       // context.settingsToProfile();
-        //     },
-        //     children: [
-        //       // Settings
-        //       AppTextWidget(
-        //         context.localization.settings,
-        //         textAlign: TextAlign.start,
-        //         fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-        //         // textColor: context.theme.textTheme.headlineSmall!.color,
-        //         textColor: context.theme.colorScheme.primary,
-        //         fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-        //         maxLines: 1,
-        //         onTap: () {},
-        //       ),
-        //     ],
-        //   ),
-        // ),
+        Expanded(
+          child: AppTextWidget(
+            context.localization.myProfile,
+            textAlign: TextAlign.start,
+            fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
+            // textColor: context.theme.textTheme.headlineSmall!.color,
+            // textColor: context.theme.colorScheme.primary,
+            fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
+            maxLines: 1,
+            children: [
+              AppTextWidget(
+                ' / ${context.localization.myAds}',
+                textAlign: TextAlign.start,
+                fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
+                // textColor: context.theme.textTheme.headlineSmall!.color,
+                // textColor: context.theme.colorScheme.primary,
+                fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
+                maxLines: 1,
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

@@ -255,7 +255,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
                 isChangingPassword: false,
               );
 
-              ref.securityToLogin();
+              ref.securityToDashboard();
 
               await onFailure(
                 message,
@@ -336,7 +336,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
           isChangingPassword: false,
         );
 
-        ref.securityToLogin();
+        ref.securityToDashboard();
 
         await onFailure(
           message,

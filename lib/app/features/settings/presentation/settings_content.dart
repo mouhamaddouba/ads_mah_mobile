@@ -67,7 +67,7 @@ class SettingsContent extends ConsumerWidget {
 
         // Location of residence title
         AppTextWidget(
-          context.localization.locationOfResidence,
+          context.localization.address,
           textAlign: TextAlign.start,
           fontSize: AppDimensions.fontSize20,
           textColor: context.theme.textTheme.headlineSmall!.color,

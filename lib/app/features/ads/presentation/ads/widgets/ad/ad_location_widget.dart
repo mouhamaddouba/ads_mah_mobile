@@ -17,7 +17,7 @@ class AdLocationWidget extends StatelessWidget {
     return AppTextWidget(
       location ?? '',
       maxLines: 2,
-      textColor: AppColors.gray09,
+      textColor: AppColors.gray10,
     );
   }
 }

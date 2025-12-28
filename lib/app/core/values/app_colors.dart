@@ -27,9 +27,12 @@ abstract class AppColors {
   static const gray08 = Color(0x1A474342);
   static const gray09 = Color(0xFF7A7A7A);
   static const gray10 = Color(0xFF6C757D);
+  static const gray11 = Color(0xFFF8F9FA);
+  static const gray12 = Color(0xFF595C5F);
 
   static const yellow01 = Color(0xFFE8C54C);
   static const yellow02 = Color(0xFFE2E457);
+  static const yellow03 = Color(0xFFFFC107);
 
   static const red01 = Color(0xFFEA6666);
   static const red02 = Color(0xFFF61A1A);
@@ -47,8 +50,10 @@ abstract class AppColors {
 
   static const blue01 = Color(0xFF5391E9);
   static const blue02 = Color(0xFFDFEDFF);
+  static const blue03 = Color(0xFFE2F7FC);
+  static const blue04 = Color(0xFFD7EDF8);
 
-  static const orange01 = Color(0xFFF28447);
+  static const orange01 = Color(0xFFFFD537);
   static const orange02 = Color(0xffe7831c);
   static const orange03 = Color(0xFFE57C27);
 

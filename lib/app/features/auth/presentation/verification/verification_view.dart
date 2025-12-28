@@ -97,18 +97,26 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
       ref: ref,
     );
 
+    final isSendingPinCode = ref.watch(
+      verificationControllerProvider.select(
+        (value) => value.isSendingPinCode,
+      ),
+    );
+
     return Column(
       spacing: AppDimensions.marginOrPadding16,
       children: [
         // We sent you a 6-digits verification code
-        VerificationSentTipView(
-          isMessageWithCheckSpam: widget.isMessageWithCheckSpam,
-        ),
+        if (!isSendingPinCode)
+          VerificationSentTipView(
+            isMessageWithCheckSpam: widget.isMessageWithCheckSpam,
+          ),
 
         // Pin code
-        VerificationPinCodeView(
-          pinCodeTextEditingController: pinCodeTextEditingController,
-        ),
+        if (!isSendingPinCode)
+          VerificationPinCodeView(
+            pinCodeTextEditingController: pinCodeTextEditingController,
+          ),
 
         // Pin code does not match
         const VerificationNotMatchTipView(),

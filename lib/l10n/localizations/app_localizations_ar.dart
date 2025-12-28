@@ -12,13 +12,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appName => 'طربوش';
 
   @override
-  String get pleaseEnterYourEmail => 'الرجاء إدخال عنوان البريد الإلكتروني';
+  String get pleaseEnterYourEmail => 'يرجى إدخال عنوان البريد الإلكتروني الخاص بحسابك.';
 
   @override
-  String get weSentASixDigitCodeToYourEmail => 'لقد قمنا بإرسال رمز تحقق مؤلف من 6 خانات إلى بريدك الإلكتروني';
+  String get weSentASixDigitCodeToYourEmail => 'لقد قمنا بإرسال كود مؤلف من 6 أرقام إلى بريدك الإلكتروني؛ قم بإدخاله في المكان المخصص.';
 
   @override
-  String get pleaseCheckSpam => 'في حال عدم عثورك على الرسالة ضمن صندوق الوارد، تأكد من تفقد صندوق الرسائل الغير مرغوب بها وذلك لأنه في بعض الأحيان يتم تصنيف الرسائل بشكل غير دقيق من قبل مزودي خدمة البريد الإلكتروني متل Gmail';
+  String get pleaseCheckSpam => 'تأكد من تفقدك لمجلد الرسائل الغير مرغوب فيها في بريدك الإلكتروني؛ من الممكن أن يتم تصنيفها ضمن هذا المجلد بشكل غير دقيق في بعض الأحيان من قبل مزودي خدمة البريد الإلكتروني مثل Gmail.';
 
   @override
   String get pinCode => 'رمز التحقق';
@@ -84,10 +84,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get youDontHaveAnyFollowedUsersYet => 'لا يوجد لديك مستخدمين تتابعهم بعد';
 
   @override
-  String get youDontHaveAnyActiveAdsYet => 'لا يوجد لديك إعلانات نشطة بعد';
+  String get youDontHaveAnyActiveAdsYet => 'ليس لديك أي إعلان مبوب نشط بعد';
 
   @override
-  String get youDontHaveAnyExpiredAdsYet => 'لا يوجد لديك إعلانات منتهية بعد';
+  String get youDontHaveAnyExpiredAdsYet => 'ليس لديك أي إعلان مبوب منتهي بعد';
 
   @override
   String get youDontHaveFollowedUsers => 'ليس لديك مستخدمين تتابعهم';
@@ -96,7 +96,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pressTheFollowButtonInAUsersProfileToNeverMissTheirAds => 'اضغط على زر المتابعة في الملف الشخصي للمستخدم حتى لا تفوتك إعلاناته!';
 
   @override
-  String get forgotPassword => 'نسيت كلمة المرور؟';
+  String get forgotPassword => 'هل نسيت كلمة المرور؟';
 
   @override
   String get enterANewAndSecurePasswordMakeSureItsNotUsedOnAnotherPlatform => 'أدخل كلمة مرور جديدة وآمنة، تأكد من عدم استخدامها على أي منصة أخرى';
@@ -111,7 +111,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logInByTwoFactorAuthentication => 'تسجيل الدخول عبر التحقق بخطوتين';
 
   @override
-  String get verificationCodeWillBeSentViaSmsOrEmailEachTimeYouTryToLogIn => 'سيتم إرسال رمز تحقق إليك عبر SMS أو البريد الإلكتروني في كل مرة تحاول فيها تسجيل الدخول من جهاز جديد، مما يعزز مستوى حماية حسابك';
+  String get verificationCodeWillBeSentViaSmsOrEmailEachTimeYouTryToLogIn => 'سوف يتم إرسال رمز عبر الـ SMS أو البريد الالكتروني في كل مرة تحاول فيها تسجيل الدخول إلى حسابك من جهاز جديد، مما يعزز من حماية حسابك ويقلل احتمالية الاختراق.';
 
   @override
   String get sendVerificationCodeViaEmailToEnableOrDisable => 'إرسال رمز تحقق عبر البريد الإلكتروني للتفعيل أو إلغاء التفعيل';
@@ -288,7 +288,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get haveAnAccount => 'تمتلك حسابا؟ قم بتسجيل الدخول';
 
   @override
-  String get dontHaveAnAccountRegister => 'لا تمتلك حسابا؟ سجل';
+  String get dontHaveAnAccountRegister => 'ليس لديك حساب؟ سجل الآن!';
 
   @override
   String get confirmAccount => 'تأكيد الحساب';
@@ -348,13 +348,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationOfResidenceHelpsShowingRelativeAds => 'يساعد عنوان السكن في عرض إعلانات مبوبة ذات صلة';
 
   @override
-  String get locationOfResidence => 'العنوان';
+  String get locationOfResidence => 'العنوان السكني';
 
   @override
   String get youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs => 'لقد قمت برفع صورة أكبر من الحجم الأقصى المحدد وهو';
 
   @override
   String get improvingContentRelativityOptional => 'تحسين صلة المحتوى (اختياري)';
+
+  @override
+  String get pleaseEnterYourAddressForBetterContent => 'يرجى تحديد عنوانك السكني لعرض إعلانات مبوبة ذات صلة (اختياري).';
 
   @override
   String get firstName => 'الاسم';
@@ -397,6 +400,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get classifiedAdsWithoutThe => 'إعلانات مبوبة';
+
+  @override
+  String get classifiedAdsFor => 'إعلانات مبوبة لـ';
 
   @override
   String get classifiedAdsCount => 'إعلانات مبوبة';
@@ -966,7 +972,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emailConfirmation => 'تأكيد البريد الإلكتروني';
 
   @override
-  String get emailVerification => 'التحقق من البريد الإلكتروني';
+  String get emailVerification => 'التحقق من البريد الإلكتروني.';
 
   @override
   String get phoneNumberConfirmation => 'تأكيد رقم الجوال';
@@ -1104,10 +1110,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expired => 'منتهي الصلاحية';
 
   @override
-  String get activeAds => 'الإعلانات النشطة';
+  String get activeAds => 'النشطة';
 
   @override
-  String get expiredAds => 'الإعلانات المنتهية';
+  String get expiredAds => 'المنتهية';
 
   @override
   String get myAds => 'إعلاناتي';
@@ -1197,19 +1203,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get savedAds => 'الإعلانات المحفوظة';
 
   @override
-  String get followedUsersAds => 'إعلانات المستخدمين المتابعين';
+  String get followedUsersAds => 'الإعلانات المبوبة للمستخدمين الذين أتابعهم';
 
   @override
   String get youCanSeeAllYourFavoritedClassifiedAdsAcrossAllConnectedDevices => 'هنا تجد كل إعلاناتك المبوبة المحفوظة على كافة الأجهزة المتصلة';
 
   @override
-  String get ifAnAdIsNoLongerActiveItWillAutomaticallyDisappearFromYourFavorites => 'إذا لم يعد الإعلان نشطا على الموقع، سوف يختفي تلقائيا من قائمة مفضلاتك';
+  String get ifAnAdIsNoLongerActiveItWillAutomaticallyDisappearFromYourFavorites => 'سوف يختفي الإعلان تلقائياً عندما يتوقف نشاطه على المنصة.';
 
   @override
   String get classifiedAdsByUsersIFollow => 'الإعلانات المبوبة للمستخدمين الذين أتابعهم';
 
   @override
-  String get showFollowedUsers => 'عرض المستخدمين المتابعين';
+  String get showFollowedUsers => 'عرض البائعين المتابعين';
 
   @override
   String get followedUsers => 'المستخدمين المتابعين';
@@ -1467,7 +1473,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get temporarilyPauseAdPublication => 'إيقاف مؤقت لنشر الإعلان';
 
   @override
-  String get resumeAdPublication => 'استئناف نشر الإعلان';
+  String get resumeAdPublication => 'إعادة تفعيل الإعلان';
+
+  @override
+  String get temporarilyPausePublication => 'إيقاف مؤقت للنشر';
+
+  @override
+  String get resumePublication => 'إعادة تفعيل';
+
+  @override
+  String get accountCreatedSuccessfully => 'تم إنشاء الحساب بنجاح';
 
   @override
   String get thisProcessIsIrreversibleAreYouSureYouWantToProceed => 'هذه العملية غير قابلة للتراجع، هل أنت متأكد من المتابعة؟';
@@ -1594,6 +1609,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get address => 'العنوان';
+
+  @override
+  String get residenceAddress => 'العنوان السكني';
 
   @override
   String get addressInfo => ' معلومات العنوان';
@@ -1983,6 +2001,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createdAt => 'تاريخ الإنشاء';
 
   @override
+  String get wasCreatedAt => 'تم إنشاؤه بتاريخ';
+
+  @override
   String get asap => 'في أقرب وقت';
 
   @override
@@ -2029,6 +2050,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get personalInformation => 'المعلومات الشخصية';
+
+  @override
+  String get pleaseEnterYourPersonalInformation => 'أدخل معلومات حسابك الشخصية ضمن الحقول.';
+
+  @override
+  String get pleaseEnterYourNewPassword => 'أدخل كلمة مرور حسابك الجديد على المنصة.';
+
+  @override
+  String get pleaseEnterYourNewPasswordInTheFields => 'أدخل كلمة المرور الجديدة ضمن الحقول الآتية.';
 
   @override
   String get processing => 'جاري المعالجة';

@@ -37,9 +37,9 @@ class UserInfoDetailsRatingsOverallView extends ConsumerWidget {
         children: [
           // Star icon
           AppIconWidget(
-            iconData: Icons.star,
+            iconData: Icons.star_rounded,
             size: AppDimensions.iconSize50,
-            color: AppColors.yellow01,
+            color: AppColors.yellow03,
           ),
 
           // Space
@@ -51,7 +51,7 @@ class UserInfoDetailsRatingsOverallView extends ConsumerWidget {
           AppTextWidget(
             textDirection: TextDirection.ltr,
             '${aggregateRating?.toStringAsFixed(
-                  1,
+                  0,
                 ) ?? 0}',
             fontSize: AppDimensions.fontSize32,
             fontWeight: FontWeight.w800,
