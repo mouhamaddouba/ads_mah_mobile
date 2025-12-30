@@ -92,7 +92,7 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
   Widget build(
     BuildContext context,
   ) {
-    // Only declared here to pass it as parameter
+    // Only declared here to pass it as parameter to two things
     final pinCodeTextEditingController = useVerificationPinCode(
       ref: ref,
     );
@@ -103,26 +103,62 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
       ),
     );
 
+    final isPinCodeSent = ref.watch(
+      verificationControllerProvider.select(
+        (value) => value.isPinCodeSent,
+      ),
+    );
+
+    final isVerifyingEmail = ref.watch(
+      verificationControllerProvider.select(
+        (value) => value.isVerifyingEmail,
+      ),
+    );
+
+    final isEmailVerified = ref.watch(
+      verificationControllerProvider.select(
+        (value) => value.isEmailVerified,
+      ),
+    );
+
+    final isCodeResendTimerActive = ref.watch(
+      verificationControllerProvider.select(
+        (value) => value.isCodeResendTimerActive,
+      ),
+    );
+
+    final pinCode = ref.watch(
+      verificationControllerProvider.select(
+        (value) => value.pinCode,
+      ),
+    );
+
+    final isLoading = isSendingPinCode || isVerifyingEmail;
+    final isSent = !isSendingPinCode && isPinCodeSent;
+    final isCodeTimerActive = !isLoading && isCodeResendTimerActive && !isEmailVerified;
+    final isPinCodeTried = pinCode.length == AuthConstants.pinCodeLength;
+    final isPinCodeDoesNotMatch = isPinCodeTried && !isLoading && !isEmailVerified;
+
     return Column(
       spacing: AppDimensions.marginOrPadding16,
       children: [
         // We sent you a 6-digits verification code
-        if (!isSendingPinCode)
+        if (isSent)
           VerificationSentTipView(
             isMessageWithCheckSpam: widget.isMessageWithCheckSpam,
           ),
 
         // Pin code
-        if (!isSendingPinCode)
+        if (isSent)
           VerificationPinCodeView(
             pinCodeTextEditingController: pinCodeTextEditingController,
           ),
 
         // Pin code does not match
-        const VerificationNotMatchTipView(),
+        if (isPinCodeDoesNotMatch) const VerificationNotMatchTipView(),
 
         // Code timer
-        const VerificationTimerView(),
+        if (isCodeTimerActive) const VerificationTimerView(),
 
         // Resend code text
         // if (canResendCode)

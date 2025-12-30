@@ -24,6 +24,7 @@ abstract class AppRouterKeys {
   static const quality = 'quality';
   static const speed = 'speed';
   static const repeatVideo = 'repeatVideo';
+  static const aboutSettingType = 'aboutSettingType';
   static const advancedSearchOptions = 'advancedSearchOptions';
   static const selectedCategories = 'selectedCategories';
   static const selectedIds = 'selectedIds';

@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_boost_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_type_enum.dart';
 
@@ -110,8 +111,6 @@ class Ad {
   factory Ad.fromJson(
     Map<String, dynamic> json,
   ) {
-    print('TESTING AD');
-
     final userMap = json['user'] as Map<String, dynamic>?;
     final user = userMap == null
         ? null
@@ -133,33 +132,34 @@ class Ad {
             ? null
             : priceOrZero;
 
-    final boostsMaps = (json['boosts'] as List?)?.cast<Map<String, dynamic>>();
-
-    List<AdBoost>? boosts;
-    if (boostsMaps != null && boostsMaps.isNotEmpty) {
-      boosts = boostsMaps.map(
-        (
-          Map<String, dynamic> boostMap,
-        ) {
+    final boostsMaps = (json['boosts'] as List?)?.cast<Map<String, dynamic>?>();
+    final boosts = <AdBoost>[];
+    if (boostsMaps.isNotNullOrEmpty) {
+      for (final boostMap in boostsMaps!) {
+        if (boostMap != null) {
           final boost = AdBoost.fromJson(
             boostMap,
           );
-          return boost;
+
+          boosts.add(
+            boost,
+          );
+        }
+      }
+
+      boosts.sort(
+        (a, b) {
+          final bPriority = AdBoostTypeEnum.values.indexOf(
+            b.type,
+          );
+          final aPriority = AdBoostTypeEnum.values.indexOf(
+            a.type,
+          );
+          return bPriority.compareTo(
+            aPriority,
+          );
         },
-      ).toList()
-        ..sort(
-          (a, b) {
-            final bPriority = AdBoostTypeEnum.values.indexOf(
-              b.type,
-            );
-            final aPriority = AdBoostTypeEnum.values.indexOf(
-              a.type,
-            );
-            return bPriority.compareTo(
-              aPriority,
-            );
-          },
-        );
+      );
     }
 
     List<AdImage>? images;

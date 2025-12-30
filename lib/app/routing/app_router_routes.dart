@@ -31,6 +31,7 @@ import 'package:ads_mah_mobile/app/features/generic/map/presentation/map_page.da
 import 'package:ads_mah_mobile/app/features/notifications/presentation/notifications/notifications_page.dart';
 import 'package:ads_mah_mobile/app/features/notifications/presentation/notifications_details/notification_details_page.dart';
 import 'package:ads_mah_mobile/app/features/profile/presentation/profile_page.dart';
+import 'package:ads_mah_mobile/app/features/settings/core/values/enums/settings_about_app_section_enum.dart';
 import 'package:ads_mah_mobile/app/features/splash/presentation/splash_page.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/user_info_details/providers/user_info_details_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/user_info_details/user_info_details_controller.dart';
@@ -398,7 +399,18 @@ abstract class AppRouterRoutes {
         BuildContext context,
         GoRouterState state,
       ) {
-        return const AboutPage();
+        final extra = state.extra as Map<String, dynamic>?;
+        final type = extra?[AppRouterKeys.aboutSettingType] as SettingsAboutAppSectionEnum?;
+
+        if (type == null) {
+          return const AppErrorWidget(
+            message: 'Extra error',
+          );
+        }
+
+        return AboutPage(
+          type: type,
+        );
       },
     ),
 

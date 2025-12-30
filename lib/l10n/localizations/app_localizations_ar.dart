@@ -258,7 +258,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn => 'تسهّل المراجعات الآلية عملية تعزيز الثقة بين المستخدمين وإن لم يترك أحد الطرفين مراجعة بالمثل، حيث أنه يتم ترك تقييم إيجابي تجاه المستخدم عقب مرور 15 يوماً على تقديم مراجعة له تجاه طرف عملية بيع أو شراء';
 
   @override
-  String get createANewAccount => 'إنشاء حساب جديد';
+  String get createANewAccount => 'تسجيل حساب جديد';
 
   @override
   String get username => 'اسم المستخدم';

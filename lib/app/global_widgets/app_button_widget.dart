@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:flutter/material.dart';
 
 import '../core/values/app_colors.dart';
@@ -88,31 +89,24 @@ class AppButtonWidget extends StatelessWidget {
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
+          spacing: AppDimensions.marginOrPadding08,
           children: [
             // Icon
-            icon != null ? icon! : const SizedBox.shrink(),
-
-            // Space
-            SizedBox(
-              width: icon != null ? AppDimensions.marginOrPadding08 : AppDimensions.zero,
-            ),
+            if (icon != null) icon!,
 
             // Text
-            AppTextWidget(
-              text,
-              textColor: _getTextColor(
-                context: context,
+            if (text.isNotNullOrEmpty)
+              AppTextWidget(
+                text,
+                textColor: _getTextColor(
+                  context: context,
+                ),
+                fontSize: fontSize,
+                fontWeight: fontWeight,
               ),
-              fontSize: fontSize,
-              fontWeight: fontWeight,
-            ),
 
-            // Space
-            SizedBox(
-              width: afterTextIcon != null ? AppDimensions.marginOrPadding08 : AppDimensions.zero,
-            ),
-
-            afterTextIcon != null ? afterTextIcon! : const SizedBox.shrink(),
+            // After text icon
+            if (afterTextIcon != null) afterTextIcon!,
           ],
         ),
       ),

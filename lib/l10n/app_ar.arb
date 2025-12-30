@@ -83,7 +83,7 @@
   "contactUs": "تواصل معنا",
   "submit": "موافق",
   "automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn": "تسهّل المراجعات الآلية عملية تعزيز الثقة بين المستخدمين وإن لم يترك أحد الطرفين مراجعة بالمثل، حيث أنه يتم ترك تقييم إيجابي تجاه المستخدم عقب مرور 15 يوماً على تقديم مراجعة له تجاه طرف عملية بيع أو شراء",
-  "createANewAccount": "إنشاء حساب جديد",
+  "createANewAccount": "تسجيل حساب جديد",
   "username": "اسم المستخدم",
   "youWillBeLoggedOutOfAllOtherLoggedInDevices": "سيتم تسجيل خروجك من كافة الأجهزة الأخرى المسحلة دخولها باستخدام كلمة المرور القديمة",
   "phoneNumber": "رقم الجوال",

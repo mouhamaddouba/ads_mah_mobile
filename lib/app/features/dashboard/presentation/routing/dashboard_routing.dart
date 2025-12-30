@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
+import 'package:ads_mah_mobile/app/features/settings/core/values/enums/settings_about_app_section_enum.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
 import 'package:flutter/material.dart';
@@ -36,9 +37,14 @@ extension DashboardRouting on BuildContext {
 
   void toShare() {}
 
-  void toAbout() {
+  void toAbout({
+    required SettingsAboutAppSectionEnum type,
+  }) {
     pushNamed(
       AppRouterEnum.about.name,
+      extra: {
+        AppRouterKeys.aboutSettingType: type,
+      },
     );
   }
 

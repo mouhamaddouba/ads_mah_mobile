@@ -9,6 +9,7 @@ class VerificationPinCodeView extends HookConsumerWidget {
   final TextEditingController pinCodeTextEditingController;
 
   const VerificationPinCodeView({
+    super.key,
     required this.pinCodeTextEditingController,
   });
 
@@ -41,16 +42,13 @@ class VerificationPinCodeView extends HookConsumerWidget {
       ),
     );
 
-    final canInputInPinCode =
+    final isCanInputInPinCode =
         !isEmailVerified && !isVerifyingEmail && isCodeResendTimerActive && !isSendingPinCode;
 
-    return
-        // AppLabelValueWidget(
-        //   valueWidget:
-        AppPinCodeWidget(
+    return AppPinCodeWidget(
       controller: pinCodeTextEditingController,
       textDirection: TextDirection.ltr,
-      enabled: canInputInPinCode,
+      enabled: isCanInputInPinCode,
       length: AuthConstants.pinCodeLength,
       onCompleted: (
         String value,
@@ -61,8 +59,5 @@ class VerificationPinCodeView extends HookConsumerWidget {
         controller.verifyCode();
       },
     );
-    // isRequired: true,
-    // label: context.localization.pinCode,
-    // ),
   }
 }

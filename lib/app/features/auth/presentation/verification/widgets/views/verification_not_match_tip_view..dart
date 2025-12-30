@@ -4,9 +4,6 @@ import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../core/values/constants/auth_constants.dart';
-import '../../providers/verification_controller_provider.dart';
-
 class VerificationNotMatchTipView extends ConsumerWidget {
   const VerificationNotMatchTipView({
     super.key,
@@ -17,39 +14,6 @@ class VerificationNotMatchTipView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final pinCode = ref.watch(
-      verificationControllerProvider.select(
-        (value) => value.pinCode,
-      ),
-    );
-
-    final isVerifyingEmail = ref.watch(
-      verificationControllerProvider.select(
-        (value) => value.isVerifyingEmail,
-      ),
-    );
-
-    final isEmailVerified = ref.watch(
-      verificationControllerProvider.select(
-        (value) => value.isEmailVerified,
-      ),
-    );
-
-    final isSendingPinCode = ref.watch(
-      verificationControllerProvider.select(
-        (value) => value.isSendingPinCode,
-      ),
-    );
-
-    final isPinCodeTried = pinCode.length == AuthConstants.pinCodeLength;
-
-    final isLoading = isSendingPinCode || isVerifyingEmail;
-    final pinCodeDoesNotMatch = isPinCodeTried && !isLoading && !isEmailVerified;
-
-    if (!pinCodeDoesNotMatch) {
-      return const SizedBox.shrink();
-    }
-
     return AppTextWidget(
       context.localization.pinCodeDoesNotMatch,
       textAlign: TextAlign.center,

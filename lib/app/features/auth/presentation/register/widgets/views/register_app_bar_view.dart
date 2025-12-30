@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_back_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -68,8 +69,8 @@ class RegisterAppBarView extends StatelessWidget {
             );
 
             return AppTextWidget(
-              '${context.localization.step} ${step.displayOrder} / ${AuthRegisterStepEnum.values.length}',
-              textColor: context.theme.colorScheme.onSurface,
+              '${context.localization.step} ${step.displayOrder}',
+              textColor: AppColors.gray10,
               fontSize: AppDimensions.fontSize14,
               fontWeight: FontWeight.w500,
             );

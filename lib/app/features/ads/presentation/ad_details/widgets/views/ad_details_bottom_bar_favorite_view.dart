@@ -2,10 +2,10 @@ import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/providers/ad_details_controller_provider.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_animation_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -70,39 +70,35 @@ class AdDetailsBottomBarFavoriteView extends HookConsumerWidget {
             borderRadius: AppDimensions.radius50,
           ),
 
-          // Toggling loading
-          if (isAdBeingFavoriteToggled)
-            const AppProgressWidget(
-              size: AppDimensions.circleSize50,
-              padding: EdgeInsetsDirectional.zero,
-            ),
-
           // Heart
-          AppIconWidget(
-            iconData: isAdFavorited ? Icons.favorite : Icons.favorite_outline,
-            color: isAdFavorited ? AppColors.red01 : context.theme.colorScheme.onSurface,
-            size: AppDimensions.iconSize24,
-            onTap: () async {
-              final controller = ref.read(
-                adDetailsControllerProvider.notifier,
-              );
-              await controller.toggleFavorite(
-                adId: adId,
-                onSuccess: (
-                  String message,
-                ) async {},
-                onFailure: (
-                  String message,
-                  DialogTypeEnum dialogTypeEnum,
-                ) async {
-                  await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: dialogTypeEnum,
-                    onOk: () => context.pop(),
-                  );
-                },
-              );
-            },
+          AppAnimationWidget(
+            isAnimating: isAdBeingFavoriteToggled,
+            child: AppIconWidget(
+              iconData: isAdFavorited ? Icons.favorite : Icons.favorite_outline,
+              color: context.theme.colorScheme.onSurface,
+              size: AppDimensions.iconSize24,
+              onTap: () async {
+                final controller = ref.read(
+                  adDetailsControllerProvider.notifier,
+                );
+                await controller.toggleFavorite(
+                  adId: adId,
+                  onSuccess: (
+                    String message,
+                  ) async {},
+                  onFailure: (
+                    String message,
+                    DialogTypeEnum dialogTypeEnum,
+                  ) async {
+                    await context.showAlertDialog(
+                      message: message,
+                      dialogTypeEnum: dialogTypeEnum,
+                      onOk: () => context.pop(),
+                    );
+                  },
+                );
+              },
+            ),
           ),
         ],
       ),

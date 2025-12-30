@@ -11,18 +11,22 @@ class RegisterStep02VerificationView extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context,
-      WidgetRef ref,) {
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
     final email = ref.read(
       registerControllerProvider.select(
-            (value) => value.user.email,
+        (value) => value.user.email,
       ),
     );
 
     return VerificationView(
       email: email,
       purpose: AuthOneTimePasswordPurposeEnum.register,
-      onVerified: (String pincode,) {
+      onVerified: (
+        String pincode,
+      ) {
         final controller = ref.read(
           registerControllerProvider.notifier,
         );
@@ -35,7 +39,7 @@ class RegisterStep02VerificationView extends ConsumerWidget {
         final controller = ref.read(
           registerControllerProvider.notifier,
         );
-        controller.step02Back();
+        // controller.step02Back();
       },
       onBack: () {
         final controller = ref.read(

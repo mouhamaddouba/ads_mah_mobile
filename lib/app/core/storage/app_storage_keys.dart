@@ -49,6 +49,9 @@ abstract class AppStorageKeys {
   // Notifications
   static const notificationsCount = 'notificationsCount';
 
+  // About app
+  static const settingsAboutApp = 'settingsAboutApp';
+
   ///region Secured
 
   static const authUserData = 'authUserData';

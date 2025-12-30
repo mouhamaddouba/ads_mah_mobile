@@ -1,13 +1,13 @@
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_pages/app_base_page.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
@@ -37,6 +37,8 @@ class AppImagePreviewPage extends HookWidget {
   Widget build(
     BuildContext context,
   ) {
+    final imagesPageController = usePageController();
+
     final pathState = useState<String>(
       path,
     );
@@ -108,23 +110,49 @@ class AppImagePreviewPage extends HookWidget {
             ),
           ),
 
-          // Photo
-          Positioned.fill(
-            child: PhotoView(
-              backgroundDecoration: BoxDecoration(
-                color: AppColors.transparent,
-              ),
-              heroAttributes: PhotoViewHeroAttributes(
-                tag: tag ?? UniqueKey(),
-              ),
-              loadingBuilder: (context, event) => Center(
-                child: CircularProgressIndicator(
-                  color: context.theme.colorScheme.onPrimary,
-                  value: event == null ? 0.0 : event.cumulativeBytesLoaded.toDouble() / (event.expectedTotalBytes ?? 0),
+          PageView.builder(
+            itemCount: pathsToPreview.length,
+            controller: imagesPageController,
+            onPageChanged: (
+              int page,
+            ) {
+              selectedIndexState.value = page;
+
+              // onPageChanged?.call(
+              //   page,
+              // );
+            },
+            itemBuilder: (
+              BuildContext context,
+              int index,
+            ) {
+              return
+                  // Stack(
+                  // children: [
+                  // Photo
+                  //   Positioned.fill(
+                  // child:
+                  PhotoView(
+                backgroundDecoration: BoxDecoration(
+                  color: AppColors.transparent,
                 ),
-              ),
-              imageProvider: image,
-            ),
+                heroAttributes: PhotoViewHeroAttributes(
+                  tag: tag ?? UniqueKey(),
+                ),
+                loadingBuilder: (context, event) => Center(
+                  child: CircularProgressIndicator(
+                    color: context.theme.colorScheme.onPrimary,
+                    value: event == null
+                        ? 0.0
+                        : event.cumulativeBytesLoaded.toDouble() / (event.expectedTotalBytes ?? 0),
+                  ),
+                ),
+                imageProvider: image,
+                // ),
+                // ),
+                // ],
+              );
+            },
           ),
 
           //  Back

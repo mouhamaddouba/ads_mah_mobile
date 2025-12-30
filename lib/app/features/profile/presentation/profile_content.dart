@@ -35,6 +35,12 @@ class ProfileContent extends ConsumerWidget {
       ),
     );
 
+    final isLoggingOut = ref.watch(
+      profileControllerProvider.select(
+        (value) => value.isLoggingOut,
+      ),
+    );
+
     final user = ref.watch(
       profileControllerProvider.select(
         (value) => value.user,
@@ -126,7 +132,14 @@ class ProfileContent extends ConsumerWidget {
 
         // Logout
         AppButtonWidget(
-          text: context.localization.logout,
+          text: isLoggingOut ? '' : context.localization.logout,
+          icon: !isLoggingOut
+              ? null
+              : AppProgressWidget(
+                  size: AppDimensions.circleSize20,
+                  lineWidth: AppDimensions.thickness03,
+                  color: context.theme.colorScheme.onSurface,
+                ),
           isGradient: false,
           isBordered: true,
           borderColor: context.theme.colorScheme.onSurface,

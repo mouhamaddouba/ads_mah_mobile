@@ -41,14 +41,19 @@ class LoginSubmitView extends ConsumerWidget {
 
     final isInputValid = isEmailValid && isPasswordValid;
 
-    if (isLoggingIn) {
-      return const AppProgressWidget(
-        size: AppDimensions.circleSize44,
-      );
-    }
+    // if (isLoggingIn) {
+    //   return const AppProgressWidget();
+    // }
 
     return AppButtonWidget(
-      text: context.localization.login,
+      text: isLoggingIn ? '' : context.localization.login,
+      icon: !isLoggingIn
+          ? null
+          : AppProgressWidget(
+              size: AppDimensions.circleSize20,
+              lineWidth: AppDimensions.thickness03,
+              color: context.theme.colorScheme.surface,
+            ),
       isGradient: false,
       disabled: !isInputValid,
       onPressed: () {

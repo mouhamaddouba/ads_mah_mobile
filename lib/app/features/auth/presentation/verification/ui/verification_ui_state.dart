@@ -8,6 +8,7 @@ class VerificationUiState {
   final Timer? timer;
 
   final bool isSendingPinCode;
+  final bool isPinCodeSent;
   final bool isVerifyingEmail;
   final bool isEmailVerified;
   final bool isCodeResendTimerActive;
@@ -29,6 +30,7 @@ class VerificationUiState {
   const VerificationUiState({
     required this.timer,
     required this.isSendingPinCode,
+    required this.isPinCodeSent,
     required this.isVerifyingEmail,
     required this.isEmailVerified,
     required this.isCodeResendTimerActive,
@@ -49,6 +51,7 @@ class VerificationUiState {
       : this(
           timer: null,
           isSendingPinCode: true,
+          isPinCodeSent: false,
           isVerifyingEmail: false,
           isEmailVerified: false,
           isCodeResendTimerActive: false,
@@ -68,6 +71,7 @@ class VerificationUiState {
   VerificationUiState copyWith({
     Timer? timer,
     bool? isSendingPinCode,
+    bool? isPinCodeSent,
     bool? isVerifyingEmail,
     bool? isEmailVerified,
     bool? isCodeResendTimerActive,
@@ -88,6 +92,7 @@ class VerificationUiState {
       VerificationUiState(
         timer: timer ?? this.timer,
         isSendingPinCode: isSendingPinCode ?? this.isSendingPinCode,
+        isPinCodeSent: isPinCodeSent ?? this.isPinCodeSent,
         isVerifyingEmail: isVerifyingEmail ?? this.isVerifyingEmail,
         isEmailVerified: isEmailVerified ?? this.isEmailVerified,
         isCodeResendTimerActive: isCodeResendTimerActive ?? this.isCodeResendTimerActive,

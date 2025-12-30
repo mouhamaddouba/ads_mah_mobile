@@ -10,6 +10,7 @@ class ProfileUiState {
   final AuthUserData? user;
   final bool isSubmitButtonEnabled;
   final bool isEditingMode;
+  final bool isLoggingOut;
 
   final int sentFromUploadingImage;
   final int totalFromUploadingImage;
@@ -27,6 +28,7 @@ class ProfileUiState {
     required this.user,
     required this.isSubmitButtonEnabled,
     required this.isEditingMode,
+    required this.isLoggingOut,
     required this.sentFromUploadingImage,
     required this.totalFromUploadingImage,
     required this.isUploading,
@@ -40,6 +42,7 @@ class ProfileUiState {
           user: null,
           isSubmitButtonEnabled: false,
           isEditingMode: false,
+          isLoggingOut: false,
           sentFromUploadingImage: 0,
           totalFromUploadingImage: 0,
           isUploading: false,
@@ -52,6 +55,7 @@ class ProfileUiState {
     AuthUserData? user,
     bool? isSubmitButtonEnabled,
     bool? isEditingMode,
+    bool? isLoggingOut,
     int? sentFromUploadingImage,
     int? totalFromUploadingImage,
     bool? isUploading,
@@ -63,6 +67,7 @@ class ProfileUiState {
         user: user ?? this.user,
         isSubmitButtonEnabled: isSubmitButtonEnabled ?? this.isSubmitButtonEnabled,
         isEditingMode: isEditingMode ?? this.isEditingMode,
+        isLoggingOut: isLoggingOut ?? this.isLoggingOut,
         sentFromUploadingImage: sentFromUploadingImage ?? this.sentFromUploadingImage,
         totalFromUploadingImage: totalFromUploadingImage ?? this.totalFromUploadingImage,
         isUploading: isUploading ?? this.isUploading,

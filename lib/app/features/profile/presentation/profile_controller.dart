@@ -100,6 +100,14 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       String message,
     ) onSuccess,
   }) async {
+    if (state.isLoggingOut) {
+      return;
+    }
+
+    state = state.copyWith(
+      isLoggingOut: true,
+    );
+
     ref.router.pop();
 
     ref.showLoading();
@@ -120,6 +128,10 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
       onFailure: (
         String message,
       ) async {
+        state = state.copyWith(
+          isLoggingOut: false,
+        );
+
         await onFailure(
           '',
           DialogTypeEnum.error,

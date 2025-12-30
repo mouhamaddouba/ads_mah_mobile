@@ -119,6 +119,10 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
     // );
     // final deviceId = await authDeviceIdService.read();
 
+    if (state.isLoggingIn) {
+      return;
+    }
+
     state = state.copyWith(
       isLoggingIn: true,
     );

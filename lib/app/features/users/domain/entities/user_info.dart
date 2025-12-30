@@ -182,51 +182,55 @@ class UserInfo {
   factory UserInfo.fromJson(
     Map<String, dynamic> json,
   ) {
-    final postedAdsMaps = (json['postedAds'] as List?)?.cast<Map<String, dynamic>>();
-    List<Ad>? postedAds;
+    final postedAdsMaps = (json['postedAds'] as List?)?.cast<Map<String, dynamic>?>();
+    final postedAds = <Ad>[];
 
-    if (postedAdsMaps != null && postedAdsMaps.isNotEmpty) {
-      postedAds = postedAdsMaps.map(
-        (
-          Map<String, dynamic> postedAdMap,
-        ) {
+    if (postedAdsMaps.isNotNullOrEmpty) {
+      for (final postedAdMap in postedAdsMaps!) {
+        if (postedAdMap != null) {
           final postedAd = Ad.fromJson(
             postedAdMap,
           );
-          return postedAd;
-        },
-      ).toList();
+
+          postedAds.add(
+            postedAd,
+          );
+        }
+      }
     }
 
-    final followersMaps = (json['followers'] as List?)?.cast<Map<String, dynamic>>();
-    List<UserInfo>? followers;
+    final followersMaps = (json['followers'] as List?)?.cast<Map<String, dynamic>?>();
+    final followers = <UserInfo>[];
 
-    if (followersMaps != null && followersMaps.isNotEmpty) {
-      followers = followersMaps.map(
-        (
-          Map<String, dynamic> followerMap,
-        ) {
+    if (followersMaps.isNotNullOrEmpty) {
+      for (final followerMap in followersMaps!) {
+        if (followerMap != null) {
           final follower = UserInfo.fromJson(
             followerMap,
           );
-          return follower;
-        },
-      ).toList();
+
+          followers.add(
+            follower,
+          );
+        }
+      }
     }
 
-    final reviewsMaps = (json['othersReviews'] as List?)?.cast<Map<String, dynamic>>();
-    List<UserInfoReview>? reviews;
-    if (reviewsMaps != null && reviewsMaps.isNotEmpty) {
-      reviews = reviewsMaps.map(
-        (
-          Map<String, dynamic> reviewMap,
-        ) {
+    final reviewsMaps = (json['othersReviews'] as List?)?.cast<Map<String, dynamic>?>();
+    final reviews = <UserInfoReview>[];
+
+    if (reviewsMaps.isNotNullOrEmpty) {
+      for (final reviewMap in reviewsMaps!) {
+        if (reviewMap != null) {
           final review = UserInfoReview.fromJson(
             reviewMap,
           );
-          return review;
-        },
-      ).toList();
+
+          reviews.add(
+            review,
+          );
+        }
+      }
     }
 
     return UserInfo(
@@ -243,9 +247,9 @@ class UserInfo {
           (json['isOnline'] as String?) == null ? null : (json['isOnline'] as String) == '1',
       bio: json['bio'] as String?,
       address: json['address'] as String?,
-      postedAds: postedAds,
-      followers: followers,
-      reviews: reviews,
+      postedAds: postedAds.isNullOrEmpty ? null : postedAds,
+      followers: followers.isNullOrEmpty ? null : followers,
+      reviews: reviews.isNullOrEmpty ? null : reviews,
     );
   }
 

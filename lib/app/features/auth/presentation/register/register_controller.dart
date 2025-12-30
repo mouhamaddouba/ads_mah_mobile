@@ -186,6 +186,10 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
     //   deviceId: deviceId,
     // );
 
+    if (state.isRegistering) {
+      return;
+    }
+
     state = state.copyWith(
       isRegistering: true,
     );

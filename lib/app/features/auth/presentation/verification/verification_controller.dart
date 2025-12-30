@@ -84,27 +84,26 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
       onBack: onBack,
     );
 
-    final sent = await sendCode();
-
-    if (!sent) {
-      await onFailure(
-        '',
-        DialogTypeEnum.error,
-      );
-    }
+    await sendCode(
+      onFailure: onFailure,
+    );
   }
 
-  Future<bool> sendCode() async {
-    bool sent = false;
-
+  Future<void> sendCode({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
     if (state.isCodeResendTimerActive) {
-      return sent;
+      return;
     }
 
     state = state.copyWith(
       // isEmailExists: false,
       isEmailVerified: false,
       isSendingPinCode: true,
+      isPinCodeSent: false,
     );
 
     try {
@@ -125,13 +124,12 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
         ) async {
           state = state.copyWith(
             isSendingPinCode: false,
+            isPinCodeSent: true,
           );
 
           _startCodeResendTimer(
             seconds: state.resendSeconds,
           );
-
-          sent = true;
 
           state.onCodeSent?.call();
         },
@@ -142,6 +140,12 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
           state = state.copyWith(
             // isEmailExists: false,
             isSendingPinCode: false,
+            isPinCodeSent: false,
+          );
+
+          await onFailure(
+            message,
+            DialogTypeEnum.error,
           );
 
           state.onCodeNotSent?.call();
@@ -151,10 +155,9 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
       state = state.copyWith(
         // isEmailExists: false,
         isSendingPinCode: false,
+        isPinCodeSent: false,
       );
     }
-
-    return sent;
   }
 
   Future<void> verifyCode() async {

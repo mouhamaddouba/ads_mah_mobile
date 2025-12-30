@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_network_utils.dart';
+import 'package:ads_mah_mobile/app/features/settings/providers/settings_service_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class AuthNextStepService {
@@ -26,9 +27,11 @@ class AuthNextStepService {
       ///region Settings
 
       // Cause after logout all storage will be deleted also with settings
-      // final settingsService = ref.read(
-      //   settingsServiceProvider,
-      // );
+      final settingsService = ref.read(
+        settingsServiceProvider,
+      );
+      final aboutApp = await settingsService.aboutAppFromRemote;
+
       // await settingsService.prepareGeneral(
       //   onFailure: (Failure failure) async {},
       //   onSuccess: () async {},

@@ -17,42 +17,11 @@ class VerificationTimerView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isVerifyingEmail = ref.watch(
-      verificationControllerProvider.select(
-        (value) => value.isVerifyingEmail,
-      ),
-    );
-
-    final isEmailVerified = ref.watch(
-      verificationControllerProvider.select(
-        (value) => value.isEmailVerified,
-      ),
-    );
-
-    final isSendingPinCode = ref.watch(
-      verificationControllerProvider.select(
-        (value) => value.isSendingPinCode,
-      ),
-    );
-
     final remainingCodeResendTimerSeconds = ref.watch(
       verificationControllerProvider.select(
         (value) => value.remainingCodeResendTimerSeconds,
       ),
     );
-
-    final isCodeResendTimerActive = ref.watch(
-      verificationControllerProvider.select(
-        (value) => value.isCodeResendTimerActive,
-      ),
-    );
-
-    final isLoading = isSendingPinCode || isVerifyingEmail;
-    final isCodeTimerActive = !isLoading && isCodeResendTimerActive && !isEmailVerified;
-
-    if (!isCodeTimerActive) {
-      return const SizedBox.shrink();
-    }
 
     return AppTextWidget(
       '${context.localization.pinCodeIsValidFor} ${remainingCodeResendTimerSeconds.formatSecondsToMinutesAndSeconds}',

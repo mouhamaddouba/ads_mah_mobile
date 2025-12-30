@@ -39,32 +39,25 @@ class RegisterStep05NavigationView extends ConsumerWidget {
       ),
     );
 
-    if (isRegistering) {
-      return const Center(
-        child: AppProgressWidget(
-          size: AppDimensions.circleSize44,
-        ),
-      );
-    }
-
     return Row(
       children: [
         // Back
-        Expanded(
-          flex: 1,
-          child: AppButtonWidget(
-            text: context.localization.back,
-            textColor: context.theme.colorScheme.onSurface,
-            color: context.theme.colorScheme.secondary,
-            isGradient: false,
-            onPressed: () {
-              final controller = ref.read(
-                registerControllerProvider.notifier,
-              );
-              controller.step05Back();
-            },
+        if (!isRegistering)
+          Expanded(
+            flex: 1,
+            child: AppButtonWidget(
+              text: context.localization.back,
+              textColor: context.theme.colorScheme.onSurface,
+              color: context.theme.colorScheme.secondary,
+              isGradient: false,
+              onPressed: () {
+                final controller = ref.read(
+                  registerControllerProvider.notifier,
+                );
+                controller.step05Back();
+              },
+            ),
           ),
-        ),
 
         // Space
         const Gap(
@@ -75,7 +68,14 @@ class RegisterStep05NavigationView extends ConsumerWidget {
         Expanded(
           flex: 2,
           child: AppButtonWidget(
-            text: context.localization.createAccount,
+            text: isRegistering ? '' : context.localization.createAccount,
+            icon: !isRegistering
+                ? null
+                : AppProgressWidget(
+                    size: AppDimensions.circleSize20,
+                    lineWidth: AppDimensions.thickness03,
+                    color: context.theme.colorScheme.surface,
+                  ),
             disabled: !isInputValid,
             isGradient: false,
             onPressed: () {
