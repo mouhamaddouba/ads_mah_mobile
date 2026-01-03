@@ -1,9 +1,9 @@
 #!/bin/sh
 # This is a generated file; do not edit or check into version control.
-export "FLUTTER_ROOT=C:\dev\flutter-3.29.3-stable"
-export "FLUTTER_APPLICATION_PATH=C:\Users\Muhammad\Documents\flutter-projects\novers\ads_mah_mobile"
+export "FLUTTER_ROOT=/Users/mohammedmahfouziskandarani/fvm/versions/3.29.3"
+export "FLUTTER_APPLICATION_PATH=/Users/mohammedmahfouziskandarani/MyFiles/Projects/AdsMah/ads_mah_mobile"
 export "COCOAPODS_PARALLEL_CODE_SIGN=true"
-export "FLUTTER_TARGET=lib\main.dart"
+export "FLUTTER_TARGET=lib/main.dart"
 export "FLUTTER_BUILD_DIR=build"
 export "FLUTTER_BUILD_NAME=1.0.0"
 export "FLUTTER_BUILD_NUMBER=1"

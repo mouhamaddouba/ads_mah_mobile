@@ -106,10 +106,10 @@ class SplashController extends AutoDisposeNotifier<SplashUiState> {
         //   onSuccess: () async {},
         // );
 
-        final addressesService = ref.read(
-          addressesServiceProvider,
-        );
-        await addressesService.init();
+        // final addressesService = ref.read(
+        //   addressesServiceProvider,
+        // );
+        // await addressesService.init();
 
         final authNextStepService = ref.read(
           authNextStepServiceProvider,

@@ -23,10 +23,10 @@ Future<void> main() async {
 
   await _initializeEnvironment();
 
-  await FirebaseInitializer.init();
-  await FirebaseCrashlyticsUtils.init();
-  await NotificationsInitializer.init();
-  await FcmInitializer.init();
+  // await FirebaseInitializer.init();
+  // await FirebaseCrashlyticsUtils.init();
+  // await NotificationsInitializer.init();
+  // await FcmInitializer.init();
 
   // Remove # from url in browser
   usePathUrlStrategy();
