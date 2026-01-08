@@ -10,6 +10,7 @@ trigger: always_on
 - consistency is more important than personal preference.
 - Very important thing to write clean and vertical code and trailing comma.
 - Widget is used inside List or Wrap, but View is sections and parts of Page and Content.
+- New line and comment above widget which is inside list of widget like children of Row, Column, etc..
 
 ---
 

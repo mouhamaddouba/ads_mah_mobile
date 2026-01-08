@@ -6,17 +6,22 @@ import 'package:dio/dio.dart';
 import '../../domain/entities/chat.dart';
 import '../../domain/entities/chat_message.dart';
 import '../../domain/repositories/i_chat_repository.dart';
+import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service.dart';
+import 'package:ads_mah_mobile/app/graph_ql/chat/graph_ql_chat_mutations.dart';
 
 /// Implementation of [IChatRepository] using API calls.
 class ChatRepositoryImpl implements IChatRepository {
   final ApiCaller _apiCaller;
   final AuthService _authService;
+  final GraphQLService _graphQLService;
 
   ChatRepositoryImpl({
     required ApiCaller apiCaller,
     required AuthService authService,
+    required GraphQLService graphQLService,
   }) : _apiCaller = apiCaller,
-       _authService = authService;
+       _authService = authService,
+       _graphQLService = graphQLService;
 
   @override
   Future<List<Chat>> getChats() async {
@@ -302,6 +307,34 @@ class ChatRepositoryImpl implements IChatRepository {
             _,
             message,
           ) {
+            throw Exception(
+              message,
+            );
+          },
+    );
+  }
+
+  @override
+  Future<void> startChat({
+    required int adId,
+    required int senderId,
+    required String content,
+  }) async {
+    await _graphQLService.mutation(
+      document: GraphQLChatMutations.sendMessage,
+      variables: {
+        'adId': adId,
+        'senderId': senderId,
+        'content': content,
+      },
+      onSuccess:
+          (
+            _,
+          ) async {},
+      onFailure:
+          (
+            message,
+          ) async {
             throw Exception(
               message,
             );

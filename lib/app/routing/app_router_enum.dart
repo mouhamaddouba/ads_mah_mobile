@@ -286,7 +286,12 @@ enum AppRouterEnum {
     path: '/chat/:chatId',
     name: 'chatDetails',
   ),
-  ;
+
+  // Ad contact
+  adContact(
+    path: '/adContact',
+    name: 'adContact',
+  );
 
   final String path;
   final String name;

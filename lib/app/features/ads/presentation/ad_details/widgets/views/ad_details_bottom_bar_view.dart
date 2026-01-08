@@ -126,7 +126,10 @@ class AdDetailsBottomBarView extends ConsumerWidget {
                 ),
                 isGradient: false,
                 onPressed: () {
-                  // Don't forget to protect against guest
+                  final controller = ref.read(
+                    adDetailsControllerProvider.notifier,
+                  );
+                  controller.onMessagePressed();
                 },
               ),
 

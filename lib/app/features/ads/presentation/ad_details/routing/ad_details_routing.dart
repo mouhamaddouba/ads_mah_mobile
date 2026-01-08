@@ -40,4 +40,26 @@ extension AdDetailsRoutingRef on Ref {
       },
     );
   }
+
+  void adDetailsToChatDetails({
+    required int chatId,
+  }) {
+    router.pushNamed(
+      AppRouterEnum.chatDetails.name,
+      pathParameters: {
+        AppRouterKeys.chatId: chatId.toString(),
+      },
+    );
+  }
+
+  void adDetailsToAdContact({
+    required Ad ad,
+  }) {
+    router.pushNamed(
+      AppRouterEnum.adContact.name,
+      extra: {
+        AppRouterKeys.ad: ad,
+      },
+    );
+  }
 }

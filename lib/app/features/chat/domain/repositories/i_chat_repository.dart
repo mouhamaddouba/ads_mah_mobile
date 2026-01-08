@@ -41,6 +41,13 @@ abstract class IChatRepository {
     required int chatId,
   });
 
+  /// Starts a new chat for an ad with an initial message.
+  Future<void> startChat({
+    required int adId,
+    required int senderId,
+    required String content,
+  });
+
   /// Submits a review for the vendor/buyer.
   Future<void> submitReview({
     required int chatId,
