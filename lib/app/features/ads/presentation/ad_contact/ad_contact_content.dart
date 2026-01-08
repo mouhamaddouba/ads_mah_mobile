@@ -30,6 +30,7 @@ class AdContactContent extends ConsumerWidget {
         ad,
       ),
     );
+
     final controller = ref.read(
       adContactControllerProvider(
         ad,
@@ -39,6 +40,7 @@ class AdContactContent extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Spacing
         const Gap(
           AppDimensions.marginOrPadding16,
         ),
@@ -48,6 +50,7 @@ class AdContactContent extends ConsumerWidget {
           ad: ad,
         ),
 
+        // Spacing
         const Gap(
           AppDimensions.marginOrPadding24,
         ),
@@ -57,10 +60,12 @@ class AdContactContent extends ConsumerWidget {
           ad: ad,
         ),
 
+        // Spacing
         const Gap(
           AppDimensions.marginOrPadding16,
         ),
 
+        // Spacer
         const Spacer(),
 
         // Send Button
@@ -96,6 +101,7 @@ class AdContactContent extends ConsumerWidget {
           },
         ),
 
+        // Bottom Spacing
         const Gap(
           AppDimensions.marginOrPadding16,
         ),

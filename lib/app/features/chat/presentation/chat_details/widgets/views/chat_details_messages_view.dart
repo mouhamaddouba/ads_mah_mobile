@@ -1,12 +1,13 @@
+import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../providers/chat_details_controller_provider.dart';
-import 'chat_details_message_bubble_widget.dart';
+import '../chat_details_message_bubble_widget.dart';
 
 /// Displays the list of messages in the chat.
 class ChatDetailsMessagesView extends ConsumerWidget {
@@ -23,8 +24,7 @@ class ChatDetailsMessagesView extends ConsumerWidget {
       chatDetailsControllerProvider.select(
         (
           value,
-        ) =>
-            value.messages,
+        ) => value.messages,
       ),
     );
 
@@ -32,8 +32,7 @@ class ChatDetailsMessagesView extends ConsumerWidget {
       chatDetailsControllerProvider.select(
         (
           value,
-        ) =>
-            value.currentUserId,
+        ) => value.currentUserId,
       ),
     );
 
@@ -41,8 +40,7 @@ class ChatDetailsMessagesView extends ConsumerWidget {
       chatDetailsControllerProvider.select(
         (
           value,
-        ) =>
-            value.messagesByDate,
+        ) => value.messagesByDate,
       ),
     );
 
@@ -51,8 +49,8 @@ class ChatDetailsMessagesView extends ConsumerWidget {
         child: Text(
           context.localization.noMessages,
           style: context.theme.textTheme.bodyMedium?.copyWith(
-            color: context.theme.colorScheme.onSurface.withOpacity(
-              0.5,
+            color: context.theme.colorScheme.onSurface.applyOpacity(
+              value: AppConstants.opacity_05,
             ),
           ),
         ),
@@ -60,8 +58,7 @@ class ChatDetailsMessagesView extends ConsumerWidget {
     }
 
     // Build list with date separators
-    final dateKeys = messagesByDate.keys.toList()
-      ..sort();
+    final dateKeys = messagesByDate.keys.toList()..sort();
 
     return ListView.builder(
       padding: EdgeInsets.all(
@@ -69,35 +66,35 @@ class ChatDetailsMessagesView extends ConsumerWidget {
       ),
       reverse: true,
       itemCount: dateKeys.length,
-      itemBuilder: (
-        context,
-        dateIndex,
-      ) {
-        final reversedIndex = dateKeys.length - 1 - dateIndex;
-        final date = dateKeys[reversedIndex];
-        final dayMessages = messagesByDate[date]!;
+      itemBuilder:
+          (
+            context,
+            dateIndex,
+          ) {
+            final reversedIndex = dateKeys.length - 1 - dateIndex;
+            final date = dateKeys[reversedIndex];
+            final dayMessages = messagesByDate[date]!;
 
-        return Column(
-          children: [
-            // Date separator
-            _buildDateSeparator(
-              context,
-              date,
-            ),
+            return Column(
+              children: [
+                // Date separator
+                _buildDateSeparator(
+                  context,
+                  date,
+                ),
 
-            // Messages for this date
-            ...dayMessages.map(
-              (
-                message,
-              ) =>
-                  ChatDetailsMessageBubbleWidget(
-                message: message,
-                isMe: message.senderId == currentUserId,
-              ),
-            ),
-          ],
-        );
-      },
+                // Messages for this date
+                ...dayMessages.map(
+                  (
+                    message,
+                  ) => ChatDetailsMessageBubbleWidget(
+                    message: message,
+                    isMe: message.senderId == currentUserId,
+                  ),
+                ),
+              ],
+            );
+          },
     );
   }
 
@@ -123,27 +120,28 @@ class ChatDetailsMessagesView extends ConsumerWidget {
     } else if (date == yesterday) {
       dateText = context.localization.yesterday;
     } else {
-      dateText = DateFormat(
-        'dd/MM/yyyy',
-      ).format(
-        date,
-      );
+      dateText =
+          DateFormat(
+            'dd/MM/yyyy',
+          ).format(
+            date,
+          );
     }
 
     return Padding(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         vertical: AppDimensions.marginOrPadding12,
       ),
       child: Center(
         child: Container(
           padding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 4,
+            horizontal: AppDimensions.marginOrPadding12,
+            vertical: AppDimensions.marginOrPadding04,
           ),
           decoration: BoxDecoration(
             color: context.theme.colorScheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(
-              12,
+              AppDimensions.radius12,
             ),
           ),
           child: Text(

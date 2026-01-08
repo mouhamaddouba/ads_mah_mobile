@@ -1,4 +1,6 @@
+import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -27,8 +29,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
       chatDetailsControllerProvider.select(
         (
           value,
-        ) =>
-            value.isSendingMessage,
+        ) => value.isSendingMessage,
       ),
     );
 
@@ -36,26 +37,25 @@ class ChatDetailsInputView extends HookConsumerWidget {
       chatDetailsControllerProvider.select(
         (
           value,
-        ) =>
-            value.canRequestReview,
+        ) => value.canRequestReview,
       ),
     );
 
     return Container(
-      padding: EdgeInsets.all(
+      padding: const EdgeInsets.all(
         AppDimensions.marginOrPadding12,
       ),
       decoration: BoxDecoration(
         color: context.theme.colorScheme.surface,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(
-              0.05,
+            color: Colors.black.applyOpacity(
+              value: AppConstants.opacity_01 / 2, // 0.05
             ),
-            blurRadius: 10,
+            blurRadius: AppDimensions.radius10,
             offset: const Offset(
-              0,
-              -2,
+              AppDimensions.zero,
+              -AppDimensions.offset02,
             ),
           ),
         ],
@@ -85,8 +85,8 @@ class ChatDetailsInputView extends HookConsumerWidget {
               ),
               icon: Icon(
                 Icons.add,
-                color: context.theme.colorScheme.onSurface.withOpacity(
-                  0.6,
+                color: context.theme.colorScheme.onSurface.applyOpacity(
+                  value: AppConstants.opacity_06,
                 ),
               ),
             ),
@@ -99,44 +99,45 @@ class ChatDetailsInputView extends HookConsumerWidget {
                 decoration: InputDecoration(
                   hintText: context.localization.writeYourMessage,
                   hintStyle: context.theme.textTheme.bodyMedium?.copyWith(
-                    color: context.theme.colorScheme.onSurface.withOpacity(
-                      0.5,
+                    color: context.theme.colorScheme.onSurface.applyOpacity(
+                      value: AppConstants.opacity_05,
                     ),
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(
-                      24,
+                      AppDimensions.radius24,
                     ),
                     borderSide: BorderSide.none,
                   ),
                   filled: true,
                   fillColor: context.theme.colorScheme.surfaceContainerHighest,
                   contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
+                    horizontal: AppDimensions.marginOrPadding16,
+                    vertical: AppDimensions.marginOrPadding08,
                   ),
                 ),
                 maxLines: 4,
                 minLines: 1,
                 textInputAction: TextInputAction.send,
-                onChanged: (
-                  text,
-                ) {
-                  final controller = ref.read(
-                    chatDetailsControllerProvider.notifier,
-                  );
-                  controller.onTextChanged(
-                    text,
-                  );
-                },
-                onSubmitted: (
-                  _,
-                ) =>
-                    _sendMessage(
-                  context,
-                  ref,
-                  textController,
-                ),
+                onChanged:
+                    (
+                      text,
+                    ) {
+                      final controller = ref.read(
+                        chatDetailsControllerProvider.notifier,
+                      );
+                      controller.onTextChanged(
+                        text,
+                      );
+                    },
+                onSubmitted:
+                    (
+                      _,
+                    ) => _sendMessage(
+                      context,
+                      ref,
+                      textController,
+                    ),
               ),
             ),
 
@@ -149,17 +150,16 @@ class ChatDetailsInputView extends HookConsumerWidget {
               onPressed: isSendingMessage
                   ? null
                   : () => _sendMessage(
-                        context,
-                        ref,
-                        textController,
-                      ),
+                      context,
+                      ref,
+                      textController,
+                    ),
               icon: isSendingMessage
-                  ? SizedBox(
-                      width: 20,
-                      height: 20,
+                  ? const SizedBox(
+                      width: AppDimensions.circleSize20,
+                      height: AppDimensions.circleSize20,
                       child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: context.theme.colorScheme.primary,
+                        strokeWidth: AppDimensions.thickness02,
                       ),
                     )
                   : Icon(
@@ -186,16 +186,17 @@ class ChatDetailsInputView extends HookConsumerWidget {
     );
     chatController.sendTextMessage(
       content: text,
-      onFailure: (
-        message,
-        dialogType,
-      ) async {
-        await context.showAlertDialog(
-          message: message,
-          dialogTypeEnum: dialogType,
-          onOk: () => context.pop(),
-        );
-      },
+      onFailure:
+          (
+            message,
+            dialogType,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogType,
+              onOk: () => context.pop(),
+            );
+          },
     );
 
     textController.clear();
@@ -207,47 +208,47 @@ class ChatDetailsInputView extends HookConsumerWidget {
   ) {
     showModalBottomSheet(
       context: context,
-      builder: (
-        context,
-      ) =>
-          SafeArea(
-        child: Wrap(
-          children: [
-            ListTile(
-              leading: const Icon(
-                Icons.camera_alt,
-              ),
-              title: Text(
-                context.localization.camera,
-              ),
-              onTap: () {
-                context.pop();
-                _pickImage(
-                  context,
-                  ref,
-                  ImageSource.camera,
-                );
-              },
+      builder:
+          (
+            context,
+          ) => SafeArea(
+            child: Wrap(
+              children: [
+                ListTile(
+                  leading: const Icon(
+                    Icons.camera_alt,
+                  ),
+                  title: Text(
+                    context.localization.camera,
+                  ),
+                  onTap: () {
+                    context.pop();
+                    _pickImage(
+                      context,
+                      ref,
+                      ImageSource.camera,
+                    );
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(
+                    Icons.photo_library,
+                  ),
+                  title: Text(
+                    context.localization.gallery,
+                  ),
+                  onTap: () {
+                    context.pop();
+                    _pickImage(
+                      context,
+                      ref,
+                      ImageSource.gallery,
+                    );
+                  },
+                ),
+              ],
             ),
-            ListTile(
-              leading: const Icon(
-                Icons.photo_library,
-              ),
-              title: Text(
-                context.localization.gallery,
-              ),
-              onTap: () {
-                context.pop();
-                _pickImage(
-                  context,
-                  ref,
-                  ImageSource.gallery,
-                );
-              },
-            ),
-          ],
-        ),
-      ),
+          ),
     );
   }
 
@@ -267,16 +268,17 @@ class ChatDetailsInputView extends HookConsumerWidget {
       );
       controller.sendImageMessage(
         imagePath: image.path,
-        onFailure: (
-          message,
-          dialogType,
-        ) async {
-          await context.showAlertDialog(
-            message: message,
-            dialogTypeEnum: dialogType,
-            onOk: () => context.pop(),
-          );
-        },
+        onFailure:
+            (
+              message,
+              dialogType,
+            ) async {
+              await context.showAlertDialog(
+                message: message,
+                dialogTypeEnum: dialogType,
+                onOk: () => context.pop(),
+              );
+            },
       );
     }
   }
@@ -289,16 +291,17 @@ class ChatDetailsInputView extends HookConsumerWidget {
       chatDetailsControllerProvider.notifier,
     );
     controller.requestReview(
-      onFailure: (
-        message,
-        dialogType,
-      ) async {
-        await context.showAlertDialog(
-          message: message,
-          dialogTypeEnum: dialogType,
-          onOk: () => context.pop(),
-        );
-      },
+      onFailure:
+          (
+            message,
+            dialogType,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogType,
+              onOk: () => context.pop(),
+            );
+          },
       onSuccess: () {
         context.showToast(
           context.localization.reviewRequestSent,

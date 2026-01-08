@@ -287,8 +287,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       final chat = chats.firstWhere(
         (
           c,
-        ) =>
-            c.id == chatId,
+        ) => c.id == chatId,
       );
 
       final otherParty = chat.getOtherParty(
@@ -364,8 +363,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       (
         event,
       ) {
-        if (event.chatId != chatId &&
-            event.type != ChatRealtimeEventType.chatDeleted) return;
+        if (event.chatId != chatId && event.type != ChatRealtimeEventType.chatDeleted) return;
 
         switch (event.type) {
           case ChatRealtimeEventType.typing:
@@ -392,8 +390,6 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
             _handleOnlineStatusEvent(
               event,
             );
-            break;
-          default:
             break;
         }
       },
@@ -452,10 +448,11 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
     _fetchMessages(
       chatId: event.chatId,
-      onFailure: (
-        _,
-        __,
-      ) async {},
+      onFailure:
+          (
+            _,
+            __,
+          ) async {},
     );
   }
 

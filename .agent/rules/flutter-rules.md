@@ -8,9 +8,9 @@ trigger: always_on
 - defines mandatory rules for all flutter features.
 - **notifications feature is the reference** for naming and structure.
 - consistency is more important than personal preference.
-- Very important thing to write clean and vertical code and trailing comma.
-- Widget is used inside List or Wrap, but View is sections and parts of Page and Content.
-- New line and comment above widget which is inside list of widget like children of Row, Column, etc..
+- very important: write clean and vertical code and always use trailing comma.
+- widget is used inside list or wrap, but view is sections and parts of page and content.
+- new line and comment above widget which is inside list of widget like children of row, column, etc..
 
 ---
 
@@ -82,7 +82,7 @@ presentation is written exactly like the notifications feature.
 
 ---
 
-### Screens Grouping
+### Pages Grouping
 - each screen or flow lives in its own folder.
 - examples:
   - notifications
@@ -92,9 +92,9 @@ presentation is written exactly like the notifications feature.
 
 ---
 
-### Pages
-- entry widgets for screens.
-- route targets only.
+### Content
+- Real content of page.
+- Page only AppBasePage and content inside it and AppBar according to feature.
 
 rules:
 - composition only
@@ -120,6 +120,21 @@ naming:
 
 ---
 
+## Providers
+
+### Purpose
+- controller_provider.
+- widget_index_provider.
+
+rules:
+- providers related to presentation.
+- like controller providers and widget index provider.
+
+naming:
+- <feature>_<thing>_provider.dart
+
+---
+
 ### UI State
 - immutable state used only for rendering.
 
@@ -134,6 +149,7 @@ naming:
 ---
 
 ### Views
+- But it is inside 'widgets' directory too.
 - medium-sized UI sections.
 - reusable inside the same screen.
 
@@ -165,7 +181,7 @@ naming:
 
 - all shared UI components live here.
 - presentation layer **must use global_widgets** when available.
-- do not reimplement buttons, cards, inputs, spacing, or typography.
+- do not reimplement buttons, cards, inputs, spacing, typography, tokens, or extensions.
 - global_widgets:
   - UI-only
   - no business logic
@@ -181,10 +197,10 @@ naming:
   - services
   - repositories
   - use cases
-  - controllers/providers
+  - data sources
 
 rules:
-- providers live outside presentation.
+- providers live outside presentation except 'privoders related to presentation'.
 - presentation may read providers.
 - providers must not import presentation.
 
@@ -212,37 +228,85 @@ global_widgets must NOT import:
 ---
 
 ## Dependencies
-
 - every feature depends on:
   - global_widgets
 - no other feature-to-feature dependency is allowed.
 
 ---
 
-## Testing Rules
+## UI Tokens And Magic Numbers (Mandatory)
 
-- use_cases must have unit tests.
-- controllers should have unit tests.
-- critical UI flows should have widget tests.
+### No magic numbers in presentation
+presentation must NOT use fixed numbers for:
+- padding, margin, spacing, radius, elevation
+- widths, heights, icon sizes
+- opacity and alpha values
+- animation durations
 
----
+rules:
+- use `global_widgets` tokens and helpers first.
+- if a value is feature-specific and cannot be global, define it in `<feature>/core/` as tokens only.
+- never repeat raw numbers across widgets.
 
-## Do / Dont
-
-### Do
-- follow notifications naming exactly
-- keep layers clean
-- reuse global_widgets
-- keep files small and focused
-
-### Dont
-- invent new structures
-- mix data and UI
-- duplicate shared widgets
-- bypass providers
+examples:
+- use `AppContainerWidget`, `AppTextWidget`, `AppIconWidget` from global_widgets.
+- feature-only: `<feature>/core/<feature>_dimensions.dart`
 
 ---
 
-## Final Rule
+## Opacity Rules (Mandatory)
 
-> if it does not look and read like **notifications**, it is wrong.
+### Do not use native opacity helpers in features
+presentation must NOT use:
+- `color.withOpacity(x)`
+- `Color.fromRGBO(..., opacity)`
+- hard-coded alpha values
+
+presentation MUST use:
+- `colorScheme.<role>.applyOpacity(value: AppConstants.opacity_XX)`
+
+rules:
+- opacity values come only from `AppConstants` (global_widgets).
+- opacity application is done only via a shared extension in global_widgets:
+  - `ColorOpacityExtension.applyOpacity({ required double value })`
+
+example:
+- `colorScheme.onSurface.applyOpacity(value: AppConstants.opacity_05)`
+
+---
+
+## Layout And Responsiveness
+
+rules:
+- avoid fixed widths/heights when layout should adapt.
+- use `LayoutBuilder` and constraints to derive columns, spacing, and breakpoints.
+- use global widgets for spacing and padding.
+
+---
+
+## Code Style (Mandatory)
+
+### Vertical code
+rules:
+- one parameter per line.
+- trailing comma always.
+- keep files small and focused.
+- avoid nested complexity, extract widgets into views/widgets.
+
+### List children formatting
+rules:
+- any widget inside `children: []` must have:
+  - a blank line before it (unless first)
+  - a comment above it
+
+example:
+```dart
+Column(
+  children: [
+    // Header
+    HeaderWidget(),
+
+    // Content
+    ContentWidget(),
+  ],
+)

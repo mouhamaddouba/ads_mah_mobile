@@ -20,13 +20,13 @@ class ChatUiState {
   });
 
   const ChatUiState.initial()
-      : this(
-          isLoading: false,
-          isRefreshing: false,
-          chats: const [],
-          errorMessage: null,
-          isConnectedToRealtime: false,
-        );
+    : this(
+        isLoading: false,
+        isRefreshing: false,
+        chats: const [],
+        errorMessage: null,
+        isConnectedToRealtime: false,
+      );
 
   bool get hasChats => chats.isNotEmpty;
 
@@ -36,13 +36,11 @@ class ChatUiState {
     List<Chat>? chats,
     String? errorMessage,
     bool? isConnectedToRealtime,
-  }) =>
-      ChatUiState(
-        isLoading: isLoading ?? this.isLoading,
-        isRefreshing: isRefreshing ?? this.isRefreshing,
-        chats: chats ?? this.chats,
-        errorMessage: errorMessage,
-        isConnectedToRealtime:
-            isConnectedToRealtime ?? this.isConnectedToRealtime,
-      );
+  }) => ChatUiState(
+    isLoading: isLoading ?? this.isLoading,
+    isRefreshing: isRefreshing ?? this.isRefreshing,
+    chats: chats ?? this.chats,
+    errorMessage: errorMessage,
+    isConnectedToRealtime: isConnectedToRealtime ?? this.isConnectedToRealtime,
+  );
 }

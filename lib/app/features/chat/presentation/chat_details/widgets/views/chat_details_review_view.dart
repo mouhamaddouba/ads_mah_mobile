@@ -1,5 +1,7 @@
+import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -36,11 +38,11 @@ class ChatDetailsReviewView extends HookConsumerWidget {
       decoration: BoxDecoration(
         color: context.theme.colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(
-          16,
+          AppDimensions.radius16,
         ),
         border: Border.all(
-          color: context.theme.colorScheme.primary.withOpacity(
-            0.3,
+          color: context.theme.colorScheme.primary.applyOpacity(
+            value: AppConstants.opacity_03,
           ),
         ),
       ),
@@ -68,7 +70,7 @@ class ChatDetailsReviewView extends HookConsumerWidget {
                 icon: const Icon(
                   Icons.close,
                 ),
-                iconSize: 20,
+                iconSize: AppDimensions.iconSize20,
               ),
             ],
           ),
@@ -88,19 +90,20 @@ class ChatDetailsReviewView extends HookConsumerWidget {
               itemPadding: const EdgeInsets.symmetric(
                 horizontal: 4.0,
               ),
-              itemBuilder: (
-                context,
-                _,
-              ) =>
-                  Icon(
-                Icons.star,
-                color: context.theme.colorScheme.primary,
-              ),
-              onRatingUpdate: (
-                value,
-              ) {
-                rating.value = value;
-              },
+              itemBuilder:
+                  (
+                    context,
+                    _,
+                  ) => Icon(
+                    Icons.star,
+                    color: context.theme.colorScheme.primary,
+                  ),
+              onRatingUpdate:
+                  (
+                    value,
+                  ) {
+                    rating.value = value;
+                  },
             ),
           ),
 
@@ -115,11 +118,11 @@ class ChatDetailsReviewView extends HookConsumerWidget {
               hintText: context.localization.writeYourReview,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(
-                  12,
+                  AppDimensions.radius12,
                 ),
               ),
               contentPadding: const EdgeInsets.all(
-                12,
+                AppDimensions.marginOrPadding12,
               ),
             ),
             maxLines: 3,
@@ -166,16 +169,17 @@ class ChatDetailsReviewView extends HookConsumerWidget {
                     controller.submitReview(
                       rating: rating.value.toInt(),
                       comment: commentController.text,
-                      onFailure: (
-                        message,
-                        dialogType,
-                      ) async {
-                        await context.showAlertDialog(
-                          message: message,
-                          dialogTypeEnum: dialogType,
-                          onOk: () => context.pop(),
-                        );
-                      },
+                      onFailure:
+                          (
+                            message,
+                            dialogType,
+                          ) async {
+                            await context.showAlertDialog(
+                              message: message,
+                              dialogTypeEnum: dialogType,
+                              onOk: () => context.pop(),
+                            );
+                          },
                       onSuccess: () {
                         context.showToast(
                           context.localization.reviewSubmitted,

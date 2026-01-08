@@ -21,8 +21,7 @@ class ChatDetailsPage extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() =>
-      _ChatDetailsPageState();
+  ConsumerState<ConsumerStatefulWidget> createState() => _ChatDetailsPageState();
 }
 
 class _ChatDetailsPageState extends ConsumerState<ChatDetailsPage> {
@@ -46,18 +45,19 @@ class _ChatDetailsPageState extends ConsumerState<ChatDetailsPage> {
         await controller.afterViewReady(
           chatId: widget.chatId,
           currentUserId: user.id,
-          onFailure: (
-            String message,
-            DialogTypeEnum dialogTypeEnum,
-          ) async {
-            await context.showAlertDialog(
-              message: message,
-              dialogTypeEnum: dialogTypeEnum,
-              onOk: () {
-                context.pop();
+          onFailure:
+              (
+                String message,
+                DialogTypeEnum dialogTypeEnum,
+              ) async {
+                await context.showAlertDialog(
+                  message: message,
+                  dialogTypeEnum: dialogTypeEnum,
+                  onOk: () {
+                    context.pop();
+                  },
+                );
               },
-            );
-          },
         );
       },
     );

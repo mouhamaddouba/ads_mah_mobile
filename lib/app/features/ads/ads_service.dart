@@ -42,6 +42,7 @@ class AdsService {
     final authService = ref.read(
       authServiceProvider,
     );
+
     final isGuest = authService.isGuest;
 
     late final Either<Failure, List<Ad>> eitherResult;
@@ -53,6 +54,7 @@ class AdsService {
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
+
     await graphQLService.query(
       path: isGuest ? null : AppUrls.authorized,
       customPath: !isGuest ? null : '${AppUrls.serverUrl}/api',
@@ -67,33 +69,35 @@ class AdsService {
         if (isWithCategoryIdParameter) 'categoryId': categoryIdParameterValue,
         if (isWithUserIdParameter) 'userId': userIdParameterValue,
       },
-      onSuccess: (
-        Map<String, dynamic> result,
-      ) async {
-        final adsResponse = (result['ads'] as List).cast<Map<String, dynamic>>();
+      onSuccess:
+          (
+            Map<String, dynamic> result,
+          ) async {
+            final adsResponse = (result['ads'] as List).cast<Map<String, dynamic>>();
 
-        eitherResult = Right(
-          adsResponse.map(
-            (
-              Map<String, dynamic> adMap,
-            ) {
-              final ad = Ad.fromJson(
-                adMap,
-              );
-              return ad;
-            },
-          ).toList(),
-        );
-      },
-      onFailure: (
-        String message,
-      ) async {
-        eitherResult = Left(
-          Failure(
-            message: message,
-          ),
-        );
-      },
+            eitherResult = Right(
+              adsResponse.map(
+                (
+                  Map<String, dynamic> adMap,
+                ) {
+                  final ad = Ad.fromJson(
+                    adMap,
+                  );
+                  return ad;
+                },
+              ).toList(),
+            );
+          },
+      onFailure:
+          (
+            String message,
+          ) async {
+            eitherResult = Left(
+              Failure(
+                message: message,
+              ),
+            );
+          },
     );
 
     return eitherResult;
@@ -107,6 +111,7 @@ class AdsService {
     final graphQLService = ref.read(
       graphQLServiceProvider,
     );
+
     await graphQLService.query(
       path: AppUrls.authorized,
       document: GraphQLAdsQueries.favoritedAds(
@@ -115,44 +120,46 @@ class AdsService {
       variables: {
         'userId': userId,
       },
-      onSuccess: (
-        Map<String, dynamic> result,
-      ) async {
-        final favoritedAdsResponse = (result['favoritedAds'] as List).cast<Map<String, dynamic>>();
-
-        final favoritedAds = favoritedAdsResponse.map(
+      onSuccess:
           (
-            Map<String, dynamic> adMap,
-          ) {
-            final ad = Ad.fromJson(
-              adMap,
+            Map<String, dynamic> result,
+          ) async {
+            final favoritedAdsResponse = (result['favoritedAds'] as List).cast<Map<String, dynamic>>();
+
+            final favoritedAds = favoritedAdsResponse.map(
+              (
+                Map<String, dynamic> adMap,
+              ) {
+                final ad = Ad.fromJson(
+                  adMap,
+                );
+                return ad;
+              },
+            ).toList();
+
+            final adsFavoriteChangesTrackingNotifier = ref.read(
+              adsFavoriteChangesTrackingProvider.notifier,
             );
-            return ad;
+
+            adsFavoriteChangesTrackingNotifier.state = {
+              ...adsFavoriteChangesTrackingNotifier.state,
+              for (final favoritedAd in favoritedAds) favoritedAd.id!: true,
+            };
+
+            eitherResult = Right(
+              favoritedAds,
+            );
           },
-        ).toList();
-
-        final adsFavoriteChangesTrackingNotifier = ref.read(
-          adsFavoriteChangesTrackingProvider.notifier,
-        );
-
-        adsFavoriteChangesTrackingNotifier.state = {
-          ...adsFavoriteChangesTrackingNotifier.state,
-          for (final favoritedAd in favoritedAds) favoritedAd.id!: true,
-        };
-
-        eitherResult = Right(
-          favoritedAds,
-        );
-      },
-      onFailure: (
-        String message,
-      ) async {
-        eitherResult = Left(
-          Failure(
-            message: message,
-          ),
-        );
-      },
+      onFailure:
+          (
+            String message,
+          ) async {
+            eitherResult = Left(
+              Failure(
+                message: message,
+              ),
+            );
+          },
     );
 
     return eitherResult;
@@ -203,43 +210,45 @@ class AdsService {
           quantitativeMinAndMaxValues: quantitativeCategorySpecIdToMinAndMaxValues,
         ),
       },
-      onSuccess: (
-        Map<String, dynamic> result,
-      ) async {
-        final filteredAdsResponse = result['filteredAds'] as Map<String, dynamic>;
-        final adsResponse = (filteredAdsResponse['ads'] as List).cast<Map<String, dynamic>>();
-
-        int? adsCount = int.tryParse(
-          filteredAdsResponse['totalCount'],
-        );
-
-        final filteredAds = adsResponse.map(
+      onSuccess:
           (
-            Map<String, dynamic> adMap,
-          ) {
-            final ad = Ad.fromJson(
-              adMap,
-            );
-            return ad;
-          },
-        ).toList();
+            Map<String, dynamic> result,
+          ) async {
+            final filteredAdsResponse = result['filteredAds'] as Map<String, dynamic>;
+            final adsResponse = (filteredAdsResponse['ads'] as List).cast<Map<String, dynamic>>();
 
-        eitherResult = Right(
-          Tuple2(
-            adsCount,
-            filteredAds,
-          ),
-        );
-      },
-      onFailure: (
-        String message,
-      ) async {
-        eitherResult = Left(
-          Failure(
-            message: message,
-          ),
-        );
-      },
+            int? adsCount = int.tryParse(
+              filteredAdsResponse['totalCount'],
+            );
+
+            final filteredAds = adsResponse.map(
+              (
+                Map<String, dynamic> adMap,
+              ) {
+                final ad = Ad.fromJson(
+                  adMap,
+                );
+                return ad;
+              },
+            ).toList();
+
+            eitherResult = Right(
+              Tuple2(
+                adsCount,
+                filteredAds,
+              ),
+            );
+          },
+      onFailure:
+          (
+            String message,
+          ) async {
+            eitherResult = Left(
+              Failure(
+                message: message,
+              ),
+            );
+          },
     );
 
     return eitherResult;
@@ -399,37 +408,41 @@ class AdsService {
       url: AppUrls.authorized,
       token: token,
       data: data,
-      onSuccess: (
-        dynamic result,
-      ) async {
-        final data = result['data'] as Map<String, dynamic>?;
-        final createAdResponse = data?['createAd'] as Map<String, dynamic>?;
-        final status = createAdResponse?['status'] as String?;
-        final message = createAdResponse?['message'] as String?;
+      onSuccess:
+          (
+            dynamic result,
+          ) async {
+            final data = result['data'] as Map<String, dynamic>?;
+            final createAdResponse = data?['createAd'] as Map<String, dynamic>?;
+            final status = createAdResponse?['status'] as String?;
+            final message = createAdResponse?['message'] as String?;
 
-        AppPrintUtils.appPrint(result);
+            AppPrintUtils.appPrint(
+              result,
+            );
 
-        if (status == 'success') {
-          eitherResult = Right(
-            true,
-          );
-        }
-        if (status != 'success') {
-          eitherResult = Right(
-            false,
-          );
-        }
-      },
-      onError: (
-        String? key,
-        String message,
-      ) async {
-        eitherResult = Left(
-          Failure(
-            message: message,
-          ),
-        );
-      },
+            if (status == 'success') {
+              eitherResult = Right(
+                true,
+              );
+            }
+            if (status != 'success') {
+              eitherResult = Right(
+                false,
+              );
+            }
+          },
+      onError:
+          (
+            String? key,
+            String message,
+          ) async {
+            eitherResult = Left(
+              Failure(
+                message: message,
+              ),
+            );
+          },
     );
 
     // GraphQL
@@ -669,39 +682,41 @@ class AdsService {
       url: AppUrls.authorized,
       token: token,
       data: data,
-      onSuccess: (
-        dynamic result,
-      ) async {
-        final data = result['data'] as Map<String, dynamic>?;
-        final updateAdResponse = data?['updateAd'] as Map<String, dynamic>?;
-        final status = updateAdResponse?['status'] as String?;
-        final message = updateAdResponse?['message'] as String?;
+      onSuccess:
+          (
+            dynamic result,
+          ) async {
+            final data = result['data'] as Map<String, dynamic>?;
+            final updateAdResponse = data?['updateAd'] as Map<String, dynamic>?;
+            final status = updateAdResponse?['status'] as String?;
+            final message = updateAdResponse?['message'] as String?;
 
-        AppPrintUtils.appPrint(
-          result,
-        );
+            AppPrintUtils.appPrint(
+              result,
+            );
 
-        if (status == 'success') {
-          eitherResult = Right(
-            true,
-          );
-        }
-        if (status != 'success') {
-          eitherResult = Right(
-            false,
-          );
-        }
-      },
-      onError: (
-        String? key,
-        String message,
-      ) async {
-        eitherResult = Left(
-          Failure(
-            message: message,
-          ),
-        );
-      },
+            if (status == 'success') {
+              eitherResult = Right(
+                true,
+              );
+            }
+            if (status != 'success') {
+              eitherResult = Right(
+                false,
+              );
+            }
+          },
+      onError:
+          (
+            String? key,
+            String message,
+          ) async {
+            eitherResult = Left(
+              Failure(
+                message: message,
+              ),
+            );
+          },
     );
 
     return eitherResult;
@@ -729,26 +744,28 @@ class AdsService {
       variables: {
         'id': idParameter,
       },
-      onSuccess: (
-        Map<String, dynamic> result,
-      ) async {
-        final adResponse = (result['ad'] as List).cast<Map<String, dynamic>>();
+      onSuccess:
+          (
+            Map<String, dynamic> result,
+          ) async {
+            final adResponse = (result['ad'] as List).cast<Map<String, dynamic>>();
 
-        eitherResult = Right(
-          Ad.fromJson(
-            adResponse.first,
-          ),
-        );
-      },
-      onFailure: (
-        String message,
-      ) async {
-        eitherResult = Left(
-          Failure(
-            message: message,
-          ),
-        );
-      },
+            eitherResult = Right(
+              Ad.fromJson(
+                adResponse.first,
+              ),
+            );
+          },
+      onFailure:
+          (
+            String message,
+          ) async {
+            eitherResult = Left(
+              Failure(
+                message: message,
+              ),
+            );
+          },
     );
 
     return eitherResult;
@@ -773,41 +790,43 @@ class AdsService {
         'userId': userId,
         'adId': adId,
       },
-      onSuccess: (
-        Map<String, dynamic> result,
-      ) async {
-        final toggleAdAsFavoriteResponse = result['toggleAdAsFavorite'] as Map<String, dynamic>?;
-        final status = toggleAdAsFavoriteResponse?['status'] as String?;
-        final message = toggleAdAsFavoriteResponse?['message'] as String?;
+      onSuccess:
+          (
+            Map<String, dynamic> result,
+          ) async {
+            final toggleAdAsFavoriteResponse = result['toggleAdAsFavorite'] as Map<String, dynamic>?;
+            final status = toggleAdAsFavoriteResponse?['status'] as String?;
+            final message = toggleAdAsFavoriteResponse?['message'] as String?;
 
-        if (status == 'success') {
-          final adsFavoriteChangesTrackingNotifier = ref.read(
-            adsFavoriteChangesTrackingProvider.notifier,
-          );
-          adsFavoriteChangesTrackingNotifier.state = {
-            ...adsFavoriteChangesTrackingNotifier.state,
-            adId: !currentIsFavorited,
-          };
+            if (status == 'success') {
+              final adsFavoriteChangesTrackingNotifier = ref.read(
+                adsFavoriteChangesTrackingProvider.notifier,
+              );
+              adsFavoriteChangesTrackingNotifier.state = {
+                ...adsFavoriteChangesTrackingNotifier.state,
+                adId: !currentIsFavorited,
+              };
 
-          eitherResult = Right(
-            true,
-          );
-        }
-        if (status != 'success') {
-          eitherResult = Right(
-            false,
-          );
-        }
-      },
-      onFailure: (
-        String message,
-      ) async {
-        eitherResult = Left(
-          Failure(
-            message: message,
-          ),
-        );
-      },
+              eitherResult = Right(
+                true,
+              );
+            }
+            if (status != 'success') {
+              eitherResult = Right(
+                false,
+              );
+            }
+          },
+      onFailure:
+          (
+            String message,
+          ) async {
+            eitherResult = Left(
+              Failure(
+                message: message,
+              ),
+            );
+          },
     );
 
     return eitherResult;
@@ -826,36 +845,39 @@ class AdsService {
       document: GraphQLAdsMutations.updateAdStatus(),
       variables: {
         'id': ad.id,
-        'status':
-            ad.status == AdStatusEnum.published ? AdStatusEnum.paused.key : AdStatusEnum.published.key,
+        'status': ad.status == AdStatusEnum.published
+            ? AdStatusEnum.paused.key
+            : AdStatusEnum.published.key,
       },
-      onSuccess: (
-        Map<String, dynamic> result,
-      ) async {
-        final updateAdStatusResponse = result['updateAdStatus'] as Map<String, dynamic>?;
-        final status = updateAdStatusResponse?['status'] as String?;
-        final message = updateAdStatusResponse?['message'] as String?;
+      onSuccess:
+          (
+            Map<String, dynamic> result,
+          ) async {
+            final updateAdStatusResponse = result['updateAdStatus'] as Map<String, dynamic>?;
+            final status = updateAdStatusResponse?['status'] as String?;
+            final message = updateAdStatusResponse?['message'] as String?;
 
-        if (status == 'success') {
-          eitherResult = Right(
-            true,
-          );
-        }
-        if (status != 'success') {
-          eitherResult = Right(
-            false,
-          );
-        }
-      },
-      onFailure: (
-        String message,
-      ) async {
-        eitherResult = Left(
-          Failure(
-            message: message,
-          ),
-        );
-      },
+            if (status == 'success') {
+              eitherResult = Right(
+                true,
+              );
+            }
+            if (status != 'success') {
+              eitherResult = Right(
+                false,
+              );
+            }
+          },
+      onFailure:
+          (
+            String message,
+          ) async {
+            eitherResult = Left(
+              Failure(
+                message: message,
+              ),
+            );
+          },
     );
 
     return eitherResult;
@@ -875,42 +897,44 @@ class AdsService {
       variables: {
         'id': ad.id,
       },
-      onSuccess: (
-        Map<String, dynamic> result,
-      ) async {
-        final deleteAdResponse = result['deleteAd'] as Map<String, dynamic>?;
-        final status = deleteAdResponse?['status'] as String?;
-        final message = deleteAdResponse?['message'] as String?;
+      onSuccess:
+          (
+            Map<String, dynamic> result,
+          ) async {
+            final deleteAdResponse = result['deleteAd'] as Map<String, dynamic>?;
+            final status = deleteAdResponse?['status'] as String?;
+            final message = deleteAdResponse?['message'] as String?;
 
-        if (status == 'success') {
-          final adsDeleteChangesTrackingNotifier = ref.read(
-            adsDeleteChangesTrackingProvider.notifier,
-          );
+            if (status == 'success') {
+              final adsDeleteChangesTrackingNotifier = ref.read(
+                adsDeleteChangesTrackingProvider.notifier,
+              );
 
-          adsDeleteChangesTrackingNotifier.state = {
-            ...adsDeleteChangesTrackingNotifier.state,
-            ad.id!: true,
-          };
+              adsDeleteChangesTrackingNotifier.state = {
+                ...adsDeleteChangesTrackingNotifier.state,
+                ad.id!: true,
+              };
 
-          eitherResult = Right(
-            true,
-          );
-        }
-        if (status != 'success') {
-          eitherResult = Right(
-            false,
-          );
-        }
-      },
-      onFailure: (
-        String message,
-      ) async {
-        eitherResult = Left(
-          Failure(
-            message: message,
-          ),
-        );
-      },
+              eitherResult = Right(
+                true,
+              );
+            }
+            if (status != 'success') {
+              eitherResult = Right(
+                false,
+              );
+            }
+          },
+      onFailure:
+          (
+            String message,
+          ) async {
+            eitherResult = Left(
+              Failure(
+                message: message,
+              ),
+            );
+          },
     );
 
     return eitherResult;
@@ -930,33 +954,35 @@ class AdsService {
       variables: {
         'id': adId,
       },
-      onSuccess: (
-        Map<String, dynamic> result,
-      ) async {
-        final updateAdViewsResponse = result['updateAdViews'] as Map<String, dynamic>?;
-        final status = updateAdViewsResponse?['status'] as String?;
-        final message = updateAdViewsResponse?['message'] as String?;
+      onSuccess:
+          (
+            Map<String, dynamic> result,
+          ) async {
+            final updateAdViewsResponse = result['updateAdViews'] as Map<String, dynamic>?;
+            final status = updateAdViewsResponse?['status'] as String?;
+            final message = updateAdViewsResponse?['message'] as String?;
 
-        if (status == 'success') {
-          eitherResult = Right(
-            true,
-          );
-        }
-        if (status != 'success') {
-          eitherResult = Right(
-            false,
-          );
-        }
-      },
-      onFailure: (
-        String message,
-      ) async {
-        eitherResult = Left(
-          Failure(
-            message: message,
-          ),
-        );
-      },
+            if (status == 'success') {
+              eitherResult = Right(
+                true,
+              );
+            }
+            if (status != 'success') {
+              eitherResult = Right(
+                false,
+              );
+            }
+          },
+      onFailure:
+          (
+            String message,
+          ) async {
+            eitherResult = Left(
+              Failure(
+                message: message,
+              ),
+            );
+          },
     );
 
     return eitherResult;

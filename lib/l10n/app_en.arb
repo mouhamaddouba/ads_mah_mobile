@@ -972,5 +972,8 @@
   "pleaseSelectRating": "Please select a rating",
   "reviewSubmitted": "Review submitted successfully",
   "today": "Today",
-  "yesterday": "Yesterday"
+  "yesterday": "Yesterday",
+  "howAreYou": "How are you {userName}?",
+  "iFoundYourAdInteresting": "I found your ad interesting",
+  "pleaseLoginFirst": "Please login first"
 }

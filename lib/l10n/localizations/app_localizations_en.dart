@@ -2949,4 +2949,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yesterday => 'Yesterday';
+
+  @override
+  String howAreYou(Object userName) {
+    return 'How are you $userName?';
+  }
+
+  @override
+  String get iFoundYourAdInteresting => 'I found your ad interesting';
+
+  @override
+  String get pleaseLoginFirst => 'Please login first';
 }

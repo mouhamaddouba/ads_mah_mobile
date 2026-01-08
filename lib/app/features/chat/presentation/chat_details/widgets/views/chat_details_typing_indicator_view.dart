@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
@@ -21,8 +22,7 @@ class ChatDetailsTypingIndicatorView extends ConsumerWidget {
       chatDetailsControllerProvider.select(
         (
           value,
-        ) =>
-            value.isOtherPartyTyping,
+        ) => value.isOtherPartyTyping,
       ),
     );
 
@@ -75,31 +75,32 @@ class ChatDetailsTypingIndicatorView extends ConsumerWidget {
             duration: Duration(
               milliseconds: 600 + (index * 200),
             ),
-            builder: (
-              context,
-              value,
-              child,
-            ) {
-              return Transform.translate(
-                offset: Offset(
-                  0,
-                  -4 * (1 - value),
-                ),
-                child: Container(
-                  width: 6,
-                  height: 6,
-                  margin: const EdgeInsets.symmetric(
-                    horizontal: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: context.theme.colorScheme.primary.withOpacity(
-                      value,
+            builder:
+                (
+                  context,
+                  value,
+                  child,
+                ) {
+                  return Transform.translate(
+                    offset: Offset(
+                      AppDimensions.zero,
+                      -AppDimensions.marginOrPadding04 * (1 - value),
                     ),
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              );
-            },
+                    child: Container(
+                      width: AppDimensions.marginOrPadding06,
+                      height: AppDimensions.marginOrPadding06,
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: AppDimensions.marginOrPadding02,
+                      ),
+                      decoration: BoxDecoration(
+                        color: context.theme.colorScheme.primary.applyOpacity(
+                          value: value,
+                        ),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  );
+                },
           );
         },
       ),

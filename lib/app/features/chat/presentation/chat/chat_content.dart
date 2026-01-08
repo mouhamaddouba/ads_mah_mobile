@@ -22,8 +22,7 @@ class ChatContent extends ConsumerWidget {
       chatControllerProvider.select(
         (
           value,
-        ) =>
-            value.isLoading,
+        ) => value.isLoading,
       ),
     );
 
@@ -31,8 +30,7 @@ class ChatContent extends ConsumerWidget {
       chatControllerProvider.select(
         (
           value,
-        ) =>
-            value.hasChats,
+        ) => value.hasChats,
       ),
     );
 

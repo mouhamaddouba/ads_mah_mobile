@@ -971,5 +971,8 @@
   "pleaseSelectRating": "يرجى اختيار تقييم",
   "reviewSubmitted": "تم إرسال التقييم بنجاح",
   "today": "اليوم",
-  "yesterday": "أمس"
+  "yesterday": "أمس",
+  "howAreYou": "كيف حالك {userName}؟",
+  "iFoundYourAdInteresting": "لقد وجدت إعلانك مثيراً للاهتمام",
+  "pleaseLoginFirst": "يرجى تسجيل الدخول أولاً"
 }

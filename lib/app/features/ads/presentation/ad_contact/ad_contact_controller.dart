@@ -1,5 +1,6 @@
+import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
-import 'package:ads_mah_mobile/app/features/chat/providers/chat_repository_provider.dart';
+import 'package:ads_mah_mobile/app/features/chat/providers/chat_service_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../domain/entities/ad.dart';
@@ -11,7 +12,11 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
     Ad ad,
   ) {
     _onInit();
-    final defaultMessage = 'كيفك ${ad.user?.username ?? ''}؟ لقيت إعلانك ملفت؛ لسا موجود؟';
+
+    final defaultMessage =
+        '${ref.localizations.howAreYou(ad.user?.username ?? '')}'
+        '${ref.localizations.iFoundYourAdInteresting}';
+
     return AdContactUiState.defaultObj(
       ad: ad,
     ).copyWith(
@@ -23,7 +28,9 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
     final authService = ref.read(
       authServiceProvider,
     );
+
     final user = await authService.user;
+
     state = state.copyWith(
       currentUser: user,
     );
@@ -50,8 +57,7 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
 
     if (state.currentUser?.id == null) {
       onFailure(
-        // TODO: Need a specific "Login Required" localization
-        'Login Required',
+        ref.localizations.pleaseLoginFirst,
       );
       return;
     }
@@ -61,14 +67,16 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
     );
 
     try {
-      final chatRepository = ref.read(
-        chatRepositoryProvider,
+      final chatService = ref.read(
+        chatServiceProvider,
       );
-      await chatRepository.startChat(
+
+      await chatService.startChat(
         adId: state.ad.id!,
         senderId: state.currentUser!.id,
         content: state.message,
       );
+
       onSuccess();
     } catch (e) {
       onFailure(

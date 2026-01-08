@@ -1,9 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
-import 'package:ads_mah_mobile/app/core/utils/app_format_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/ads/domain/entities/ad.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/values/constants/users_constants.dart';
@@ -23,26 +21,6 @@ class UserInfo {
   final List<Ad>? postedAds;
   final List<UserInfo>? followers;
   final List<UserInfoReview>? reviews;
-
-  String? lastSeenSince({
-    required WidgetRef ref,
-  }) {
-    if (lastSeenAt.isNullOrEmpty) {
-      return null;
-    }
-
-    final dateTime = DateTime.parse(
-      lastSeenAt!.replaceFirst(
-        ' ',
-        'T',
-      ),
-    );
-
-    return AppFormatUtils.timeAgo(
-      ref: ref,
-      dateTime: dateTime,
-    );
-  }
 
   bool? get isOnlineByLastSeenAt {
     if (lastSeenAt.isNullOrEmpty) {
@@ -163,21 +141,21 @@ class UserInfo {
   }
 
   const UserInfo.defaultObj()
-      : this(
-          id: -1,
-          username: '',
-          profilePictureUri: '',
-          memberSince: '',
-          lastSeenAt: '',
-          postedAdCount: -1,
-          aggregateRating: -1,
-          isOnlineVisibilityActivated: true,
-          bio: '',
-          address: '',
-          postedAds: const [],
-          followers: const [],
-          reviews: const [],
-        );
+    : this(
+        id: -1,
+        username: '',
+        profilePictureUri: '',
+        memberSince: '',
+        lastSeenAt: '',
+        postedAdCount: -1,
+        aggregateRating: -1,
+        isOnlineVisibilityActivated: true,
+        bio: '',
+        address: '',
+        postedAds: const [],
+        followers: const [],
+        reviews: const [],
+      );
 
   factory UserInfo.fromJson(
     Map<String, dynamic> json,
@@ -243,8 +221,9 @@ class UserInfo {
       lastSeenAt: json['lastSeenAt'] as String?,
       postedAdCount: json['postedAdCount'] as int?,
       aggregateRating: json['aggregateRating'] as int?,
-      isOnlineVisibilityActivated:
-          (json['isOnline'] as String?) == null ? null : (json['isOnline'] as String) == '1',
+      isOnlineVisibilityActivated: (json['isOnline'] as String?) == null
+          ? null
+          : (json['isOnline'] as String) == '1',
       bio: json['bio'] as String?,
       address: json['address'] as String?,
       postedAds: postedAds.isNullOrEmpty ? null : postedAds,
@@ -264,17 +243,16 @@ class UserInfo {
     List<UserInfo>? followers,
     List<UserInfoReview>? reviews,
     bool? isOnlineVisibilityActivated,
-  }) =>
-      UserInfo(
-        id: id ?? this.id,
-        username: username ?? this.username,
-        profilePictureUri: profilePictureUri ?? this.profilePictureUri,
-        memberSince: memberSince ?? this.memberSince,
-        lastSeenAt: lastSeenAt ?? this.lastSeenAt,
-        postedAdCount: postedAdCount ?? this.postedAdCount,
-        aggregateRating: aggregateRating ?? this.aggregateRating,
-        followers: followers ?? this.followers,
-        reviews: reviews ?? this.reviews,
-        isOnlineVisibilityActivated: isOnlineVisibilityActivated ?? this.isOnlineVisibilityActivated,
-      );
+  }) => UserInfo(
+    id: id ?? this.id,
+    username: username ?? this.username,
+    profilePictureUri: profilePictureUri ?? this.profilePictureUri,
+    memberSince: memberSince ?? this.memberSince,
+    lastSeenAt: lastSeenAt ?? this.lastSeenAt,
+    postedAdCount: postedAdCount ?? this.postedAdCount,
+    aggregateRating: aggregateRating ?? this.aggregateRating,
+    followers: followers ?? this.followers,
+    reviews: reviews ?? this.reviews,
+    isOnlineVisibilityActivated: isOnlineVisibilityActivated ?? this.isOnlineVisibilityActivated,
+  );
 }

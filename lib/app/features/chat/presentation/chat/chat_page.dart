@@ -45,18 +45,19 @@ class _ChatPageState extends ConsumerState<ChatPage> {
         await controller.afterViewReady(
           currentUserId: user.id,
           authToken: token,
-          onFailure: (
-            String message,
-            DialogTypeEnum dialogTypeEnum,
-          ) async {
-            await context.showAlertDialog(
-              message: message,
-              dialogTypeEnum: dialogTypeEnum,
-              onOk: () {
-                context.pop();
+          onFailure:
+              (
+                String message,
+                DialogTypeEnum dialogTypeEnum,
+              ) async {
+                await context.showAlertDialog(
+                  message: message,
+                  dialogTypeEnum: dialogTypeEnum,
+                  onOk: () {
+                    context.pop();
+                  },
+                );
               },
-            );
-          },
         );
       },
     );

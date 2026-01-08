@@ -163,12 +163,14 @@ class ChatRepositoryImpl implements IChatRepository {
     ChatMessage? sentMessage;
     final token = await _authService.token;
 
-    final formData = FormData.fromMap({
-      'type': 'image',
-      'image': await MultipartFile.fromFile(
-        imagePath,
-      ),
-    });
+    final formData = FormData.fromMap(
+      {
+        'type': 'image',
+        'image': await MultipartFile.fromFile(
+          imagePath,
+        ),
+      },
+    );
 
     await _apiCaller.postFormData(
       url: '${AppUrls.authorized}/chats/$chatId/messages',

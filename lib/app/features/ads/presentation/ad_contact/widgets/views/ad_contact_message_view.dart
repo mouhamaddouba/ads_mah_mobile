@@ -27,6 +27,7 @@ class AdContactMessageView extends ConsumerWidget {
         ad,
       ),
     );
+
     final controller = ref.read(
       adContactControllerProvider(
         ad,
@@ -36,6 +37,7 @@ class AdContactMessageView extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Title
         AppTextWidget(
           '${context.localization.send} '
           '${context.localization.message} '
@@ -44,16 +46,22 @@ class AdContactMessageView extends ConsumerWidget {
           fontSize: AppDimensions.fontSize18,
           fontWeight: FontWeight.bold,
         ),
+
         const Gap(
           AppDimensions.marginOrPadding08,
         ),
+
+        // Label
         AppTextWidget(
           '${context.localization.message} *',
           fontSize: AppDimensions.fontSize14,
         ),
+
         const Gap(
           AppDimensions.marginOrPadding08,
         ),
+
+        // Field
         AppTextFieldWidget(
           text: state.message,
           maxLines: 5,
@@ -66,9 +74,12 @@ class AdContactMessageView extends ConsumerWidget {
                 );
               },
         ),
+
         const Gap(
           AppDimensions.marginOrPadding04,
         ),
+
+        // Counter
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: AppTextWidget(

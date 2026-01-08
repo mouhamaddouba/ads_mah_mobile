@@ -16,6 +16,7 @@ import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
+import 'package:ads_mah_mobile/app/features/users/presentation/extensions/user_info_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -42,7 +43,8 @@ class UserInfoWidget extends ConsumerWidget {
   final void Function(
     int userId,
     bool newIsFollowed,
-  )? onUserFollowToggled;
+  )?
+  onUserFollowToggled;
 
   final bool isLoading;
 
@@ -119,8 +121,9 @@ class UserInfoWidget extends ConsumerWidget {
                     path: profilePictureUri ?? appAssets.user,
                     backgroundColor: profilePictureUri != null ? null : AppColors.gray10,
                     isPadding: profilePictureUri == null,
-                    paddingValue:
-                        profilePictureUri != null ? AppDimensions.zero : AppDimensions.marginOrPadding12,
+                    paddingValue: profilePictureUri != null
+                        ? AppDimensions.zero
+                        : AppDimensions.marginOrPadding12,
                     height: AppDimensions.height60,
                     width: AppDimensions.width60,
                     radius: AppDimensions.radius60,
@@ -300,62 +303,66 @@ class UserInfoWidget extends ConsumerWidget {
         if (isBioVisible)
           AppSkeletonizerWidget(
             isLoading: isLoading,
-            child: AppTextWidget(
-              bio ?? context.localization.bio,
-            ).addMargin(
-              top: AppDimensions.marginOrPadding10,
-            ),
+            child:
+                AppTextWidget(
+                  bio ?? context.localization.bio,
+                ).addMargin(
+                  top: AppDimensions.marginOrPadding10,
+                ),
           ),
 
         // Member since
         if (isMemberSinceVisible)
           AppSkeletonizerWidget(
             isLoading: isLoading,
-            child: AppTextWidget(
-              '${context.localization.memberSince} $memberSince',
-              textColor: AppColors.gray10,
-              prefix: AppIconWidget(
-                iconData: Icons.event,
-                size: AppDimensions.iconSize20,
-                color: AppColors.gray05,
-              ),
-            ).addMargin(
-              top: AppDimensions.marginOrPadding10,
-            ),
+            child:
+                AppTextWidget(
+                  '${context.localization.memberSince} $memberSince',
+                  textColor: AppColors.gray10,
+                  prefix: AppIconWidget(
+                    iconData: Icons.event,
+                    size: AppDimensions.iconSize20,
+                    color: AppColors.gray05,
+                  ),
+                ).addMargin(
+                  top: AppDimensions.marginOrPadding10,
+                ),
           ),
 
         // Last seen at
         if (isLastSeenAtVisible)
           AppSkeletonizerWidget(
             isLoading: isLoading,
-            child: AppTextWidget(
-              '${context.localization.lastSeenSince} $lastSeenSince',
-              textColor: AppColors.gray10,
-              prefix: AppIconWidget(
-                iconData: Icons.history,
-                size: AppDimensions.iconSize20,
-                color: AppColors.gray05,
-              ),
-            ).addMargin(
-              top: AppDimensions.marginOrPadding10,
-            ),
+            child:
+                AppTextWidget(
+                  '${context.localization.lastSeenSince} $lastSeenSince',
+                  textColor: AppColors.gray10,
+                  prefix: AppIconWidget(
+                    iconData: Icons.history,
+                    size: AppDimensions.iconSize20,
+                    color: AppColors.gray05,
+                  ),
+                ).addMargin(
+                  top: AppDimensions.marginOrPadding10,
+                ),
           ),
 
         // Address
         if (isAddressVisible)
           AppSkeletonizerWidget(
             isLoading: isLoading,
-            child: AppTextWidget(
-              address ?? context.localization.address,
-              textColor: AppColors.gray10,
-              prefix: AppIconWidget(
-                iconData: Icons.location_on_outlined,
-                size: AppDimensions.iconSize20,
-                color: AppColors.gray05,
-              ),
-            ).addMargin(
-              top: AppDimensions.marginOrPadding10,
-            ),
+            child:
+                AppTextWidget(
+                  address ?? context.localization.address,
+                  textColor: AppColors.gray10,
+                  prefix: AppIconWidget(
+                    iconData: Icons.location_on_outlined,
+                    size: AppDimensions.iconSize20,
+                    color: AppColors.gray05,
+                  ),
+                ).addMargin(
+                  top: AppDimensions.marginOrPadding10,
+                ),
           ),
       ],
     );

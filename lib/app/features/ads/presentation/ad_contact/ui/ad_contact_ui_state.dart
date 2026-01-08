@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../domain/entities/ad.dart';
+
 import '../../../../auth/domain/entities/auth_user_data.dart';
+import '../../../domain/entities/ad.dart';
 
 @immutable
 class AdContactUiState {

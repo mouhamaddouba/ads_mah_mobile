@@ -5872,6 +5872,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yesterday'**
   String get yesterday;
+
+  /// No description provided for @howAreYou.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you {userName}?'**
+  String howAreYou(Object userName);
+
+  /// No description provided for @iFoundYourAdInteresting.
+  ///
+  /// In en, this message translates to:
+  /// **'I found your ad interesting'**
+  String get iFoundYourAdInteresting;
+
+  /// No description provided for @pleaseLoginFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please login first'**
+  String get pleaseLoginFirst;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

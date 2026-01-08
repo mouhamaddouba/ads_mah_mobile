@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 
 /// App bar view for the chat list screen.
@@ -8,7 +9,9 @@ class ChatAppBarView extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(
+    kToolbarHeight,
+  );
 
   @override
   Widget build(
@@ -21,7 +24,7 @@ class ChatAppBarView extends StatelessWidget implements PreferredSizeWidget {
       ),
       centerTitle: true,
       backgroundColor: context.backgroundForSplashAndAuthPages,
-      elevation: 0,
+      elevation: AppDimensions.zero,
     );
   }
 }

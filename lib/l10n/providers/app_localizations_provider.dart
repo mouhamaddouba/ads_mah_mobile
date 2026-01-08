@@ -16,11 +16,13 @@ final appLocalizationsProvider = Provider<AppLocalizations>(
     );
 
     // 2. create an observer to update the state
-    final observer = _LocaleObserver((locales) {
-      ref.state = lookupAppLocalizations(
-        locale,
-      );
-    });
+    final observer = _LocaleObserver(
+      (locales) {
+        ref.state = lookupAppLocalizations(
+          locale,
+        );
+      },
+    );
 
     // 3. register the observer and dispose it when no longer needed
     final binding = WidgetsBinding.instance;
@@ -48,7 +50,8 @@ class _LocaleObserver extends WidgetsBindingObserver {
 
   final void Function(
     List<Locale>? locales,
-  ) _didChangeLocales;
+  )
+  _didChangeLocales;
 
   @override
   void didChangeLocales(List<Locale>? locales) {

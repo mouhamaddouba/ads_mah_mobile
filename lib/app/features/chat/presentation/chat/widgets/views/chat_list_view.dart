@@ -1,8 +1,10 @@
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/chat_controller_provider.dart';
-import 'chat_item_widget.dart';
+import '../chat_item_widget.dart';
 
 /// Displays the list of chats.
 class ChatListView extends ConsumerWidget {
@@ -19,29 +21,34 @@ class ChatListView extends ConsumerWidget {
       chatControllerProvider.select(
         (
           value,
-        ) =>
-            value.chats,
+        ) => value.chats,
       ),
     );
 
     return ListView.separated(
       itemCount: chats.length,
-      separatorBuilder: (
-        context,
-        index,
-      ) =>
-          const Divider(
-        height: 1,
+      padding: const EdgeInsets.symmetric(
+        vertical: AppDimensions.marginOrPadding16,
       ),
-      itemBuilder: (
-        context,
-        index,
-      ) {
-        final chat = chats[index];
-        return ChatItemWidget(
-          chat: chat,
-        );
-      },
+      separatorBuilder:
+          (
+            BuildContext context,
+            int index,
+          ) => const Gap(
+            AppDimensions.marginOrPadding12,
+          ),
+      itemBuilder:
+          (
+            BuildContext context,
+            int index,
+          ) {
+            // Chat item
+            final chat = chats[index];
+
+            return ChatItemWidget(
+              chat: chat,
+            );
+          },
     );
   }
 }

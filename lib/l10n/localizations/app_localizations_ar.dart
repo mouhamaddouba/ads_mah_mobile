@@ -2941,4 +2941,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get yesterday => 'أمس';
+
+  @override
+  String howAreYou(Object userName) {
+    return 'كيف حالك $userName؟';
+  }
+
+  @override
+  String get iFoundYourAdInteresting => 'لقد وجدت إعلانك مثيراً للاهتمام';
+
+  @override
+  String get pleaseLoginFirst => 'يرجى تسجيل الدخول أولاً';
 }
