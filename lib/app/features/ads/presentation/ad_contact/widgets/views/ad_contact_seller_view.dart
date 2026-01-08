@@ -4,6 +4,8 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/review_info.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/extensions/user_info_extensions.dart';
+import 'package:ads_mah_mobile/app/features/users/presentation/users_info/widgets/user_info_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_stars_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +27,22 @@ class AdContactSellerView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    return AppContainerWidget(
+      padding: const EdgeInsets.all(
+        AppDimensions.marginOrPadding16,
+      ),
+      color: context.theme.colorScheme.surface,
+      borderRadius: AppDimensions.radius12,
+      child: UserInfoWidget(
+        userInfo: ad.user!,
+        isCurrentUser: false,
+        isWithLastSeenAt: true,
+        isWithMemberSince: true,
+        isWithBorder: false,
+        isWithGoToUserProfile: false,
+      ),
+    );
+
     return Container(
       padding: const EdgeInsets.all(
         AppDimensions.marginOrPadding16,

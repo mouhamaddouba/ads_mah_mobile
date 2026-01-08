@@ -324,6 +324,7 @@ class ChatRepositoryImpl implements IChatRepository {
     required String content,
   }) async {
     await _graphQLService.mutation(
+      path: AppUrls.authorized,
       document: GraphQLChatMutations.sendMessage,
       variables: {
         'adId': adId,
@@ -350,6 +351,7 @@ class ChatRepositoryImpl implements IChatRepository {
     final List<Chat> chats = [];
 
     await _graphQLService.query(
+      path: AppUrls.authorized,
       document: GraphQLChatQueries.fetchChats,
       onSuccess:
           (

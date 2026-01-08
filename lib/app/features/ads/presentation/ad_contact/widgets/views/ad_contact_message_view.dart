@@ -3,6 +3,7 @@ import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -41,28 +42,11 @@ class AdContactMessageView extends ConsumerWidget {
       ).notifier,
     );
 
-    return Container(
+    return AppContainerWidget(
       padding: const EdgeInsets.all(
         AppDimensions.marginOrPadding16,
       ),
-      decoration: BoxDecoration(
-        color: context.theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(
-          AppDimensions.radius12,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: context.theme.colorScheme.onSurfaceVariant.applyOpacity(
-              value: AppConstants.opacity_01,
-            ),
-            blurRadius: AppDimensions.radius10,
-            offset: const Offset(
-              AppDimensions.zero,
-              AppDimensions.marginOrPadding04,
-            ),
-          ),
-        ],
-      ),
+      color: context.theme.colorScheme.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -130,30 +114,23 @@ class AdContactMessageView extends ConsumerWidget {
             onPressed: () {
               controller.onSendPressed(
                 onSuccess:
-                    ({
+                    (
                       int? chatId,
-                    }) {
-                      context.showAlertDialog(
-                        message: context.localization.operationIsDone,
-                        dialogTypeEnum: DialogTypeEnum.success,
-                        onOk: () {
-                          context.pop(); // Close dialog
-                          context.pop(); // Go back from contact page
+                    ) {
+                      context.pop(); // Go back from contact page
 
-                          if (chatId != null) {
-                            context.pushNamed(
-                              AppRouterEnum.chatDetails.name,
-                              pathParameters: {
-                                AppRouterKeys.chatId: chatId.toString(),
-                              },
-                            );
-                          } else {
-                            context.pushNamed(
-                              AppRouterEnum.chat.name,
-                            );
-                          }
-                        },
-                      );
+                      if (chatId != null) {
+                        context.pushNamed(
+                          AppRouterEnum.chatDetails.name,
+                          pathParameters: {
+                            AppRouterKeys.chatId: chatId.toString(),
+                          },
+                        );
+                      } else {
+                        context.pushNamed(
+                          AppRouterEnum.chat.name,
+                        );
+                      }
                     },
                 onFailure:
                     (

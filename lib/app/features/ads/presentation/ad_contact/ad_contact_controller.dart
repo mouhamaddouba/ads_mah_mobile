@@ -45,9 +45,9 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
   }
 
   Future<void> onSendPressed({
-    required void Function({
+    required void Function(
       int? chatId,
-    })
+    )
     onSuccess,
     required void Function(
       String message,
@@ -83,7 +83,7 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
       // await chatService.fetchChats();
 
       onSuccess(
-        chatId: (state.ad.existingChatId != null && state.ad.existingChatId! > 0)
+        (state.ad.existingChatId != null && state.ad.existingChatId! > 0)
             ? state.ad.existingChatId
             : null,
       );
