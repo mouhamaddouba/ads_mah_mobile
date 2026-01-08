@@ -91,6 +91,44 @@ class Chat {
         DateTime.now(),
   );
 
+  factory Chat.fromGraphQL(
+    Map<String, dynamic> json,
+  ) {
+    final chatId = int.tryParse(json['id'].toString()) ?? 0;
+    final messages = json['chatMessages'] as List<dynamic>?;
+    ChatMessage? lastMsg;
+    if (messages != null && messages.isNotEmpty) {
+      lastMsg = ChatMessage.fromGraphQL(
+        messages.first as Map<String, dynamic>,
+        chatId,
+      );
+    }
+
+    return Chat(
+      id: chatId,
+      adId: int.tryParse(json['ad']?['id']?.toString() ?? '0') ?? 0,
+      adTitle: json['ad']?['title'] as String? ?? '',
+      adImageUrl: json['ad']?['image']?['uri'] as String?,
+      sender: ChatMember.fromGraphQL(
+        json['sender'] as Map<String, dynamic>,
+      ),
+      adUser: ChatMember.fromGraphQL(
+        json['ad']?['user'] as Map<String, dynamic>,
+      ),
+      lastMessage: lastMsg,
+      unreadCount: 0, // Not provided in spec query
+      isOtherPartyTyping: false,
+      canRequestReview:
+          (json['chatInitiatorRequestedAReview'] as bool? ?? false) ||
+          (json['adPosterRequestedAReview'] as bool? ?? false),
+      hasReviewPending:
+          !(json['chatInitiatorHasReviewedAlready'] as bool? ?? false) &&
+          !(json['adPosterHasReviewedAlready'] as bool? ?? false),
+      createdAt: lastMsg?.createdAt ?? DateTime.now(),
+      updatedAt: lastMsg?.createdAt ?? DateTime.now(),
+    );
+  }
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'ad_id': adId,

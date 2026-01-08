@@ -14,7 +14,7 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
     _onInit();
 
     final defaultMessage =
-        '${ref.localizations.howAreYou(ad.user?.username ?? '')}'
+        '${ref.localizations.howAreYou(ad.user?.username ?? '')} '
         '${ref.localizations.iFoundYourAdInteresting}';
 
     return AdContactUiState.defaultObj(
@@ -45,7 +45,10 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
   }
 
   Future<void> onSendPressed({
-    required void Function() onSuccess,
+    required void Function({
+      int? chatId,
+    })
+    onSuccess,
     required void Function(
       String message,
     )
@@ -77,7 +80,13 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
         content: state.message,
       );
 
-      onSuccess();
+      // await chatService.fetchChats();
+
+      onSuccess(
+        chatId: (state.ad.existingChatId != null && state.ad.existingChatId! > 0)
+            ? state.ad.existingChatId
+            : null,
+      );
     } catch (e) {
       onFailure(
         e.toString(),

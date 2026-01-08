@@ -43,6 +43,18 @@ class ChatMember {
     isOnline: json['is_online'] as bool? ?? false,
   );
 
+  factory ChatMember.fromGraphQL(
+    Map<String, dynamic> json,
+  ) => ChatMember(
+    id: int.tryParse(json['id'].toString()) ?? 0,
+    username: json['username'] as String? ?? '',
+    firstName: '', // GraphQL doesn't seem to provide these
+    lastName: '',
+    profilePictureUri: json['profilePic'] as String?,
+    lastSeenAt: json['lastSeenAt'] as String?,
+    isOnline: json['isOnline'] as bool? ?? false,
+  );
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'username': username,

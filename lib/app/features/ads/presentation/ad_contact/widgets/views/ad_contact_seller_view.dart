@@ -2,7 +2,9 @@ import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
+import 'package:ads_mah_mobile/app/features/shared/domain/entities/info/review_info.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/extensions/user_info_extensions.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_stars_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -46,6 +48,7 @@ class AdContactSellerView extends ConsumerWidget {
         ],
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Header Row
           Row(
@@ -62,6 +65,7 @@ class AdContactSellerView extends ConsumerWidget {
                 child: (ad.user?.profilePictureUri == null)
                     ? const Icon(
                         Icons.person,
+                        size: AppDimensions.iconSize32,
                       )
                     : null,
               ),
@@ -78,7 +82,7 @@ class AdContactSellerView extends ConsumerWidget {
                     // Username
                     AppTextWidget(
                       ad.user?.username ?? '',
-                      fontSize: AppDimensions.fontSize16,
+                      fontSize: AppDimensions.fontSize18,
                       fontWeight: FontWeight.bold,
                     ),
 
@@ -106,26 +110,63 @@ class AdContactSellerView extends ConsumerWidget {
           const Divider(),
 
           const Gap(
-            AppDimensions.marginOrPadding08,
+            AppDimensions.marginOrPadding12,
           ),
 
-          // Footer Row
+          // Ratings Row
           Row(
             children: [
-              // Info icon
-              Icon(
-                Icons.history,
-                size: AppDimensions.iconSize16,
-                color: context.theme.colorScheme.onSurfaceVariant,
+              // Stars
+              AppStarsWidget(
+                reviewInfo: ReviewInfo(
+                  reviewsCount: ad.user?.reviews?.length ?? 0,
+                  averageRating: (ad.user?.aggregateRating ?? 0).toDouble(),
+                ),
+                isEnabled: false,
+                withAverageRating: false,
+                withRatingCount: false,
+                itemSize: AppDimensions.iconSize18,
+                onChanged: (_) {},
               ),
 
               const Gap(
                 AppDimensions.marginOrPadding08,
               ),
 
-              // Last seen text
+              // Ratings count
               AppTextWidget(
-                '${context.localization.lastSeenSince} ${ad.user?.lastSeenSince(ref: ref) ?? ''}',
+                '${ad.user?.reviews?.length ?? 0} ${context.localization.ratings}',
+                fontSize: AppDimensions.fontSize14,
+                fontWeight: FontWeight.bold,
+              ),
+            ],
+          ),
+
+          const Gap(
+            AppDimensions.marginOrPadding08,
+          ),
+
+          // Last activity Row
+          Row(
+            children: [
+              // History icon
+              Icon(
+                Icons.history,
+                size: AppDimensions.iconSize16,
+                color: context.theme.colorScheme.onSurfaceVariant.applyOpacity(
+                  value: AppConstants.opacity_05,
+                ),
+              ),
+
+              const Gap(
+                AppDimensions.marginOrPadding08,
+              ),
+
+              // Last activity text
+              AppTextWidget(
+                '${context.localization.lastSeenSince} ${ad.user?.lastSeenSince(
+                      ref: ref,
+                    ) ?? ''}',
                 fontSize: AppDimensions.fontSize12,
                 textColor: context.theme.colorScheme.onSurfaceVariant,
               ),

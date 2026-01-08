@@ -75,6 +75,30 @@ class ChatMessage {
         : null,
   );
 
+  factory ChatMessage.fromGraphQL(
+    Map<String, dynamic> json,
+    int chatId,
+  ) => ChatMessage(
+    id: int.tryParse(json['id'].toString()) ?? 0,
+    chatId: chatId,
+    senderId: int.tryParse(json['sender']?['id']?.toString() ?? '0') ?? 0,
+    content: json['content'] as String? ?? '',
+    type: ChatMessageType.fromString(
+      json['type'] as String?,
+    ),
+    imageUrl: null,
+    createdAt:
+        DateTime.tryParse(
+          json['createdAt'] as String? ?? '',
+        ) ??
+        DateTime.now(),
+    readAt: json['readAt'] != null
+        ? DateTime.tryParse(
+            json['readAt'] as String,
+          )
+        : null,
+  );
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'chat_id': chatId,

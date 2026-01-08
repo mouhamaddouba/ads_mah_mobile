@@ -27,7 +27,7 @@ final realtimeServiceProvider = Provider<IRealtimeService>(
       appKey: 'OeSjW5SpZCDQy3zSt5Ma',
       host: 'socket.tarboosh.cloud',
       port: 8090,
-      authEndpoint: '/pusher/auth',
+      authEndpoint: '${AppUrls.serverUrl}/broadcasting/auth',
       useTLS: isSecure,
     );
   },

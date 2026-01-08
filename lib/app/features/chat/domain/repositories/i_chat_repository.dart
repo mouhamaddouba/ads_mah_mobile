@@ -48,6 +48,9 @@ abstract class IChatRepository {
     required String content,
   });
 
+  /// Fetches all chats using GraphQL as per the spec.
+  Future<List<Chat>> fetchChatsGraphQL();
+
   /// Submits a review for the vendor/buyer.
   Future<void> submitReview({
     required int chatId,

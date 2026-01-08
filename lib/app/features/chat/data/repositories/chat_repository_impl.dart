@@ -8,6 +8,7 @@ import '../../domain/entities/chat_message.dart';
 import '../../domain/repositories/i_chat_repository.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service.dart';
 import 'package:ads_mah_mobile/app/graph_ql/chat/graph_ql_chat_mutations.dart';
+import 'package:ads_mah_mobile/app/graph_ql/chat/graph_ql_chat_queries.dart';
 
 /// Implementation of [IChatRepository] using API calls.
 class ChatRepositoryImpl implements IChatRepository {
@@ -342,5 +343,39 @@ class ChatRepositoryImpl implements IChatRepository {
             );
           },
     );
+  }
+
+  @override
+  Future<List<Chat>> fetchChatsGraphQL() async {
+    final List<Chat> chats = [];
+
+    await _graphQLService.query(
+      document: GraphQLChatQueries.fetchChats,
+      onSuccess:
+          (
+            result,
+          ) async {
+            final chatsData = result['chats'] as List<dynamic>?;
+            if (chatsData != null) {
+              for (final chatData in chatsData) {
+                chats.add(
+                  Chat.fromGraphQL(
+                    chatData as Map<String, dynamic>,
+                  ),
+                );
+              }
+            }
+          },
+      onFailure:
+          (
+            message,
+          ) async {
+            throw Exception(
+              message,
+            );
+          },
+    );
+
+    return chats;
   }
 }

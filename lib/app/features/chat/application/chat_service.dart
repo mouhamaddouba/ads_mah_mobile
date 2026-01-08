@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/features/chat/domain/repositories/i_chat_repository.dart';
+import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
 
 class ChatService {
   final IChatRepository _chatRepository;
@@ -17,5 +18,9 @@ class ChatService {
       senderId: senderId,
       content: content,
     );
+  }
+
+  Future<List<Chat>> fetchChats() async {
+    return _chatRepository.fetchChatsGraphQL();
   }
 }

@@ -6,6 +6,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../domain/entities/ad.dart';
 import 'ad_contact_content.dart';
+import 'widgets/views/ad_contact_app_bar_view.dart';
 
 class AdContactPage extends ConsumerWidget {
   final Ad ad;
@@ -21,11 +22,7 @@ class AdContactPage extends ConsumerWidget {
     WidgetRef ref,
   ) {
     return AppBasePage(
-      appBar: AppBar(
-        title: AppTextWidget(
-          context.localization.message,
-        ),
-      ),
+      appBar: AdContactAppBarView(),
       content: AdContactContent(
         ad: ad,
       ),

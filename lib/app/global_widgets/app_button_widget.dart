@@ -47,7 +47,7 @@ class AppButtonWidget extends StatelessWidget {
     this.afterTextIcon,
     this.padding = EdgeInsetsDirectional.zero,
     this.gradient,
-    required this.isGradient,
+    this.isGradient = false,
   });
 
   @override
@@ -123,8 +123,8 @@ class AppButtonWidget extends StatelessWidget {
     return disabled
         ? AppColors.onLight300
         : isBordered
-            ? color ?? context.theme.scaffoldBackgroundColor
-            : color ?? context.theme.colorScheme.primary;
+        ? color ?? context.theme.scaffoldBackgroundColor
+        : color ?? context.theme.colorScheme.primary;
   }
 
   Color _getBorderColor({
@@ -133,8 +133,8 @@ class AppButtonWidget extends StatelessWidget {
     return disabled
         ? AppColors.disabled
         : isBordered
-            ? borderColor ?? Colors.transparent
-            : Colors.transparent;
+        ? borderColor ?? Colors.transparent
+        : Colors.transparent;
   }
 
   Color _getTextColor({
