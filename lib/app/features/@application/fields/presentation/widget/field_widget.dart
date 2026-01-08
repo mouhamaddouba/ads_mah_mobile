@@ -26,7 +26,7 @@ class FieldWidget extends ConsumerWidget {
 
     final viewModel = viewModels[index];
     final name = viewModel.name ?? '';
-    final type = viewModel.type ?? '';
+    final type = viewModel.type;
     final value = viewModel.value ?? '';
     final values = viewModel.values ?? [];
 
@@ -36,7 +36,7 @@ class FieldWidget extends ConsumerWidget {
 
     final result = isMultiple
         ? values.join(
-            "، ",
+            '، ',
           )
         : value;
 

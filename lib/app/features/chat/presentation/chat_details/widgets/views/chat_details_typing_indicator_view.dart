@@ -1,0 +1,108 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../providers/chat_details_controller_provider.dart';
+
+/// Displays typing indicator when other party is typing.
+class ChatDetailsTypingIndicatorView extends ConsumerWidget {
+  const ChatDetailsTypingIndicatorView({
+    super.key,
+  });
+
+  @override
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final isOtherPartyTyping = ref.watch(
+      chatDetailsControllerProvider.select(
+        (
+          value,
+        ) =>
+            value.isOtherPartyTyping,
+      ),
+    );
+
+    if (!isOtherPartyTyping) {
+      return const SizedBox.shrink();
+    }
+
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: AppDimensions.marginOrPadding16,
+        vertical: AppDimensions.marginOrPadding08,
+      ),
+      alignment: Alignment.centerLeft,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildTypingDots(
+            context,
+          ),
+          Gap(
+            AppDimensions.marginOrPadding08,
+          ),
+          Text(
+            context.localization.typing,
+            style: context.theme.textTheme.bodySmall?.copyWith(
+              color: context.theme.colorScheme.primary,
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTypingDots(
+    BuildContext context,
+  ) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: List.generate(
+        3,
+        (
+          index,
+        ) {
+          return TweenAnimationBuilder<double>(
+            tween: Tween(
+              begin: 0,
+              end: 1,
+            ),
+            duration: Duration(
+              milliseconds: 600 + (index * 200),
+            ),
+            builder: (
+              context,
+              value,
+              child,
+            ) {
+              return Transform.translate(
+                offset: Offset(
+                  0,
+                  -4 * (1 - value),
+                ),
+                child: Container(
+                  width: 6,
+                  height: 6,
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: context.theme.colorScheme.primary.withOpacity(
+                      value,
+                    ),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}

@@ -16,23 +16,6 @@
 				"--flavor",
 				"tarboosh",
 			],
-		},
-		{
-			"name": "ads_mah_mobile",
-			"request": "launch",
-			"type": "dart"
-		},
-		{
-			"name": "ads_mah_mobile (profile mode)",
-			"request": "launch",
-			"type": "dart",
-			"flutterMode": "profile"
-		},
-		{
-			"name": "ads_mah_mobile (release mode)",
-			"request": "launch",
-			"type": "dart",
-			"flutterMode": "release"
 		}
 	]
 }

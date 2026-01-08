@@ -269,10 +269,22 @@ enum AppRouterEnum {
     name: 'pdfViewer',
   ),
 
-  //  Map
+  // Map
   map(
     path: '/map',
     name: 'map',
+  ),
+
+  // Chat
+  chat(
+    path: '/chat',
+    name: 'chat',
+  ),
+
+  // Chat details
+  chatDetails(
+    path: '/chat/:chatId',
+    name: 'chatDetails',
   ),
   ;
 

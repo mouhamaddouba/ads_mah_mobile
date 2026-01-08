@@ -959,5 +959,18 @@
   "agent": "Agent",
   "buyer": "Buyer",
   "addNotification": "Add notification",
-  "content": "Content"
+  "content": "Content",
+  "noMessages": "No messages yet",
+  "typing": "Typing...",
+  "online": "Online",
+  "writeYourMessage": "Write your message...",
+  "requestReview": "Request Review",
+  "reviewRequestSent": "Review request sent",
+  "rateYourExperience": "Rate your experience",
+  "writeYourReview": "Write your review (optional)",
+  "ignore": "Ignore",
+  "pleaseSelectRating": "Please select a rating",
+  "reviewSubmitted": "Review submitted successfully",
+  "today": "Today",
+  "yesterday": "Yesterday"
 }

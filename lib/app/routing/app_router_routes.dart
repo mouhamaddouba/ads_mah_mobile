@@ -56,6 +56,8 @@ import '../features/security/presentation/security_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import '../global_pages/app_image_preview_page.dart';
 import '../global_pages/app_video_preview_page.dart';
+import '../features/chat/presentation/chat/chat_page.dart';
+import '../features/chat/presentation/chat_details/chat_details_page.dart';
 
 part 'app_router_enum.dart';
 
@@ -793,6 +795,40 @@ abstract class AppRouterRoutes {
 
         return const AppErrorWidget(
           message: 'Extra error',
+        );
+      },
+    ),
+
+    // Chat
+    GoRoute(
+      path: AppRouterEnum.chat.path,
+      name: AppRouterEnum.chat.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const ChatPage();
+      },
+    ),
+
+    // Chat details
+    GoRoute(
+      path: AppRouterEnum.chatDetails.path,
+      name: AppRouterEnum.chatDetails.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        final chatId = state.pathParameters[AppRouterKeys.chatId];
+
+        if (chatId == null) {
+          return const AppErrorWidget(
+            message: 'Path parameter error, chat ID needed',
+          );
+        }
+
+        return ChatDetailsPage(
+          chatId: int.parse(chatId),
         );
       },
     ),

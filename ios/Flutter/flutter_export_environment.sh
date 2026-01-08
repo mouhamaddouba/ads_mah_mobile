@@ -1,6 +1,6 @@
 #!/bin/sh
 # This is a generated file; do not edit or check into version control.
-export "FLUTTER_ROOT=/Users/mohammedmahfouziskandarani/fvm/versions/3.29.3"
+export "FLUTTER_ROOT=/Users/mohammedmahfouziskandarani/fvm/versions/3.35.7"
 export "FLUTTER_APPLICATION_PATH=/Users/mohammedmahfouziskandarani/MyFiles/Projects/AdsMah/ads_mah_mobile"
 export "COCOAPODS_PARALLEL_CODE_SIGN=true"
 export "FLUTTER_TARGET=lib/main.dart"

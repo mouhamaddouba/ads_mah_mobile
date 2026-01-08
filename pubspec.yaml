@@ -6,7 +6,8 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.6.0 <4.0.0"
+  sdk: ^3.9.1
+  # sdk: ">=3.6.0 <4.0.0"
   # sdk: ^3.7.2
 
 dependencies:
@@ -150,9 +151,11 @@ dependencies:
 
   flutter_native_splash: ^2.4.3
 
-  skeletonizer: ^1.4.3
+  skeletonizer: ^2.1.2
 
   get_time_ago: ^2.3.0
+
+  pusher_reverb_flutter: ^0.0.3
 
 dev_dependencies:
   flutter_test:
@@ -164,6 +167,7 @@ dev_dependencies:
 
 dependency_overrides:
   intl: ^0.20.0
+  web_socket_channel: ^3.0.1
 
 flutter:
   generate: true

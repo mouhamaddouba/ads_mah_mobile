@@ -958,5 +958,18 @@
   "agent": "وكيل",
   "buyer": "مشتري",
   "addNotification": "إضافة اشعار",
-  "content": "المحتوى"
+  "content": "المحتوى",
+  "noMessages": "لا توجد رسائل بعد",
+  "typing": "يكتب...",
+  "online": "متصل",
+  "writeYourMessage": "اكتب رسالتك...",
+  "requestReview": "طلب تقييم",
+  "reviewRequestSent": "تم إرسال طلب التقييم",
+  "rateYourExperience": "قيّم تجربتك",
+  "writeYourReview": "اكتب تقييمك (اختياري)",
+  "ignore": "تجاهل",
+  "pleaseSelectRating": "يرجى اختيار تقييم",
+  "reviewSubmitted": "تم إرسال التقييم بنجاح",
+  "today": "اليوم",
+  "yesterday": "أمس"
 }
