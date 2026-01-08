@@ -25,6 +25,7 @@ lib/app/core/env/
 
 # Compiled Java class files
 *.class
+*.hprof
 
 # Compiled Python bytecode
 *.py[cod]
