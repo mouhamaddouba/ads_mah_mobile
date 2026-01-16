@@ -61,8 +61,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
-    )
-    onFailure,
+    ) onFailure,
   }) async {
     await _fetchChats(
       onFailure: onFailure,
@@ -77,8 +76,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
-    )
-    onFailure,
+    ) onFailure,
   }) async {
     state = state.copyWith(
       isRefreshing: true,
@@ -96,8 +94,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
-    )
-    onFailure,
+    ) onFailure,
     required void Function() onSuccess,
   }) async {
     try {
@@ -112,7 +109,8 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
           .where(
             (
               c,
-            ) => c.id != chatId,
+            ) =>
+                c.id != chatId,
           )
           .toList();
       state = state.copyWith(
@@ -135,8 +133,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
-    )
-    onFailure,
+    ) onFailure,
   }) async {
     state = state.copyWith(
       isLoading: true,
@@ -147,7 +144,8 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
       final repository = ref.read(
         chatRepositoryProvider,
       );
-      final chats = await repository.getChats();
+      // Use GraphQL to fetch chats as per website implementation
+      final chats = await repository.fetchChatsGraphQL();
 
       state = state.copyWith(
         isLoading: false,
@@ -289,11 +287,10 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     // Refresh chats to get the new message
     // In production, you'd update the specific chat with new message data
     _fetchChats(
-      onFailure:
-          (
-            _,
-            __,
-          ) async {},
+      onFailure: (
+        _,
+        __,
+      ) async {},
     );
   }
 
@@ -326,7 +323,8 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
         .where(
           (
             c,
-          ) => c.id != event.chatId,
+          ) =>
+              c.id != event.chatId,
         )
         .toList();
     state = state.copyWith(

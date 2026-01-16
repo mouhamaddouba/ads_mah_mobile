@@ -32,155 +32,159 @@ class ChatItemWidget extends ConsumerWidget {
 
     return FutureBuilder(
       future: authService.user,
-      builder:
-          (
-            BuildContext context,
-            AsyncSnapshot<dynamic> snapshot,
-          ) {
-            final currentUserId = snapshot.data?.id ?? 0;
-            final otherParty = chat.getOtherParty(
-              currentUserId,
-            );
+      builder: (
+        BuildContext context,
+        AsyncSnapshot<dynamic> snapshot,
+      ) {
+        final currentUserId = snapshot.data?.id ?? 0;
+        final otherParty = chat.getOtherParty(
+          currentUserId,
+        );
 
-            final lastMessageText = chat.lastMessage?.content ?? '';
-            final lastMessageTime = chat.lastMessage?.createdAt;
-            final timeAgo = lastMessageTime != null
-                ? GetTimeAgo.parse(
-                    lastMessageTime,
-                  )
-                : '';
+        final lastMessageText = chat.lastMessage?.content ?? '';
+        final lastMessageTime = chat.lastMessage?.createdAt;
+        final timeAgo = lastMessageTime != null
+            ? GetTimeAgo.parse(
+                lastMessageTime,
+              )
+            : '';
 
-            final profilePicUrl = otherParty.profilePictureUri != null
-                ? '${AppUrls.serverUrl}/storage/${otherParty.profilePictureUri}'
-                : null;
+        final profilePicUrl = otherParty.profilePictureUri != null ? '${AppUrls.serverUrl}/storage/${otherParty.profilePictureUri}' : null;
 
-            return InkWell(
-              onTap: () {
-                context.chatToChatDetails(
-                  chatId: chat.id,
-                );
-              },
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppDimensions.marginOrPadding16,
-                  vertical: AppDimensions.marginOrPadding12,
-                ),
-                child: Row(
-                  children: [
-                    // Profile picture
-                    _buildProfilePicture(
-                      context,
-                      profilePicUrl,
-                      otherParty.fullName,
-                    ),
+        final adImageUrl = chat.adImageUrl != null ? '${AppUrls.serverUrl}/storage/${chat.adImageUrl}' : null;
 
-                    Gap(
-                      AppDimensions.marginOrPadding12,
-                    ),
-
-                    // Chat info
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Name and time
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              // Name
-                              Expanded(
-                                child: Text(
-                                  otherParty.fullName.isNotEmpty
-                                      ? otherParty.fullName
-                                      : otherParty.username,
-                                  style: context.theme.textTheme.titleMedium?.copyWith(
-                                    fontWeight: chat.unreadCount > 0
-                                        ? FontWeight.bold
-                                        : FontWeight.normal,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-
-                              // Time
-                              if (timeAgo.isNotEmpty)
-                                Text(
-                                  timeAgo,
-                                  style: context.theme.textTheme.bodySmall?.copyWith(
-                                    color: context.theme.colorScheme.onSurface.applyOpacity(
-                                      value: AppConstants.opacity_05,
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-
-                          Gap(
-                            AppDimensions.marginOrPadding04,
-                          ),
-
-                          // Last message and unread badge
-                          Row(
-                            children: [
-                              // Last message or typing indicator
-                              Expanded(
-                                child: chat.isOtherPartyTyping
-                                    ? Text(
-                                        context.localization.typing,
-                                        style: context.theme.textTheme.bodyMedium?.copyWith(
-                                          color: context.theme.colorScheme.primary,
-                                          fontStyle: FontStyle.italic,
-                                        ),
-                                      )
-                                    : Text(
-                                        lastMessageText,
-                                        style: context.theme.textTheme.bodyMedium?.copyWith(
-                                          color: chat.unreadCount > 0
-                                              ? context.theme.colorScheme.onSurface
-                                              : context.theme.colorScheme.onSurface.applyOpacity(
-                                                  value: AppConstants.opacity_06,
-                                                ),
-                                          fontWeight: chat.unreadCount > 0
-                                              ? FontWeight.w500
-                                              : FontWeight.normal,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                              ),
-
-                              // Unread count badge
-                              if (chat.unreadCount > 0)
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: AppDimensions.marginOrPadding08,
-                                    vertical: AppDimensions.marginOrPadding02,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: context.theme.colorScheme.primary,
-                                    borderRadius: BorderRadius.circular(
-                                      AppDimensions.radius12,
-                                    ),
-                                  ),
-                                  child: Text(
-                                    chat.unreadCount > 99 ? '99+' : chat.unreadCount.toString(),
-                                    style: context.theme.textTheme.bodySmall?.copyWith(
-                                      color: context.theme.colorScheme.onPrimary,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+        return InkWell(
+          onTap: () {
+            context.chatToChatDetails(
+              chatId: chat.id,
             );
           },
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: AppDimensions.marginOrPadding16,
+              vertical: AppDimensions.marginOrPadding12,
+            ),
+            child: Row(
+              children: [
+                // Profile picture
+                _buildProfilePicture(
+                  context,
+                  profilePicUrl,
+                  otherParty.fullName,
+                ),
+
+                Gap(
+                  AppDimensions.marginOrPadding12,
+                ),
+
+                // Chat info
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Name and time
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          // Name
+                          Expanded(
+                            child: Text(
+                              otherParty.fullName.isNotEmpty ? otherParty.fullName : otherParty.username,
+                              style: context.theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: chat.unreadCount > 0 ? FontWeight.bold : FontWeight.normal,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+
+                          // Time
+                          if (timeAgo.isNotEmpty)
+                            Text(
+                              timeAgo,
+                              style: context.theme.textTheme.bodySmall?.copyWith(
+                                color: context.theme.colorScheme.onSurface.applyOpacity(
+                                  value: AppConstants.opacity_05,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+
+                      Gap(
+                        AppDimensions.marginOrPadding04,
+                      ),
+
+                      // Last message and unread badge
+                      Row(
+                        children: [
+                          // Last message or typing indicator
+                          Expanded(
+                            child: chat.isOtherPartyTyping
+                                ? Text(
+                                    context.localization.typing,
+                                    style: context.theme.textTheme.bodyMedium?.copyWith(
+                                      color: context.theme.colorScheme.primary,
+                                      fontStyle: FontStyle.italic,
+                                    ),
+                                  )
+                                : Text(
+                                    lastMessageText,
+                                    style: context.theme.textTheme.bodyMedium?.copyWith(
+                                      color: chat.unreadCount > 0
+                                          ? context.theme.colorScheme.onSurface
+                                          : context.theme.colorScheme.onSurface.applyOpacity(
+                                              value: AppConstants.opacity_06,
+                                            ),
+                                      fontWeight: chat.unreadCount > 0 ? FontWeight.w500 : FontWeight.normal,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                          ),
+
+                          // Unread count badge
+                          if (chat.unreadCount > 0)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppDimensions.marginOrPadding08,
+                                vertical: AppDimensions.marginOrPadding02,
+                              ),
+                              decoration: BoxDecoration(
+                                color: context.theme.colorScheme.primary,
+                                borderRadius: BorderRadius.circular(
+                                  AppDimensions.radius12,
+                                ),
+                              ),
+                              child: Text(
+                                chat.unreadCount > 99 ? '99+' : chat.unreadCount.toString(),
+                                style: context.theme.textTheme.bodySmall?.copyWith(
+                                  color: context.theme.colorScheme.onPrimary,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Ad image thumbnail (if available)
+                if (adImageUrl != null) ...[
+                  Gap(
+                    AppDimensions.marginOrPadding12,
+                  ),
+                  _buildAdThumbnail(
+                    context,
+                    adImageUrl,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -201,25 +205,25 @@ class ChatItemWidget extends ConsumerWidget {
           width: size,
           height: size,
           fit: BoxFit.cover,
-          placeholder:
-              (
-                BuildContext context,
-                String url,
-              ) => _buildPlaceholder(
-                context,
-                name,
-                size,
-              ),
-          errorWidget:
-              (
-                BuildContext context,
-                String url,
-                Object error,
-              ) => _buildPlaceholder(
-                context,
-                name,
-                size,
-              ),
+          placeholder: (
+            BuildContext context,
+            String url,
+          ) =>
+              _buildPlaceholder(
+            context,
+            name,
+            size,
+          ),
+          errorWidget: (
+            BuildContext context,
+            String url,
+            Object error,
+          ) =>
+              _buildPlaceholder(
+            context,
+            name,
+            size,
+          ),
         ),
       );
     }
@@ -252,6 +256,54 @@ class ChatItemWidget extends ConsumerWidget {
           initial,
           style: context.theme.textTheme.titleLarge?.copyWith(
             color: context.theme.colorScheme.onPrimaryContainer,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAdThumbnail(
+    BuildContext context,
+    String imageUrl,
+  ) {
+    const size = AppDimensions.height56;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(
+        AppDimensions.radius08,
+      ),
+      child: CachedNetworkImage(
+        imageUrl: imageUrl,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        placeholder: (
+          BuildContext context,
+          String url,
+        ) =>
+            Container(
+          width: size,
+          height: size,
+          color: context.theme.colorScheme.surfaceVariant,
+          child: Icon(
+            Icons.image_outlined,
+            color: context.theme.colorScheme.onSurfaceVariant,
+            size: size * 0.4,
+          ),
+        ),
+        errorWidget: (
+          BuildContext context,
+          String url,
+          Object error,
+        ) =>
+            Container(
+          width: size,
+          height: size,
+          color: context.theme.colorScheme.surfaceVariant,
+          child: Icon(
+            Icons.broken_image_outlined,
+            color: context.theme.colorScheme.onSurfaceVariant,
+            size: size * 0.4,
           ),
         ),
       ),
