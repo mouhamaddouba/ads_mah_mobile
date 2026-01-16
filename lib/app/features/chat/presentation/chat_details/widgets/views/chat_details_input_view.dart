@@ -1,7 +1,15 @@
 import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
+import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
+import 'package:ads_mah_mobile/app/features/generic/file_picker_sheet/file_picker_sheet_view.dart';
+import 'package:ads_mah_mobile/app/features/profile/presentation/widgets/views/profile_image_add_view.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
@@ -29,147 +37,99 @@ class ChatDetailsInputView extends HookConsumerWidget {
       chatDetailsControllerProvider.select(
         (
           value,
-        ) => value.isSendingMessage,
+        ) =>
+            value.isSendingMessage,
       ),
     );
 
-    final canRequestReview = ref.watch(
-      chatDetailsControllerProvider.select(
-        (
-          value,
-        ) => value.canRequestReview,
-      ),
-    );
+    return Column(
+      children: [
+        // Divider
+        AppDividerWidget(),
 
-    return Container(
-      padding: const EdgeInsets.all(
-        AppDimensions.marginOrPadding12,
-      ),
-      decoration: BoxDecoration(
-        color: context.theme.colorScheme.surface,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.applyOpacity(
-              value: AppConstants.opacity_01 / 2, // 0.05
-            ),
-            blurRadius: AppDimensions.radius10,
-            offset: const Offset(
-              AppDimensions.zero,
-              -AppDimensions.offset02,
-            ),
+        // Field
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppDimensions.marginOrPadding16,
+            vertical: AppDimensions.marginOrPadding12,
           ),
-        ],
-      ),
-      child: SafeArea(
-        child: Row(
-          children: [
-            // Request review button (for vendor)
-            if (canRequestReview)
-              IconButton(
-                onPressed: () => _requestReview(
+          child: Row(
+            children: [
+              // Plus button for attachments
+              AppIconWidget(
+                onTap: () => _showAttachmentOptions(
                   context,
                   ref,
                 ),
-                icon: Icon(
-                  Icons.star_outline,
-                  color: context.theme.colorScheme.primary,
-                ),
-                tooltip: context.localization.requestReview,
+                iconData: Icons.add,
+                color: context.theme.colorScheme.outline,
+                size: AppDimensions.iconSize24,
+                withBorder: true,
+                borderColor: context.theme.colorScheme.outline,
+                borderWidth: AppDimensions.thickness_1_5,
+                withBackground: true,
+                backgroundColor: context.theme.colorScheme.surface,
+                backgroundSize: AppDimensions.iconSize40,
+                backgroundPadding: AppDimensions.marginOrPadding04,
+                backgroundRadius: AppDimensions.radius08,
               ),
 
-            // Attachment button
-            IconButton(
-              onPressed: () => _showAttachmentOptions(
-                context,
-                ref,
+              const Gap(
+                AppDimensions.marginOrPadding12,
               ),
-              icon: Icon(
-                Icons.add,
-                color: context.theme.colorScheme.onSurface.applyOpacity(
-                  value: AppConstants.opacity_06,
-                ),
-              ),
-            ),
 
-            // Text field
-            Expanded(
-              child: TextField(
-                controller: textController,
-                focusNode: focusNode,
-                decoration: InputDecoration(
+              // Text field
+              Expanded(
+                child: AppTextFieldWidget(
+                  textController: textController,
+                  focusNode: focusNode,
+                  minLines: 1,
+                  maxLines: 4,
+                  textInputAction: TextInputAction.send,
+                  onChanged: (text) => ref.read(chatDetailsControllerProvider.notifier).onTextChanged(text),
+                  onFieldSubmitted: (_) => _sendMessage(
+                    context,
+                    ref,
+                    textController,
+                  ),
                   hintText: context.localization.writeYourMessage,
-                  hintStyle: context.theme.textTheme.bodyMedium?.copyWith(
-                    color: context.theme.colorScheme.onSurface.applyOpacity(
-                      value: AppConstants.opacity_05,
-                    ),
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      AppDimensions.radius24,
-                    ),
-                    borderSide: BorderSide.none,
-                  ),
-                  filled: true,
-                  fillColor: context.theme.colorScheme.surfaceContainerHighest,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: AppDimensions.marginOrPadding16,
-                    vertical: AppDimensions.marginOrPadding08,
-                  ),
+                  verticalPadding: AppDimensions.marginOrPadding08,
                 ),
-                maxLines: 4,
-                minLines: 1,
-                textInputAction: TextInputAction.send,
-                onChanged:
-                    (
-                      text,
-                    ) {
-                      final controller = ref.read(
-                        chatDetailsControllerProvider.notifier,
-                      );
-                      controller.onTextChanged(
-                        text,
-                      );
-                    },
-                onSubmitted:
-                    (
-                      _,
-                    ) => _sendMessage(
-                      context,
-                      ref,
-                      textController,
-                    ),
               ),
-            ),
 
-            Gap(
-              AppDimensions.marginOrPadding08,
-            ),
+              const Gap(
+                AppDimensions.marginOrPadding12,
+              ),
 
-            // Send button
-            IconButton(
-              onPressed: isSendingMessage
-                  ? null
-                  : () => _sendMessage(
-                      context,
-                      ref,
-                      textController,
-                    ),
-              icon: isSendingMessage
-                  ? const SizedBox(
-                      width: AppDimensions.circleSize20,
-                      height: AppDimensions.circleSize20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: AppDimensions.thickness02,
-                      ),
-                    )
-                  : Icon(
-                      Icons.send,
-                      color: context.theme.colorScheme.primary,
-                    ),
-            ),
-          ],
+              // Sending
+              if (isSendingMessage)
+                AppProgressWidget(
+                  size: AppDimensions.spinSize24,
+                ),
+
+              // Send button
+              if (!isSendingMessage)
+                AppIconWidget(
+                  iconData: Icons.send,
+                  color: context.theme.colorScheme.onPrimary,
+                  size: AppDimensions.iconSize24,
+                  withBackground: true,
+                  backgroundColor: context.theme.colorScheme.primary,
+                  backgroundSize: AppDimensions.iconSize40,
+                  backgroundPadding: AppDimensions.marginOrPadding04,
+                  backgroundRadius: AppDimensions.iconSize40,
+                  onTap: isSendingMessage
+                      ? null
+                      : () => _sendMessage(
+                            context,
+                            ref,
+                            textController,
+                          ),
+                ),
+            ],
+          ),
         ),
-      ),
+      ],
     );
   }
 
@@ -186,69 +146,62 @@ class ChatDetailsInputView extends HookConsumerWidget {
     );
     chatController.sendTextMessage(
       content: text,
-      onFailure:
-          (
-            message,
-            dialogType,
-          ) async {
-            await context.showAlertDialog(
-              message: message,
-              dialogTypeEnum: dialogType,
-              onOk: () => context.pop(),
-            );
-          },
+      onFailure: (
+        message,
+        dialogType,
+      ) async {
+        await context.showAlertDialog(
+          message: message,
+          dialogTypeEnum: dialogType,
+          onOk: () => context.pop(),
+        );
+      },
     );
 
     textController.clear();
   }
 
-  void _showAttachmentOptions(
+  Future<void> _showAttachmentOptions(
     BuildContext context,
     WidgetRef ref,
-  ) {
-    showModalBottomSheet(
-      context: context,
-      builder:
-          (
-            context,
-          ) => SafeArea(
-            child: Wrap(
-              children: [
-                ListTile(
-                  leading: const Icon(
-                    Icons.camera_alt,
-                  ),
-                  title: Text(
-                    context.localization.camera,
-                  ),
-                  onTap: () {
-                    context.pop();
-                    _pickImage(
-                      context,
-                      ref,
-                      ImageSource.camera,
-                    );
-                  },
-                ),
-                ListTile(
-                  leading: const Icon(
-                    Icons.photo_library,
-                  ),
-                  title: Text(
-                    context.localization.gallery,
-                  ),
-                  onTap: () {
-                    context.pop();
-                    _pickImage(
-                      context,
-                      ref,
-                      ImageSource.gallery,
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
+  ) async {
+    await context.showAppModalBottomSheet(
+      isScrollControlled: false,
+      widget: FilePickerSheetView(
+        onFilesSelected: (
+          List<XFile> files,
+        ) async {
+          if (files.length > 1) {
+            return;
+          }
+
+          final edited = files.first;
+
+          final cropped = await AppImageVideoUtils.cropImageWithImageCropper(
+            file: edited,
+          );
+
+          if (cropped == null) {
+            context.showToast(
+              context.localization.someErrorHappened,
+            );
+
+            return;
+          }
+
+          final croppedXFile = XFile(
+            cropped.path,
+          );
+
+          // final controller = ref.read(
+          //   profileControllerProvider.notifier,
+          // );
+          // await controller.updateProfilePicture(
+          //   context: context,
+          //   xFile: croppedXFile,
+          // );
+        },
+      ),
     );
   }
 
@@ -268,45 +221,17 @@ class ChatDetailsInputView extends HookConsumerWidget {
       );
       controller.sendImageMessage(
         imagePath: image.path,
-        onFailure:
-            (
-              message,
-              dialogType,
-            ) async {
-              await context.showAlertDialog(
-                message: message,
-                dialogTypeEnum: dialogType,
-                onOk: () => context.pop(),
-              );
-            },
+        onFailure: (
+          message,
+          dialogType,
+        ) async {
+          await context.showAlertDialog(
+            message: message,
+            dialogTypeEnum: dialogType,
+            onOk: () => context.pop(),
+          );
+        },
       );
     }
-  }
-
-  void _requestReview(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
-    final controller = ref.read(
-      chatDetailsControllerProvider.notifier,
-    );
-    controller.requestReview(
-      onFailure:
-          (
-            message,
-            dialogType,
-          ) async {
-            await context.showAlertDialog(
-              message: message,
-              dialogTypeEnum: dialogType,
-              onOk: () => context.pop(),
-            );
-          },
-      onSuccess: () {
-        context.showToast(
-          context.localization.reviewRequestSent,
-        );
-      },
-    );
   }
 }

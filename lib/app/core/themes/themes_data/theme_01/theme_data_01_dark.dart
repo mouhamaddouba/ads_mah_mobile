@@ -11,6 +11,7 @@ import 'theme_01_scheme_dark.dart';
 
 final themeData01Dark = ThemeData(
   useMaterial3: true,
+  fontFamily: AppFonts.family,
   colorScheme: theme01SchemeDark,
   scaffoldBackgroundColor: Theme01FlavorsColorsDark.scaffoldBackgroundColor,
   applyElevationOverlayColor: false,

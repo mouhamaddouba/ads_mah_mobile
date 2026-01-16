@@ -13,6 +13,7 @@ abstract class FirebaseCrashlyticsUtils {
     required FlutterErrorDetails errorDetails,
     bool isFatal = true,
   }) {
+    return Future.value();
     return FirebaseCrashlytics.instance.recordFlutterError(
       errorDetails,
       fatal: isFatal,
@@ -24,6 +25,7 @@ abstract class FirebaseCrashlyticsUtils {
     required StackTrace stackTrace,
     bool isFatal = true,
   }) {
+    return Future.value();
     return FirebaseCrashlytics.instance.recordError(
       error,
       stackTrace,

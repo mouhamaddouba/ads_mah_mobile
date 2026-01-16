@@ -383,11 +383,11 @@ abstract class AppDimensions {
   static const shareIconsSize = 30.0;
 
   ///region Thickness
-  static const thickness_01 = 0.1;
-  static const thickness_03 = 0.3;
-  static const thickness_08 = 0.8;
-  static const thickness_15 = 1.5;
-  static const thickness_18 = 1.8;
+  static const thickness_0_1 = 0.1;
+  static const thickness_0_3 = 0.3;
+  static const thickness_0_8 = 0.8;
+  static const thickness_1_5 = 1.5;
+  static const thickness_1_8 = 1.8;
   static const thickness01 = 01.0;
   static const thickness02 = 02.0;
   static const thickness03 = 03.0;

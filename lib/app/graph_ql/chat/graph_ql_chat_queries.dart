@@ -52,9 +52,6 @@ class GraphQLChatQueries {
           formattedCreatedAtTime
           formattedCreatedAtDate
         }
-        chatInitiatorRequestedAReview
-        chatInitiatorHasReviewedAlready
-        adPosterRequestedAReview
         adPosterHasReviewedAlready
       }
     }

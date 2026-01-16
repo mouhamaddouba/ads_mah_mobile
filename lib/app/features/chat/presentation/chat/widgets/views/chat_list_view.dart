@@ -25,7 +25,8 @@ class ChatListView extends ConsumerWidget {
       chatControllerProvider.select(
         (
           value,
-        ) => value.chats,
+        ) =>
+            value.chats,
       ),
     );
 
@@ -35,45 +36,43 @@ class ChatListView extends ConsumerWidget {
           chatControllerProvider.notifier,
         );
         await controller.refreshChats(
-          onFailure:
-              (
-                String message,
-                DialogTypeEnum dialogTypeEnum,
-              ) async {
-                await context.showAlertDialog(
-                  message: message,
-                  dialogTypeEnum: dialogTypeEnum,
-                  onOk: () {
-                    context.pop();
-                  },
-                );
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                context.pop();
               },
+            );
+          },
         );
       },
       child: ListView.separated(
         itemCount: chats.length,
         padding: const EdgeInsets.symmetric(
-          vertical: AppDimensions.marginOrPadding16,
+          vertical: AppDimensions.zero,
         ),
-        separatorBuilder:
-            (
-              BuildContext context,
-              int index,
-            ) => const Gap(
-              AppDimensions.marginOrPadding12,
-            ),
-        itemBuilder:
-            (
-              BuildContext context,
-              int index,
-            ) {
-              // Chat item
-              final chat = chats[index];
+        itemBuilder: (
+          BuildContext context,
+          int index,
+        ) {
+          // Chat item
+          final chat = chats[index];
 
-              return ChatItemWidget(
-                chat: chat,
-              );
-            },
+          return ChatItemWidget(
+            chat: chat,
+          );
+        },
+        separatorBuilder: (
+          BuildContext context,
+          int index,
+        ) =>
+            const Gap(
+          AppDimensions.marginOrPadding12,
+        ),
       ),
     );
   }

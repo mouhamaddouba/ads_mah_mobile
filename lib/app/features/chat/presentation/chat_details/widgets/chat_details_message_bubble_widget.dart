@@ -1,15 +1,16 @@
-import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:ads_mah_mobile/l10n/providers/locale_name_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
 
 /// Widget for a single message bubble.
-class ChatDetailsMessageBubbleWidget extends StatelessWidget {
+class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
   final ChatMessage message;
   final bool isMe;
 
@@ -22,179 +23,295 @@ class ChatDetailsMessageBubbleWidget extends StatelessWidget {
   @override
   Widget build(
     BuildContext context,
+    WidgetRef ref,
   ) {
+    final localeKey = ref.watch(
+      localeNameProvider,
+    );
+
     return Align(
-      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        margin: EdgeInsets.only(
-          bottom: AppDimensions.marginOrPadding08,
-          left: isMe
-              ? AppDimensions.marginOrPadding40 + AppDimensions.marginOrPadding08
-              : AppDimensions.zero,
-          right: isMe
-              ? AppDimensions.zero
-              : AppDimensions.marginOrPadding40 + AppDimensions.marginOrPadding08,
-        ),
-        child: Column(
-          crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-          children: [
-            // Message content
-            Container(
-              padding: message.type == ChatMessageType.image
-                  ? EdgeInsets.zero
-                  : const EdgeInsets.symmetric(
-                      horizontal: AppDimensions.marginOrPadding12,
-                      vertical: AppDimensions.marginOrPadding08,
-                    ),
-              decoration: BoxDecoration(
-                color: isMe
-                    ? context.theme.colorScheme.primary
-                    : context.theme.colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.only(
-                  topLeft: const Radius.circular(
-                    AppDimensions.radius16,
-                  ),
-                  topRight: const Radius.circular(
-                    AppDimensions.radius16,
-                  ),
-                  bottomLeft: isMe
-                      ? const Radius.circular(
-                          AppDimensions.radius16,
-                        )
-                      : const Radius.circular(
-                          AppDimensions.radius04,
-                        ),
-                  bottomRight: isMe
-                      ? const Radius.circular(
-                          AppDimensions.radius04,
-                        )
-                      : const Radius.circular(
-                          AppDimensions.radius16,
-                        ),
-                ),
-              ),
-              child: message.type == ChatMessageType.image
-                  ? _buildImageMessage(
-                      context,
-                    )
-                  : _buildTextMessage(
-                      context,
-                    ),
-            ),
-
-            Gap(
-              AppDimensions.marginOrPadding04,
-            ),
-
-            // Time and read status
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  DateFormat(
-                    'HH:mm',
-                  ).format(
-                    message.createdAt,
-                  ),
-                  style: context.theme.textTheme.bodySmall?.copyWith(
-                    color: context.theme.colorScheme.onSurface.applyOpacity(
-                      value: AppConstants.opacity_05,
-                    ),
-                    fontSize: AppDimensions.fontSize10,
-                  ),
-                ),
-                if (isMe) ...[
-                  // Space
-                  Gap(
-                    AppDimensions.marginOrPadding04,
-                  ),
-
-                  // Status
-                  Icon(
-                    message.isRead ? Icons.done_all : Icons.done,
-                    size: AppDimensions.iconSize14,
-                    color: message.isRead
-                        ? context.theme.colorScheme.primary
-                        : context.theme.colorScheme.onSurface.applyOpacity(
-                            value: AppConstants.opacity_05,
-                          ),
-                  ),
-                ],
-              ],
-            ),
-          ],
-        ),
+      alignment: _getAlignment(),
+      child: _buildMainColumn(
+        context,
+        localeKey,
       ),
     );
+  }
+
+  Widget _buildMainColumn(
+    BuildContext context,
+    String? localeKey,
+  ) {
+    return Container(
+      margin: _getBubbleMargin(),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: _getCrossAxisAlignment(),
+        children: [
+          _buildBubbleWithTail(
+            context,
+          ),
+          const Gap(AppDimensions.marginOrPadding04),
+          _buildMetadata(
+            context,
+            localeKey,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBubbleWithTail(
+    BuildContext context,
+  ) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        _buildBubbleContent(context),
+        _buildTailNip(context),
+      ],
+    );
+  }
+
+  Widget _buildBubbleContent(
+    BuildContext context,
+  ) {
+    return Container(
+      padding: _getPadding(),
+      decoration: _getBubbleDecoration(context),
+      child: _buildMessageContent(context),
+    );
+  }
+
+  Widget _buildMessageContent(
+    BuildContext context,
+  ) {
+    if (message.type == ChatMessageType.image) {
+      return _buildImageMessage(context);
+    }
+    return _buildTextMessage(context);
   }
 
   Widget _buildTextMessage(
     BuildContext context,
   ) {
-    return Text(
+    return AppTextWidget(
       message.content,
-      style: context.theme.textTheme.bodyMedium?.copyWith(
-        color: isMe ? context.theme.colorScheme.onPrimary : context.theme.colorScheme.onSurface,
-      ),
+      textColor: isMe ? Colors.white : Colors.black87,
+      fontSize: AppDimensions.fontSize14,
     );
   }
 
   Widget _buildImageMessage(
     BuildContext context,
   ) {
-    return ClipRRect(
-      borderRadius: BorderRadius.only(
-        topLeft: const Radius.circular(
-          AppDimensions.radius16,
+    return AppImageWidget(
+      path: message.imageUrl,
+      width: AppDimensions.width200,
+      fit: BoxFit.cover,
+      isRounded: true,
+      radius: AppDimensions.radius12,
+      disablePreview: false, // Allow previewing images
+    );
+  }
+
+  Widget _buildMetadata(
+    BuildContext context,
+    String? localeKey,
+  ) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (isMe) ...[
+          _buildReadStatus(
+            context,
+          ),
+          const Gap(
+            AppDimensions.marginOrPadding04,
+          ),
+        ],
+        _buildTimestamp(
+          context,
+          localeKey,
         ),
-        topRight: const Radius.circular(
-          AppDimensions.radius16,
-        ),
-        bottomLeft: isMe
-            ? const Radius.circular(
-                AppDimensions.radius16,
-              )
-            : const Radius.circular(
-                AppDimensions.radius04,
-              ),
-        bottomRight: isMe
-            ? const Radius.circular(
-                AppDimensions.radius04,
-              )
-            : const Radius.circular(
-                AppDimensions.radius16,
-              ),
+      ],
+    );
+  }
+
+  Widget _buildReadStatus(
+    BuildContext context,
+  ) {
+    return Icon(
+      message.isRead ? Icons.done_all : Icons.done,
+      size: AppDimensions.iconSize14,
+      color: message.isRead ? context.theme.colorScheme.primary : context.theme.colorScheme.outline,
+    );
+  }
+
+  Widget _buildTimestamp(
+    BuildContext context,
+    String? localeKey,
+  ) {
+    return AppTextWidget(
+      DateFormat(
+        'hh:mm a',
+        localeKey,
+      ).format(
+        message.createdAt,
       ),
-      child: CachedNetworkImage(
-        imageUrl: message.imageUrl ?? '',
-        width: AppDimensions.width200,
-        fit: BoxFit.cover,
-        placeholder:
-            (
-              BuildContext context,
-              String url,
-            ) => Container(
-              width: AppDimensions.width200,
-              height: AppDimensions.height150,
-              color: context.theme.colorScheme.surfaceContainerHighest,
-              child: const Center(
-                child: CircularProgressIndicator(),
-              ),
-            ),
-        errorWidget:
-            (
-              BuildContext context,
-              String url,
-              Object error,
-            ) => Container(
-              width: AppDimensions.width200,
-              height: AppDimensions.height150,
-              color: context.theme.colorScheme.surfaceContainerHighest,
-              child: const Icon(
-                Icons.broken_image,
-              ),
-            ),
+      textColor: context.theme.colorScheme.outline,
+      fontSize: AppDimensions.fontSize10,
+    );
+  }
+
+  Widget _buildTailNip(
+    BuildContext context,
+  ) {
+    return Positioned(
+      top: 0,
+      left: isMe ? -6 : null, // Increase overlap
+      right: !isMe ? -6 : null, // Increase overlap
+      child: CustomPaint(
+        painter: _BubbleTailPainter(
+          color: _getBubbleColor(context),
+          isMe: isMe,
+          borderColor: !isMe ? context.theme.colorScheme.outlineVariant : null,
+        ),
+        size: const Size(8, 6), // Slightly larger for better slope
       ),
     );
+  }
+
+  // --- Helper Methods for Styling ---
+
+  Alignment _getAlignment() {
+    // AS PER USER REQUEST: Mine is on the LEFT, His is on the RIGHT
+    return isMe ? Alignment.centerLeft : Alignment.centerRight;
+  }
+
+  CrossAxisAlignment _getCrossAxisAlignment() {
+    return isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start;
+  }
+
+  EdgeInsetsDirectional _getBubbleMargin() {
+    return EdgeInsetsDirectional.only(
+      bottom: AppDimensions.marginOrPadding12,
+      start: !isMe ? AppDimensions.marginOrPadding20 : AppDimensions.zero,
+      end: isMe ? AppDimensions.marginOrPadding20 : AppDimensions.zero,
+    );
+  }
+
+  EdgeInsets _getPadding() {
+    if (message.type == ChatMessageType.image) {
+      return EdgeInsets.zero;
+    }
+    return const EdgeInsets.symmetric(
+      horizontal: AppDimensions.marginOrPadding12,
+      vertical: AppDimensions.marginOrPadding08,
+    );
+  }
+
+  BoxDecoration _getBubbleDecoration(
+    BuildContext context,
+  ) {
+    return BoxDecoration(
+      color: _getBubbleColor(context),
+      borderRadius: _getBorderRadius(context),
+      border: !isMe
+          ? Border.all(
+              color: context.theme.colorScheme.outlineVariant,
+              width: 0.5,
+            )
+          : null,
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(0.03),
+          blurRadius: 2,
+          offset: const Offset(0, 1),
+        ),
+      ],
+    );
+  }
+
+  Color _getBubbleColor(
+    BuildContext context,
+  ) {
+    // Mine is filled (dark grey), His is white
+    return isMe ? Colors.grey[700]! : Colors.white;
+  }
+
+  BorderRadius _getBorderRadius(
+    BuildContext context,
+  ) {
+    return BorderRadius.only(
+      topLeft: isMe ? Radius.zero : const Radius.circular(AppDimensions.radius12),
+      topRight: !isMe ? Radius.zero : const Radius.circular(AppDimensions.radius12),
+      bottomLeft: const Radius.circular(AppDimensions.radius12),
+      bottomRight: const Radius.circular(AppDimensions.radius12),
+    );
+  }
+}
+
+class _BubbleTailPainter extends CustomPainter {
+  final Color color;
+  final bool isMe;
+  final Color? borderColor;
+
+  _BubbleTailPainter({
+    required this.color,
+    required this.isMe,
+    this.borderColor,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill;
+
+    final path = Path();
+    if (isMe) {
+      // Shape for ME (Left side) - Triangular nip
+      path.moveTo(size.width, 0);
+      path.lineTo(0, 0);
+      path.lineTo(size.width, size.height);
+      path.close();
+    } else {
+      // Shape for HIM (Right side) - Triangular nip
+      path.moveTo(0, 0);
+      path.lineTo(size.width, 0);
+      path.lineTo(0, size.height);
+      path.close();
+    }
+
+    canvas.drawPath(path, paint);
+
+    if (borderColor != null) {
+      final borderPaint = Paint()
+        ..color = borderColor!
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.5
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+
+      final borderPath = Path();
+      if (isMe) {
+        // Draw only the upper and outer sloped edge
+        borderPath.moveTo(size.width, size.height);
+        borderPath.lineTo(0, 0);
+        borderPath.lineTo(size.width, 0);
+      } else {
+        // Draw only the upper and outer sloped edge
+        borderPath.moveTo(0, size.height);
+        borderPath.lineTo(size.width, 0);
+        borderPath.lineTo(0, 0);
+      }
+      canvas.drawPath(borderPath, borderPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _BubbleTailPainter oldDelegate) {
+    return oldDelegate.color != color || oldDelegate.isMe != isMe || oldDelegate.borderColor != borderColor;
   }
 }

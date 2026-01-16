@@ -41,23 +41,21 @@ class _ChatPageState extends ConsumerState<ChatPage> {
         final controller = ref.read(
           chatControllerProvider.notifier,
         );
-
         await controller.afterViewReady(
           currentUserId: user.id,
           authToken: token,
-          onFailure:
-              (
-                String message,
-                DialogTypeEnum dialogTypeEnum,
-              ) async {
-                await context.showAlertDialog(
-                  message: message,
-                  dialogTypeEnum: dialogTypeEnum,
-                  onOk: () {
-                    context.pop();
-                  },
-                );
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                context.pop();
               },
+            );
+          },
         );
       },
     );
@@ -70,7 +68,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
     return AppBasePage(
       appBar: const ChatAppBarView(),
       content: const ChatContent(),
-      withHorizontalPadding: false,
+      withHorizontalPadding: true,
       backgroundColor: context.backgroundForSplashAndAuthPages,
       statusBarColor: context.backgroundForSplashAndAuthPages,
     );

@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -22,7 +23,8 @@ class ChatDetailsTypingIndicatorView extends ConsumerWidget {
       chatDetailsControllerProvider.select(
         (
           value,
-        ) => value.isOtherPartyTyping,
+        ) =>
+            value.isOtherPartyTyping,
       ),
     );
 
@@ -39,15 +41,20 @@ class ChatDetailsTypingIndicatorView extends ConsumerWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // Dots
           _buildTypingDots(
             context,
           ),
+
+          // Space
           Gap(
             AppDimensions.marginOrPadding08,
           ),
-          Text(
+
+          // Typing text
+          AppTextWidget(
             context.localization.typing,
-            style: context.theme.textTheme.bodySmall?.copyWith(
+            textStyle: context.theme.textTheme.bodySmall?.copyWith(
               color: context.theme.colorScheme.primary,
               fontStyle: FontStyle.italic,
             ),
@@ -75,32 +82,31 @@ class ChatDetailsTypingIndicatorView extends ConsumerWidget {
             duration: Duration(
               milliseconds: 600 + (index * 200),
             ),
-            builder:
-                (
-                  context,
-                  value,
-                  child,
-                ) {
-                  return Transform.translate(
-                    offset: Offset(
-                      AppDimensions.zero,
-                      -AppDimensions.marginOrPadding04 * (1 - value),
+            builder: (
+              context,
+              value,
+              child,
+            ) {
+              return Transform.translate(
+                offset: Offset(
+                  AppDimensions.zero,
+                  -AppDimensions.marginOrPadding04 * (1 - value),
+                ),
+                child: Container(
+                  width: AppDimensions.marginOrPadding06,
+                  height: AppDimensions.marginOrPadding06,
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: AppDimensions.marginOrPadding02,
+                  ),
+                  decoration: BoxDecoration(
+                    color: context.theme.colorScheme.primary.applyOpacity(
+                      value: value,
                     ),
-                    child: Container(
-                      width: AppDimensions.marginOrPadding06,
-                      height: AppDimensions.marginOrPadding06,
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: AppDimensions.marginOrPadding02,
-                      ),
-                      decoration: BoxDecoration(
-                        color: context.theme.colorScheme.primary.applyOpacity(
-                          value: value,
-                        ),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  );
-                },
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              );
+            },
           );
         },
       ),

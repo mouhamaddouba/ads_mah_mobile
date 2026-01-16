@@ -74,3 +74,5 @@ lib/app/core/env
 
 # FVM Version Cache
 .fvm/
+
+.agent

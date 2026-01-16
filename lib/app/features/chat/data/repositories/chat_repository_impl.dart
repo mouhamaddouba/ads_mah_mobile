@@ -20,9 +20,9 @@ class ChatRepositoryImpl implements IChatRepository {
     required ApiCaller apiCaller,
     required AuthService authService,
     required GraphQLService graphQLService,
-  }) : _apiCaller = apiCaller,
-       _authService = authService,
-       _graphQLService = graphQLService;
+  })  : _apiCaller = apiCaller,
+        _authService = authService,
+        _graphQLService = graphQLService;
 
   @override
   Future<List<Chat>> getChats() async {
@@ -32,30 +32,40 @@ class ChatRepositoryImpl implements IChatRepository {
     await _apiCaller.get(
       url: '${AppUrls.authorized}/chats',
       token: token,
-      onSuccess:
-          (
-            dynamic result,
-          ) {
-            final data = result['data'] as List<dynamic>?;
-            if (data != null) {
-              for (final item in data) {
+      onSuccess: (
+        dynamic result,
+      ) {
+        dynamic dataList;
+        if (result is List) {
+          dataList = result;
+        } else if (result is Map) {
+          dataList = result['data'] ?? result['chats'] ?? result['items'];
+        }
+
+        if (dataList is List) {
+          for (final item in dataList) {
+            try {
+              if (item is Map<String, dynamic>) {
                 chats.add(
                   Chat.fromJson(
-                    item as Map<String, dynamic>,
+                    item,
                   ),
                 );
               }
+            } catch (e) {
+              print('Error mapping Chat from REST: $e - Item: $item');
             }
-          },
-      onError:
-          (
-            _,
-            message,
-          ) {
-            throw Exception(
-              message,
-            );
-          },
+          }
+        }
+      },
+      onError: (
+        _,
+        message,
+      ) {
+        throw Exception(
+          message,
+        );
+      },
     );
 
     return chats;
@@ -81,30 +91,40 @@ class ChatRepositoryImpl implements IChatRepository {
       url: '${AppUrls.authorized}/chats/$chatId/messages',
       token: token,
       queryParameters: queryParams,
-      onSuccess:
-          (
-            dynamic result,
-          ) {
-            final data = result['data'] as List<dynamic>?;
-            if (data != null) {
-              for (final item in data) {
+      onSuccess: (
+        dynamic result,
+      ) {
+        dynamic dataList;
+        if (result is List) {
+          dataList = result;
+        } else if (result is Map) {
+          dataList = result['data'] ?? result['messages'] ?? result['items'];
+        }
+
+        if (dataList is List) {
+          for (final item in dataList) {
+            try {
+              if (item is Map<String, dynamic>) {
                 messages.add(
                   ChatMessage.fromJson(
-                    item as Map<String, dynamic>,
+                    item,
                   ),
                 );
               }
+            } catch (e) {
+              print('Error mapping ChatMessage from REST: $e - Item: $item');
             }
-          },
-      onError:
-          (
-            _,
-            message,
-          ) {
-            throw Exception(
-              message,
-            );
-          },
+          }
+        }
+      },
+      onError: (
+        _,
+        message,
+      ) {
+        throw Exception(
+          message,
+        );
+      },
     );
 
     return messages;
@@ -116,35 +136,36 @@ class ChatRepositoryImpl implements IChatRepository {
     required String content,
   }) async {
     ChatMessage? sentMessage;
-    final token = await _authService.token;
+    final user = await _authService.user;
+    final senderId = user?.id ?? 0;
 
-    await _apiCaller.post(
-      url: '${AppUrls.authorized}/chats/$chatId/messages',
-      token: token,
-      data: {
-        'content': content,
+    await _graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLChatMutations.createChatMessage,
+      variables: {
+        'chatId': chatId,
+        'senderId': senderId,
         'type': 'text',
+        'content': content,
       },
-      onSuccess:
-          (
-            dynamic result,
-          ) {
-            final data = result['data'] as Map<String, dynamic>?;
-            if (data != null) {
-              sentMessage = ChatMessage.fromJson(
-                data,
-              );
-            }
-          },
-      onError:
-          (
-            _,
-            message,
-          ) {
-            throw Exception(
-              message,
-            );
-          },
+      onSuccess: (
+        result,
+      ) async {
+        final data = result['createChatMessage'] as Map<String, dynamic>?;
+        if (data != null) {
+          sentMessage = ChatMessage.fromGraphQL(
+            data,
+            chatId,
+          );
+        }
+      },
+      onFailure: (
+        message,
+      ) async {
+        throw Exception(
+          message,
+        );
+      },
     );
 
     if (sentMessage == null) {
@@ -177,26 +198,24 @@ class ChatRepositoryImpl implements IChatRepository {
       url: '${AppUrls.authorized}/chats/$chatId/messages',
       token: token,
       data: formData,
-      onSuccess:
-          (
-            dynamic result,
-          ) {
-            final data = result['data'] as Map<String, dynamic>?;
-            if (data != null) {
-              sentMessage = ChatMessage.fromJson(
-                data,
-              );
-            }
-          },
-      onError:
-          (
-            _,
-            message,
-          ) {
-            throw Exception(
-              message,
-            );
-          },
+      onSuccess: (
+        dynamic result,
+      ) {
+        final data = result['data'] as Map<String, dynamic>?;
+        if (data != null) {
+          sentMessage = ChatMessage.fromJson(
+            data,
+          );
+        }
+      },
+      onError: (
+        _,
+        message,
+      ) {
+        throw Exception(
+          message,
+        );
+      },
     );
 
     if (sentMessage == null) {
@@ -211,26 +230,25 @@ class ChatRepositoryImpl implements IChatRepository {
   @override
   Future<void> markChatAsRead({
     required int chatId,
+    required int receiverId,
   }) async {
-    final token = await _authService.token;
-
-    await _apiCaller.post(
-      url: '${AppUrls.authorized}/chats/$chatId/read',
-      token: token,
-      data: {},
-      onSuccess:
-          (
-            _,
-          ) {},
-      onError:
-          (
-            _,
-            message,
-          ) {
-            throw Exception(
-              message,
-            );
-          },
+    await _graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLChatMutations.markChatAsRead,
+      variables: {
+        'id': chatId,
+        'receiverId': receiverId,
+      },
+      onSuccess: (
+        _,
+      ) async {},
+      onFailure: (
+        message,
+      ) async {
+        throw Exception(
+          message,
+        );
+      },
     );
   }
 
@@ -244,19 +262,17 @@ class ChatRepositoryImpl implements IChatRepository {
       url: '${AppUrls.authorized}/chats/$chatId',
       token: token,
       data: {},
-      onSuccess:
-          (
-            _,
-          ) {},
-      onError:
-          (
-            _,
-            message,
-          ) {
-            throw Exception(
-              message,
-            );
-          },
+      onSuccess: (
+        _,
+      ) {},
+      onError: (
+        _,
+        message,
+      ) {
+        throw Exception(
+          message,
+        );
+      },
     );
   }
 
@@ -270,19 +286,17 @@ class ChatRepositoryImpl implements IChatRepository {
       url: '${AppUrls.authorized}/chats/$chatId/request-review',
       token: token,
       data: {},
-      onSuccess:
-          (
-            _,
-          ) {},
-      onError:
-          (
-            _,
-            message,
-          ) {
-            throw Exception(
-              message,
-            );
-          },
+      onSuccess: (
+        _,
+      ) {},
+      onError: (
+        _,
+        message,
+      ) {
+        throw Exception(
+          message,
+        );
+      },
     );
   }
 
@@ -301,19 +315,17 @@ class ChatRepositoryImpl implements IChatRepository {
         'rating': rating,
         'comment': comment,
       },
-      onSuccess:
-          (
-            _,
-          ) {},
-      onError:
-          (
-            _,
-            message,
-          ) {
-            throw Exception(
-              message,
-            );
-          },
+      onSuccess: (
+        _,
+      ) {},
+      onError: (
+        _,
+        message,
+      ) {
+        throw Exception(
+          message,
+        );
+      },
     );
   }
 
@@ -331,18 +343,16 @@ class ChatRepositoryImpl implements IChatRepository {
         'senderId': senderId,
         'content': content,
       },
-      onSuccess:
-          (
-            _,
-          ) async {},
-      onFailure:
-          (
-            message,
-          ) async {
-            throw Exception(
-              message,
-            );
-          },
+      onSuccess: (
+        _,
+      ) async {},
+      onFailure: (
+        message,
+      ) async {
+        throw Exception(
+          message,
+        );
+      },
     );
   }
 
@@ -353,29 +363,35 @@ class ChatRepositoryImpl implements IChatRepository {
     await _graphQLService.query(
       path: AppUrls.authorized,
       document: GraphQLChatQueries.fetchChats,
-      onSuccess:
-          (
-            result,
-          ) async {
-            final chatsData = result['chats'] as List<dynamic>?;
-            if (chatsData != null) {
-              for (final chatData in chatsData) {
-                chats.add(
-                  Chat.fromGraphQL(
-                    chatData as Map<String, dynamic>,
-                  ),
-                );
-              }
+      onSuccess: (
+        result,
+      ) async {
+        dynamic chatsList;
+        if (result is List) {
+          chatsList = result;
+        } else {
+          chatsList = result['chats'] ?? result['data'];
+        }
+
+        if (chatsList is List) {
+          for (final chatData in chatsList) {
+            if (chatData is Map<String, dynamic>) {
+              chats.add(
+                Chat.fromGraphQL(
+                  chatData,
+                ),
+              );
             }
-          },
-      onFailure:
-          (
-            message,
-          ) async {
-            throw Exception(
-              message,
-            );
-          },
+          }
+        }
+      },
+      onFailure: (
+        message,
+      ) async {
+        throw Exception(
+          message,
+        );
+      },
     );
 
     return chats;

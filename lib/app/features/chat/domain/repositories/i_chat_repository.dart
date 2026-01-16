@@ -29,6 +29,7 @@ abstract class IChatRepository {
   /// Marks all messages in a chat as read.
   Future<void> markChatAsRead({
     required int chatId,
+    required int receiverId,
   });
 
   /// Deletes a chat (Telegram-style: deleted for both users).

@@ -94,8 +94,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get youDontHaveFollowedUsers => 'You don\'t have followed users';
 
   @override
-  String get pressTheFollowButtonInAUsersProfileToNeverMissTheirAds =>
-      'Press the follow button in a user\'s profile to never miss their ads!';
+  String get pressTheFollowButtonInAUsersProfileToNeverMissTheirAds => 'Press the follow button in a user\'s profile to never miss their ads!';
 
   @override
   String get forgotPassword => 'Forgot password?';
@@ -118,12 +117,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A verification code will be sent to you via SMS or e-mail each time you try to log in to your account from a new device, which enhances your account protection';
 
   @override
-  String get sendVerificationCodeViaEmailToEnableOrDisable =>
-      'Send verification code via e-mail to enable or disable';
+  String get sendVerificationCodeViaEmailToEnableOrDisable => 'Send verification code via e-mail to enable or disable';
 
   @override
-  String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled =>
-      'Your account protection is weak because this feature is disabled';
+  String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled => 'Your account protection is weak because this feature is disabled';
 
   @override
   String get yourAccountHasAnEnhancedProtectionLevel => 'Your account has an enhanced protection level';
@@ -157,8 +154,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acceptedFormats => 'Accepted formats';
 
   @override
-  String get yourProfilePictureNeedsToFollowTheCommonCommunityRules =>
-      'Your profile picture needs to follow the common community rules';
+  String get yourProfilePictureNeedsToFollowTheCommonCommunityRules => 'Your profile picture needs to follow the common community rules';
 
   @override
   String get profilePictureMaxSize => 'Profile picture max size';
@@ -185,8 +181,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get doYouReallyWishToCancelPublishing => 'Do you really wish to cancel publishing?';
 
   @override
-  String
-  get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo =>
+  String get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo =>
       'You can save your classified ad as a draft and finish it later through my ads page whenever you want; do you wish to do so?';
 
   @override
@@ -265,8 +260,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get submit => 'Submit';
 
   @override
-  String
-  get automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn =>
+  String get automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn =>
       'Automatic reviews help with building better trust between users by leaving a positive review for the user after 15 days once they have submitted a review for the other party in a transaction, even if one party doesn\'t leave a review in return';
 
   @override
@@ -276,8 +270,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get username => 'Username';
 
   @override
-  String get youWillBeLoggedOutOfAllOtherLoggedInDevices =>
-      'You will be logged out of all previously logged in devices that used the old password';
+  String get youWillBeLoggedOutOfAllOtherLoggedInDevices => 'You will be logged out of all previously logged in devices that used the old password';
 
   @override
   String get phoneNumber => 'Phone number';
@@ -331,12 +324,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordChangedSuccessfully => 'Password changed successfully';
 
   @override
-  String get twoFactorAuthenticationEnabledSuccessfully =>
-      'Two-factor authentication enabled successfully';
+  String get twoFactorAuthenticationEnabledSuccessfully => 'Two-factor authentication enabled successfully';
 
   @override
-  String get twoFactorAuthenticationDisabledSuccessfully =>
-      'Two-factor authentication disabled successfully';
+  String get twoFactorAuthenticationDisabledSuccessfully => 'Two-factor authentication disabled successfully';
 
   @override
   String get myProfile => 'My profile';
@@ -360,22 +351,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get misses => 'Misses';
 
   @override
-  String get locationOfResidenceHelpsShowingRelativeAds =>
-      'Location of residence helps showing you relative ads';
+  String get locationOfResidenceHelpsShowingRelativeAds => 'Location of residence helps showing you relative ads';
 
   @override
   String get locationOfResidence => 'Location';
 
   @override
-  String get youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs =>
-      'You uploaded an image that is above the max size constraint which is';
+  String get youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs => 'You uploaded an image that is above the max size constraint which is';
 
   @override
   String get improvingContentRelativityOptional => 'Improving content relativity (Optional)';
 
   @override
-  String get pleaseEnterYourAddressForBetterContent =>
-      'Please enter your address for better content (Optional)';
+  String get pleaseEnterYourAddressForBetterContent => 'Please enter your address for better content (Optional)';
 
   @override
   String get firstName => 'First name';
@@ -408,12 +396,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appSettings => 'App Settings';
 
   @override
-  String get checkThisPageRegularlyToAlwaysStayUpToDate =>
-      'Check this page regularly to always stay up to date!';
+  String get checkThisPageRegularlyToAlwaysStayUpToDate => 'Check this page regularly to always stay up to date!';
 
   @override
-  String get completeAndEditYourSettingsAndPreferences =>
-      'Complete and edit your settings and preferences';
+  String get completeAndEditYourSettingsAndPreferences => 'Complete and edit your settings and preferences';
 
   @override
   String get classifiedAds => 'Classified ads';
@@ -440,8 +426,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectionAndSecurity => 'Connection and Security';
 
   @override
-  String get protectYourAccountAndReviewSecurityLevel =>
-      'Protect your account and review security level';
+  String get protectYourAccountAndReviewSecurityLevel => 'Protect your account and review security level';
 
   @override
   String get accountProtectionLevel => 'Account protection level';
@@ -558,8 +543,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tharifLibrary => 'Tharif library';
 
   @override
-  String get pleasePayTheAmountDueWithinAPeriodNotExceedingOneWeek =>
-      'Please pay the amount due within a period not exceeding one week';
+  String get pleasePayTheAmountDueWithinAPeriodNotExceedingOneWeek => 'Please pay the amount due within a period not exceeding one week';
 
   @override
   String get universities => 'Universities';
@@ -1078,8 +1062,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get version => 'Version';
 
   @override
-  String get doNotHesitateToContactUsOnSocialMediaPlatforms =>
-      'Do not hesitate to contact us on social media platforms';
+  String get doNotHesitateToContactUsOnSocialMediaPlatforms => 'Do not hesitate to contact us on social media platforms';
 
   @override
   String get whyAreWeHereQuestion => 'Why are we here?';
@@ -1211,8 +1194,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get areYouSureToDelete => 'Are you sure to delete this item? This action cannot be undone.';
 
   @override
-  String get areYouSureYouWantToDeleteAccount =>
-      'Are you sure you want to delete your account? this action can\'t be undone';
+  String get areYouSureYouWantToDeleteAccount => 'Are you sure you want to delete your account? this action can\'t be undone';
 
   @override
   String get didNotGetTheCodeResend => 'Did not get the code?';
@@ -1302,8 +1284,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get additionalInfo => 'Additional info';
 
   @override
-  String get provideUsWithMoreDetailsToHelpUsSolveTheProblemTheBestWay =>
-      'Provide us with more details to help us solve the problem the best way';
+  String get provideUsWithMoreDetailsToHelpUsSolveTheProblemTheBestWay => 'Provide us with more details to help us solve the problem the best way';
 
   @override
   String get reason => 'Reason';
@@ -1459,8 +1440,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get oldest => 'Oldest';
 
   @override
-  String get ratingsArePublishedAfter =>
-      'Ratings are published after 15 days of transaction, and are sorted by date from oldest to latest';
+  String get ratingsArePublishedAfter => 'Ratings are published after 15 days of transaction, and are sorted by date from oldest to latest';
 
   @override
   String get membersRatings => 'Members ratings';
@@ -1517,8 +1497,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountCreatedSuccessfully => 'Account created successfully';
 
   @override
-  String get thisProcessIsIrreversibleAreYouSureYouWantToProceed =>
-      'This process is irreversible, are you sure you want to proceed?';
+  String get thisProcessIsIrreversibleAreYouSureYouWantToProceed => 'This process is irreversible, are you sure you want to proceed?';
 
   @override
   String get selectedAds => 'Selected ads';
@@ -1707,12 +1686,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appCanNotWorkOnRootedDevice => 'App can not work on rooted device.';
 
   @override
-  String get appCanNotWorkWhenDeveloperModeIsEnabled =>
-      'App can not work when developer mode is enabled.';
+  String get appCanNotWorkWhenDeveloperModeIsEnabled => 'App can not work when developer mode is enabled.';
 
   @override
-  String get areYouSureToLogoutAllYourDataWillBeDeleted =>
-      'Are you sure to logout? all your data will be deleted.';
+  String get areYouSureToLogoutAllYourDataWillBeDeleted => 'Are you sure to logout? all your data will be deleted.';
 
   @override
   String get areYouSureToExitTheApp => 'Are you sure to exit the app?';
@@ -1742,12 +1719,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teacherInfo => 'Teacher info';
 
   @override
-  String get isNotSafeDeviceMessage =>
-      '- Your device is not secure. Please use a safer device to access this app.';
+  String get isNotSafeDeviceMessage => '- Your device is not secure. Please use a safer device to access this app.';
 
   @override
-  String get isDeveloperModeEnabledMessage =>
-      '- Developer mode is enabled. Please disable developer mode to continue using this app.';
+  String get isDeveloperModeEnabledMessage => '- Developer mode is enabled. Please disable developer mode to continue using this app.';
 
   @override
   String get answerWhichIsHackrate =>
@@ -1774,12 +1749,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatIsPurposeOfASAS => 'What is the purpose of ASAS?';
 
   @override
-  String get answerWhatIsPurposeOfASAS =>
-      'Its purpose is to make studying easy and enjoyable with less effort and at a low cost.';
+  String get answerWhatIsPurposeOfASAS => 'Its purpose is to make studying easy and enjoyable with less effort and at a low cost.';
 
   @override
-  String get whyStudentShouldKnowASAS =>
-      'Why should the student get to know ASAS and make it their study companion?';
+  String get whyStudentShouldKnowASAS => 'Why should the student get to know ASAS and make it their study companion?';
 
   @override
   String get answerWhyStudentShouldKnowASAS =>
@@ -2716,8 +2689,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get freeDeliveryForTheFirstOrder => 'Free delivery for the first order';
 
   @override
-  String get areYouSureYouNoLongerWantThisOrderItWillBeDeleted =>
-      'Are you sure you no longer want this order? It will be deleted';
+  String get areYouSureYouNoLongerWantThisOrderItWillBeDeleted => 'Are you sure you no longer want this order? It will be deleted';
 
   @override
   String get sure => 'Sure';
@@ -2771,8 +2743,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get processingDescription => 'The order is being processed.';
 
   @override
-  String get boyAssignedDescription =>
-      'A delivery boy has been assigned to the order. The order will be received soon.';
+  String get boyAssignedDescription => 'A delivery boy has been assigned to the order. The order will be received soon.';
 
   @override
   String get acceptedDescription => 'The store has accepted the order and started processing it.';
@@ -2787,12 +2758,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onDeliveryLocationDescription => 'The delivery boy has arrived at the delivery location.';
 
   @override
-  String get deliveredDescription =>
-      'The order has been successfully delivered. You can rate the service now.';
+  String get deliveredDescription => 'The order has been successfully delivered. You can rate the service now.';
 
   @override
-  String get deliveredInOfficeDescription =>
-      'The order has been delivered to the pickup office. You can collect it from there.';
+  String get deliveredInOfficeDescription => 'The order has been delivered to the pickup office. You can collect it from there.';
 
   @override
   String get cancelledDescription => 'The order has been cancelled and cannot be completed.';
@@ -2801,8 +2770,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refundedDescription => 'The amount has been refunded after cancellation or a complaint.';
 
   @override
-  String get returnedDescription =>
-      'The customer has returned the product, and it will be inspected for a refund.';
+  String get returnedDescription => 'The customer has returned the product, and it will be inspected for a refund.';
 
   @override
   String get failedDescription => 'An error occurred during the order or payment.';
@@ -2868,8 +2836,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rateNow => 'Rate now';
 
   @override
-  String get thisReviewWillBePermanentlyDeletedAreYouSure =>
-      'This review will be permanently deleted. Are you sure?';
+  String get thisReviewWillBePermanentlyDeletedAreYouSure => 'This review will be permanently deleted. Are you sure?';
 
   @override
   String get theRatings => 'The ratings';
@@ -2896,8 +2863,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pleaseLogInOrCreateAnAccountToAccess => 'Please log in or create an account to access.';
 
   @override
-  String get youDoNotHaveSufficientPermissionsToAccessTheApplication =>
-      'You do not have sufficient permissions to access the application.';
+  String get youDoNotHaveSufficientPermissionsToAccessTheApplication => 'You do not have sufficient permissions to access the application.';
 
   @override
   String get noInternet => 'Please check your internet connection and try again.';

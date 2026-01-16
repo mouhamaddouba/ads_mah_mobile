@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:ads_mah_mobile/app/core/env/env_configs.dart';
 import 'package:ads_mah_mobile/app/core/env/env_configs_keys.dart';
 import 'package:ads_mah_mobile/app/core/notifications/fcm/fcm_initializer.dart';
@@ -16,6 +17,7 @@ import 'app/core/values/constants/app_constants.dart';
 import 'observers/providers_observers.dart';
 
 Future<void> main() async {
+  HttpOverrides.global = MyHttpOverrides();
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(
     widgetsBinding: widgetsBinding,
@@ -73,4 +75,11 @@ Future<void> _initializeEnvironment() async {
     currentFlavor: flavor,
     currentEnv: env,
   );
+}
+
+class MyHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) {
+    return super.createHttpClient(context)..badCertificateCallback = (X509Certificate cert, String host, int port) => true;
+  }
 }

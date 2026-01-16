@@ -8,8 +8,7 @@ class PusherRealtimeService implements IRealtimeService {
 
   StreamSubscription<ConnectionState>? _connectionSub;
 
-  final StreamController<ChatRealtimeEvent> _eventController =
-      StreamController<ChatRealtimeEvent>.broadcast();
+  final StreamController<ChatRealtimeEvent> _eventController = StreamController<ChatRealtimeEvent>.broadcast();
 
   final StreamController<bool> _connectionController = StreamController<bool>.broadcast();
 
@@ -26,15 +25,14 @@ class PusherRealtimeService implements IRealtimeService {
     required String appKey,
     required String authEndpoint,
     bool useTLS = false,
-  }) : _host = host,
-       _port = port,
-       _appKey = appKey,
-       _authEndpoint = authEndpoint,
-       _useTLS = useTLS;
+  })  : _host = host,
+        _port = port,
+        _appKey = appKey,
+        _authEndpoint = authEndpoint,
+        _useTLS = useTLS;
 
   @override
-  bool get isConnected =>
-      (_client?.connectionState ?? ConnectionState.disconnected) == ConnectionState.connected;
+  bool get isConnected => (_client?.connectionState ?? ConnectionState.disconnected) == ConnectionState.connected;
 
   @override
   Stream<bool> get connectionStatusStream => _connectionController.stream;
@@ -77,6 +75,61 @@ class PusherRealtimeService implements IRealtimeService {
     );
 
     await client.connect();
+
+    // Wait for connection to be established
+    await _waitForConnection();
+  }
+
+  Future<void> _waitForConnection({
+    Duration timeout = const Duration(
+      seconds: 10,
+    ),
+  }) async {
+    final client = _client;
+    if (client == null) return;
+
+    if (client.connectionState == ConnectionState.connected) {
+      return;
+    }
+
+    final completer = Completer<void>();
+    late StreamSubscription<ConnectionState> subscription;
+    Timer? timeoutTimer;
+
+    subscription = client.onConnectionStateChange.listen(
+      (
+        state,
+      ) {
+        if (state == ConnectionState.connected) {
+          timeoutTimer?.cancel();
+          subscription.cancel();
+          if (!completer.isCompleted) {
+            completer.complete();
+          }
+        }
+      },
+    );
+
+    timeoutTimer = Timer(
+      timeout,
+      () {
+        subscription.cancel();
+        if (!completer.isCompleted) {
+          completer.completeError(
+            TimeoutException(
+              'Connection timeout after ${timeout.inSeconds} seconds',
+            ),
+          );
+        }
+      },
+    );
+
+    try {
+      await completer.future;
+    } catch (e) {
+      // Connection failed or timed out
+      rethrow;
+    }
   }
 
   @override
@@ -100,6 +153,11 @@ class PusherRealtimeService implements IRealtimeService {
   }) async {
     final client = _client;
     if (client == null) return;
+
+    // Ensure we're connected before subscribing
+    if (client.connectionState != ConnectionState.connected) {
+      await _waitForConnection();
+    }
 
     final channelName = 'private-Chat.$chatId';
 
@@ -157,9 +215,7 @@ class PusherRealtimeService implements IRealtimeService {
       ChatRealtimeEvent(
         type: ChatRealtimeEventType.typing,
         chatId: chatId,
-        senderId: (data is Map)
-            ? (data['senderId'] as int? ?? data['sender_id'] as int?)
-            : null,
+        senderId: (data is Map) ? (data['senderId'] as int? ?? data['sender_id'] as int?) : null,
         payload: data is Map<String, dynamic> ? data : null,
       ),
     );
@@ -174,9 +230,7 @@ class PusherRealtimeService implements IRealtimeService {
       ChatRealtimeEvent(
         type: ChatRealtimeEventType.messageRead,
         chatId: chatId,
-        senderId: (data is Map)
-            ? (data['receiverId'] as int? ?? data['receiver_id'] as int?)
-            : null,
+        senderId: (data is Map) ? (data['receiverId'] as int? ?? data['receiver_id'] as int?) : null,
         payload: data is Map<String, dynamic> ? data : null,
       ),
     );
@@ -201,6 +255,11 @@ class PusherRealtimeService implements IRealtimeService {
     final client = _client;
     if (client == null) return;
 
+    // Ensure we're connected before subscribing
+    if (client.connectionState != ConnectionState.connected) {
+      await _waitForConnection();
+    }
+
     final channel = client.subscribeToPrivateChannel(
       'private-Messaging.$userId',
     );
@@ -211,17 +270,13 @@ class PusherRealtimeService implements IRealtimeService {
       ) {
         final data = event.data;
 
-        final chatId = (data is Map)
-            ? ((data['chatId'] as int?) ?? (data['chat_id'] as int?) ?? 0)
-            : 0;
+        final chatId = (data is Map) ? ((data['chatId'] as int?) ?? (data['chat_id'] as int?) ?? 0) : 0;
 
         _eventController.add(
           ChatRealtimeEvent(
             type: ChatRealtimeEventType.messageSent,
             chatId: chatId,
-            senderId: (data is Map)
-                ? ((data['senderId'] as int?) ?? (data['sender_id'] as int?))
-                : null,
+            senderId: (data is Map) ? ((data['senderId'] as int?) ?? (data['sender_id'] as int?)) : null,
             payload: data,
           ),
         );
@@ -234,9 +289,7 @@ class PusherRealtimeService implements IRealtimeService {
       ) {
         final data = event.data;
 
-        final chatId = (data is Map)
-            ? ((data['chatId'] as int?) ?? (data['chat_id'] as int?) ?? 0)
-            : 0;
+        final chatId = (data is Map) ? ((data['chatId'] as int?) ?? (data['chat_id'] as int?) ?? 0) : 0;
 
         _eventController.add(
           ChatRealtimeEvent(

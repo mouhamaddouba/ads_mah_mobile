@@ -1,3 +1,5 @@
+import 'package:ads_mah_mobile/app/features/users/domain/entities/user_info.dart';
+
 /// Represents a chat member (user) in the chat system.
 class ChatMember {
   final int id;
@@ -6,6 +8,7 @@ class ChatMember {
   final String lastName;
   final String? profilePictureUri;
   final String? lastSeenAt;
+  final String? memberSince;
   final bool isOnline;
 
   const ChatMember({
@@ -15,55 +18,107 @@ class ChatMember {
     required this.lastName,
     required this.profilePictureUri,
     required this.lastSeenAt,
+    required this.memberSince,
     required this.isOnline,
   });
 
   ChatMember.defaultObj()
-    : this(
-        id: 0,
-        username: '',
-        firstName: '',
-        lastName: '',
-        profilePictureUri: null,
-        lastSeenAt: null,
-        isOnline: false,
-      );
+      : this(
+          id: 0,
+          username: '',
+          firstName: '',
+          lastName: '',
+          profilePictureUri: null,
+          lastSeenAt: null,
+          memberSince: null,
+          isOnline: false,
+        );
 
   String get fullName => '$firstName $lastName'.trim();
 
   factory ChatMember.fromJson(
     Map<String, dynamic> json,
-  ) => ChatMember(
-    id: json['id'] as int,
-    username: json['username'] as String? ?? '',
-    firstName: json['first_name'] as String? ?? '',
-    lastName: json['last_name'] as String? ?? '',
-    profilePictureUri: json['profile_pic'] as String?,
-    lastSeenAt: json['last_seen_at'] as String?,
-    isOnline: json['is_online'] as bool? ?? false,
-  );
+  ) {
+    // Handle isOnline which can be a string ("1" or "") or bool
+    final isOnlineValue = json['is_online'];
+    bool isOnline = false;
+    if (isOnlineValue is bool) {
+      isOnline = isOnlineValue;
+    } else if (isOnlineValue is String) {
+      isOnline = isOnlineValue == '1' || isOnlineValue.toLowerCase() == 'true';
+    } else if (isOnlineValue is int) {
+      isOnline = isOnlineValue == 1;
+    }
+
+    return ChatMember(
+      id: int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      username: json['username']?.toString() ?? '',
+      firstName: json['first_name']?.toString() ?? '',
+      lastName: json['last_name']?.toString() ?? '',
+      profilePictureUri: json['profile_pic']?.toString(),
+      lastSeenAt: json['last_seen_at']?.toString(),
+      memberSince: json['member_since']?.toString(),
+      isOnline: isOnline,
+    );
+  }
 
   factory ChatMember.fromGraphQL(
     Map<String, dynamic> json,
-  ) => ChatMember(
-    id: int.tryParse(json['id'].toString()) ?? 0,
-    username: json['username'] as String? ?? '',
-    firstName: '', // GraphQL doesn't seem to provide these
-    lastName: '',
-    profilePictureUri: json['profilePic'] as String?,
-    lastSeenAt: json['lastSeenAt'] as String?,
-    isOnline: json['isOnline'] as bool? ?? false,
-  );
+  ) {
+    try {
+      // Robustly handle if json is empty or malformed
+      if (json.isEmpty) return ChatMember.defaultObj();
+
+      // Handle isOnline which can be a string ("1" or "") or bool
+      final isOnlineValue = json['isOnline'];
+      bool isOnline = false;
+      if (isOnlineValue is bool) {
+        isOnline = isOnlineValue;
+      } else if (isOnlineValue is String) {
+        isOnline = isOnlineValue == '1' || isOnlineValue.toLowerCase() == 'true';
+      }
+
+      final profilePic = json['profilePic'];
+      String? profilePicStr;
+      if (profilePic is String) {
+        profilePicStr = profilePic;
+      } else if (profilePic is List && profilePic.isNotEmpty) {
+        final first = profilePic.first;
+        if (first is Map) {
+          profilePicStr = first['uri']?.toString();
+        } else {
+          profilePicStr = first?.toString();
+        }
+      } else if (profilePic is Map) {
+        profilePicStr = profilePic['uri']?.toString();
+      }
+
+      return ChatMember(
+        id: int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+        username: json['username']?.toString() ?? '',
+        firstName: '',
+        lastName: '',
+        profilePictureUri: profilePicStr,
+        lastSeenAt: json['lastSeenAt']?.toString(),
+        memberSince: json['memberSince']?.toString(),
+        isOnline: isOnline,
+      );
+    } catch (e) {
+      // Return default but could also rethrow with context
+      return ChatMember.defaultObj();
+    }
+  }
 
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'username': username,
-    'first_name': firstName,
-    'last_name': lastName,
-    'profile_pic': profilePictureUri,
-    'last_seen_at': lastSeenAt,
-    'is_online': isOnline,
-  };
+        'id': id,
+        'username': username,
+        'first_name': firstName,
+        'last_name': lastName,
+        'profile_pic': profilePictureUri,
+        'last_seen_at': lastSeenAt,
+        'member_since': memberSince,
+        'is_online': isOnline,
+      };
 
   ChatMember copyWith({
     int? id,
@@ -72,14 +127,29 @@ class ChatMember {
     String? lastName,
     String? profilePictureUri,
     String? lastSeenAt,
+    String? memberSince,
     bool? isOnline,
-  }) => ChatMember(
-    id: id ?? this.id,
-    username: username ?? this.username,
-    firstName: firstName ?? this.firstName,
-    lastName: lastName ?? this.lastName,
-    profilePictureUri: profilePictureUri ?? this.profilePictureUri,
-    lastSeenAt: lastSeenAt ?? this.lastSeenAt,
-    isOnline: isOnline ?? this.isOnline,
-  );
+  }) =>
+      ChatMember(
+        id: id ?? this.id,
+        username: username ?? this.username,
+        firstName: firstName ?? this.firstName,
+        lastName: lastName ?? this.lastName,
+        profilePictureUri: profilePictureUri ?? this.profilePictureUri,
+        lastSeenAt: lastSeenAt ?? this.lastSeenAt,
+        memberSince: memberSince ?? this.memberSince,
+        isOnline: isOnline ?? this.isOnline,
+      );
+
+  /// Converts this [ChatMember] to a [UserInfo] object.
+  UserInfo toUserInfo() {
+    return UserInfo(
+      id: id,
+      username: username,
+      profilePictureUri: profilePictureUri,
+      memberSince: memberSince,
+      lastSeenAt: lastSeenAt,
+      isOnlineVisibilityActivated: isOnline,
+    );
+  }
 }

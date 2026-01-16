@@ -31,33 +31,23 @@ class _ChatDetailsPageState extends ConsumerState<ChatDetailsPage> {
 
     AppFunctionUtils.delay(
       callback: () async {
-        final authService = ref.read(
-          authServiceProvider,
-        );
-        final user = await authService.user;
-
-        if (user == null) return;
-
         final controller = ref.read(
           chatDetailsControllerProvider.notifier,
         );
-
         await controller.afterViewReady(
           chatId: widget.chatId,
-          currentUserId: user.id,
-          onFailure:
-              (
-                String message,
-                DialogTypeEnum dialogTypeEnum,
-              ) async {
-                await context.showAlertDialog(
-                  message: message,
-                  dialogTypeEnum: dialogTypeEnum,
-                  onOk: () {
-                    context.pop();
-                  },
-                );
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                context.pop();
               },
+            );
+          },
         );
       },
     );
@@ -75,6 +65,8 @@ class _ChatDetailsPageState extends ConsumerState<ChatDetailsPage> {
         chatId: widget.chatId,
       ),
       withHorizontalPadding: false,
+      withAppBarHorizontalPadding: true,
+      withAppBarVerticalPadding: false,
       backgroundColor: context.backgroundForSplashAndAuthPages,
       statusBarColor: context.backgroundForSplashAndAuthPages,
     );

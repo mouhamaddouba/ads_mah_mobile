@@ -22,7 +22,8 @@ class ChatContent extends ConsumerWidget {
       chatControllerProvider.select(
         (
           value,
-        ) => value.isLoading,
+        ) =>
+            value.isLoading,
       ),
     );
 
@@ -30,7 +31,8 @@ class ChatContent extends ConsumerWidget {
       chatControllerProvider.select(
         (
           value,
-        ) => value.hasChats,
+        ) =>
+            value.hasChats,
       ),
     );
 
@@ -47,11 +49,6 @@ class ChatContent extends ConsumerWidget {
     }
 
     // Chat list
-    return Padding(
-      padding: EdgeInsetsDirectional.all(
-        AppDimensions.marginOrPadding16,
-      ),
-      child: const ChatListView(),
-    );
+    return const ChatListView();
   }
 }

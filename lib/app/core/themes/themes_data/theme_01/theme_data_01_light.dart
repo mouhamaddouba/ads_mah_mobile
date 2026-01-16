@@ -11,6 +11,7 @@ import 'theme_01_scheme_light.dart';
 
 final themeData01Light = ThemeData(
   useMaterial3: true,
+  fontFamily: AppFonts.family,
   colorScheme: theme01SchemeLight,
   scaffoldBackgroundColor: Theme01FlavorsColorsLight.scaffoldBackgroundColor,
   // 0xfffafafa

@@ -68,40 +68,37 @@ abstract class AppRouterRoutes {
     GoRoute(
       path: AppRouterEnum.root.path,
       name: AppRouterEnum.root.name,
-      redirect:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return AppRouterEnum.splash.path;
-            // return AppRouterEnum.dashboard.path;
-          },
+      redirect: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return AppRouterEnum.splash.path;
+        // return AppRouterEnum.dashboard.path;
+      },
     ),
 
     // SecurityError
     GoRoute(
       path: AppRouterEnum.securityError.path,
       name: AppRouterEnum.securityError.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const AppSecurityErrorPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const AppSecurityErrorPage();
+      },
     ),
 
     // Splash
     GoRoute(
       path: AppRouterEnum.splash.path,
       name: AppRouterEnum.splash.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const SplashPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const SplashPage();
+      },
     ),
 
     // Auth
@@ -110,100 +107,95 @@ abstract class AppRouterRoutes {
     GoRoute(
       path: AppRouterEnum.login.path,
       name: AppRouterEnum.login.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const LoginPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const LoginPage();
+      },
     ),
 
     // Register
     GoRoute(
       path: AppRouterEnum.register.path,
       name: AppRouterEnum.register.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const RegisterPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const RegisterPage();
+      },
     ),
 
     // Forgot password
     GoRoute(
       path: AppRouterEnum.forgotPassword.path,
       name: AppRouterEnum.forgotPassword.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const ForgotPasswordPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const ForgotPasswordPage();
+      },
     ),
 
     // Confirm account
     GoRoute(
       path: AppRouterEnum.confirmAccount.path,
       name: AppRouterEnum.confirmAccount.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            // return const ConfirmAccountPage(
-            //   phoneNumber: 'phoneNumber',
-            //   email: 'email',
-            // );
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        // return const ConfirmAccountPage(
+        //   phoneNumber: 'phoneNumber',
+        //   email: 'email',
+        // );
 
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              // final phoneNumber = extra[AppRouterKeys.phoneNumber] as String;
-              final purpose = extra[AppRouterKeys.purpose] as String;
-              final email = extra[AppRouterKeys.email] as String;
-              // final password = extra[AppRouterKeys.password] as String;
+          // final phoneNumber = extra[AppRouterKeys.phoneNumber] as String;
+          final purpose = extra[AppRouterKeys.purpose] as String;
+          final email = extra[AppRouterKeys.email] as String;
+          // final password = extra[AppRouterKeys.password] as String;
 
-              return ConfirmAccountPage(
-                // phoneNumber: phoneNumber,
-                purpose: purpose,
-                email: email,
-                // password: password,
-              );
-            }
+          return ConfirmAccountPage(
+            // phoneNumber: phoneNumber,
+            purpose: purpose,
+            email: email,
+            // password: password,
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Reset password
     GoRoute(
       path: AppRouterEnum.resetPassword.path,
       name: AppRouterEnum.resetPassword.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              final phoneNumberOrEmail = extra[AppRouterKeys.phoneNumberOrEmail] as String;
+          final phoneNumberOrEmail = extra[AppRouterKeys.phoneNumberOrEmail] as String;
 
-              return ResetPasswordPage(
-                phoneNumberOrEmail: phoneNumberOrEmail,
-              );
-            }
+          return ResetPasswordPage(
+            phoneNumberOrEmail: phoneNumberOrEmail,
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Ads
@@ -212,312 +204,297 @@ abstract class AppRouterRoutes {
     GoRoute(
       path: AppRouterEnum.publishAd.path,
       name: AppRouterEnum.publishAd.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            final extra = state.extra as Map<String, dynamic>?;
-            final mode = extra?[AppRouterKeys.publishAdMode] as PublishAdModeEnum?;
-            final ad = extra?[AppRouterKeys.ad] as Ad?;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        final extra = state.extra as Map<String, dynamic>?;
+        final mode = extra?[AppRouterKeys.publishAdMode] as PublishAdModeEnum?;
+        final ad = extra?[AppRouterKeys.ad] as Ad?;
 
-            return PublishAdPage(
-              mode: mode,
-              ad: ad,
-            );
-          },
+        return PublishAdPage(
+          mode: mode,
+          ad: ad,
+        );
+      },
     ),
 
     // Ad details
     GoRoute(
       path: AppRouterEnum.adDetails.path,
       name: AppRouterEnum.adDetails.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            final adId = state.pathParameters[AppRouterKeys.adId];
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        final adId = state.pathParameters[AppRouterKeys.adId];
 
-            if (adId == null) {
-              return const AppErrorWidget(
-                message: 'Path parameter error, ad ID needed',
-              );
-            }
+        if (adId == null) {
+          return const AppErrorWidget(
+            message: 'Path parameter error, ad ID needed',
+          );
+        }
 
-            return ProviderScope(
-              overrides: [
-                adDetailsControllerProvider.overrideWith(
-                  () => AdDetailsController(),
-                ),
-              ],
-              child: AdDetailsPage(
-                id: int.parse(
-                  adId,
-                ),
-              ),
-            );
-          },
+        return ProviderScope(
+          overrides: [
+            adDetailsControllerProvider.overrideWith(
+              () => AdDetailsController(),
+            ),
+          ],
+          child: AdDetailsPage(
+            id: int.parse(
+              adId,
+            ),
+          ),
+        );
+      },
     ),
 
     // Favorite ads
     GoRoute(
       path: AppRouterEnum.favoriteAds.path,
       name: AppRouterEnum.favoriteAds.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const FavoriteAdsPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const FavoriteAdsPage();
+      },
     ),
 
     // My ads
     GoRoute(
       path: AppRouterEnum.myAds.path,
       name: AppRouterEnum.myAds.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const MyAdsPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const MyAdsPage();
+      },
     ),
 
     // Ads search
     GoRoute(
       path: AppRouterEnum.adsSearch.path,
       name: AppRouterEnum.adsSearch.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            final extraMap = state.extra as Map<String, dynamic>?;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        final extraMap = state.extra as Map<String, dynamic>?;
 
-            final categoryId = extraMap?[AppRouterKeys.categoryId] as int?;
-            final selectableCategorySpecId = extraMap?[AppRouterKeys.selectableCategorySpecId] as int?;
-            final selectableCategorySpecSelectedValueId =
-                extraMap?[AppRouterKeys.selectableCategorySpecSelectedValueId] as int?;
+        final categoryId = extraMap?[AppRouterKeys.categoryId] as int?;
+        final selectableCategorySpecId = extraMap?[AppRouterKeys.selectableCategorySpecId] as int?;
+        final selectableCategorySpecSelectedValueId = extraMap?[AppRouterKeys.selectableCategorySpecSelectedValueId] as int?;
 
-            return ProviderScope(
-              overrides: [
-                adsSearchControllerProvider.overrideWith(
-                  () => AdsSearchController(),
-                ),
-                adsFilterControllerProvider.overrideWith(
-                  () => AdsFilterController(),
-                ),
-                adsControllerProvider.overrideWith(
-                  () => AdsController(),
-                ),
-              ],
-              child: AdsSearchPage(
-                categoryId: categoryId,
-                selectableCategorySpecId: selectableCategorySpecId,
-                selectableCategorySpecSelectedValueId: selectableCategorySpecSelectedValueId,
-              ),
-            );
-          },
+        return ProviderScope(
+          overrides: [
+            adsSearchControllerProvider.overrideWith(
+              () => AdsSearchController(),
+            ),
+            adsFilterControllerProvider.overrideWith(
+              () => AdsFilterController(),
+            ),
+            adsControllerProvider.overrideWith(
+              () => AdsController(),
+            ),
+          ],
+          child: AdsSearchPage(
+            categoryId: categoryId,
+            selectableCategorySpecId: selectableCategorySpecId,
+            selectableCategorySpecSelectedValueId: selectableCategorySpecSelectedValueId,
+          ),
+        );
+      },
     ),
 
     // User details
     GoRoute(
       path: AppRouterEnum.userDetails.path,
       name: AppRouterEnum.userDetails.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            final userId = state.pathParameters[AppRouterKeys.userId];
-            final userIdInt = int.tryParse(
-              userId ?? '',
-            );
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        final userId = state.pathParameters[AppRouterKeys.userId];
+        final userIdInt = int.tryParse(
+          userId ?? '',
+        );
 
-            if (userIdInt == null) {
-              return const AppErrorWidget(
-                message: 'Path parameter error, user ID needed',
-              );
-            }
+        if (userIdInt == null) {
+          return const AppErrorWidget(
+            message: 'Path parameter error, user ID needed',
+          );
+        }
 
-            return ProviderScope(
-              overrides: [
-                userInfoDetailsControllerProvider.overrideWith(
-                  () => UserInfoDetailsController(),
-                ),
-                adsControllerProvider.overrideWith(
-                  () => AdsController(),
-                ),
-              ],
-              child: UserInfoDetailsPage(
-                id: userIdInt,
-              ),
-            );
-          },
+        return ProviderScope(
+          overrides: [
+            userInfoDetailsControllerProvider.overrideWith(
+              () => UserInfoDetailsController(),
+            ),
+            adsControllerProvider.overrideWith(
+              () => AdsController(),
+            ),
+          ],
+          child: UserInfoDetailsPage(
+            id: userIdInt,
+          ),
+        );
+      },
     ),
 
     // Dashboard
     GoRoute(
       path: AppRouterEnum.dashboard.path,
       name: AppRouterEnum.dashboard.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            // return ProviderScope(
-            //   overrides: [
-            //     dashboardControllerProvider.overrideWith(
-            //       () => DashboardController(),
-            //     ),
-            //   ],
-            //   child:const DashboardPage(),
-            // );
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        // return ProviderScope(
+        //   overrides: [
+        //     dashboardControllerProvider.overrideWith(
+        //       () => DashboardController(),
+        //     ),
+        //   ],
+        //   child:const DashboardPage(),
+        // );
 
-            return DashboardPage();
-          },
+        return DashboardPage();
+      },
     ),
 
     // App settings
     GoRoute(
       path: AppRouterEnum.appSettings.path,
       name: AppRouterEnum.appSettings.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return AppSettingsPage(
-              openDrawer: () {
-                context.openDrawer();
-              },
-            );
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return AppSettingsPage(
+          openDrawer: () {
+            context.openDrawer();
           },
+        );
+      },
     ),
 
     // Contact us
     GoRoute(
       path: AppRouterEnum.contactUs.path,
       name: AppRouterEnum.contactUs.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const ContactUsPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const ContactUsPage();
+      },
     ),
 
     // About tarboosh_mobile
     GoRoute(
       path: AppRouterEnum.about.path,
       name: AppRouterEnum.about.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            final extra = state.extra as Map<String, dynamic>?;
-            final type = extra?[AppRouterKeys.aboutSettingType] as SettingsAboutAppSectionEnum?;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        final extra = state.extra as Map<String, dynamic>?;
+        final type = extra?[AppRouterKeys.aboutSettingType] as SettingsAboutAppSectionEnum?;
 
-            if (type == null) {
-              return const AppErrorWidget(
-                message: 'Extra error',
-              );
-            }
+        if (type == null) {
+          return const AppErrorWidget(
+            message: 'Extra error',
+          );
+        }
 
-            return AboutPage(
-              type: type,
-            );
-          },
+        return AboutPage(
+          type: type,
+        );
+      },
     ),
 
     // Settings
     GoRoute(
       path: AppRouterEnum.settings.path,
       name: AppRouterEnum.settings.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const SettingsPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const SettingsPage();
+      },
     ),
 
     // Security
     GoRoute(
       path: AppRouterEnum.security.path,
       name: AppRouterEnum.security.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const SecurityPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const SecurityPage();
+      },
     ),
 
     // Products
     GoRoute(
       path: AppRouterEnum.products.path,
       name: AppRouterEnum.products.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              final withAppBar = extra[AppRouterKeys.withAppBar] as bool?;
-              final isFavorite = extra[AppRouterKeys.isFavorite] as bool?;
+          final withAppBar = extra[AppRouterKeys.withAppBar] as bool?;
+          final isFavorite = extra[AppRouterKeys.isFavorite] as bool?;
 
-              return ProductsPage(
-                withAppBar: withAppBar,
-                isFavorite: isFavorite,
-              );
-            }
+          return ProductsPage(
+            withAppBar: withAppBar,
+            isFavorite: isFavorite,
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Product details
     GoRoute(
       path: AppRouterEnum.productDetails.path,
       name: AppRouterEnum.productDetails.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              final id = extra[AppRouterKeys.productId] as String;
+          final id = extra[AppRouterKeys.productId] as String;
 
-              return ProviderScope(
-                overrides: [
-                  productDetailsControllerProvider.overrideWith(
-                    () => ProductDetailsController(),
-                  ),
-                ],
-                child: ProductDetailsPage(
-                  id: id,
-                ),
-              );
-            }
+          return ProviderScope(
+            overrides: [
+              productDetailsControllerProvider.overrideWith(
+                () => ProductDetailsController(),
+              ),
+            ],
+            child: ProductDetailsPage(
+              id: id,
+            ),
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Orders
@@ -536,65 +513,62 @@ abstract class AppRouterRoutes {
     GoRoute(
       path: AppRouterEnum.favorites.path,
       name: AppRouterEnum.favorites.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const FavoritesPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const FavoritesPage();
+      },
     ),
 
     // Reviews
     GoRoute(
       path: AppRouterEnum.reviews.path,
       name: AppRouterEnum.reviews.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              final title = extra[AppRouterKeys.title] as String;
-              final type = extra[AppRouterKeys.type] as String;
-              final orderId = extra[AppRouterKeys.orderId] as String?;
-              final storeId = extra[AppRouterKeys.storeId] as String?;
-              final productId = extra[AppRouterKeys.productId] as String?;
-              final productVariationId = extra[AppRouterKeys.productVariationId] as String?;
-              final deliveryUserId = extra[AppRouterKeys.deliveryUserId] as String?;
-              final onlyMine = extra[AppRouterKeys.onlyMine] as bool;
+          final title = extra[AppRouterKeys.title] as String;
+          final type = extra[AppRouterKeys.type] as String;
+          final orderId = extra[AppRouterKeys.orderId] as String?;
+          final storeId = extra[AppRouterKeys.storeId] as String?;
+          final productId = extra[AppRouterKeys.productId] as String?;
+          final productVariationId = extra[AppRouterKeys.productVariationId] as String?;
+          final deliveryUserId = extra[AppRouterKeys.deliveryUserId] as String?;
+          final onlyMine = extra[AppRouterKeys.onlyMine] as bool;
 
-              return ReviewsPage(
-                title: title,
-                type: type,
-                orderId: orderId,
-                storeId: storeId,
-                productId: productId,
-                productVariationId: productVariationId,
-                deliveryUserId: deliveryUserId,
-                onlyMine: onlyMine,
-              );
-            }
+          return ReviewsPage(
+            title: title,
+            type: type,
+            orderId: orderId,
+            storeId: storeId,
+            productId: productId,
+            productVariationId: productVariationId,
+            deliveryUserId: deliveryUserId,
+            onlyMine: onlyMine,
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Profile
     GoRoute(
       path: AppRouterEnum.profile.path,
       name: AppRouterEnum.profile.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const ProfilePage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const ProfilePage();
+      },
     ),
 
     // Home
@@ -613,286 +587,275 @@ abstract class AppRouterRoutes {
     GoRoute(
       path: AppRouterEnum.notificationUpsert.path,
       name: AppRouterEnum.notificationUpsert.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              final id = extra[AppRouterKeys.notificationId] as String;
+          final id = extra[AppRouterKeys.notificationId] as String;
 
-              return NotificationUpsertPage(
-                id: id,
-              );
-            }
+          return NotificationUpsertPage(
+            id: id,
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Notifications
     GoRoute(
       path: AppRouterEnum.notifications.path,
       name: AppRouterEnum.notifications.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const NotificationsPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const NotificationsPage();
+      },
     ),
 
     // Notifications details
     GoRoute(
       path: AppRouterEnum.notificationDetails.path,
       name: AppRouterEnum.notificationDetails.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              final id = extra[AppRouterKeys.notificationId] as String;
+          final id = extra[AppRouterKeys.notificationId] as String;
 
-              return NotificationDetailsPage(
-                id: id,
-              );
-            }
+          return NotificationDetailsPage(
+            id: id,
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Image preview
     GoRoute(
       path: AppRouterEnum.imagePreview.path,
       name: AppRouterEnum.imagePreview.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              final path = extra[AppRouterKeys.path] as String;
-              final pathsToPreview = extra[AppRouterKeys.pathsToPreview] as List<String>;
-              final selectedIndex = extra[AppRouterKeys.selectedIndex] as int;
-              final tag = extra[AppRouterKeys.heroTag] as dynamic;
-              final color = extra[AppRouterKeys.color] as Color?;
+          final path = extra[AppRouterKeys.path] as String;
+          final pathsToPreview = extra[AppRouterKeys.pathsToPreview] as List<String>;
+          final selectedIndex = extra[AppRouterKeys.selectedIndex] as int;
+          final tag = extra[AppRouterKeys.heroTag] as dynamic;
+          final color = extra[AppRouterKeys.color] as Color?;
 
-              return AppImagePreviewPage(
-                path: path,
-                pathsToPreview: pathsToPreview,
-                selectedIndex: selectedIndex,
-                tag: tag,
-                backgroundColor: color,
-              );
-            }
+          return AppImagePreviewPage(
+            path: path,
+            pathsToPreview: pathsToPreview,
+            selectedIndex: selectedIndex,
+            tag: tag,
+            backgroundColor: color,
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Image preview
     GoRoute(
       path: AppRouterEnum.codeScanner.path,
       name: AppRouterEnum.codeScanner.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const CodeScannerPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const CodeScannerPage();
+      },
     ),
 
     // Knowledge bases
     GoRoute(
       path: AppRouterEnum.knowledgeBases.path,
       name: AppRouterEnum.knowledgeBases.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const KnowledgeBasesPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const KnowledgeBasesPage();
+      },
     ),
 
     // Image editor
     GoRoute(
       path: AppRouterEnum.imageEditor.path,
       name: AppRouterEnum.imageEditor.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              final file = extra[AppRouterKeys.file] as File;
-              final caption = extra[AppRouterKeys.caption] as String;
+          final file = extra[AppRouterKeys.file] as File;
+          final caption = extra[AppRouterKeys.caption] as String;
 
-              return ImageEditorPage(
-                file: file,
-                caption: caption,
-              );
-            }
+          return ImageEditorPage(
+            file: file,
+            caption: caption,
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Image cropper
     GoRoute(
       path: AppRouterEnum.imageCropper.path,
       name: AppRouterEnum.imageCropper.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              final file = extra[AppRouterKeys.file] as File;
+          final file = extra[AppRouterKeys.file] as File;
 
-              return ImageCropperPage(
-                file: file,
-              );
-            }
+          return ImageCropperPage(
+            file: file,
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Video player
     GoRoute(
       path: AppRouterEnum.videoPlayer.path,
       name: AppRouterEnum.videoPlayer.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              final path = extra[AppRouterKeys.path] as String;
+          final path = extra[AppRouterKeys.path] as String;
 
-              return AppVideoPreviewPage(
-                path: path,
-              );
-            }
+          return AppVideoPreviewPage(
+            path: path,
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Map
     GoRoute(
       path: AppRouterEnum.map.path,
       name: AppRouterEnum.map.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            if (state.extra != null && state.extra is Map<String, dynamic>) {
-              final extra = state.extra as Map<String, dynamic>;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
 
-              final locationLongitude = extra[AppRouterKeys.locationLongitude] as double?;
-              final locationLatitude = extra[AppRouterKeys.locationLatitude] as double?;
+          final locationLongitude = extra[AppRouterKeys.locationLongitude] as double?;
+          final locationLatitude = extra[AppRouterKeys.locationLatitude] as double?;
 
-              return MapPage(
-                locationLongitude: locationLongitude,
-                locationLatitude: locationLatitude,
-              );
-            }
+          return MapPage(
+            locationLongitude: locationLongitude,
+            locationLatitude: locationLatitude,
+          );
+        }
 
-            return const AppErrorWidget(
-              message: 'Extra error',
-            );
-          },
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
     ),
 
     // Chat
     GoRoute(
       path: AppRouterEnum.chat.path,
       name: AppRouterEnum.chat.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            return const ChatPage();
-          },
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const ChatPage();
+      },
     ),
 
     // Chat details
     GoRoute(
       path: AppRouterEnum.chatDetails.path,
       name: AppRouterEnum.chatDetails.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            final chatId = state.pathParameters[AppRouterKeys.chatId];
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        final chatId = state.pathParameters[AppRouterKeys.chatId];
 
-            if (chatId == null) {
-              return const AppErrorWidget(
-                message: 'Path parameter error, chat ID needed',
-              );
-            }
+        if (chatId == null) {
+          return const AppErrorWidget(
+            message: 'Path parameter error, chat ID needed',
+          );
+        }
 
-            return ChatDetailsPage(
-              chatId: int.parse(chatId),
-            );
-          },
+        return ChatDetailsPage(
+          chatId: int.parse(
+            chatId,
+          ),
+        );
+      },
     ),
 
     // Ad contact
     GoRoute(
       path: AppRouterEnum.adContact.path,
       name: AppRouterEnum.adContact.name,
-      builder:
-          (
-            BuildContext context,
-            GoRouterState state,
-          ) {
-            final extra = state.extra as Map<String, dynamic>?;
-            final ad = extra?[AppRouterKeys.ad] as Ad?;
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        final extra = state.extra as Map<String, dynamic>?;
+        final ad = extra?[AppRouterKeys.ad] as Ad?;
 
-            if (ad == null) {
-              return const AppErrorWidget(
-                message: 'Extra error, ad needed',
-              );
-            }
+        if (ad == null) {
+          return const AppErrorWidget(
+            message: 'Extra error, ad needed',
+          );
+        }
 
-            return AdContactPage(
-              ad: ad,
-            );
-          },
+        return AdContactPage(
+          ad: ad,
+        );
+      },
     ),
   ];
 }

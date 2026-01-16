@@ -15,8 +15,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pleaseEnterYourEmail => 'يرجى إدخال عنوان البريد الإلكتروني الخاص بحسابك.';
 
   @override
-  String get weSentASixDigitCodeToYourEmail =>
-      'لقد قمنا بإرسال كود مؤلف من 6 أرقام إلى بريدك الإلكتروني؛ قم بإدخاله في المكان المخصص.';
+  String get weSentASixDigitCodeToYourEmail => 'لقد قمنا بإرسال كود مؤلف من 6 أرقام إلى بريدك الإلكتروني؛ قم بإدخاله في المكان المخصص.';
 
   @override
   String get pleaseCheckSpam =>
@@ -95,15 +94,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get youDontHaveFollowedUsers => 'ليس لديك مستخدمين تتابعهم';
 
   @override
-  String get pressTheFollowButtonInAUsersProfileToNeverMissTheirAds =>
-      'اضغط على زر المتابعة في الملف الشخصي للمستخدم حتى لا تفوتك إعلاناته!';
+  String get pressTheFollowButtonInAUsersProfileToNeverMissTheirAds => 'اضغط على زر المتابعة في الملف الشخصي للمستخدم حتى لا تفوتك إعلاناته!';
 
   @override
   String get forgotPassword => 'هل نسيت كلمة المرور؟';
 
   @override
-  String get enterANewAndSecurePasswordMakeSureItsNotUsedOnAnotherPlatform =>
-      'أدخل كلمة مرور جديدة وآمنة، تأكد من عدم استخدامها على أي منصة أخرى';
+  String get enterANewAndSecurePasswordMakeSureItsNotUsedOnAnotherPlatform => 'أدخل كلمة مرور جديدة وآمنة، تأكد من عدم استخدامها على أي منصة أخرى';
 
   @override
   String get lastUpdatedSince => 'آخر تحديث منذ';
@@ -119,12 +116,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'سوف يتم إرسال رمز عبر الـ SMS أو البريد الالكتروني في كل مرة تحاول فيها تسجيل الدخول إلى حسابك من جهاز جديد، مما يعزز من حماية حسابك ويقلل احتمالية الاختراق.';
 
   @override
-  String get sendVerificationCodeViaEmailToEnableOrDisable =>
-      'إرسال رمز تحقق عبر البريد الإلكتروني للتفعيل أو إلغاء التفعيل';
+  String get sendVerificationCodeViaEmailToEnableOrDisable => 'إرسال رمز تحقق عبر البريد الإلكتروني للتفعيل أو إلغاء التفعيل';
 
   @override
-  String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled =>
-      'حسابك غير محمي بالقدر الكافي نتيجة لعدم تفعيل هذه الميزة';
+  String get yourAccountProtectionIsWeakBecauseThisFeatureIsDisabled => 'حسابك غير محمي بالقدر الكافي نتيجة لعدم تفعيل هذه الميزة';
 
   @override
   String get yourAccountHasAnEnhancedProtectionLevel => 'يتمتع حسابك بمستوى حماية معزز';
@@ -158,8 +153,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get acceptedFormats => 'الصيغ المقبولة';
 
   @override
-  String get yourProfilePictureNeedsToFollowTheCommonCommunityRules =>
-      'يجب أن تكون صورة حسابك مطابقة للأحكام والأعراف الاجتماعية السائدة';
+  String get yourProfilePictureNeedsToFollowTheCommonCommunityRules => 'يجب أن تكون صورة حسابك مطابقة للأحكام والأعراف الاجتماعية السائدة';
 
   @override
   String get profilePictureMaxSize => 'الحد الأقصى لحجم ملف صورة الحساب';
@@ -186,8 +180,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get doYouReallyWishToCancelPublishing => 'هل تريد حقا إلغاء النشر؟';
 
   @override
-  String
-  get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo =>
+  String get youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo =>
       'يمكنك حفظ الإعلان المبوب كـ مسودة وإكماله لاحقا عبر صفحة إعلاناتي حيثما تشاء؛ هل ترغب في ذلك؟';
 
   @override
@@ -266,8 +259,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get submit => 'موافق';
 
   @override
-  String
-  get automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn =>
+  String get automaticReviewsHelpWithBuildingBetterTrustBetweenUsersByLeavingAPositiveReviewForTheUserAfter15DaysOnceTheyHaveSubmittedAReviewForTheOtherPartyInATransactionEvenIfOnePartyDoesntLeaveAReviewInReturn =>
       'تسهّل المراجعات الآلية عملية تعزيز الثقة بين المستخدمين وإن لم يترك أحد الطرفين مراجعة بالمثل، حيث أنه يتم ترك تقييم إيجابي تجاه المستخدم عقب مرور 15 يوماً على تقديم مراجعة له تجاه طرف عملية بيع أو شراء';
 
   @override
@@ -277,8 +269,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get username => 'اسم المستخدم';
 
   @override
-  String get youWillBeLoggedOutOfAllOtherLoggedInDevices =>
-      'سيتم تسجيل خروجك من كافة الأجهزة الأخرى المسحلة دخولها باستخدام كلمة المرور القديمة';
+  String get youWillBeLoggedOutOfAllOtherLoggedInDevices => 'سيتم تسجيل خروجك من كافة الأجهزة الأخرى المسحلة دخولها باستخدام كلمة المرور القديمة';
 
   @override
   String get phoneNumber => 'رقم الجوال';
@@ -359,22 +350,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get misses => 'السيدة';
 
   @override
-  String get locationOfResidenceHelpsShowingRelativeAds =>
-      'يساعد عنوان السكن في عرض إعلانات مبوبة ذات صلة';
+  String get locationOfResidenceHelpsShowingRelativeAds => 'يساعد عنوان السكن في عرض إعلانات مبوبة ذات صلة';
 
   @override
   String get locationOfResidence => 'العنوان السكني';
 
   @override
-  String get youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs =>
-      'لقد قمت برفع صورة أكبر من الحجم الأقصى المحدد وهو';
+  String get youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs => 'لقد قمت برفع صورة أكبر من الحجم الأقصى المحدد وهو';
 
   @override
   String get improvingContentRelativityOptional => 'تحسين صلة المحتوى (اختياري)';
 
   @override
-  String get pleaseEnterYourAddressForBetterContent =>
-      'يرجى تحديد عنوانك السكني لعرض إعلانات مبوبة ذات صلة (اختياري).';
+  String get pleaseEnterYourAddressForBetterContent => 'يرجى تحديد عنوانك السكني لعرض إعلانات مبوبة ذات صلة (اختياري).';
 
   @override
   String get firstName => 'الاسم';
@@ -407,12 +395,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appSettings => 'إعدادات التطبيق';
 
   @override
-  String get checkThisPageRegularlyToAlwaysStayUpToDate =>
-      'تفقد هذه الصفحة بشكل منتظم للإطلاع على كل جديد!';
+  String get checkThisPageRegularlyToAlwaysStayUpToDate => 'تفقد هذه الصفحة بشكل منتظم للإطلاع على كل جديد!';
 
   @override
-  String get completeAndEditYourSettingsAndPreferences =>
-      'إتمام وتعديل المعلومات الشخصية وضبط التفضيلات';
+  String get completeAndEditYourSettingsAndPreferences => 'إتمام وتعديل المعلومات الشخصية وضبط التفضيلات';
 
   @override
   String get classifiedAds => 'الإعلانات المبوبة';
@@ -556,8 +542,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tharifLibrary => 'مكتبة ظريف';
 
   @override
-  String get pleasePayTheAmountDueWithinAPeriodNotExceedingOneWeek =>
-      'يرجى تسديد المبلغ المترتب عليك خلال مدة لا تتجاوز الأسبوع';
+  String get pleasePayTheAmountDueWithinAPeriodNotExceedingOneWeek => 'يرجى تسديد المبلغ المترتب عليك خلال مدة لا تتجاوز الأسبوع';
 
   @override
   String get universities => 'الجامعات';
@@ -1076,8 +1061,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get version => 'الإصدار';
 
   @override
-  String get doNotHesitateToContactUsOnSocialMediaPlatforms =>
-      'لا تتردد بالتواصل معنا على منصات التواصل الاجتماعي';
+  String get doNotHesitateToContactUsOnSocialMediaPlatforms => 'لا تتردد بالتواصل معنا على منصات التواصل الاجتماعي';
 
   @override
   String get whyAreWeHereQuestion => 'لماذا نحن هنا؟';
@@ -1209,8 +1193,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get areYouSureToDelete => 'هل أنت متأكد من حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء.';
 
   @override
-  String get areYouSureYouWantToDeleteAccount =>
-      'هل أنت متأكد من حذف حسابك؟ لا يمكن التراجع عن هذه العملية لاحقا';
+  String get areYouSureYouWantToDeleteAccount => 'هل أنت متأكد من حذف حسابك؟ لا يمكن التراجع عن هذه العملية لاحقا';
 
   @override
   String get didNotGetTheCodeResend => 'لم يصلك الكود؟';
@@ -1231,12 +1214,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get followedUsersAds => 'الإعلانات المبوبة للمستخدمين الذين أتابعهم';
 
   @override
-  String get youCanSeeAllYourFavoritedClassifiedAdsAcrossAllConnectedDevices =>
-      'هنا تجد كل إعلاناتك المبوبة المحفوظة على كافة الأجهزة المتصلة';
+  String get youCanSeeAllYourFavoritedClassifiedAdsAcrossAllConnectedDevices => 'هنا تجد كل إعلاناتك المبوبة المحفوظة على كافة الأجهزة المتصلة';
 
   @override
-  String get ifAnAdIsNoLongerActiveItWillAutomaticallyDisappearFromYourFavorites =>
-      'سوف يختفي الإعلان تلقائياً عندما يتوقف نشاطه على المنصة.';
+  String get ifAnAdIsNoLongerActiveItWillAutomaticallyDisappearFromYourFavorites => 'سوف يختفي الإعلان تلقائياً عندما يتوقف نشاطه على المنصة.';
 
   @override
   String get classifiedAdsByUsersIFollow => 'الإعلانات المبوبة للمستخدمين الذين أتابعهم';
@@ -1300,8 +1281,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get additionalInfo => 'معلومات إضافية';
 
   @override
-  String get provideUsWithMoreDetailsToHelpUsSolveTheProblemTheBestWay =>
-      'زودنا بتفاصيل أكثر حول المشكلة لنتمكن من معالجتها بالشكل الأنسب';
+  String get provideUsWithMoreDetailsToHelpUsSolveTheProblemTheBestWay => 'زودنا بتفاصيل أكثر حول المشكلة لنتمكن من معالجتها بالشكل الأنسب';
 
   @override
   String get reason => 'السبب';
@@ -1457,8 +1437,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get oldest => 'الأقدم';
 
   @override
-  String get ratingsArePublishedAfter =>
-      'تنشر المراجعات عقب 15 يوماً من إتمام عملية البيع أو الشراء. تم تصنيفها حسب التاريخ من الأقدم إلى الأحدث';
+  String get ratingsArePublishedAfter => 'تنشر المراجعات عقب 15 يوماً من إتمام عملية البيع أو الشراء. تم تصنيفها حسب التاريخ من الأقدم إلى الأحدث';
 
   @override
   String get membersRatings => 'تقييمات الأعضاء';
@@ -1515,8 +1494,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountCreatedSuccessfully => 'تم إنشاء الحساب بنجاح';
 
   @override
-  String get thisProcessIsIrreversibleAreYouSureYouWantToProceed =>
-      'هذه العملية غير قابلة للتراجع، هل أنت متأكد من المتابعة؟';
+  String get thisProcessIsIrreversibleAreYouSureYouWantToProceed => 'هذه العملية غير قابلة للتراجع، هل أنت متأكد من المتابعة؟';
 
   @override
   String get selectedAds => 'إعلانات محددة';
@@ -1708,8 +1686,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appCanNotWorkWhenDeveloperModeIsEnabled => 'التطبيق لا يعمل عندما يكون وضع المطور مفعّلًا';
 
   @override
-  String get areYouSureToLogoutAllYourDataWillBeDeleted =>
-      'هل أنت متأكد من تسجيل الخروج؟ سيتم محو جميع البيانات.';
+  String get areYouSureToLogoutAllYourDataWillBeDeleted => 'هل أنت متأكد من تسجيل الخروج؟ سيتم محو جميع البيانات.';
 
   @override
   String get areYouSureToExitTheApp => 'هل أنت متأكد من الخروج من التطبيق؟';
@@ -1739,12 +1716,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get teacherInfo => 'الأستاذ المشرف';
 
   @override
-  String get isNotSafeDeviceMessage =>
-      '- جهازك غير آمن. يرجى استخدام جهاز أكثر أمانًا للوصول إلى هذا التطبيق.';
+  String get isNotSafeDeviceMessage => '- جهازك غير آمن. يرجى استخدام جهاز أكثر أمانًا للوصول إلى هذا التطبيق.';
 
   @override
-  String get isDeveloperModeEnabledMessage =>
-      '- تم تفعيل وضع المطور. يرجى تعطيل وضع المطور للمتابعة في استخدام هذا التطبيق.';
+  String get isDeveloperModeEnabledMessage => '- تم تفعيل وضع المطور. يرجى تعطيل وضع المطور للمتابعة في استخدام هذا التطبيق.';
 
   @override
   String get answerWhichIsHackrate =>
@@ -1774,8 +1749,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get answerWhatIsPurposeOfASAS => 'غايته أن يجعل الدراسة سهلة وممتعة بجهد أقل وتكلفة بسيطة.';
 
   @override
-  String get whyStudentShouldKnowASAS =>
-      'لماذا يجب على الطالب أن يتعرّف على أساس ويجعله صديقا له في دراسته؟';
+  String get whyStudentShouldKnowASAS => 'لماذا يجب على الطالب أن يتعرّف على أساس ويجعله صديقا له في دراسته؟';
 
   @override
   String get answerWhyStudentShouldKnowASAS =>
@@ -2712,8 +2686,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get freeDeliveryForTheFirstOrder => 'توصيل مجاني لأول طلب';
 
   @override
-  String get areYouSureYouNoLongerWantThisOrderItWillBeDeleted =>
-      'هل أنت متأكد أنك لم تعد ترغب في هذا الطلب؟ سيتم حذفه';
+  String get areYouSureYouNoLongerWantThisOrderItWillBeDeleted => 'هل أنت متأكد أنك لم تعد ترغب في هذا الطلب؟ سيتم حذفه';
 
   @override
   String get sure => 'متأكد';
@@ -2860,8 +2833,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rateNow => 'قيّم الأن';
 
   @override
-  String get thisReviewWillBePermanentlyDeletedAreYouSure =>
-      'سيتم حذف هذا التقييم نهائياً. هل أنت متأكد؟';
+  String get thisReviewWillBePermanentlyDeletedAreYouSure => 'سيتم حذف هذا التقييم نهائياً. هل أنت متأكد؟';
 
   @override
   String get theRatings => 'التقييمات';
@@ -2888,8 +2860,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pleaseLogInOrCreateAnAccountToAccess => 'يرجى تسجيل الدخول أو إنشاء حساب للوصول.';
 
   @override
-  String get youDoNotHaveSufficientPermissionsToAccessTheApplication =>
-      'ليس لديك الصلاحيات الكافية للوصول إلى التطبيق.';
+  String get youDoNotHaveSufficientPermissionsToAccessTheApplication => 'ليس لديك الصلاحيات الكافية للوصول إلى التطبيق.';
 
   @override
   String get noInternet => 'يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
