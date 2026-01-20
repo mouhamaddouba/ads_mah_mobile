@@ -12,16 +12,67 @@ import '../../providers/chat_details_controller_provider.dart';
 import '../chat_details_message_bubble_widget.dart';
 
 /// Displays the list of messages in the chat.
-class ChatDetailsMessagesView extends ConsumerWidget {
+class ChatDetailsMessagesView extends ConsumerStatefulWidget {
   const ChatDetailsMessagesView({
     super.key,
   });
 
   @override
+  ConsumerState<ChatDetailsMessagesView> createState() => _ChatDetailsMessagesViewState();
+}
+
+class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesView> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    // Since reverse: true, maxScrollExtent is the TOP of the conversation (oldest messages)
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200) {
+      ref.read(chatDetailsControllerProvider.notifier).fetchMoreMessages(
+        onFailure: (message, type) async {
+          // Failure handled by controller mostly, but we could show a snackbar here if needed
+        },
+      );
+    }
+  }
+
+  @override
   Widget build(
     BuildContext context,
-    WidgetRef ref,
   ) {
+    // 💡 Auto-scroll to bottom when new messages arrive
+    ref.listen(
+      chatDetailsControllerProvider.select(
+        (v) => v.messages.length,
+      ),
+      (
+        previous,
+        next,
+      ) {
+        if (next > (previous ?? 0)) {
+          // If a new message arrived and we are near the bottom (reverse: true, so near 0)
+          if (_scrollController.hasClients && _scrollController.position.pixels < 100) {
+            _scrollController.animateTo(
+              0,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOut,
+            );
+          }
+        }
+      },
+    );
+
     final currentUserId = ref.watch(
       chatDetailsControllerProvider.select(
         (
@@ -40,25 +91,30 @@ class ChatDetailsMessagesView extends ConsumerWidget {
       ),
     );
 
+    final isLoadMoreLoading = ref.watch(
+      chatDetailsControllerProvider.select((v) => v.isLoadMoreLoading),
+    );
+
     // Build list with date separators
     final dateKeys = messagesByDate.keys.toList()..sort();
 
     return ListView.builder(
-      key: ValueKey(
-        dateKeys.length,
-      ),
+      controller: _scrollController,
       padding: EdgeInsets.all(
         AppDimensions.marginOrPadding16,
       ),
       reverse: true,
-      itemCount: dateKeys.length + 1, // +1 for user info
+      itemCount: dateKeys.length + (isLoadMoreLoading ? 2 : 1), // +1 for user info, +1 for loading spinner
       itemBuilder: (
         context,
         index,
       ) {
         // Since we are reversed, index 0 is at the bottom (newest message)
-        // and index itemCount - 1 is at the top (user info).
-        if (index == dateKeys.length) {
+        // and index itemCount - 1 is at the top.
+
+        // Absolute Top: User Info
+        final userInfoIndex = dateKeys.length + (isLoadMoreLoading ? 1 : 0);
+        if (index == userInfoIndex) {
           final state = ref.read(
             chatDetailsControllerProvider,
           );
@@ -95,6 +151,24 @@ class ChatDetailsMessagesView extends ConsumerWidget {
           );
         }
 
+        // Just below User Info (if loading): Loading Spinner
+        if (isLoadMoreLoading && index == dateKeys.length) {
+          return const Padding(
+            padding: EdgeInsets.symmetric(
+              vertical: AppDimensions.marginOrPadding16,
+            ),
+            child: Center(
+              child: SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                ),
+              ),
+            ),
+          );
+        }
+
         // Safety check to prevent RangeError
         if (index >= dateKeys.length) {
           return const SizedBox.shrink();
@@ -105,7 +179,7 @@ class ChatDetailsMessagesView extends ConsumerWidget {
         final dayMessages = messagesByDate[date]!;
 
         return Column(
-          key: ValueKey(date),
+          key: ValueKey('${date.millisecondsSinceEpoch}_${dayMessages.length}'),
           children: [
             // Date separator
             _buildDateSeparator(
@@ -119,6 +193,7 @@ class ChatDetailsMessagesView extends ConsumerWidget {
                 message,
               ) =>
                   ChatDetailsMessageBubbleWidget(
+                key: ValueKey(message.id),
                 message: message,
                 isMe: message.senderId == currentUserId,
               ),

@@ -9,12 +9,15 @@ import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:ads_mah_mobile/app/features/complaints/core/values/enums/complaint_target_type_enum.dart';
+import 'package:ads_mah_mobile/app/features/complaints/presentation/complaints_view.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../chat/providers/chat_controller_provider.dart';
 import '../../providers/chat_details_controller_provider.dart';
 
 /// App bar for the chat details screen showing other party info.
@@ -118,19 +121,40 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
               children: [
                 // Profile picture
                 if (otherParty != null)
-                  AppImageWidget(
-                    path: profilePicUrl ?? appAssets.user,
-                    backgroundColor: profilePicUrl != null ? null : AppColors.gray10,
-                    isPadding: profilePicUrl == null,
-                    paddingValue: profilePicUrl != null ? AppDimensions.zero : AppDimensions.marginOrPadding12,
-                    width: AppDimensions.width40,
-                    height: AppDimensions.height40,
-                    radius: AppDimensions.radius60,
-                    isRounded: true,
-                    isCircle: true,
-                    isCenter: true,
-                    fit: BoxFit.cover,
-                    disablePreview: false,
+                  Stack(
+                    children: [
+                      AppImageWidget(
+                        path: profilePicUrl ?? appAssets.user,
+                        backgroundColor: profilePicUrl != null ? null : AppColors.gray10,
+                        isPadding: profilePicUrl == null,
+                        paddingValue: profilePicUrl != null ? AppDimensions.zero : AppDimensions.marginOrPadding12,
+                        width: AppDimensions.width40,
+                        height: AppDimensions.height40,
+                        radius: AppDimensions.radius60,
+                        isRounded: true,
+                        isCircle: true,
+                        isCenter: true,
+                        fit: BoxFit.cover,
+                        disablePreview: false,
+                      ),
+                      if (isOtherPartyOnline)
+                        PositionedDirectional(
+                          bottom: 0,
+                          end: 0,
+                          child: Container(
+                            width: 12,
+                            height: 12,
+                            decoration: BoxDecoration(
+                              color: Colors.green,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: context.theme.colorScheme.surface,
+                                width: 2,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
 
                 const Gap(
@@ -195,20 +219,110 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
           ),
           onSelected: (
             value,
-          ) {
-            // Handle menu actions
+          ) async {
+            final controller = ref.read(
+              chatDetailsControllerProvider.notifier,
+            );
+
+            if (value == 'delete') {
+              final chatController = ref.read(
+                chatControllerProvider.notifier,
+              );
+              final chatId = ref.read(
+                chatDetailsControllerProvider.select(
+                  (value) => value.chat?.id,
+                ),
+              );
+
+              if (chatId == null) return;
+
+              await chatController.deleteSingleChat(
+                chatId: chatId,
+                onFailure: (message, dialogType) async {
+                  await context.showAlertDialog(
+                    message: message,
+                    dialogTypeEnum: dialogType,
+                    onOk: () => context.pop(),
+                  );
+                },
+                onSuccess: () {
+                  context.showToast(context.localization.chatDeletedSuccessfully);
+                  context.pop(); // Go back to chat list
+                },
+              );
+            } else if (value == 'block') {
+              await controller.blockUser(
+                onFailure: (message, dialogType) async {
+                  await context.showAlertDialog(
+                    message: message,
+                    dialogTypeEnum: dialogType,
+                    onOk: () => context.pop(),
+                  );
+                },
+                onSuccess: () {
+                  context.showToast(context.localization.userBlockedSuccessfully);
+                },
+              );
+            } else if (value == 'unblock') {
+              await controller.unblockUser(
+                onFailure: (message, dialogType) async {
+                  await context.showAlertDialog(
+                    message: message,
+                    dialogTypeEnum: dialogType,
+                    onOk: () => context.pop(),
+                  );
+                },
+                onSuccess: () {
+                  context.showToast(context.localization.userUnblockedSuccessfully);
+                },
+              );
+            } else if (value == 'report') {
+              final state = ref.read(chatDetailsControllerProvider);
+              final otherParty = state.chat?.getOtherParty(state.currentUserId);
+
+              if (otherParty != null) {
+                await context.showAlertDialog(
+                  dialogTypeEnum: DialogTypeEnum.neutral,
+                  onClose: () {},
+                  content: ComplaintsView(
+                    target: ComplaintTargetTypeEnum.user,
+                    complaintAboutUserIdValue: otherParty.id,
+                  ),
+                );
+              }
+            }
           },
           itemBuilder: (
             context,
-          ) =>
-              [
-            PopupMenuItem(
-              value: 'delete',
-              child: AppTextWidget(
-                context.localization.delete,
+          ) {
+            final isBlocked = ref.read(
+              chatDetailsControllerProvider.select(
+                (value) => value.isBlockedByMe,
               ),
-            ),
-          ],
+            );
+
+            return [
+              PopupMenuItem(
+                value: isBlocked ? 'unblock' : 'block',
+                child: AppTextWidget(
+                  isBlocked ? context.localization.unblockUser : context.localization.blockUser,
+                ),
+              ),
+              PopupMenuItem(
+                value: 'report',
+                child: AppTextWidget(
+                  context.localization.reportUser,
+                ),
+              ),
+              PopupMenuItem(
+                value: 'delete',
+                child: AppTextWidget(
+                  context.localization.deleteChat,
+                  textColor: const Color(0xFFEF4444),
+                ),
+              ),
+            ];
+          },
         ),
       ],
     );

@@ -6,6 +6,9 @@ enum ChatRealtimeEventType {
   messageRead,
   chatDeleted,
   userOnlineStatusChanged,
+  reviewRequested,
+  reviewSubmitted,
+  reviewIgnored,
 }
 
 /// Represents a realtime event payload.
@@ -74,5 +77,12 @@ abstract class IRealtimeService {
   Future<void> sendReadReceipt({
     required int chatId,
     required int receiverId,
+  });
+
+  /// Sends a client-side whisper event to the channel.
+  Future<void> whisper({
+    required String channelName,
+    required String eventName,
+    required Map<String, dynamic> data,
   });
 }

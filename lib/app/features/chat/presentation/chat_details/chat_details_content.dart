@@ -6,6 +6,7 @@ import 'providers/chat_details_controller_provider.dart';
 import 'widgets/views/chat_details_ad_summary_view.dart';
 import 'widgets/views/chat_details_input_view.dart';
 import 'widgets/views/chat_details_messages_view.dart';
+import 'widgets/views/chat_details_review_view.dart';
 import 'widgets/views/chat_details_typing_indicator_view.dart';
 
 /// Content widget for the chat details screen.
@@ -63,7 +64,7 @@ class ChatDetailsContent extends ConsumerWidget {
         const ChatDetailsTypingIndicatorView(),
 
         // Review section (when visible)
-        // if (showReviewSection) const ChatDetailsReviewView(),
+        if (showReviewSection) const ChatDetailsReviewView(),
 
         // Message input
         const ChatDetailsInputView(),

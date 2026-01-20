@@ -5,6 +5,13 @@ abstract class AppUrls {
   static var serverUrl = 'https://tarboosh.cloud';
   static var apiUrl = '$serverUrl/api/';
 
+  static const reverbHost = 'socket.tarboosh.cloud';
+  static const reverbPort = 8090;
+  static const reverbAppKey = 'OeSjW5SpZCDQy3zSt5Ma';
+  static const reverbAppId = '543024';
+  static const reverbScheme = 'https';
+  static String get reverbAuthEndpoint => '${apiUrl}broadcasting/auth';
+
   ///region Auth
 
   static String get login => 'auth/login';

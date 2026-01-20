@@ -5,9 +5,11 @@ import 'package:ads_mah_mobile/app/features/chat/domain/services/i_realtime_serv
 import 'package:ads_mah_mobile/app/features/chat/providers/chat_repository_provider.dart';
 import 'package:ads_mah_mobile/app/features/chat/providers/realtime_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/features/chat/presentation/chat/providers/chat_controller_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
 import 'ui/chat_details_ui_state.dart';
 
 /// Controller for the chat details screen.
@@ -15,6 +17,9 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
   StreamSubscription<ChatRealtimeEvent>? _realtimeSubscription;
   Timer? _typingDebounce;
   Timer? _incomingTypingTimer;
+  DateTime? _lastTypingSent;
+  bool _isDisposed = false;
+  void Function()? _onChatDeleted;
 
   @override
   ChatDetailsUiState build() {
@@ -22,6 +27,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
     ref.onDispose(
       () {
+        _isDisposed = true;
         _onDispose();
       },
     );
@@ -45,6 +51,8 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
   Future<void> afterViewReady({
     required int chatId,
+    required String authToken,
+    required void Function() onChatDeleted,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -58,14 +66,40 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       currentUserId: user?.id,
     );
 
+    _onChatDeleted = onChatDeleted;
+
     await _fetchChatDetails(
       chatId: chatId,
       onFailure: onFailure,
     );
+
     if (state.chat != null) {
+      // Clear unread count in the list locally for instant UI update
+      try {
+        await ref
+            .read(
+              chatControllerProvider.notifier,
+            )
+            .markChatAsReadLocally(
+              chatId: chatId,
+            );
+      } catch (e) {
+        // ChatController might not be initialized yet, ignore
+      }
+
       await _markChatAsRead(
         chatId: chatId,
-        receiverId: state.chat!.getOtherParty(user?.id ?? 0).id,
+        receiverId: state.chat!
+            .getOtherParty(
+              user?.id ?? 0,
+            )
+            .id,
+      );
+
+      // Connect and subscribe to realtime
+      await _connectToRealtime(
+        chatId: chatId,
+        authToken: authToken,
       );
     }
   }
@@ -96,8 +130,23 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
   }) async {
     if (content.trim().isEmpty || state.chat == null) return;
 
+    final optimisticMessage = ChatMessage(
+      id: -DateTime.now().millisecondsSinceEpoch, // temporary unique negative ID
+      chatId: state.chat!.id,
+      senderId: state.currentUserId,
+      content: content,
+      type: ChatMessageType.text,
+      imageUrl: null,
+      createdAt: DateTime.now(),
+      readAt: null,
+      status: MessageStatus.loading,
+    );
+
     state = state.copyWith(
-      isSendingMessage: true,
+      messages: [
+        optimisticMessage,
+        ...state.messages,
+      ],
     );
 
     try {
@@ -109,19 +158,35 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         content: content,
       );
 
+      _lastTypingSent = null;
+      _typingDebounce?.cancel();
+
+      // Replace optimistic message with real message
+      final updatedMessages = state.messages.map((m) {
+        if (m.id == optimisticMessage.id) {
+          return message.copyWith(status: MessageStatus.sent);
+        }
+        return m;
+      }).toList();
+
       state = state.copyWith(
-        isSendingMessage: false,
-        messages: [
-          message,
-          ...state.messages,
-        ],
+        messages: updatedMessages,
         isOtherPartyOnline: true,
         otherPartyLastSeenAt: DateTime.now(),
       );
     } catch (e) {
+      // Update optimistic message to show error
+      final updatedMessages = state.messages.map((m) {
+        if (m.id == optimisticMessage.id) {
+          return m.copyWith(status: MessageStatus.error);
+        }
+        return m;
+      }).toList();
+
       state = state.copyWith(
-        isSendingMessage: false,
+        messages: updatedMessages,
       );
+
       await onFailure(
         e.toString(),
         DialogTypeEnum.error,
@@ -151,6 +216,9 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         imagePath: imagePath,
       );
 
+      _lastTypingSent = null;
+      _typingDebounce?.cancel();
+
       state = state.copyWith(
         isSendingMessage: false,
         messages: [
@@ -174,16 +242,67 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
   void onTextChanged(
     String text,
   ) {
-    // Debounce typing indicator to avoid spamming
+    if (text.isEmpty) {
+      _typingDebounce?.cancel();
+      _lastTypingSent = null;
+      return;
+    }
+
+    final now = DateTime.now();
+    // Throttle: Send immediately if first time or after a gap
+    if (_lastTypingSent == null || now.difference(_lastTypingSent!) > const Duration(seconds: 4)) {
+      _lastTypingSent = now;
+      _sendTypingIndicator();
+    }
+
+    // Debounce: Reset the "last sent" timestamp after 2 seconds of inactivity
+    // so that the next keystroke triggers an immediate event again.
     _typingDebounce?.cancel();
     _typingDebounce = Timer(
       const Duration(
-        milliseconds: 500,
+        seconds: 2,
       ),
       () {
-        _sendTypingIndicator();
+        _lastTypingSent = null;
       },
     );
+  }
+
+  Future<void> ignoreReview({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    required void Function() onSuccess,
+  }) async {
+    if (state.chat == null) return;
+
+    try {
+      final repository = ref.read(
+        chatRepositoryProvider,
+      );
+      await repository.ignoreReview(
+        chatId: state.chat!.id,
+        receiverId: state.chat!
+            .getOtherParty(
+              state.currentUserId,
+            )
+            .id,
+      );
+
+      state = state.copyWith(
+        showReviewSection: false,
+        isReviewIgnored: true,
+        canRequestReview: false,
+      );
+
+      onSuccess();
+    } catch (e) {
+      await onFailure(
+        e.toString(),
+        DialogTypeEnum.error,
+      );
+    }
   }
 
   Future<void> requestReview({
@@ -201,6 +320,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       );
       await repository.requestReview(
         chatId: state.chat!.id,
+        receiverId: state.chat!.getOtherParty(state.currentUserId).id,
       );
 
       state = state.copyWith(
@@ -232,12 +352,14 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       );
       await repository.submitReview(
         chatId: state.chat!.id,
+        receiverId: state.chat!.getOtherParty(state.currentUserId).id,
         rating: rating,
         comment: comment,
       );
 
       state = state.copyWith(
         showReviewSection: false,
+        hasReviewPending: false,
         canRequestReview: true, // Now buyer can request review from vendor
       );
       onSuccess();
@@ -249,10 +371,9 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     }
   }
 
-  void ignoreReview() {
+  void toggleReviewSection() {
     state = state.copyWith(
-      showReviewSection: false,
-      canRequestReview: true, // Re-enable for the other party?
+      showReviewSection: !state.showReviewSection,
     );
   }
 
@@ -298,7 +419,9 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       );
 
       // Use GraphQL version to get full info and address "fill info" request
-      final chats = await repository.fetchChatsGraphQL();
+      final chats = await repository.fetchChatsGraphQL(
+        currentUserId: state.currentUserId,
+      );
 
       final chat = chats.firstWhere(
         (
@@ -314,18 +437,77 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         state.currentUserId,
       );
 
+      final isVendor = state.currentUserId == chat.adUser.id;
+      final isBuyer = state.currentUserId == chat.sender.id;
+
+      // Reciprocal Review Logic from user:
+      // 1. Initial: Vendor has Star (adPosterRequestedAReview = false).
+      // 2. Vendor requests -> Star disappears for Vendor, Section appears for Buyer.
+      // 3. Buyer clicks 'Ignore' -> Section disappears for Buyer, Star reappears for Vendor.
+      // 4. Buyer clicks 'Submit' -> Section disappears for Buyer, Star appears for Buyer.
+      // 5. Buyer requests -> Star disappears for Buyer, Section appears for Vendor.
+
+      bool hasReviewPending = false;
+      bool canRequestReview = false;
+      bool canSubmitReview = false;
+
+      if (isVendor) {
+        final hasRequested = chat.adPosterRequestedAReview;
+        final hasReviewed = chat.adPosterHasReviewedAlready;
+        final hasNegotiated = chat.chatInitiatorHasReviewedAlready;
+        final hasBeenIgnored = state.isReviewIgnored;
+
+        // Vendor can review voluntarily if they haven't reviewed yet
+        canSubmitReview = !hasReviewed;
+
+        // Has Review Pending (Incoming Request):
+        // If Buyer requested AND I haven't reviewed AND I didn't ignore it (or ignoring logic is handled by showReviewSection)
+        // Note: hasReviewPending usually drives the "Star" notification dot.
+        hasReviewPending = chat.chatInitiatorRequestedAReview && !hasReviewed;
+
+        // Can Request Review (Outgoing Request):
+        if (hasNegotiated) {
+          // Reciprocity: Buyer reviewed, I can request (if I haven't active request)
+          canRequestReview = !hasRequested;
+        } else {
+          // Initial: I can request if I haven't active request
+          canRequestReview = !hasRequested || hasBeenIgnored;
+        }
+      } else if (isBuyer) {
+        final hasRequested = chat.chatInitiatorRequestedAReview;
+        final hasReviewed = chat.chatInitiatorHasReviewedAlready;
+        final otherRequested = chat.adPosterRequestedAReview;
+
+        // Buyer can review voluntarily if they haven't reviewed yet
+        canSubmitReview = !hasReviewed;
+
+        // Has Review Pending (Incoming Request):
+        // If Seller requested AND I haven't reviewed AND (not ignored).
+        hasReviewPending = otherRequested && !hasReviewed && !state.isReviewIgnored;
+
+        // Can Request Review (Outgoing Request):
+        // Strict Reciprocity: Buyer can request ONLY IF they have reviewed AND haven't requested.
+        canRequestReview = hasReviewed && !hasRequested;
+      }
+
+      final me = chat.sender.id == state.currentUserId ? chat.sender : chat.adUser;
+
       state = state.copyWith(
         chat: chat,
         messages: chat.messages,
         isLoading: false,
-        canRequestReview: chat.canRequestReview,
-        showReviewSection: chat.hasReviewPending,
+        canRequestReview: canRequestReview,
+        hasReviewPending: hasReviewPending,
+        showReviewSection: hasReviewPending, // Show automatically if pending
         isOtherPartyOnline: otherParty.isOnline,
         otherPartyLastSeenAt: otherParty.lastSeenAt != null
             ? DateTime.tryParse(
                 otherParty.lastSeenAt!,
               )
             : null,
+        isBlockedByMe: otherParty.blockedCurrentUser,
+        isBlockedByOther: me.blockedCurrentUser,
+        canSubmitReview: canSubmitReview,
       );
     } catch (exception, stackTrace) {
       debugPrint('Error fetching chat details: $exception');
@@ -343,16 +525,415 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     }
   }
 
+  Future<void> blockUser({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    required void Function() onSuccess,
+  }) async {
+    if (state.chat == null) return;
+
+    state = state.copyWith(isBlockLoading: true);
+
+    try {
+      final repository = ref.read(
+        chatRepositoryProvider,
+      );
+      final otherParty = state.chat!.getOtherParty(state.currentUserId);
+      await repository.blockUser(
+        userId: otherParty.id,
+      );
+
+      state = state.copyWith(
+        isBlockedByMe: true,
+        isBlockLoading: false,
+      );
+      onSuccess();
+    } catch (e) {
+      state = state.copyWith(isBlockLoading: false);
+      await onFailure(
+        e.toString(),
+        DialogTypeEnum.error,
+      );
+    }
+  }
+
+  Future<void> unblockUser({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    required void Function() onSuccess,
+  }) async {
+    if (state.chat == null) return;
+
+    state = state.copyWith(isBlockLoading: true);
+
+    try {
+      final repository = ref.read(
+        chatRepositoryProvider,
+      );
+      final otherParty = state.chat!.getOtherParty(state.currentUserId);
+      await repository.unblockUser(
+        userId: otherParty.id,
+      );
+
+      state = state.copyWith(
+        isBlockedByMe: false,
+        isBlockLoading: false,
+      );
+      onSuccess();
+    } catch (e) {
+      state = state.copyWith(isBlockLoading: false);
+      await onFailure(
+        e.toString(),
+        DialogTypeEnum.error,
+      );
+    }
+  }
+
+  Future<void> fetchMoreMessages({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    if (state.chat == null || state.isLoadMoreLoading || !state.hasMoreMessages || state.messages.isEmpty) return;
+
+    debugPrint('🔄 ChatDetailsController($hashCode): Fetching more messages before ID ${state.messages.last.id}');
+
+    state = state.copyWith(
+      isLoadMoreLoading: true,
+    );
+
+    try {
+      final repository = ref.read(
+        chatRepositoryProvider,
+      );
+      final lastMessageId = state.messages.last.id;
+      final moreMessages = await repository.getChatMessagesGraphQL(
+        chatId: state.chat!.id,
+        lastMessageId: lastMessageId,
+      );
+
+      debugPrint('📥 ChatDetailsController($hashCode): Fetched ${moreMessages.length} more messages');
+
+      state = state.copyWith(
+        messages: [
+          ...state.messages,
+          ...moreMessages,
+        ],
+        isLoadMoreLoading: false,
+        hasMoreMessages: moreMessages.isNotEmpty,
+      );
+    } catch (e) {
+      debugPrint('❌ ChatDetailsController($hashCode): Error fetching more messages: $e');
+      state = state.copyWith(
+        isLoadMoreLoading: false,
+      );
+      await onFailure(
+        e.toString(),
+        DialogTypeEnum.error,
+      );
+    }
+  }
+
+  Future<void> _connectToRealtime({
+    required int chatId,
+    required String authToken,
+  }) async {
+    final realtimeService = ref.read(
+      realtimeServiceProvider,
+    );
+
+    try {
+      if (!realtimeService.isConnected) {
+        await realtimeService.connect(
+          authToken: authToken,
+        );
+      }
+
+      await realtimeService.subscribeToChat(
+        chatId: chatId,
+      );
+
+      // We also need to subscribe to messaging to receive new messages (ChatMessageSent)
+      if (state.currentUserId != 0) {
+        await realtimeService.subscribeToMessaging(
+          userId: state.currentUserId,
+        );
+      }
+
+      _realtimeSubscription = realtimeService.eventStream.listen(
+        _handleRealtimeEvent,
+      );
+    } catch (exception) {
+      debugPrint(
+        'Error connecting to realtime: $exception',
+      );
+    }
+  }
+
+  void _handleRealtimeEvent(
+    ChatRealtimeEvent event,
+  ) {
+    if (_isDisposed) return;
+    debugPrint('📩 ChatDetailsController($hashCode): Received event ${event.type} for chatId ${event.chatId}');
+
+    if (event.chatId != 0 && event.chatId != state.chat?.id) {
+      debugPrint('🚫 ChatDetailsController($hashCode): Event chatId ${event.chatId} does not match current chat id ${state.chat?.id}');
+      return;
+    }
+
+    switch (event.type) {
+      case ChatRealtimeEventType.typing:
+        _handleTypingEvent(
+          event,
+        );
+        break;
+      case ChatRealtimeEventType.messageSent:
+        _handleNewMessageEvent(
+          event,
+        );
+        break;
+      case ChatRealtimeEventType.messageRead:
+        _handleMessageReadEvent(
+          event,
+        );
+        break;
+      case ChatRealtimeEventType.chatDeleted:
+        _onChatDeleted?.call();
+        break;
+      case ChatRealtimeEventType.userOnlineStatusChanged:
+        _handleUserOnlineStatusEvent(
+          event,
+        );
+        break;
+      case ChatRealtimeEventType.reviewRequested:
+      case ChatRealtimeEventType.reviewSubmitted:
+      case ChatRealtimeEventType.reviewIgnored:
+        _handleReviewEvent(
+          event,
+        );
+        break;
+    }
+  }
+
+  void _handleTypingEvent(
+    ChatRealtimeEvent event,
+  ) {
+    // Other party typing
+    if (event.senderId == state.currentUserId) return;
+
+    _updateOtherPartyOnlineStatus(
+      isOnline: true,
+    );
+
+    state = state.copyWith(
+      isOtherPartyTyping: true,
+    );
+
+    _incomingTypingTimer?.cancel();
+    _incomingTypingTimer = Timer(
+      const Duration(
+        seconds: 3,
+      ),
+      () {
+        state = state.copyWith(
+          isOtherPartyTyping: false,
+        );
+      },
+    );
+  }
+
+  void _handleNewMessageEvent(
+    ChatRealtimeEvent event,
+  ) {
+    debugPrint('📨 ChatDetailsController($hashCode): Handling New Message Event');
+    if (event.payload == null) {
+      debugPrint('⚠️ ChatDetailsController($hashCode): Payload is null, refetching...');
+      // Fallback to fetch if no payload
+      _fetchChatDetails(
+        chatId: state.chat!.id,
+        onFailure: (
+          _,
+          __,
+        ) async {},
+      );
+      return;
+    }
+
+    try {
+      final messageData = (event.payload!.containsKey('message') && event.payload!['message'] is Map)
+          ? event.payload!['message']
+          : (event.payload!.containsKey('chatMessage') && event.payload!['chatMessage'] is Map)
+              ? event.payload!['chatMessage']
+              : event.payload;
+
+      final newMessage = ChatMessage.fromJson(
+        Map<String, dynamic>.from(
+          messageData,
+        ),
+      );
+
+      debugPrint('✅ ChatDetailsController($hashCode): Successfully parsed message ${newMessage.id}');
+
+      // Strict check: Ensure the message belongs to THIS chat
+      if (newMessage.chatId != state.chat!.id) {
+        debugPrint('🚫 ChatDetailsController($hashCode): Message chatId ${newMessage.chatId} does not match current chat id ${state.chat!.id}');
+        return;
+      }
+
+      // If it's from others, they are online
+      if (newMessage.senderId != state.currentUserId) {
+        _updateOtherPartyOnlineStatus(
+          isOnline: true,
+        );
+      }
+
+      // Deduplication: check if message already exists by ID or content (for optimistic matches)
+      final existingIndex = state.messages.indexWhere(
+        (m) => (m.id > 0 && m.id == newMessage.id) || (m.id < 0 && m.content == newMessage.content && m.senderId == state.currentUserId),
+      );
+
+      if (existingIndex != -1) {
+        debugPrint('🔄 ChatDetailsController($hashCode): Message ${newMessage.id} already exists, updating it.');
+        final updatedMessages = List<ChatMessage>.from(state.messages);
+        updatedMessages[existingIndex] = newMessage;
+        state = state.copyWith(
+          messages: updatedMessages,
+        );
+        return;
+      }
+
+      debugPrint('📥 ChatDetailsController($hashCode): Adding new message ${newMessage.id} to list. Prev count: ${state.messages.length}');
+
+      // Add to list and update last message
+      state = state.copyWith(
+        messages: [
+          newMessage,
+          ...state.messages,
+        ],
+        chat: state.chat?.copyWith(
+          lastMessage: newMessage,
+          updatedAt: DateTime.now(),
+        ),
+        isOtherPartyTyping: false,
+      );
+
+      // Mark as read if it's from others
+      if (newMessage.senderId != state.currentUserId) {
+        _markChatAsRead(
+          chatId: state.chat!.id,
+          receiverId: state.currentUserId,
+        );
+
+        // Send real-time read receipt to notify sender
+        final realtimeService = ref.read(
+          realtimeServiceProvider,
+        );
+        realtimeService.sendReadReceipt(
+          chatId: state.chat!.id,
+          receiverId: state.currentUserId,
+        );
+      }
+    } catch (e) {
+      debugPrint('❌ ChatDetailsController($hashCode): Error handling new message: $e');
+      // Fallback to refetch
+      _fetchChatDetails(
+        chatId: state.chat!.id,
+        onFailure: (
+          _,
+          __,
+        ) async {},
+      );
+    }
+  }
+
+  void _handleMessageReadEvent(
+    ChatRealtimeEvent event,
+  ) {
+    // If our messages were read by the other party
+    if (event.senderId == state.currentUserId) return;
+
+    _updateOtherPartyOnlineStatus(
+      isOnline: true,
+    );
+
+    // Update messages local state to show read ticks
+    final updatedMessages = state.messages.map(
+      (
+        m,
+      ) {
+        if (m.senderId == state.currentUserId && !m.isRead) {
+          return m.copyWith(
+            readAt: DateTime.now(),
+            status: MessageStatus.seen,
+          );
+        }
+        return m;
+      },
+    ).toList();
+
+    state = state.copyWith(
+      messages: updatedMessages,
+    );
+  }
+
+  void _handleUserOnlineStatusEvent(
+    ChatRealtimeEvent event,
+  ) {
+    // If it's about the other party
+    final otherParty = state.chat?.getOtherParty(state.currentUserId);
+    if (event.senderId != otherParty?.id) return;
+
+    final isOnline = event.payload?['isOnline'] as bool? ?? event.payload?['is_online'] as bool? ?? false;
+    final lastSeenAt = event.payload?['lastSeenAt'] as String? ?? event.payload?['last_seen_at'] as String?;
+
+    _updateOtherPartyOnlineStatus(
+      isOnline: isOnline,
+      lastSeenAt: lastSeenAt != null ? DateTime.tryParse(lastSeenAt) : null,
+    );
+  }
+
+  void _updateOtherPartyOnlineStatus({
+    required bool isOnline,
+    DateTime? lastSeenAt,
+  }) {
+    state = state.copyWith(
+      isOtherPartyOnline: isOnline,
+      otherPartyLastSeenAt: isOnline ? null : (lastSeenAt ?? DateTime.now()),
+    );
+  }
+
+  void _handleReviewEvent(
+    ChatRealtimeEvent event,
+  ) {
+    // Refresh the chat details to update review badges/section
+    _fetchChatDetails(
+      chatId: state.chat!.id,
+      onFailure: (
+        _,
+        __,
+      ) async {},
+    );
+  }
+
   Future<void> _sendTypingIndicator() async {
     if (state.chat == null) return;
 
     final realtimeService = ref.read(
       realtimeServiceProvider,
     );
-    await realtimeService.sendTypingIndicator(
-      chatId: state.chat!.id,
-      senderId: state.currentUserId,
-    );
+    try {
+      await realtimeService.sendTypingIndicator(
+        chatId: state.chat!.id,
+        senderId: state.currentUserId,
+      );
+    } catch (exception) {
+      // Ignore errors for non-critical features
+    }
   }
 
   ///endregion Private Methods

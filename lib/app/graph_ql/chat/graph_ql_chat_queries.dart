@@ -1,7 +1,7 @@
 class GraphQLChatQueries {
   static const String fetchChats = r'''
-    query fetchChats {
-      chats {
+    query fetchChats($offset: Int) {
+      chats(offset: $offset) {
         id
         sender {
           id
@@ -53,6 +53,27 @@ class GraphQLChatQueries {
           formattedCreatedAtDate
         }
         adPosterHasReviewedAlready
+        chatInitiatorRequestedAReview
+        adPosterRequestedAReview
+        chatInitiatorHasReviewedAlready
+      }
+    }
+  ''';
+
+  static const String fetchMoreMessages = r'''
+    query fetchMoreMessages($chatId: Int!, $lastMessageId: Int!) {
+      chatMessages(chatId: $chatId, lastMessageId: $lastMessageId) {
+        id
+        sender {
+          id
+          username
+        }
+        type
+        content
+        readAt
+        createdAt
+        formattedCreatedAtTime
+        formattedCreatedAtDate
       }
     }
   ''';

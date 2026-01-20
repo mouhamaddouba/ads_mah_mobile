@@ -61,16 +61,14 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
-    )
-    onFailure,
+    ) onFailure,
     required Future<void> Function(
       String message,
-    )
-    onSuccess,
+    ) onSuccess,
   }) async {
     // ref.updateLastSeenStatus();
 
-    _updateAdViews(
+    await _updateAdViews(
       adId: id,
       onSuccess: onSuccess,
       onFailure: onFailure,
@@ -102,13 +100,11 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     required int adId,
     required Future<void> Function(
       String message,
-    )
-    onSuccess,
+    ) onSuccess,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
-    )
-    onFailure,
+    ) onFailure,
   }) async {
     final adsService = ref.read(
       adsServiceProvider,
@@ -116,7 +112,7 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     final result = await adsService.updateAdViews(
       adId: adId,
     );
-    result.fold(
+    await result.fold(
       (
         Failure failure,
       ) async {
@@ -139,13 +135,11 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     required int id,
     required Future<void> Function(
       String message,
-    )
-    onSuccess,
+    ) onSuccess,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
-    )
-    onFailure,
+    ) onFailure,
   }) async {
     final adsService = ref.read(
       adsServiceProvider,
@@ -153,7 +147,7 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     final result = await adsService.get(
       idParameter: id,
     );
-    result.fold(
+    await result.fold(
       (
         Failure failure,
       ) async {
@@ -205,13 +199,11 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     required int adId,
     required Future<void> Function(
       String message,
-    )
-    onSuccess,
+    ) onSuccess,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
-    )
-    onFailure,
+    ) onFailure,
   }) async {
     final authService = ref.read(
       authServiceProvider,
@@ -242,7 +234,7 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
       adId: adId,
       currentIsFavorited: state.viewModel.data.isFavorited!,
     );
-    result.fold(
+    await result.fold(
       (
         Failure failure,
       ) async {
@@ -264,8 +256,7 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
             viewModel: AdDetailsViewModel(
               data: state.viewModel.data.copyWith(
                 isFavorited: !state.viewModel.data.isFavorited!,
-                favoritesCount:
-                    state.viewModel.data.favoritesCount! + (state.viewModel.data.isFavorited! ? -1 : 1),
+                favoritesCount: state.viewModel.data.favoritesCount! + (state.viewModel.data.isFavorited! ? -1 : 1),
               ),
             ),
           );
@@ -291,13 +282,11 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
   Future<void> toggleAdStatus({
     required Future<void> Function(
       String message,
-    )
-    onSuccess,
+    ) onSuccess,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
-    )
-    onFailure,
+    ) onFailure,
   }) async {
     if (state.isDoingManageAdOperation) {
       return;
@@ -318,7 +307,7 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     final result = await adsService.toggleAdStatus(
       ad: state.viewModel.data,
     );
-    result.fold(
+    await result.fold(
       (
         Failure failure,
       ) async {
@@ -339,9 +328,7 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
             isAdBeingStatusToggled: false,
             viewModel: AdDetailsViewModel(
               data: state.viewModel.data.copyWith(
-                status: state.viewModel.data.status == AdStatusEnum.published
-                    ? AdStatusEnum.paused
-                    : AdStatusEnum.published,
+                status: state.viewModel.data.status == AdStatusEnum.published ? AdStatusEnum.paused : AdStatusEnum.published,
               ),
             ),
           );
@@ -383,13 +370,11 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
   Future<void> deleteAd({
     required Future<void> Function(
       String message,
-    )
-    onSuccess,
+    ) onSuccess,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
-    )
-    onFailure,
+    ) onFailure,
   }) async {
     if (state.isDoingManageAdOperation) {
       return;

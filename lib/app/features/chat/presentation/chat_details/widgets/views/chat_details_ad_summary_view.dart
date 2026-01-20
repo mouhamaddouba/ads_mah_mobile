@@ -78,29 +78,67 @@ class ChatDetailsAdSummaryView extends ConsumerWidget {
             child: Row(
               children: [
                 // Ad thumbnail
-                ClipRRect(
-                  borderRadius: const BorderRadiusDirectional.only(
-                    topStart: Radius.circular(
-                      AppDimensions.radius16,
+                Stack(
+                  children: [
+                    // Image
+                    ClipRRect(
+                      borderRadius: const BorderRadiusDirectional.only(
+                        topStart: Radius.circular(
+                          AppDimensions.radius16,
+                        ),
+                        topEnd: Radius.circular(
+                          AppDimensions.radius16,
+                        ),
+                        bottomEnd: Radius.circular(
+                          AppDimensions.radius16,
+                        ),
+                        bottomStart: Radius.zero,
+                      ),
+                      child: AppImageWidget(
+                        path: adImageUrl,
+                        width: AppDimensions.width50,
+                        height: AppDimensions.height50,
+                        radius: AppDimensions.zero,
+                        fit: BoxFit.cover,
+                        isRounded: false,
+                        disablePreview: true,
+                        isPadding: false,
+                      ),
                     ),
-                    topEnd: Radius.circular(
-                      AppDimensions.radius16,
+
+                    // Overlay
+                    ClipRRect(
+                      borderRadius: const BorderRadiusDirectional.only(
+                        topStart: Radius.circular(
+                          AppDimensions.radius16,
+                        ),
+                        topEnd: Radius.circular(
+                          AppDimensions.radius16,
+                        ),
+                        bottomEnd: Radius.circular(
+                          AppDimensions.radius16,
+                        ),
+                        bottomStart: Radius.zero,
+                      ),
+                      child: Container(
+                        width: AppDimensions.width50,
+                        height: AppDimensions.height50,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.bottomCenter,
+                            end: Alignment.topCenter,
+                            colors: [
+                              Colors.black.applyOpacity(
+                                value: AppConstants.opacity_06,
+                              ),
+                              Colors.transparent,
+                              Colors.transparent,
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
-                    bottomEnd: Radius.circular(
-                      AppDimensions.radius16,
-                    ),
-                    bottomStart: Radius.zero,
-                  ),
-                  child: AppImageWidget(
-                    path: adImageUrl,
-                    width: AppDimensions.width50,
-                    height: AppDimensions.height50,
-                    radius: AppDimensions.zero,
-                    fit: BoxFit.cover,
-                    isRounded: false,
-                    disablePreview: true,
-                    isPadding: false,
-                  ),
+                  ],
                 ),
 
                 const Gap(

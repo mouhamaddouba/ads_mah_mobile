@@ -7,79 +7,55 @@ import 'package:fluttertoast/fluttertoast.dart';
 import '../utils/app_alert_utils.dart';
 
 extension ContextExtensions on BuildContext {
-  ThemeData get theme =>
-      Theme.of(
+  ThemeData get theme => Theme.of(
         this,
       );
+
+  bool get isRtl => Directionality.of(this) == TextDirection.rtl;
 
   Color get disabledColor => theme.textTheme.bodySmall!.color!;
 
-  double get height =>
-      MediaQuery
-          .sizeOf(
+  double get height => MediaQuery.sizeOf(
         this,
-      )
-          .height;
+      ).height;
 
-  double get width =>
-      MediaQuery
-          .sizeOf(
+  double get width => MediaQuery.sizeOf(
         this,
-      )
-          .width;
+      ).width;
 
-  double get paddingTop =>
-      MediaQuery
-          .viewInsetsOf(
+  double get paddingTop => MediaQuery.viewInsetsOf(
         this,
-      )
-          .top;
+      ).top;
 
-  double get paddingBottom =>
-      MediaQuery
-          .viewInsetsOf(
+  double get paddingBottom => MediaQuery.viewInsetsOf(
         this,
-      )
-          .bottom;
+      ).bottom;
 
-  AppLocalizations get localization =>
-      AppLocalizations.of(
+  AppLocalizations get localization => AppLocalizations.of(
         this,
       );
 
-  Color get backgroundForSplashAndAuthPages =>
-      Theme
-          .of(
+  Color get backgroundForSplashAndAuthPages => Theme.of(
         this,
-      )
-          .colorScheme
-          .surface;
+      ).colorScheme.surface;
 
-  Color get textColorForSplashAndAuthPages =>
-      Theme
-          .of(
+  Color get textColorForSplashAndAuthPages => Theme.of(
         this,
-      )
-          .colorScheme
-          .primary;
+      ).colorScheme.primary;
 
-  void openDrawer() =>
-      Scaffold.of(
+  void openDrawer() => Scaffold.of(
         this,
       ).openDrawer();
 
-  void closeDrawer() =>
-      Scaffold.of(
+  void closeDrawer() => Scaffold.of(
         this,
       ).closeDrawer();
 
-  void openEndDrawer() =>
-      Scaffold.of(
+  void openEndDrawer() => Scaffold.of(
         this,
       ).openEndDrawer();
 
-  void closeEndDrawer() =>
-      Scaffold.of(
+  void closeEndDrawer() => Scaffold.of(
         this,
       ).closeEndDrawer();
 
@@ -203,7 +179,8 @@ extension ContextExtensions on BuildContext {
     );
   }
 
-  void showToast(String message, {
+  void showToast(
+    String message, {
     bool isSuccess = false,
     bool isError = false,
     bool isFlexible = true,

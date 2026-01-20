@@ -63,14 +63,44 @@ class DrawerItemWidget extends ConsumerWidget {
 
             // Title
             if (isDrawerExpanded)
-              AppTextWidget(
-                drawerItem.title,
-                // textColor: context.theme.colorScheme.onSurface,
-                // fontSize: AppDimensions.fontSize16,
-                // fontWeight: FontWeight.w500,
+              Expanded(
+                child: AppTextWidget(
+                  drawerItem.title,
+                ),
+              ),
+
+            // Badge
+            if (isDrawerExpanded && drawerItem.badgeCount > 0)
+              _buildBadge(
+                context,
               ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildBadge(
+    BuildContext context,
+  ) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppDimensions.marginOrPadding06,
+        vertical: AppDimensions.marginOrPadding02,
+      ),
+      decoration: BoxDecoration(
+        color: const Color(
+          0xFFEF4444,
+        ), // Vibrant red
+        borderRadius: BorderRadius.circular(
+          AppDimensions.radius16,
+        ),
+      ),
+      child: AppTextWidget(
+        drawerItem.badgeCount > 99 ? '99+' : drawerItem.badgeCount.toString(),
+        textColor: Colors.white,
+        fontSize: 10,
+        fontWeight: FontWeight.bold,
       ),
     );
   }

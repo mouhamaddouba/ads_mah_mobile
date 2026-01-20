@@ -14,6 +14,12 @@ abstract class IChatRepository {
     int limit = 20,
   });
 
+  /// Fetches messages for a specific chat using GraphQL for pagination.
+  Future<List<ChatMessage>> getChatMessagesGraphQL({
+    required int chatId,
+    int? lastMessageId,
+  });
+
   /// Sends a text message to a chat.
   Future<ChatMessage> sendTextMessage({
     required int chatId,
@@ -37,9 +43,21 @@ abstract class IChatRepository {
     required int chatId,
   });
 
+  /// Deletes multiple chats.
+  Future<void> deleteChats({
+    required List<int> chatIds,
+  });
+
   /// Requests a review from the other party.
   Future<void> requestReview({
     required int chatId,
+    required int receiverId,
+  });
+
+  /// Ignores a review request from the other party.
+  Future<void> ignoreReview({
+    required int chatId,
+    required int receiverId,
   });
 
   /// Starts a new chat for an ad with an initial message.
@@ -50,12 +68,26 @@ abstract class IChatRepository {
   });
 
   /// Fetches all chats using GraphQL as per the spec.
-  Future<List<Chat>> fetchChatsGraphQL();
+  Future<List<Chat>> fetchChatsGraphQL({
+    required int currentUserId,
+    int offset = 0,
+  });
 
   /// Submits a review for the vendor/buyer.
   Future<void> submitReview({
     required int chatId,
+    required int receiverId,
     required int rating,
     required String comment,
+  });
+
+  /// Blocks a user.
+  Future<void> blockUser({
+    required int userId,
+  });
+
+  /// Unblocks a user.
+  Future<void> unblockUser({
+    required int userId,
   });
 }

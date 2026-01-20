@@ -28,22 +28,10 @@ class _ChatPageState extends ConsumerState<ChatPage> {
 
     AppFunctionUtils.delay(
       callback: () async {
-        final authService = ref.read(
-          authServiceProvider,
-        );
-        final user = await authService.user;
-        final token = await authService.token;
-
-        if (user == null || token.isEmpty) {
-          return;
-        }
-
         final controller = ref.read(
           chatControllerProvider.notifier,
         );
         await controller.afterViewReady(
-          currentUserId: user.id,
-          authToken: token,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

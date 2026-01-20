@@ -65,9 +65,11 @@ class FilePickerSheetContent extends ConsumerWidget {
 
                   context.pop();
 
-                  onFilesSelected(
-                    files,
-                  );
+                  if (files.isNotEmpty) {
+                    onFilesSelected(
+                      files,
+                    );
+                  }
                 },
               ),
 
@@ -81,9 +83,11 @@ class FilePickerSheetContent extends ConsumerWidget {
 
                   context.pop();
 
-                  onFilesSelected(
-                    files,
-                  );
+                  if (files.isNotEmpty) {
+                    onFilesSelected(
+                      files,
+                    );
+                  }
                 },
               ),
 
@@ -97,9 +101,11 @@ class FilePickerSheetContent extends ConsumerWidget {
 
                   context.pop();
 
-                  onFilesSelected(
-                    files,
-                  );
+                  if (files.isNotEmpty) {
+                    onFilesSelected(
+                      files,
+                    );
+                  }
                 },
               ),
 
@@ -113,9 +119,11 @@ class FilePickerSheetContent extends ConsumerWidget {
 
                   context.pop();
 
-                  onFilesSelected(
-                    files,
-                  );
+                  if (files.isNotEmpty) {
+                    onFilesSelected(
+                      files,
+                    );
+                  }
                 },
               ),
 
@@ -129,9 +137,11 @@ class FilePickerSheetContent extends ConsumerWidget {
 
                   context.pop();
 
-                  onFilesSelected(
-                    files,
-                  );
+                  if (files.isNotEmpty) {
+                    onFilesSelected(
+                      files,
+                    );
+                  }
                 },
               ),
 
@@ -145,9 +155,11 @@ class FilePickerSheetContent extends ConsumerWidget {
 
                   context.pop();
 
-                  onFilesSelected(
-                    files,
-                  );
+                  if (files.isNotEmpty) {
+                    onFilesSelected(
+                      files,
+                    );
+                  }
                 },
               ),
 
@@ -161,9 +173,11 @@ class FilePickerSheetContent extends ConsumerWidget {
 
                   context.pop();
 
-                  onFilesSelected(
-                    files,
-                  );
+                  if (files.isNotEmpty) {
+                    onFilesSelected(
+                      files,
+                    );
+                  }
                 },
               ),
           ],

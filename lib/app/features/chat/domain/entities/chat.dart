@@ -13,8 +13,10 @@ class Chat {
   final ChatMessage? lastMessage;
   final int unreadCount;
   final bool isOtherPartyTyping;
-  final bool canRequestReview;
-  final bool hasReviewPending;
+  final bool chatInitiatorRequestedAReview;
+  final bool adPosterRequestedAReview;
+  final bool chatInitiatorHasReviewedAlready;
+  final bool adPosterHasReviewedAlready;
   final List<ChatMessage> messages;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -30,8 +32,10 @@ class Chat {
     required this.lastMessage,
     required this.unreadCount,
     required this.isOtherPartyTyping,
-    required this.canRequestReview,
-    required this.hasReviewPending,
+    required this.chatInitiatorRequestedAReview,
+    required this.adPosterRequestedAReview,
+    required this.chatInitiatorHasReviewedAlready,
+    required this.adPosterHasReviewedAlready,
     required this.messages,
     required this.createdAt,
     required this.updatedAt,
@@ -49,8 +53,10 @@ class Chat {
           lastMessage: null,
           unreadCount: 0,
           isOtherPartyTyping: false,
-          canRequestReview: false,
-          hasReviewPending: false,
+          chatInitiatorRequestedAReview: false,
+          adPosterRequestedAReview: false,
+          chatInitiatorHasReviewedAlready: false,
+          adPosterHasReviewedAlready: false,
           messages: const [],
           createdAt: DateTime.now(),
           updatedAt: DateTime.now(),
@@ -88,14 +94,10 @@ class Chat {
             json['is_other_party_typing'] == 'true' ||
             json['is_other_party_typing'] == 1 ||
             json['is_other_party_typing'] == '1',
-        canRequestReview: json['can_request_review'] == true ||
-            json['can_request_review'] == 'true' ||
-            json['can_request_review'] == 1 ||
-            json['can_request_review'] == '1',
-        hasReviewPending: json['has_review_pending'] == true ||
-            json['has_review_pending'] == 'true' ||
-            json['has_review_pending'] == 1 ||
-            json['has_review_pending'] == '1',
+        chatInitiatorRequestedAReview: json['chat_initiator_requested_a_review'] == true || json['chat_initiator_requested_a_review'] == 1,
+        adPosterRequestedAReview: json['ad_poster_requested_a_review'] == true || json['ad_poster_requested_a_review'] == 1,
+        chatInitiatorHasReviewedAlready: json['chat_initiator_has_reviewed_already'] == true || json['chat_initiator_has_reviewed_already'] == 1,
+        adPosterHasReviewedAlready: json['ad_poster_has_reviewed_already'] == true || json['ad_poster_has_reviewed_already'] == 1,
         messages: (json['messages'] as List<dynamic>?)
                 ?.map(
                   (m) => ChatMessage.fromJson(m as Map<String, dynamic>),
@@ -112,18 +114,70 @@ class Chat {
             DateTime.now(),
       );
 
+  /// Calculates the unread count from a list of messages.
+  static int calculateUnreadCount({
+    required List<dynamic>? messages,
+    required int currentUserId,
+  }) {
+    var count = 0;
+    if (messages == null) {
+      return 0;
+    }
+    final myIdStr = currentUserId.toString().trim();
+
+    for (final message in messages) {
+      if (message is Map) {
+        // 1. Determine Sender ID
+        final senderData = message['sender'] ?? message['sender_id'];
+        String msgSenderIdStr = '';
+        if (senderData is Map) {
+          msgSenderIdStr = (senderData['id']?.toString() ?? senderData['ID']?.toString() ?? '').trim();
+        } else {
+          msgSenderIdStr = (senderData?.toString() ?? '').trim();
+        }
+
+        // 2. Determine Read Status
+        final readAtValue = message['readAt'] ?? message['read_at'];
+
+        var isUnread = false;
+        if (readAtValue == null) {
+          isUnread = true;
+        } else {
+          final readAtStr = readAtValue.toString().trim().toLowerCase();
+          if (readAtStr == '' || readAtStr == 'null' || readAtStr == '0' || readAtStr == 'false') {
+            isUnread = true;
+          }
+        }
+
+        // 3. Compare with My ID
+        final isFromMe = msgSenderIdStr == myIdStr || msgSenderIdStr == '0' || msgSenderIdStr.isEmpty;
+
+        if (!isFromMe && isUnread) {
+          count++;
+        }
+      } else if (message is ChatMessage) {
+        final isFromOthers = message.senderId != 0 && message.senderId.toString().trim() != myIdStr;
+        if (isFromOthers && message.readAt == null) {
+          count++;
+        }
+      }
+    }
+    return count;
+  }
+
   factory Chat.fromGraphQL(
     Map<String, dynamic> json,
+    int currentUserId,
   ) {
     try {
       final chatId = int.tryParse(json['id']?.toString() ?? '0') ?? 0;
       final messages = json['chatMessages'] as List<dynamic>?;
       ChatMessage? lastMsg;
       if (messages != null && messages.isNotEmpty) {
-        final firstMsg = messages.first;
-        if (firstMsg is Map<String, dynamic>) {
+        final latest = messages.first;
+        if (latest is Map<String, dynamic>) {
           lastMsg = ChatMessage.fromGraphQL(
-            firstMsg,
+            latest,
             chatId,
           );
         }
@@ -173,6 +227,11 @@ class Chat {
         }
       }
 
+      final calculatedUnreadCount = Chat.calculateUnreadCount(
+        messages: messages,
+        currentUserId: currentUserId,
+      );
+
       return Chat(
         id: chatId,
         adId: int.tryParse(adMap?['id']?.toString() ?? '0') ?? 0,
@@ -186,10 +245,12 @@ class Chat {
           adUserMap ?? {},
         ),
         lastMessage: lastMsg,
-        unreadCount: 0,
+        unreadCount: calculatedUnreadCount,
         isOtherPartyTyping: false,
-        canRequestReview: (json['chatInitiatorRequestedAReview'] as bool? ?? false) || (json['adPosterRequestedAReview'] as bool? ?? false),
-        hasReviewPending: !(json['chatInitiatorHasReviewedAlready'] as bool? ?? false) && !(json['adPosterHasReviewedAlready'] as bool? ?? false),
+        chatInitiatorRequestedAReview: json['chatInitiatorRequestedAReview'] as bool? ?? false,
+        adPosterRequestedAReview: json['adPosterRequestedAReview'] as bool? ?? false,
+        chatInitiatorHasReviewedAlready: json['chatInitiatorHasReviewedAlready'] as bool? ?? false,
+        adPosterHasReviewedAlready: json['adPosterHasReviewedAlready'] as bool? ?? false,
         messages: (json['chatMessages'] as List<dynamic>?)
                 ?.map(
                   (m) => ChatMessage.fromGraphQL(m as Map<String, dynamic>, chatId),
@@ -217,8 +278,10 @@ class Chat {
         'last_message': lastMessage?.toJson(),
         'unread_count': unreadCount,
         'is_other_party_typing': isOtherPartyTyping,
-        'can_request_review': canRequestReview,
-        'has_review_pending': hasReviewPending,
+        'chat_initiator_requested_a_review': chatInitiatorRequestedAReview,
+        'ad_poster_requested_a_review': adPosterRequestedAReview,
+        'chat_initiator_has_reviewed_already': chatInitiatorHasReviewedAlready,
+        'ad_poster_has_reviewed_already': adPosterHasReviewedAlready,
         'messages': messages.map((m) => m.toJson()).toList(),
         'created_at': createdAt.toIso8601String(),
         'updated_at': updatedAt.toIso8601String(),
@@ -235,8 +298,10 @@ class Chat {
     ChatMessage? lastMessage,
     int? unreadCount,
     bool? isOtherPartyTyping,
-    bool? canRequestReview,
-    bool? hasReviewPending,
+    bool? chatInitiatorRequestedAReview,
+    bool? adPosterRequestedAReview,
+    bool? chatInitiatorHasReviewedAlready,
+    bool? adPosterHasReviewedAlready,
     List<ChatMessage>? messages,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -252,8 +317,10 @@ class Chat {
         lastMessage: lastMessage ?? this.lastMessage,
         unreadCount: unreadCount ?? this.unreadCount,
         isOtherPartyTyping: isOtherPartyTyping ?? this.isOtherPartyTyping,
-        canRequestReview: canRequestReview ?? this.canRequestReview,
-        hasReviewPending: hasReviewPending ?? this.hasReviewPending,
+        chatInitiatorRequestedAReview: chatInitiatorRequestedAReview ?? this.chatInitiatorRequestedAReview,
+        adPosterRequestedAReview: adPosterRequestedAReview ?? this.adPosterRequestedAReview,
+        chatInitiatorHasReviewedAlready: chatInitiatorHasReviewedAlready ?? this.chatInitiatorHasReviewedAlready,
+        adPosterHasReviewedAlready: adPosterHasReviewedAlready ?? this.adPosterHasReviewedAlready,
         messages: messages ?? this.messages,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,

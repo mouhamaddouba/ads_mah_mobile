@@ -3,13 +3,14 @@ import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/chat_details_controller_provider.dart';
 
 /// Displays typing indicator when other party is typing.
-class ChatDetailsTypingIndicatorView extends ConsumerWidget {
+class ChatDetailsTypingIndicatorView extends HookConsumerWidget {
   const ChatDetailsTypingIndicatorView({
     super.key,
   });
@@ -32,32 +33,28 @@ class ChatDetailsTypingIndicatorView extends ConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppDimensions.marginOrPadding16,
-        vertical: AppDimensions.marginOrPadding08,
+    final controller = useAnimationController(
+      duration: const Duration(
+        milliseconds: 1000,
       ),
-      alignment: Alignment.centerLeft,
+    )..repeat(
+        reverse: true,
+      );
+
+    return Container(
+      padding: EdgeInsetsDirectional.only(
+        start: AppDimensions.marginOrPadding32,
+        top: AppDimensions.zero,
+        end: AppDimensions.marginOrPadding32,
+        bottom: AppDimensions.marginOrPadding16,
+      ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Dots
           _buildTypingDots(
             context,
-          ),
-
-          // Space
-          Gap(
-            AppDimensions.marginOrPadding08,
-          ),
-
-          // Typing text
-          AppTextWidget(
-            context.localization.typing,
-            textStyle: context.theme.textTheme.bodySmall?.copyWith(
-              color: context.theme.colorScheme.primary,
-              fontStyle: FontStyle.italic,
-            ),
+            controller,
           ),
         ],
       ),
@@ -66,31 +63,34 @@ class ChatDetailsTypingIndicatorView extends ConsumerWidget {
 
   Widget _buildTypingDots(
     BuildContext context,
+    AnimationController controller,
   ) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(
-        3,
+        5,
         (
           index,
         ) {
-          return TweenAnimationBuilder<double>(
-            tween: Tween(
-              begin: 0,
-              end: 1,
+          final animation = CurvedAnimation(
+            parent: controller,
+            curve: Interval(
+              index * 0.1,
+              0.5 + (index * 0.1),
+              curve: Curves.easeInOut,
             ),
-            duration: Duration(
-              milliseconds: 600 + (index * 200),
-            ),
+          );
+
+          return AnimatedBuilder(
+            animation: animation,
             builder: (
               context,
-              value,
               child,
             ) {
               return Transform.translate(
                 offset: Offset(
                   AppDimensions.zero,
-                  -AppDimensions.marginOrPadding04 * (1 - value),
+                  -AppDimensions.marginOrPadding06 * animation.value,
                 ),
                 child: Container(
                   width: AppDimensions.marginOrPadding06,
@@ -100,7 +100,7 @@ class ChatDetailsTypingIndicatorView extends ConsumerWidget {
                   ),
                   decoration: BoxDecoration(
                     color: context.theme.colorScheme.primary.applyOpacity(
-                      value: value,
+                      value: 0.3 + (0.7 * animation.value),
                     ),
                     shape: BoxShape.circle,
                   ),

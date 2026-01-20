@@ -34,8 +34,19 @@ class _ChatDetailsPageState extends ConsumerState<ChatDetailsPage> {
         final controller = ref.read(
           chatDetailsControllerProvider.notifier,
         );
+        final authService = ref.read(
+          authServiceProvider,
+        );
+        final authToken = await authService.token;
+
         await controller.afterViewReady(
           chatId: widget.chatId,
+          authToken: authToken,
+          onChatDeleted: () {
+            if (context.mounted) {
+              context.pop();
+            }
+          },
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

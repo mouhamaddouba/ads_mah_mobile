@@ -1,4 +1,3 @@
-/// Represents a message type in the chat system.
 enum ChatMessageType {
   text,
   image;
@@ -16,6 +15,13 @@ enum ChatMessageType {
   }
 }
 
+enum MessageStatus {
+  loading,
+  sent,
+  seen,
+  error,
+}
+
 /// Represents a chat message in the chat system.
 class ChatMessage {
   final int id;
@@ -26,6 +32,7 @@ class ChatMessage {
   final String? imageUrl;
   final DateTime createdAt;
   final DateTime? readAt;
+  final MessageStatus status;
 
   const ChatMessage({
     required this.id,
@@ -36,6 +43,7 @@ class ChatMessage {
     required this.imageUrl,
     required this.createdAt,
     required this.readAt,
+    this.status = MessageStatus.sent,
   });
 
   ChatMessage.defaultObj()
@@ -48,28 +56,66 @@ class ChatMessage {
           imageUrl: null,
           createdAt: DateTime.now(),
           readAt: null,
+          status: MessageStatus.sent,
         );
 
   bool get isRead => readAt != null;
 
   factory ChatMessage.fromJson(
     Map<String, dynamic> json,
-  ) =>
-      ChatMessage(
-        id: int.tryParse(json['id']?.toString() ?? '0') ?? 0,
-        chatId: int.tryParse(json['chat_id']?.toString() ?? '0') ?? 0,
-        senderId: int.tryParse(json['sender_id']?.toString() ?? '0') ?? 0,
-        content: json['content']?.toString() ?? '',
-        type: ChatMessageType.fromString(
-          json['type']?.toString(),
-        ),
-        imageUrl: json['image_url']?.toString(),
-        createdAt: DateTime.tryParse(
-              json['created_at']?.toString() ?? '',
-            ) ??
-            DateTime.now(),
-        readAt: json['read_at'] != null ? DateTime.tryParse(json['read_at'].toString()) : null,
-      );
+  ) {
+    final readAtValue = json['read_at'] ?? json['readAt'];
+    final readAt = readAtValue != null ? DateTime.tryParse(readAtValue.toString()) : null;
+
+    final senderId = int.tryParse(json['sender_id']?.toString() ?? '') ??
+        int.tryParse(json['senderId']?.toString() ?? '') ??
+        int.tryParse(json['user_id']?.toString() ?? '') ??
+        int.tryParse(json['userID']?.toString() ?? '') ??
+        int.tryParse(json['senderID']?.toString() ?? '') ??
+        int.tryParse(json['sender']?['id']?.toString() ?? '') ??
+        int.tryParse(json['sender']?['ID']?.toString() ?? '') ??
+        0;
+
+    final id = int.tryParse(json['id']?.toString() ?? '0') ?? 0;
+    final chatId = int.tryParse(json['chat_id']?.toString() ?? '') ??
+        int.tryParse(json['chatId']?.toString() ?? '') ??
+        int.tryParse(json['chatID']?.toString() ?? '') ??
+        0;
+    final content = json['content']?.toString() ?? '';
+    final type = ChatMessageType.fromString(
+      json['type']?.toString(),
+    );
+    var imageUrl = json['image_url']?.toString() ?? json['imageUrl']?.toString();
+    if (type == ChatMessageType.image && (imageUrl == null || imageUrl.isEmpty)) {
+      imageUrl = content;
+      // if (imageUrl.isNotEmpty && !imageUrl.startsWith('http') && !imageUrl.startsWith('assets')) {
+      //   imageUrl = imageUrl.toResourcesUploadsUrl;
+      // }
+    }
+
+    final createdAtValue = json['created_at'] ?? json['createdAt'] ?? '';
+    final createdAt = DateTime.tryParse(createdAtValue.toString()) ?? DateTime.now();
+
+    return ChatMessage(
+      id: id,
+      chatId: chatId,
+      senderId: senderId,
+      content: content,
+      type: type,
+      imageUrl: imageUrl,
+      createdAt: createdAt,
+      readAt: readAt,
+      status: statusFromReadAt(
+        readAt,
+      ),
+    );
+  }
+
+  static MessageStatus statusFromReadAt(
+    DateTime? readAt,
+  ) {
+    return readAt != null ? MessageStatus.seen : MessageStatus.sent;
+  }
 
   factory ChatMessage.fromGraphQL(
     Map<String, dynamic> json,
@@ -89,6 +135,24 @@ class ChatMessage {
         }
       }
 
+      final readAt = json['readAt'] != null
+          ? DateTime.tryParse(
+              json['readAt'].toString(),
+            )
+          : null;
+
+      final content = json['content']?.toString() ?? '';
+      final type = ChatMessageType.fromString(
+        json['type']?.toString(),
+      );
+
+      // Use content as imageUrl if type is image and no specific imageUrl is provided
+      // (GraphQL usually returns it in content for this schema)
+      var imageUrl = type == ChatMessageType.image ? content : null;
+      // if (imageUrl != null && imageUrl.isNotEmpty && !imageUrl.startsWith('http') && !imageUrl.startsWith('assets')) {
+      //   imageUrl = imageUrl.toResourcesUploadsUrl;
+      // }
+
       return ChatMessage(
         id: id,
         chatId: chatId,
@@ -96,20 +160,15 @@ class ChatMessage {
               senderMap?['id']?.toString() ?? '0',
             ) ??
             0,
-        content: json['content']?.toString() ?? '',
-        type: ChatMessageType.fromString(
-          json['type']?.toString(),
-        ),
-        imageUrl: null,
+        content: content,
+        type: type,
+        imageUrl: imageUrl,
         createdAt: DateTime.tryParse(
               json['createdAt']?.toString() ?? '',
             ) ??
             DateTime.now(),
-        readAt: json['readAt'] != null
-            ? DateTime.tryParse(
-                json['readAt'].toString(),
-              )
-            : null,
+        readAt: readAt,
+        status: statusFromReadAt(readAt),
       );
     } catch (e) {
       return ChatMessage.defaultObj().copyWith(
@@ -138,6 +197,7 @@ class ChatMessage {
     String? imageUrl,
     DateTime? createdAt,
     DateTime? readAt,
+    MessageStatus? status,
   }) =>
       ChatMessage(
         id: id ?? this.id,
@@ -148,5 +208,6 @@ class ChatMessage {
         imageUrl: imageUrl ?? this.imageUrl,
         createdAt: createdAt ?? this.createdAt,
         readAt: readAt ?? this.readAt,
+        status: status ?? this.status,
       );
 }

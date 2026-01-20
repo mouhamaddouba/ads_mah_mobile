@@ -1,13 +1,17 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/l10n/providers/locale_name_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
+
+import '../../../../auth/providers/auth_service_provider.dart';
 
 /// Widget for a single message bubble.
 class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
@@ -28,12 +32,20 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
     final localeKey = ref.watch(
       localeNameProvider,
     );
+    final authService = ref.watch(authServiceProvider);
 
     return Align(
       alignment: _getAlignment(),
-      child: _buildMainColumn(
-        context,
-        localeKey,
+      child: FutureBuilder<String?>(
+        future: authService.token,
+        builder: (context, snapshot) {
+          final token = snapshot.data;
+          return _buildMainColumn(
+            context,
+            localeKey,
+            token,
+          );
+        },
       ),
     );
   }
@@ -41,6 +53,7 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
   Widget _buildMainColumn(
     BuildContext context,
     String? localeKey,
+    String? token,
   ) {
     return Container(
       margin: _getBubbleMargin(),
@@ -50,6 +63,7 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
         children: [
           _buildBubbleWithTail(
             context,
+            token,
           ),
           const Gap(AppDimensions.marginOrPadding04),
           _buildMetadata(
@@ -63,11 +77,12 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
 
   Widget _buildBubbleWithTail(
     BuildContext context,
+    String? token,
   ) {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        _buildBubbleContent(context),
+        _buildBubbleContent(context, token),
         _buildTailNip(context),
       ],
     );
@@ -75,19 +90,21 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
 
   Widget _buildBubbleContent(
     BuildContext context,
+    String? token,
   ) {
     return Container(
       padding: _getPadding(),
       decoration: _getBubbleDecoration(context),
-      child: _buildMessageContent(context),
+      child: _buildMessageContent(context, token),
     );
   }
 
   Widget _buildMessageContent(
     BuildContext context,
+    String? token,
   ) {
     if (message.type == ChatMessageType.image) {
-      return _buildImageMessage(context);
+      return _buildImageMessage(context, token);
     }
     return _buildTextMessage(context);
   }
@@ -104,14 +121,29 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
 
   Widget _buildImageMessage(
     BuildContext context,
+    String? token,
   ) {
-    return AppImageWidget(
-      path: message.imageUrl,
-      width: AppDimensions.width200,
-      fit: BoxFit.cover,
-      isRounded: true,
-      radius: AppDimensions.radius12,
-      disablePreview: false, // Allow previewing images
+    final imageUrl = message.imageUrl;
+    final filename = (imageUrl != null && imageUrl.contains('/')) ? imageUrl.split('/').last : imageUrl;
+
+    final path = '${AppUrls.serverUrl}/api/user/message/${message.id}/$filename';
+
+    return AppRippleWidget(
+      onTap: () {
+        debugPrint(
+          'Image clicked $path',
+        );
+      },
+      child: AppImageWidget(
+        path: path,
+        width: AppDimensions.width200,
+        height: AppDimensions.height150,
+        fit: BoxFit.cover,
+        borderRadius: _getBorderRadius(context), // Pass custom radius here
+        isRounded: true,
+        radius: AppDimensions.radius12,
+        disablePreview: true, // Allow previewing images
+      ),
     );
   }
 
@@ -141,10 +173,30 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
   Widget _buildReadStatus(
     BuildContext context,
   ) {
+    if (message.status == MessageStatus.loading) {
+      return SizedBox(
+        width: AppDimensions.iconSize12,
+        height: AppDimensions.iconSize12,
+        child: CircularProgressIndicator(
+          strokeWidth: 1.5,
+          color: context.theme.colorScheme.outline,
+        ),
+      );
+    }
+
+    if (message.status == MessageStatus.error) {
+      return Icon(
+        Icons.error_outline,
+        size: AppDimensions.iconSize14,
+        color: Colors.red,
+      );
+    }
+
+    final isSeen = message.status == MessageStatus.seen;
     return Icon(
-      message.isRead ? Icons.done_all : Icons.done,
+      isSeen ? Icons.done_all : Icons.done,
       size: AppDimensions.iconSize14,
-      color: message.isRead ? context.theme.colorScheme.primary : context.theme.colorScheme.outline,
+      color: isSeen ? Colors.blue : context.theme.colorScheme.outline,
     );
   }
 
@@ -169,8 +221,8 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
   ) {
     return Positioned(
       top: 0,
-      left: isMe ? -6 : null, // Increase overlap
-      right: !isMe ? -6 : null, // Increase overlap
+      left: isMe ? -6 : null, // Tail on the left for ME
+      right: !isMe ? -6 : null, // Tail on the right for HIM
       child: CustomPaint(
         painter: _BubbleTailPainter(
           color: _getBubbleColor(context),
@@ -296,12 +348,12 @@ class _BubbleTailPainter extends CustomPainter {
 
       final borderPath = Path();
       if (isMe) {
-        // Draw only the upper and outer sloped edge
+        // Draw only the upper and outer sloped edge (Left side)
         borderPath.moveTo(size.width, size.height);
         borderPath.lineTo(0, 0);
         borderPath.lineTo(size.width, 0);
       } else {
-        // Draw only the upper and outer sloped edge
+        // Draw only the upper and outer sloped edge (Right side)
         borderPath.moveTo(0, size.height);
         borderPath.lineTo(size.width, 0);
         borderPath.lineTo(0, 0);

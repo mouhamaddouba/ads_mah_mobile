@@ -6,10 +6,10 @@ import 'package:go_router/go_router.dart';
 /// Routing extensions for chat list navigation.
 extension ChatRoutingContext on BuildContext {
   /// Navigate to chat details page.
-  void chatToChatDetails({
+  Future<void> chatToChatDetails({
     required int chatId,
   }) {
-    pushNamed(
+    return pushNamed(
       AppRouterEnum.chatDetails.name,
       pathParameters: {
         AppRouterKeys.chatId: chatId.toString(),

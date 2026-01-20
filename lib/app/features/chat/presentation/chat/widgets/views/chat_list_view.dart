@@ -8,18 +8,49 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/chat_controller_provider.dart';
-import '../chat_item_widget.dart';
+import '../chat_widget.dart';
 
 /// Displays the list of chats.
-class ChatListView extends ConsumerWidget {
+class ChatListView extends ConsumerStatefulWidget {
   const ChatListView({
     super.key,
   });
 
   @override
+  ConsumerState<ConsumerStatefulWidget> createState() => _ChatListViewState();
+}
+
+class _ChatListViewState extends ConsumerState<ChatListView> {
+  late ScrollController _scrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+    _scrollController.addListener(_onScroll);
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200) {
+      ref.read(chatControllerProvider.notifier).fetchChats(
+            onFailure: (
+              _,
+              __,
+            ) async {},
+            isLoadMore: true,
+          );
+    }
+  }
+
+  @override
   Widget build(
     BuildContext context,
-    WidgetRef ref,
   ) {
     final chats = ref.watch(
       chatControllerProvider.select(
@@ -35,7 +66,7 @@ class ChatListView extends ConsumerWidget {
         final controller = ref.read(
           chatControllerProvider.notifier,
         );
-        await controller.refreshChats(
+        await controller.fetchChats(
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,
@@ -51,6 +82,7 @@ class ChatListView extends ConsumerWidget {
         );
       },
       child: ListView.separated(
+        controller: _scrollController,
         itemCount: chats.length,
         padding: const EdgeInsets.symmetric(
           vertical: AppDimensions.zero,
@@ -62,7 +94,7 @@ class ChatListView extends ConsumerWidget {
           // Chat item
           final chat = chats[index];
 
-          return ChatItemWidget(
+          return ChatWidget(
             chat: chat,
           );
         },

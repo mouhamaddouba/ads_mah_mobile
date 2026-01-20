@@ -875,6 +875,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteMyAccount => 'حذف حسابي';
 
   @override
+  String get blockUser => 'حظر هذا المستخدم';
+
+  @override
+  String get unblockUser => 'إلغاء حظر المستخدم';
+
+  @override
+  String get reportUser => 'الإبلاغ عن هذا المستخدم';
+
+  @override
+  String get complaintReceivedReviewPending => 'تم تلقي شكواك؛ سنتخذ الإجراءات اللازمة عقب مراجعة الشكوى بحق هذا المستخدم';
+
+  @override
+  String get complaintReceivedReviewPendingAd => 'تم تلقي شكواك؛ سنتخذ الإجراءات اللازمة عقب مراجعة الشكوى حول هذا الإعلان';
+
+  @override
+  String get deleteChat => 'حذف المحادثة';
+
+  @override
+  String get userBlockedSuccessfully => 'تم حظر المستخدم بنجاح';
+
+  @override
+  String get userUnblockedSuccessfully => 'تم إلغاء حظر المستخدم بنجاح';
+
+  @override
+  String get chatDeletedSuccessfully => 'تم حذف المحادثة بنجاح';
+
+  @override
+  String get mutualBlock => 'حظر متبادل';
+
+  @override
+  String get youBlockedUser => 'تم حظر هذا المستخدم';
+
+  @override
+  String get userBlockedYou => 'تم حظرك من قبل هذا المستخدم';
+
+  @override
+  String get cannotSendMessages => 'لا يمكن إرسال أو إستلام أي رسائل';
+
+  @override
   String get comments => 'التعليقات';
 
   @override
@@ -2559,7 +2598,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onlineStatusVisibility => 'ظهور حالة متصل الآن للآخرين';
 
   @override
-  String get online => 'متصل';
+  String get online => 'نشط الآن';
 
   @override
   String get whoAreWe => 'من نحن';
@@ -2923,4 +2962,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pleaseLoginFirst => 'يرجى تسجيل الدخول أولاً';
+
+  @override
+  String get reviewRequestMessage => 'قام هذا المستخدم بطلب تقييمك له';
 }

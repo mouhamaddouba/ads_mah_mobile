@@ -9,7 +9,10 @@ class ChatUiState {
   final bool isRefreshing;
   final List<Chat> chats;
   final String? errorMessage;
+  final bool isSelectionMode;
+  final Set<int> selectedChatIds;
   final bool isConnectedToRealtime;
+  final int currentUserId;
 
   const ChatUiState({
     required this.isLoading,
@@ -17,18 +20,37 @@ class ChatUiState {
     required this.chats,
     required this.errorMessage,
     required this.isConnectedToRealtime,
+    required this.currentUserId,
+    this.isSelectionMode = false,
+    this.selectedChatIds = const {},
   });
 
   const ChatUiState.initial()
-    : this(
-        isLoading: false,
-        isRefreshing: false,
-        chats: const [],
-        errorMessage: null,
-        isConnectedToRealtime: false,
-      );
+      : this(
+          isLoading: false,
+          isRefreshing: false,
+          chats: const [],
+          errorMessage: null,
+          isConnectedToRealtime: false,
+          currentUserId: 0,
+          isSelectionMode: false,
+          selectedChatIds: const {},
+        );
 
   bool get hasChats => chats.isNotEmpty;
+
+  int get totalUnreadCount => chats.fold(
+        0,
+        (
+          previousValue,
+          element,
+        ) =>
+            previousValue + element.unreadCount,
+      );
+
+  bool get hasSelection => selectedChatIds.isNotEmpty;
+
+  bool get isAllSelected => chats.isNotEmpty && selectedChatIds.length == chats.length;
 
   ChatUiState copyWith({
     bool? isLoading,
@@ -36,11 +58,18 @@ class ChatUiState {
     List<Chat>? chats,
     String? errorMessage,
     bool? isConnectedToRealtime,
-  }) => ChatUiState(
-    isLoading: isLoading ?? this.isLoading,
-    isRefreshing: isRefreshing ?? this.isRefreshing,
-    chats: chats ?? this.chats,
-    errorMessage: errorMessage,
-    isConnectedToRealtime: isConnectedToRealtime ?? this.isConnectedToRealtime,
-  );
+    int? currentUserId,
+    bool? isSelectionMode,
+    Set<int>? selectedChatIds,
+  }) =>
+      ChatUiState(
+        isLoading: isLoading ?? this.isLoading,
+        isRefreshing: isRefreshing ?? this.isRefreshing,
+        chats: chats ?? this.chats,
+        errorMessage: errorMessage,
+        isConnectedToRealtime: isConnectedToRealtime ?? this.isConnectedToRealtime,
+        currentUserId: currentUserId ?? this.currentUserId,
+        isSelectionMode: isSelectionMode ?? this.isSelectionMode,
+        selectedChatIds: selectedChatIds ?? this.selectedChatIds,
+      );
 }

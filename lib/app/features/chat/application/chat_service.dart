@@ -19,8 +19,4 @@ class ChatService {
       content: content,
     );
   }
-
-  Future<List<Chat>> fetchChats() async {
-    return _chatRepository.fetchChatsGraphQL();
-  }
 }

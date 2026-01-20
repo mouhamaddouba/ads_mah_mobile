@@ -15,7 +15,15 @@ class ChatDetailsUiState {
   final DateTime? otherPartyLastSeenAt;
   final bool showReviewSection;
   final bool canRequestReview;
+  final bool hasReviewPending;
+  final bool isReviewIgnored;
   final int currentUserId;
+  final bool isLoadMoreLoading;
+  final bool hasMoreMessages;
+  final bool isBlockedByMe;
+  final bool isBlockedByOther;
+  final bool isBlockLoading;
+  final bool canSubmitReview;
 
   const ChatDetailsUiState({
     required this.isLoading,
@@ -28,7 +36,15 @@ class ChatDetailsUiState {
     required this.otherPartyLastSeenAt,
     required this.showReviewSection,
     required this.canRequestReview,
+    required this.hasReviewPending,
+    required this.isReviewIgnored,
     required this.currentUserId,
+    required this.isLoadMoreLoading,
+    required this.hasMoreMessages,
+    required this.isBlockedByMe,
+    required this.isBlockedByOther,
+    required this.isBlockLoading,
+    required this.canSubmitReview,
   });
 
   const ChatDetailsUiState.initial()
@@ -43,7 +59,15 @@ class ChatDetailsUiState {
           otherPartyLastSeenAt: null,
           showReviewSection: false,
           canRequestReview: false,
+          hasReviewPending: false,
+          isReviewIgnored: false,
           currentUserId: 0,
+          isLoadMoreLoading: false,
+          hasMoreMessages: true,
+          isBlockedByMe: false,
+          isBlockedByOther: false,
+          isBlockLoading: false,
+          canSubmitReview: false,
         );
 
   bool get hasMessages => messages.isNotEmpty;
@@ -80,7 +104,15 @@ class ChatDetailsUiState {
     DateTime? otherPartyLastSeenAt,
     bool? showReviewSection,
     bool? canRequestReview,
+    bool? hasReviewPending,
+    bool? isReviewIgnored,
     int? currentUserId,
+    bool? isLoadMoreLoading,
+    bool? hasMoreMessages,
+    bool? isBlockedByMe,
+    bool? isBlockedByOther,
+    bool? isBlockLoading,
+    bool? canSubmitReview,
   }) =>
       ChatDetailsUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -93,6 +125,14 @@ class ChatDetailsUiState {
         otherPartyLastSeenAt: otherPartyLastSeenAt ?? this.otherPartyLastSeenAt,
         showReviewSection: showReviewSection ?? this.showReviewSection,
         canRequestReview: canRequestReview ?? this.canRequestReview,
+        hasReviewPending: hasReviewPending ?? this.hasReviewPending,
+        isReviewIgnored: isReviewIgnored ?? this.isReviewIgnored,
         currentUserId: currentUserId ?? this.currentUserId,
+        isLoadMoreLoading: isLoadMoreLoading ?? this.isLoadMoreLoading,
+        hasMoreMessages: hasMoreMessages ?? this.hasMoreMessages,
+        isBlockedByMe: isBlockedByMe ?? this.isBlockedByMe,
+        isBlockedByOther: isBlockedByOther ?? this.isBlockedByOther,
+        isBlockLoading: isBlockLoading ?? this.isBlockLoading,
+        canSubmitReview: canSubmitReview ?? this.canSubmitReview,
       );
 }

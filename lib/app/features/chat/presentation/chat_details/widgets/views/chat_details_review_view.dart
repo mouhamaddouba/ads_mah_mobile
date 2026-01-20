@@ -1,7 +1,5 @@
-import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -28,168 +26,219 @@ class ChatDetailsReviewView extends HookConsumerWidget {
       0.0,
     );
 
-    return Container(
-      margin: EdgeInsets.all(
-        AppDimensions.marginOrPadding12,
+    final isIgnoring = useState(false);
+    final isSubmitting = useState(false);
+
+    final hasReviewPending = ref.watch(
+      chatDetailsControllerProvider.select(
+        (value) => value.hasReviewPending,
       ),
-      padding: EdgeInsets.all(
-        AppDimensions.marginOrPadding16,
+    );
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppDimensions.marginOrPadding16,
+        vertical: AppDimensions.marginOrPadding12,
       ),
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(
-          AppDimensions.radius16,
+        color: Colors.white,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(AppDimensions.radius20),
+          topRight: Radius.circular(AppDimensions.radius20),
         ),
-        border: Border.all(
-          color: context.theme.colorScheme.primary.applyOpacity(
-            value: AppConstants.opacity_03,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: const Offset(0, -5),
           ),
-        ),
+        ],
       ),
-      child: Column(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
         children: [
-          // Title
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // Left: Buttons Column
+          Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                context.localization.rateYourExperience,
-                style: context.theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
+              // Ignore Button
+              if (hasReviewPending)
+                SizedBox(
+                  width: 70,
+                  child: OutlinedButton(
+                    onPressed: isIgnoring.value
+                        ? null
+                        : () async {
+                            isIgnoring.value = true;
+                            try {
+                              await ref.read(chatDetailsControllerProvider.notifier).ignoreReview(
+                                onFailure: (
+                                  message,
+                                  dialogType,
+                                ) async {
+                                  await context.showAlertDialog(
+                                    message: message,
+                                    dialogTypeEnum: dialogType,
+                                    onOk: () => context.pop(),
+                                  );
+                                },
+                                onSuccess: () {
+                                  context.showToast(
+                                    context.localization.success,
+                                  );
+                                },
+                              );
+                            } finally {
+                              isIgnoring.value = false;
+                            }
+                          },
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      side: BorderSide(color: Colors.grey.shade400),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppDimensions.radius08),
+                      ),
+                    ),
+                    child: isIgnoring.value
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.grey,
+                            ),
+                          )
+                        : Text(
+                            context.localization.ignore,
+                            style: context.theme.textTheme.bodyMedium?.copyWith(
+                              color: Colors.grey.shade700,
+                            ),
+                          ),
+                  ),
                 ),
-              ),
-              IconButton(
-                onPressed: () {
-                  final controller = ref.read(
-                    chatDetailsControllerProvider.notifier,
-                  );
-                  controller.ignoreReview();
-                },
-                icon: const Icon(
-                  Icons.close,
+              if (rating.value > 0) ...[
+                if (hasReviewPending) const Gap(AppDimensions.marginOrPadding08),
+                // Send Button
+                SizedBox(
+                  width: 70,
+                  child: isSubmitting.value
+                      ? const Center(
+                          child: SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Color(0xFFEF4444),
+                            ),
+                          ),
+                        )
+                      : AppButtonWidget(
+                          text: context.localization.submit,
+                          isGradient: false,
+                          color: const Color(0xFFEF4444), // App Red
+                          radius: AppDimensions.radius08,
+                          height: 40,
+                          onPressed: () async {
+                            if (rating.value == 0) {
+                              context.showToast(context.localization.pleaseSelectRating);
+                              return;
+                            }
+
+                            isSubmitting.value = true;
+                            try {
+                              await ref.read(chatDetailsControllerProvider.notifier).submitReview(
+                                    rating: rating.value.toInt(),
+                                    comment: commentController.text,
+                                    onFailure: (message, dialogType) async {
+                                      await context.showAlertDialog(
+                                        message: message,
+                                        dialogTypeEnum: dialogType,
+                                        onOk: () => context.pop(),
+                                      );
+                                    },
+                                    onSuccess: () {
+                                      context.showToast(context.localization.reviewSubmitted);
+                                    },
+                                  );
+                            } finally {
+                              isSubmitting.value = false;
+                            }
+                          },
+                        ),
                 ),
-                iconSize: AppDimensions.iconSize20,
-              ),
+              ],
             ],
           ),
 
-          Gap(
-            AppDimensions.marginOrPadding12,
-          ),
+          const Gap(AppDimensions.marginOrPadding16),
 
-          // Rating stars
-          Center(
-            child: RatingBar.builder(
-              initialRating: rating.value,
-              minRating: 1,
-              direction: Axis.horizontal,
-              allowHalfRating: true,
-              itemCount: 5,
-              itemPadding: const EdgeInsets.symmetric(
-                horizontal: 4.0,
-              ),
-              itemBuilder:
-                  (
-                    context,
-                    _,
-                  ) => Icon(
-                    Icons.star,
-                    color: context.theme.colorScheme.primary,
+          // Right: Content Column
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                // Title Text
+                Text(
+                  context.localization.reviewRequestMessage,
+                  style: context.theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF374151),
                   ),
-              onRatingUpdate:
-                  (
-                    value,
-                  ) {
+                  textAlign: TextAlign.right,
+                ),
+
+                const Gap(AppDimensions.marginOrPadding08),
+
+                // Rating Stars
+                RatingBar.builder(
+                  initialRating: rating.value,
+                  minRating: 1,
+                  direction: Axis.horizontal,
+                  allowHalfRating: false,
+                  itemCount: 5,
+                  itemSize: 24,
+                  unratedColor: Colors.grey.shade200,
+                  itemBuilder: (context, _) => const Icon(
+                    Icons.star_rounded,
+                    color: Color(0xFFFFC107), // Gold
+                  ),
+                  onRatingUpdate: (value) {
                     rating.value = value;
                   },
-            ),
-          ),
-
-          Gap(
-            AppDimensions.marginOrPadding16,
-          ),
-
-          // Comment field
-          TextField(
-            controller: commentController,
-            decoration: InputDecoration(
-              hintText: context.localization.writeYourReview,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  AppDimensions.radius12,
                 ),
-              ),
-              contentPadding: const EdgeInsets.all(
-                AppDimensions.marginOrPadding12,
-              ),
-            ),
-            maxLines: 3,
-          ),
 
-          Gap(
-            AppDimensions.marginOrPadding16,
-          ),
+                if (rating.value > 0) ...[
+                  const Gap(AppDimensions.marginOrPadding12),
 
-          // Submit button
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () {
-                    final controller = ref.read(
-                      chatDetailsControllerProvider.notifier,
-                    );
-                    controller.ignoreReview();
-                  },
-                  child: Text(
-                    context.localization.ignore,
+                  // Optional Review TextField
+                  TextField(
+                    controller: commentController,
+                    textAlign: TextAlign.right,
+                    decoration: InputDecoration(
+                      hintText: "اكتب نص المراجعة (اختياري)",
+                      hintStyle: context.theme.textTheme.bodySmall?.copyWith(
+                        color: Colors.grey.shade400,
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: AppDimensions.marginOrPadding16,
+                        vertical: AppDimensions.marginOrPadding08,
+                      ),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(AppDimensions.radius24),
+                        borderSide: BorderSide(color: Colors.grey.shade200),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(AppDimensions.radius24),
+                        borderSide: BorderSide(color: Colors.grey.shade200),
+                      ),
+                    ),
+                    style: context.theme.textTheme.bodyMedium,
                   ),
-                ),
-              ),
-              Gap(
-                AppDimensions.marginOrPadding12,
-              ),
-              Expanded(
-                child: AppButtonWidget(
-                  text: context.localization.submit,
-                  isGradient: false,
-                  onPressed: () {
-                    if (rating.value == 0) {
-                      context.showToast(
-                        context.localization.pleaseSelectRating,
-                      );
-                      return;
-                    }
-
-                    final controller = ref.read(
-                      chatDetailsControllerProvider.notifier,
-                    );
-                    controller.submitReview(
-                      rating: rating.value.toInt(),
-                      comment: commentController.text,
-                      onFailure:
-                          (
-                            message,
-                            dialogType,
-                          ) async {
-                            await context.showAlertDialog(
-                              message: message,
-                              dialogTypeEnum: dialogType,
-                              onOk: () => context.pop(),
-                            );
-                          },
-                      onSuccess: () {
-                        context.showToast(
-                          context.localization.reviewSubmitted,
-                        );
-                      },
-                    );
-                  },
-                ),
-              ),
-            ],
+                ],
+              ],
+            ),
           ),
         ],
       ),

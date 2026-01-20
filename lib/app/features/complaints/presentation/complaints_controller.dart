@@ -96,7 +96,7 @@ class ComplaintsController extends AutoDisposeNotifier<ComplaintsUiState> {
     final result = await complaintsService.getAllComplaintReasons(
       targetValue: state.target,
     );
-    result.fold(
+    await result.fold(
       (
         Failure failure,
       ) async {
@@ -158,8 +158,7 @@ class ComplaintsController extends AutoDisposeNotifier<ComplaintsUiState> {
 
   void reasonsBack() {
     state = state.copyWith(
-      currentShownReasonId:
-          state.complaintReasonIdToComplaintReason[state.currentShownReasonId]?.parent?.id! ?? -1,
+      currentShownReasonId: state.complaintReasonIdToComplaintReason[state.currentShownReasonId]?.parent?.id! ?? -1,
     );
   }
 
@@ -206,7 +205,7 @@ class ComplaintsController extends AutoDisposeNotifier<ComplaintsUiState> {
       adIdValue: state.adIdValue,
       complaintAboutUserIdValue: state.complaintAboutUserIdValue,
     );
-    result.fold(
+    await result.fold(
       (
         Failure failure,
       ) async {
@@ -227,8 +226,16 @@ class ComplaintsController extends AutoDisposeNotifier<ComplaintsUiState> {
             isSubmittingComplaint: false,
           );
 
+          String message = localizations.complaintSentSuccessfully;
+
+          if (state.target == ComplaintTargetTypeEnum.user) {
+            message = localizations.complaintReceivedReviewPending;
+          } else if (state.target == ComplaintTargetTypeEnum.ad) {
+            message = localizations.complaintReceivedReviewPendingAd;
+          }
+
           await onSuccess(
-            localizations.complaintSentSuccessfully,
+            message,
           );
         }
         if (!isSuccess) {

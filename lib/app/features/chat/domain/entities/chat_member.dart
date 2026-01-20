@@ -10,6 +10,7 @@ class ChatMember {
   final String? lastSeenAt;
   final String? memberSince;
   final bool isOnline;
+  final bool blockedCurrentUser;
 
   const ChatMember({
     required this.id,
@@ -20,6 +21,7 @@ class ChatMember {
     required this.lastSeenAt,
     required this.memberSince,
     required this.isOnline,
+    required this.blockedCurrentUser,
   });
 
   ChatMember.defaultObj()
@@ -32,6 +34,7 @@ class ChatMember {
           lastSeenAt: null,
           memberSince: null,
           isOnline: false,
+          blockedCurrentUser: false,
         );
 
   String get fullName => '$firstName $lastName'.trim();
@@ -50,6 +53,14 @@ class ChatMember {
       isOnline = isOnlineValue == 1;
     }
 
+    final blockedValue = json['blockedCurrentUser'];
+    bool blocked = false;
+    if (blockedValue is bool) {
+      blocked = blockedValue;
+    } else if (blockedValue is int) {
+      blocked = blockedValue == 1;
+    }
+
     return ChatMember(
       id: int.tryParse(json['id']?.toString() ?? '0') ?? 0,
       username: json['username']?.toString() ?? '',
@@ -59,6 +70,7 @@ class ChatMember {
       lastSeenAt: json['last_seen_at']?.toString(),
       memberSince: json['member_since']?.toString(),
       isOnline: isOnline,
+      blockedCurrentUser: blocked,
     );
   }
 
@@ -93,6 +105,14 @@ class ChatMember {
         profilePicStr = profilePic['uri']?.toString();
       }
 
+      final blockedValue = json['blockedCurrentUser'];
+      bool blocked = false;
+      if (blockedValue is bool) {
+        blocked = blockedValue;
+      } else if (blockedValue is int) {
+        blocked = blockedValue == 1;
+      }
+
       return ChatMember(
         id: int.tryParse(json['id']?.toString() ?? '0') ?? 0,
         username: json['username']?.toString() ?? '',
@@ -102,6 +122,7 @@ class ChatMember {
         lastSeenAt: json['lastSeenAt']?.toString(),
         memberSince: json['memberSince']?.toString(),
         isOnline: isOnline,
+        blockedCurrentUser: blocked,
       );
     } catch (e) {
       // Return default but could also rethrow with context
@@ -118,6 +139,7 @@ class ChatMember {
         'last_seen_at': lastSeenAt,
         'member_since': memberSince,
         'is_online': isOnline,
+        'blockedCurrentUser': blockedCurrentUser,
       };
 
   ChatMember copyWith({
@@ -129,6 +151,7 @@ class ChatMember {
     String? lastSeenAt,
     String? memberSince,
     bool? isOnline,
+    bool? blockedCurrentUser,
   }) =>
       ChatMember(
         id: id ?? this.id,
@@ -139,6 +162,7 @@ class ChatMember {
         lastSeenAt: lastSeenAt ?? this.lastSeenAt,
         memberSince: memberSince ?? this.memberSince,
         isOnline: isOnline ?? this.isOnline,
+        blockedCurrentUser: blockedCurrentUser ?? this.blockedCurrentUser,
       );
 
   /// Converts this [ChatMember] to a [UserInfo] object.

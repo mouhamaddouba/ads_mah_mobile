@@ -1,9 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/services/i_realtime_service.dart';
 import 'package:ads_mah_mobile/app/features/chat/providers/chat_repository_provider.dart';
 import 'package:ads_mah_mobile/app/features/chat/providers/realtime_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'ui/chat_ui_state.dart';
@@ -12,6 +16,7 @@ import 'ui/chat_ui_state.dart';
 class ChatController extends AutoDisposeNotifier<ChatUiState> {
   StreamSubscription<ChatRealtimeEvent>? _realtimeSubscription;
   StreamSubscription<bool>? _connectionSubscription;
+  final Map<int, Timer> _typingTimers = {};
 
   @override
   ChatUiState build() {
@@ -45,6 +50,10 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
   void _onDispose() {
     _realtimeSubscription?.cancel();
     _connectionSubscription?.cancel();
+    for (final timer in _typingTimers.values) {
+      timer.cancel();
+    }
+    _typingTimers.clear();
   }
 
   void _onResume() {}
@@ -56,14 +65,28 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
   ///region Events
 
   Future<void> afterViewReady({
-    required int currentUserId,
-    required String authToken,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    await _fetchChats(
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final user = await authService.user;
+    final token = await authService.token;
+
+    final currentUserId = user?.id;
+    final authToken = token;
+
+    if (currentUserId == null || authToken.isEmpty) {
+      return;
+    }
+
+    state = state.copyWith(
+      currentUserId: currentUserId,
+    );
+    await fetchChats(
       onFailure: onFailure,
     );
     await _connectToRealtime(
@@ -81,7 +104,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     state = state.copyWith(
       isRefreshing: true,
     );
-    await _fetchChats(
+    await fetchChats(
       onFailure: onFailure,
     );
     state = state.copyWith(
@@ -89,8 +112,8 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     );
   }
 
-  Future<void> deleteChat({
-    required int chatId,
+  Future<void> deleteChats({
+    required List<int> chatIds,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -101,8 +124,8 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
       final repository = ref.read(
         chatRepositoryProvider,
       );
-      await repository.deleteChat(
-        chatId: chatId,
+      await repository.deleteChats(
+        chatIds: chatIds,
       );
 
       final updatedChats = state.chats
@@ -110,7 +133,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
             (
               c,
             ) =>
-                c.id != chatId,
+                !chatIds.contains(c.id),
           )
           .toList();
       state = state.copyWith(
@@ -125,32 +148,127 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     }
   }
 
-  ///endregion Events
+  Future<void> markChatAsReadLocally({
+    required int chatId,
+  }) async {
+    state = state.copyWith(
+      chats: state.chats.map((c) {
+        if (c.id == chatId) {
+          return c.copyWith(unreadCount: 0);
+        }
+        return c;
+      }).toList(),
+    );
+  }
 
-  ///region Private Methods
+  void toggleSelectionMode() {
+    state = state.copyWith(
+      isSelectionMode: !state.isSelectionMode,
+      selectedChatIds: {},
+    );
+  }
 
-  Future<void> _fetchChats({
+  void toggleChatSelection(
+    int chatId,
+  ) {
+    final selectedIds = Set<int>.from(state.selectedChatIds);
+    if (selectedIds.contains(chatId)) {
+      selectedIds.remove(chatId);
+    } else {
+      selectedIds.add(chatId);
+    }
+
+    state = state.copyWith(
+      selectedChatIds: selectedIds,
+      // specific behavior: if last item deselected, maybe exit selection mode?
+      // For now, let's keep it manual or auto-exit if empty can be added.
+    );
+  }
+
+  void selectAllChats() {
+    if (state.isAllSelected) {
+      state = state.copyWith(selectedChatIds: {});
+    } else {
+      state = state.copyWith(
+        selectedChatIds: state.chats.map((e) => e.id).toSet(),
+      );
+    }
+  }
+
+  Future<void> deleteSelectedChats({
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
+    required void Function() onSuccess,
   }) async {
-    state = state.copyWith(
-      isLoading: true,
-      errorMessage: null,
+    if (state.selectedChatIds.isEmpty) return;
+
+    await deleteChats(
+      chatIds: state.selectedChatIds.toList(),
+      onFailure: onFailure,
+      onSuccess: () {
+        toggleSelectionMode(); // Exit selection mode after deletion
+        onSuccess();
+      },
     );
+  }
+
+  Future<void> deleteSingleChat({
+    required int chatId,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    required void Function() onSuccess,
+  }) async {
+    await deleteChats(
+      chatIds: [chatId],
+      onFailure: onFailure,
+      onSuccess: onSuccess,
+    );
+  }
+
+  ///endregion Events
+
+  ///region Private Methods
+
+  Future<void> fetchChats({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    bool isLoadMore = false,
+  }) async {
+    if (!isLoadMore) {
+      state = state.copyWith(
+        isLoading: true,
+        errorMessage: null,
+      );
+    }
 
     try {
       final repository = ref.read(
         chatRepositoryProvider,
       );
-      // Use GraphQL to fetch chats as per website implementation
-      final chats = await repository.fetchChatsGraphQL();
-
-      state = state.copyWith(
-        isLoading: false,
-        chats: chats,
+      final chats = await repository.fetchChatsGraphQL(
+        currentUserId: state.currentUserId,
+        offset: isLoadMore ? state.chats.length : 0,
       );
+
+      if (isLoadMore) {
+        state = state.copyWith(
+          chats: [
+            ...state.chats,
+            ...chats,
+          ],
+        );
+      } else {
+        state = state.copyWith(
+          isLoading: false,
+          chats: chats,
+        );
+      }
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
@@ -183,25 +301,21 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
       },
     );
 
-    // Connect and subscribe
+    _realtimeSubscription = realtimeService.eventStream.listen(
+      _handleRealtimeEvent,
+    );
+
     await realtimeService.connect(
       authToken: authToken,
     );
     await realtimeService.subscribeToMessaging(
       userId: currentUserId,
     );
-
-    // Subscribe to each chat
     for (final chat in state.chats) {
       await realtimeService.subscribeToChat(
         chatId: chat.id,
       );
     }
-
-    // Listen to realtime events
-    _realtimeSubscription = realtimeService.eventStream.listen(
-      _handleRealtimeEvent,
-    );
   }
 
   void _handleRealtimeEvent(
@@ -233,49 +347,63 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
           event,
         );
         break;
+      case ChatRealtimeEventType.reviewRequested:
+      case ChatRealtimeEventType.reviewSubmitted:
+      case ChatRealtimeEventType.reviewIgnored:
+        _handleReviewEvent(
+          event,
+        );
+        break;
     }
   }
 
   void _handleTypingEvent(
     ChatRealtimeEvent event,
   ) {
-    final updatedChats = state.chats.map(
-      (
-        chat,
-      ) {
-        if (chat.id == event.chatId) {
-          return chat.copyWith(
-            isOtherPartyTyping: true,
-          );
-        }
-        return chat;
-      },
-    ).toList();
+    final chatId = event.chatId;
+
+    if (event.senderId != null && event.senderId != state.currentUserId) {
+      _updateUserPresence(
+        userId: event.senderId!,
+        isOnline: true,
+      );
+    }
 
     state = state.copyWith(
-      chats: updatedChats,
+      chats: state.chats.map(
+        (c) {
+          if (c.id == chatId) {
+            return c.copyWith(
+              isOtherPartyTyping: true,
+            );
+          }
+          return c;
+        },
+      ).toList(),
     );
 
-    // Clear typing indicator after 2 seconds
-    Future.delayed(
+    // Reset/Start timer
+    _typingTimers[chatId]?.cancel();
+    _typingTimers[chatId] = Timer(
       const Duration(
-        seconds: 2,
+        seconds: 3,
       ),
       () {
-        final clearedChats = state.chats.map(
-          (
-            chat,
-          ) {
-            if (chat.id == event.chatId) {
-              return chat.copyWith(
-                isOtherPartyTyping: false,
-              );
-            }
-            return chat;
-          },
-        ).toList();
         state = state.copyWith(
-          chats: clearedChats,
+          chats: state.chats.map(
+            (element) {
+              if (element.id == chatId) {
+                return element.copyWith(
+                  isOtherPartyTyping: false,
+                );
+              }
+              return element;
+            },
+          ).toList(),
+        );
+
+        _typingTimers.remove(
+          chatId,
         );
       },
     );
@@ -284,35 +412,122 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
   void _handleNewMessageEvent(
     ChatRealtimeEvent event,
   ) {
-    // Refresh chats to get the new message
-    // In production, you'd update the specific chat with new message data
-    _fetchChats(
-      onFailure: (
-        _,
-        __,
-      ) async {},
+    final chatId = event.chatId;
+    final payload = event.payload;
+
+    if (event.senderId != null && event.senderId != state.currentUserId) {
+      _updateUserPresence(
+        userId: event.senderId!,
+        isOnline: true,
+      );
+    }
+
+    // Check if chat exists in state
+    final index = state.chats.indexWhere(
+      (element) => element.id == chatId,
     );
+
+    if (index == -1) {
+      // New chat session or one we don't have yet, re-fetch all
+      fetchChats(
+        onFailure: (
+          _,
+          __,
+        ) async {},
+      ).then(
+        (_) {
+          // Subscribe to the new chat
+          ref
+              .read(
+                realtimeServiceProvider,
+              )
+              .subscribeToChat(
+                chatId: chatId,
+              );
+        },
+      );
+
+      return;
+    }
+
+    // Update existing chat
+    final chat = state.chats[index];
+
+    // If payload contains message data, update locally
+    ChatMessage? lastMsg;
+    try {
+      if (payload != null) {
+        // The message might be directly in the payload or under a 'message' or 'chatMessage' key
+        final messageData = (payload.containsKey('message') && payload['message'] is Map)
+            ? payload['message']
+            : (payload.containsKey('chatMessage') && payload['chatMessage'] is Map)
+                ? payload['chatMessage']
+                : payload;
+        lastMsg = ChatMessage.fromJson(
+          Map<String, dynamic>.from(
+            messageData,
+          ),
+        );
+      }
+    } catch (e) {
+      debugPrint(
+        'Error parsing message in ChatController: $e',
+      );
+    }
+
+    if (lastMsg == null) {
+      // Fallback if parsing failed
+      fetchChats(
+        onFailure: (
+          _,
+          __,
+        ) async {},
+      );
+      return;
+    }
+
+    final isFromOthers = lastMsg.senderId != state.currentUserId;
+
+    final updatedChat = chat.copyWith(
+      lastMessage: lastMsg,
+      unreadCount: isFromOthers ? (chat.unreadCount + 1) : chat.unreadCount,
+      updatedAt: DateTime.now(),
+      isOtherPartyTyping: false,
+    );
+
+    // Move to top
+    final otherChats = state.chats.where((c) => c.id != chatId).toList();
+    state = state.copyWith(
+      chats: [updatedChat, ...otherChats],
+    );
+
+    // Cancel typing timer for this chat
+    _typingTimers[chatId]?.cancel();
+    _typingTimers.remove(chatId);
   }
 
   void _handleMessageReadEvent(
     ChatRealtimeEvent event,
   ) {
-    // Update the chat's unread count
-    final updatedChats = state.chats.map(
-      (
-        chat,
-      ) {
-        if (chat.id == event.chatId) {
-          return chat.copyWith(
-            unreadCount: 0,
-          );
-        }
-        return chat;
-      },
-    ).toList();
+    // Other party read OUR messages, or we read theirs (sync)
+    final chatId = event.chatId;
+
+    if (event.senderId != null && event.senderId != state.currentUserId) {
+      _updateUserPresence(
+        userId: event.senderId!,
+        isOnline: true,
+      );
+    }
 
     state = state.copyWith(
-      chats: updatedChats,
+      chats: state.chats.map(
+        (c) {
+          if (c.id == chatId) {
+            return c.copyWith(unreadCount: 0);
+          }
+          return c;
+        },
+      ).toList(),
     );
   }
 
@@ -332,11 +547,59 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     );
   }
 
+  void _handleReviewEvent(
+    ChatRealtimeEvent event,
+  ) {
+    // Refresh the chat in the list to update review badges
+    fetchChats(
+      onFailure: (
+        _,
+        __,
+      ) async {},
+    );
+  }
+
   void _handleUserOnlineStatusEvent(
     ChatRealtimeEvent event,
   ) {
-    // Update user online status in chats
-    // This would require matching user IDs in the event payload
+    final userId = event.senderId;
+    if (userId == null) return;
+
+    final isOnline = event.payload?['isOnline'] as bool? ?? event.payload?['is_online'] as bool? ?? false;
+    final lastSeenAtStr = event.payload?['lastSeenAt'] as String? ?? event.payload?['last_seen_at'] as String?;
+
+    _updateUserPresence(
+      userId: userId,
+      isOnline: isOnline,
+      lastSeenAt: lastSeenAtStr,
+    );
+  }
+
+  void _updateUserPresence({
+    required int userId,
+    required bool isOnline,
+    String? lastSeenAt,
+  }) {
+    state = state.copyWith(
+      chats: state.chats.map((chat) {
+        if (chat.adUser.id == userId) {
+          return chat.copyWith(
+            adUser: chat.adUser.copyWith(
+              isOnline: isOnline,
+              lastSeenAt: isOnline ? null : (lastSeenAt ?? DateTime.now().toIso8601String()),
+            ),
+          );
+        } else if (chat.sender.id == userId) {
+          return chat.copyWith(
+            sender: chat.sender.copyWith(
+              isOnline: isOnline,
+              lastSeenAt: isOnline ? null : (lastSeenAt ?? DateTime.now().toIso8601String()),
+            ),
+          );
+        }
+        return chat;
+      }).toList(),
+    );
   }
 
   ///endregion Private Methods

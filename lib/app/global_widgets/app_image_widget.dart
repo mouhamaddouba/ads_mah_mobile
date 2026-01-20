@@ -35,6 +35,7 @@ class AppImageWidget extends ConsumerWidget {
   final bool isCircle;
   final bool isRounded;
   final double radius;
+  final BorderRadiusGeometry? borderRadius;
 
   final bool isPadding;
   final double paddingValue;
@@ -72,6 +73,7 @@ class AppImageWidget extends ConsumerWidget {
     this.isCircle = false,
     this.isRounded = false,
     this.radius = AppDimensions.radius08,
+    this.borderRadius,
     this.disablePreview = true,
     this.isPadding = true,
     this.paddingValue = AppDimensions.zero,
@@ -243,20 +245,19 @@ class AppImageWidget extends ConsumerWidget {
             );
     }
 
-    final borderRadius = isCircle
+    final effectiveBorderRadius = isCircle
         ? null
-        : isRounded
-            ? BorderRadius.all(
-                Radius.circular(
-                  radius,
-                ),
-              )
-            : null;
+        : borderRadius ??
+            (isRounded || radius > 0
+                ? BorderRadius.all(
+                    Radius.circular(
+                      radius,
+                    ),
+                  )
+                : null);
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(
-        isRounded ? radius : AppDimensions.zero,
-      ),
+      borderRadius: effectiveBorderRadius ?? BorderRadius.zero,
       child: AppRippleWidget(
         radius: radius,
         onTap: (disablePreview && onPressed == null)
@@ -288,7 +289,7 @@ class AppImageWidget extends ConsumerWidget {
           padding: borderPadding,
           decoration: BoxDecoration(
             shape: isCircle ? BoxShape.circle : BoxShape.rectangle,
-            borderRadius: borderRadius,
+            borderRadius: effectiveBorderRadius,
             border: border,
             color: backgroundColor,
           ),
@@ -302,9 +303,7 @@ class AppImageWidget extends ConsumerWidget {
                   // Image
                   Positioned.fill(
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(
-                        radius,
-                      ),
+                      borderRadius: effectiveBorderRadius ?? BorderRadius.zero,
                       child: Container(
                         padding: EdgeInsets.all(
                           paddingValue,

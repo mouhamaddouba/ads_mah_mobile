@@ -1,15 +1,12 @@
-import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/features/generic/file_picker_sheet/file_picker_sheet_view.dart';
-import 'package:ads_mah_mobile/app/features/profile/presentation/widgets/views/profile_image_add_view.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
@@ -33,103 +30,210 @@ class ChatDetailsInputView extends HookConsumerWidget {
     final textController = useTextEditingController();
     final focusNode = useFocusNode();
 
-    final isSendingMessage = ref.watch(
-      chatDetailsControllerProvider.select(
-        (
-          value,
-        ) =>
-            value.isSendingMessage,
-      ),
-    );
+    final chatState = ref.watch(chatDetailsControllerProvider);
+    final canRequestReview = chatState.canRequestReview;
+    final hasReviewPending = chatState.hasReviewPending;
+    final canSubmitReview = chatState.canSubmitReview;
+    final isSendingMessage = chatState.isSendingMessage;
+    final isBlockedByMe = chatState.isBlockedByMe;
+    final isBlockedByOther = chatState.isBlockedByOther;
+    final isBlocked = isBlockedByMe || isBlockedByOther;
+    final showReviewSection = chatState.showReviewSection;
 
     return Column(
       children: [
         // Divider
         AppDividerWidget(),
 
-        // Field
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppDimensions.marginOrPadding16,
-            vertical: AppDimensions.marginOrPadding12,
-          ),
-          child: Row(
-            children: [
-              // Plus button for attachments
-              AppIconWidget(
-                onTap: () => _showAttachmentOptions(
-                  context,
-                  ref,
+        // Content
+        if (isBlocked)
+          Container(
+            margin: const EdgeInsets.all(AppDimensions.marginOrPadding16),
+            padding: const EdgeInsets.all(AppDimensions.marginOrPadding16),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: context.theme.colorScheme.outlineVariant,
+              ),
+              borderRadius: BorderRadius.circular(
+                AppDimensions.radius12,
+              ),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.block,
+                  color: context.theme.colorScheme.outline, // Grey icon
+                  size: 40,
                 ),
-                iconData: Icons.add,
-                color: context.theme.colorScheme.outline,
-                size: AppDimensions.iconSize24,
-                withBorder: true,
-                borderColor: context.theme.colorScheme.outline,
-                borderWidth: AppDimensions.thickness_1_5,
-                withBackground: true,
-                backgroundColor: context.theme.colorScheme.surface,
-                backgroundSize: AppDimensions.iconSize40,
-                backgroundPadding: AppDimensions.marginOrPadding04,
-                backgroundRadius: AppDimensions.radius08,
-              ),
-
-              const Gap(
-                AppDimensions.marginOrPadding12,
-              ),
-
-              // Text field
-              Expanded(
-                child: AppTextFieldWidget(
-                  textController: textController,
-                  focusNode: focusNode,
-                  minLines: 1,
-                  maxLines: 4,
-                  textInputAction: TextInputAction.send,
-                  onChanged: (text) => ref.read(chatDetailsControllerProvider.notifier).onTextChanged(text),
-                  onFieldSubmitted: (_) => _sendMessage(
+                const Gap(AppDimensions.marginOrPadding16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppTextWidget(
+                        (isBlockedByMe && isBlockedByOther)
+                            ? context.localization.mutualBlock
+                            : isBlockedByMe
+                                ? context.localization.youBlockedUser
+                                : context.localization.userBlockedYou,
+                        fontWeight: FontWeight.bold,
+                        fontSize: AppDimensions.fontSize16,
+                      ),
+                      const Gap(4),
+                      AppTextWidget(
+                        context.localization.cannotSendMessages,
+                        textColor: context.theme.colorScheme.onSurfaceVariant,
+                        fontSize: AppDimensions.fontSize14,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.marginOrPadding16,
+              vertical: AppDimensions.marginOrPadding12,
+            ),
+            child: Row(
+              children: [
+                // 1. Plus button (Attachments) - Visual Right in RTL
+                AppIconWidget(
+                  onTap: () => _showAttachmentOptions(
                     context,
                     ref,
-                    textController,
                   ),
-                  hintText: context.localization.writeYourMessage,
-                  verticalPadding: AppDimensions.marginOrPadding08,
-                ),
-              ),
-
-              const Gap(
-                AppDimensions.marginOrPadding12,
-              ),
-
-              // Sending
-              if (isSendingMessage)
-                AppProgressWidget(
-                  size: AppDimensions.spinSize24,
-                ),
-
-              // Send button
-              if (!isSendingMessage)
-                AppIconWidget(
-                  iconData: Icons.send,
-                  color: context.theme.colorScheme.onPrimary,
+                  iconData: Icons.add,
+                  color: const Color(0xFF1F2937),
                   size: AppDimensions.iconSize24,
+                  withBorder: true,
+                  borderColor: const Color(0xFF1F2937),
+                  borderWidth: AppDimensions.thickness01,
                   withBackground: true,
-                  backgroundColor: context.theme.colorScheme.primary,
+                  backgroundColor: Colors.white,
                   backgroundSize: AppDimensions.iconSize40,
-                  backgroundPadding: AppDimensions.marginOrPadding04,
-                  backgroundRadius: AppDimensions.iconSize40,
-                  onTap: isSendingMessage
-                      ? null
-                      : () => _sendMessage(
-                            context,
-                            ref,
-                            textController,
-                          ),
+                  backgroundRadius: AppDimensions.radius12,
                 ),
-            ],
+
+                const Gap(
+                  AppDimensions.marginOrPadding08,
+                ),
+
+                // 2. Text field - Middle
+                Expanded(
+                  child: AppTextFieldWidget(
+                    textController: textController,
+                    focusNode: focusNode,
+                    minLines: 1,
+                    maxLines: 4,
+                    textInputAction: TextInputAction.send,
+                    onChanged: (text) => ref
+                        .read(
+                          chatDetailsControllerProvider.notifier,
+                        )
+                        .onTextChanged(
+                          text,
+                        ),
+                    onFieldSubmitted: (_) => _sendMessage(
+                      context,
+                      ref,
+                      textController,
+                    ),
+                    hintText: context.localization.writeYourMessage,
+                    verticalPadding: AppDimensions.marginOrPadding08,
+                    radius: AppDimensions.radius40,
+                  ),
+                ),
+
+                const Gap(
+                  AppDimensions.marginOrPadding08,
+                ),
+
+                // 3. Send Button / Progress - Visual Left-Middle
+                if (isSendingMessage)
+                  AppProgressWidget(
+                    size: AppDimensions.spinSize24,
+                  )
+                else
+                  AppIconWidget(
+                    iconData: Icons.send,
+                    color: Colors.white,
+                    size: AppDimensions.iconSize20,
+                    withBackground: true,
+                    backgroundColor: const Color(0xFFEF4444),
+                    backgroundSize: AppDimensions.iconSize40,
+                    backgroundRadius: AppDimensions.radius12,
+                    onTap: () => _sendMessage(
+                      context,
+                      ref,
+                      textController,
+                    ),
+                  ),
+
+                if (canRequestReview || hasReviewPending || canSubmitReview)
+                  const Gap(
+                    AppDimensions.marginOrPadding08,
+                  ),
+
+                // 4. Star Button (Review) - Visual Far Left in RTL
+                if (canRequestReview || hasReviewPending || canSubmitReview)
+                  AppIconWidget(
+                    onTap: () {
+                      if (hasReviewPending || canSubmitReview) {
+                        ref.read(chatDetailsControllerProvider.notifier).toggleReviewSection();
+                      } else {
+                        _requestReview(
+                          context,
+                          ref,
+                        );
+                      }
+                    },
+                    iconData: (hasReviewPending || canSubmitReview)
+                        ? (showReviewSection ? Icons.star_rounded : Icons.star_outline_rounded)
+                        : Icons.star_border,
+                    color: const Color(0xFFEF4444),
+                    size: AppDimensions.iconSize24,
+                    withBorder: true,
+                    borderColor: const Color(0xFFEF4444),
+                    borderWidth: AppDimensions.thickness01,
+                    withBackground: true,
+                    backgroundColor: Colors.white,
+                    backgroundSize: AppDimensions.iconSize40,
+                    backgroundRadius: AppDimensions.radius12,
+                  ),
+              ],
+            ),
           ),
-        ),
       ],
+    );
+  }
+
+  void _requestReview(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final chatController = ref.read(
+      chatDetailsControllerProvider.notifier,
+    );
+    chatController.requestReview(
+      onFailure: (
+        message,
+        dialogType,
+      ) async {
+        await context.showAlertDialog(
+          message: message,
+          dialogTypeEnum: dialogType,
+          onOk: () => context.pop(),
+        );
+      },
+      onSuccess: () {
+        context.showToast(
+          context.localization.reviewRequestSent,
+        );
+      },
     );
   }
 
@@ -171,6 +275,10 @@ class ChatDetailsInputView extends HookConsumerWidget {
         onFilesSelected: (
           List<XFile> files,
         ) async {
+          if (files.isEmpty) {
+            return;
+          }
+
           if (files.length > 1) {
             return;
           }
@@ -219,7 +327,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
       final controller = ref.read(
         chatDetailsControllerProvider.notifier,
       );
-      controller.sendImageMessage(
+      await controller.sendImageMessage(
         imagePath: image.path,
         onFailure: (
           message,

@@ -2,6 +2,7 @@ import 'package:ads_mah_mobile/app/core/network/api_caller.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/application/auth_service.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../domain/entities/chat.dart';
 import '../../domain/entities/chat_message.dart';
@@ -87,8 +88,11 @@ class ChatRepositoryImpl implements IChatRepository {
       queryParams['before'] = beforeMessageId;
     }
 
+    final url = '${AppUrls.authorized}/chats/$chatId/messages';
+    debugPrint('🌐 ChatRepository: GET $url params: $queryParams');
+
     await _apiCaller.get(
-      url: '${AppUrls.authorized}/chats/$chatId/messages',
+      url: url,
       token: token,
       queryParameters: queryParams,
       onSuccess: (
@@ -131,14 +135,68 @@ class ChatRepositoryImpl implements IChatRepository {
   }
 
   @override
+  Future<List<ChatMessage>> getChatMessagesGraphQL({
+    required int chatId,
+    int? lastMessageId,
+  }) async {
+    final List<ChatMessage> messages = [];
+
+    final variables = {
+      'chatId': chatId,
+      'lastMessageId': lastMessageId ?? 0,
+    };
+    debugPrint(
+      '🔍 ChatRepository: GraphQL fetchMoreMessages variables: $variables',
+    );
+
+    await _graphQLService.query(
+      path: AppUrls.authorized,
+      document: GraphQLChatQueries.fetchMoreMessages,
+      variables: variables,
+      onSuccess: (
+        result,
+      ) async {
+        dynamic chatsList;
+        if (result is List) {
+          chatsList = result;
+        } else {
+          chatsList = result['chatMessages'] ?? result['data'];
+        }
+
+        if (chatsList is List) {
+          for (final chatData in chatsList) {
+            if (chatData is Map<String, dynamic>) {
+              messages.add(
+                ChatMessage.fromGraphQL(
+                  chatData,
+                  chatId,
+                ),
+              );
+            }
+          }
+        }
+      },
+      onFailure: (
+        message,
+      ) async {
+        throw Exception(
+          message,
+        );
+      },
+    );
+
+    return messages;
+  }
+
+  @override
   Future<ChatMessage> sendTextMessage({
     required int chatId,
     required String content,
   }) async {
-    ChatMessage? sentMessage;
     final user = await _authService.user;
     final senderId = user?.id ?? 0;
 
+    bool isSuccess = false;
     await _graphQLService.mutation(
       path: AppUrls.authorized,
       document: GraphQLChatMutations.createChatMessage,
@@ -152,11 +210,8 @@ class ChatRepositoryImpl implements IChatRepository {
         result,
       ) async {
         final data = result['createChatMessage'] as Map<String, dynamic>?;
-        if (data != null) {
-          sentMessage = ChatMessage.fromGraphQL(
-            data,
-            chatId,
-          );
+        if (data != null && (data['status'] == 'success' || data['status'] == 'true' || data['status'] == true)) {
+          isSuccess = true;
         }
       },
       onFailure: (
@@ -168,13 +223,25 @@ class ChatRepositoryImpl implements IChatRepository {
       },
     );
 
-    if (sentMessage == null) {
+    if (!isSuccess) {
       throw Exception(
         'Failed to send message',
       );
     }
 
-    return sentMessage!;
+    // Since we don't get the message back, we return a local one.
+    // The controller will handle optimistic UI.
+    return ChatMessage(
+      id: DateTime.now().millisecondsSinceEpoch, // Use timestamp as a temporary ID
+      chatId: chatId,
+      senderId: senderId,
+      content: content,
+      type: ChatMessageType.text,
+      imageUrl: null,
+      createdAt: DateTime.now(),
+      readAt: null,
+      status: MessageStatus.sent,
+    );
   }
 
   @override
@@ -256,19 +323,41 @@ class ChatRepositoryImpl implements IChatRepository {
   Future<void> deleteChat({
     required int chatId,
   }) async {
-    final token = await _authService.token;
-
-    await _apiCaller.delete(
-      url: '${AppUrls.authorized}/chats/$chatId',
-      token: token,
-      data: {},
+    await _graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLChatMutations.deleteChats,
+      variables: {
+        'ids': [chatId],
+      },
       onSuccess: (
         _,
-      ) {},
-      onError: (
-        _,
+      ) async {},
+      onFailure: (
         message,
-      ) {
+      ) async {
+        throw Exception(
+          message,
+        );
+      },
+    );
+  }
+
+  @override
+  Future<void> deleteChats({
+    required List<int> chatIds,
+  }) async {
+    await _graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLChatMutations.deleteChats,
+      variables: {
+        'ids': chatIds,
+      },
+      onSuccess: (
+        _,
+      ) async {},
+      onFailure: (
+        message,
+      ) async {
         throw Exception(
           message,
         );
@@ -279,53 +368,61 @@ class ChatRepositoryImpl implements IChatRepository {
   @override
   Future<void> requestReview({
     required int chatId,
+    required int receiverId,
   }) async {
-    final token = await _authService.token;
+    final user = await _authService.user;
+    if (user == null) throw Exception('User not authenticated');
 
-    await _apiCaller.post(
-      url: '${AppUrls.authorized}/chats/$chatId/request-review',
-      token: token,
-      data: {},
-      onSuccess: (
-        _,
-      ) {},
-      onError: (
-        _,
-        message,
-      ) {
-        throw Exception(
-          message,
-        );
+    await _graphQLService.mutation(
+      document: GraphQLChatMutations.requestUserReview,
+      variables: {
+        'userId': user.id,
+        'targetId': receiverId,
       },
+      onSuccess: (_) async {},
+      onFailure: (_) async {},
+    );
+  }
+
+  @override
+  Future<void> ignoreReview({
+    required int chatId,
+    required int receiverId,
+  }) async {
+    final user = await _authService.user;
+    if (user == null) throw Exception('User not authenticated');
+
+    await _graphQLService.mutation(
+      document: GraphQLChatMutations.deleteReviewRequest,
+      variables: {
+        'userId': receiverId, // user who requested is the target of deletion
+        'targetId': user.id, // we are the ones who were requested
+      },
+      onSuccess: (_) async {},
+      onFailure: (_) async {},
     );
   }
 
   @override
   Future<void> submitReview({
     required int chatId,
+    required int receiverId,
     required int rating,
     required String comment,
   }) async {
-    final token = await _authService.token;
+    final user = await _authService.user;
+    if (user == null) throw Exception('User not authenticated');
 
-    await _apiCaller.post(
-      url: '${AppUrls.authorized}/chats/$chatId/review',
-      token: token,
-      data: {
+    await _graphQLService.mutation(
+      document: GraphQLChatMutations.submitUserReview,
+      variables: {
+        'userId': user.id,
+        'targetId': receiverId,
         'rating': rating,
-        'comment': comment,
+        'text': comment,
       },
-      onSuccess: (
-        _,
-      ) {},
-      onError: (
-        _,
-        message,
-      ) {
-        throw Exception(
-          message,
-        );
-      },
+      onSuccess: (_) async {},
+      onFailure: (_) async {},
     );
   }
 
@@ -357,12 +454,18 @@ class ChatRepositoryImpl implements IChatRepository {
   }
 
   @override
-  Future<List<Chat>> fetchChatsGraphQL() async {
+  Future<List<Chat>> fetchChatsGraphQL({
+    required int currentUserId,
+    int offset = 0,
+  }) async {
     final List<Chat> chats = [];
 
     await _graphQLService.query(
       path: AppUrls.authorized,
       document: GraphQLChatQueries.fetchChats,
+      variables: {
+        'offset': offset,
+      },
       onSuccess: (
         result,
       ) async {
@@ -379,6 +482,7 @@ class ChatRepositoryImpl implements IChatRepository {
               chats.add(
                 Chat.fromGraphQL(
                   chatData,
+                  currentUserId,
                 ),
               );
             }
@@ -395,5 +499,47 @@ class ChatRepositoryImpl implements IChatRepository {
     );
 
     return chats;
+  }
+
+  @override
+  Future<void> blockUser({
+    required int userId,
+  }) async {
+    final currentUser = await _authService.user;
+    if (currentUser == null) throw Exception('User not authenticated');
+
+    await _graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLChatMutations.createBlocklistEntry,
+      variables: {
+        'blockingUserId': currentUser.id,
+        'blockedUserId': userId,
+      },
+      onSuccess: (_) async {},
+      onFailure: (message) async {
+        throw Exception(message);
+      },
+    );
+  }
+
+  @override
+  Future<void> unblockUser({
+    required int userId,
+  }) async {
+    final currentUser = await _authService.user;
+    if (currentUser == null) throw Exception('User not authenticated');
+
+    await _graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLChatMutations.deleteBlocklistEntry,
+      variables: {
+        'blockingUserId': currentUser.id,
+        'blockedUserId': userId,
+      },
+      onSuccess: (_) async {},
+      onFailure: (message) async {
+        throw Exception(message);
+      },
+    );
   }
 }

@@ -876,6 +876,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteMyAccount => 'Delete my account';
 
   @override
+  String get blockUser => 'Block this user';
+
+  @override
+  String get unblockUser => 'Unblock this user';
+
+  @override
+  String get reportUser => 'Report this user';
+
+  @override
+  String get complaintReceivedReviewPending =>
+      'Your complaint has been received; we will take necessary actions after reviewing the complaint against this user.';
+
+  @override
+  String get complaintReceivedReviewPendingAd =>
+      'Your complaint has been received; We will take the necessary action after reviewing the complaint about this advertisement';
+
+  @override
+  String get deleteChat => 'Delete conversation';
+
+  @override
+  String get userBlockedSuccessfully => 'User blocked successfully';
+
+  @override
+  String get userUnblockedSuccessfully => 'User unblocked successfully';
+
+  @override
+  String get chatDeletedSuccessfully => 'Chat deleted successfully';
+
+  @override
+  String get mutualBlock => 'Mutual Block';
+
+  @override
+  String get youBlockedUser => 'You blocked this user';
+
+  @override
+  String get userBlockedYou => 'You have been blocked by this user';
+
+  @override
+  String get cannotSendMessages => 'Cannot send or receive any messages';
+
+  @override
   String get comments => 'Comments';
 
   @override
@@ -2562,7 +2603,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onlineStatusVisibility => 'Online status visibility';
 
   @override
-  String get online => 'Online';
+  String get online => 'Active now';
 
   @override
   String get whoAreWe => 'Who are we';
@@ -2926,4 +2967,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pleaseLoginFirst => 'Please login first';
+
+  @override
+  String get reviewRequestMessage => 'This user requested your rating';
 }

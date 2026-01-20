@@ -1809,6 +1809,84 @@ abstract class AppLocalizations {
   /// **'Delete my account'**
   String get deleteMyAccount;
 
+  /// No description provided for @blockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this user'**
+  String get blockUser;
+
+  /// No description provided for @unblockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock this user'**
+  String get unblockUser;
+
+  /// No description provided for @reportUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this user'**
+  String get reportUser;
+
+  /// No description provided for @complaintReceivedReviewPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your complaint has been received; we will take necessary actions after reviewing the complaint against this user.'**
+  String get complaintReceivedReviewPending;
+
+  /// No description provided for @complaintReceivedReviewPendingAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Your complaint has been received; We will take the necessary action after reviewing the complaint about this advertisement'**
+  String get complaintReceivedReviewPendingAd;
+
+  /// No description provided for @deleteChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete conversation'**
+  String get deleteChat;
+
+  /// No description provided for @userBlockedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User blocked successfully'**
+  String get userBlockedSuccessfully;
+
+  /// No description provided for @userUnblockedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User unblocked successfully'**
+  String get userUnblockedSuccessfully;
+
+  /// No description provided for @chatDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat deleted successfully'**
+  String get chatDeletedSuccessfully;
+
+  /// No description provided for @mutualBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Mutual Block'**
+  String get mutualBlock;
+
+  /// No description provided for @youBlockedUser.
+  ///
+  /// In en, this message translates to:
+  /// **'You blocked this user'**
+  String get youBlockedUser;
+
+  /// No description provided for @userBlockedYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You have been blocked by this user'**
+  String get userBlockedYou;
+
+  /// No description provided for @cannotSendMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot send or receive any messages'**
+  String get cannotSendMessages;
+
   /// No description provided for @comments.
   ///
   /// In en, this message translates to:
@@ -5166,7 +5244,7 @@ abstract class AppLocalizations {
   /// No description provided for @online.
   ///
   /// In en, this message translates to:
-  /// **'Online'**
+  /// **'Active now'**
   String get online;
 
   /// No description provided for @whoAreWe.
@@ -5888,6 +5966,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please login first'**
   String get pleaseLoginFirst;
+
+  /// No description provided for @reviewRequestMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This user requested your rating'**
+  String get reviewRequestMessage;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
