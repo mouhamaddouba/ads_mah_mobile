@@ -1,3 +1,7 @@
+import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/constants/ads_constants.dart';
+import 'package:image_picker/image_picker.dart';
+import 'dart:convert';
 import 'package:ads_mah_mobile/app/core/network/api_caller.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/application/auth_service.dart';
@@ -232,7 +236,7 @@ class ChatRepositoryImpl implements IChatRepository {
     // Since we don't get the message back, we return a local one.
     // The controller will handle optimistic UI.
     return ChatMessage(
-      id: DateTime.now().millisecondsSinceEpoch, // Use timestamp as a temporary ID
+      id: -DateTime.now().millisecondsSinceEpoch, // Use negative timestamp as a temporary ID
       chatId: chatId,
       senderId: senderId,
       content: content,
@@ -249,49 +253,84 @@ class ChatRepositoryImpl implements IChatRepository {
     required int chatId,
     required String imagePath,
   }) async {
-    ChatMessage? sentMessage;
+    final user = await _authService.user;
+    final senderId = user?.id ?? 0;
     final token = await _authService.token;
 
-    final formData = FormData.fromMap(
+    // Compress image before upload
+    final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
+      originalFile: XFile(imagePath),
+      maxWidth: AdsConstants.webpMaxImageWidth,
+      maxHeight: AdsConstants.webpMaxImageHeight,
+    );
+
+    if (webp == null) {
+      throw Exception('Failed to compress image');
+    }
+
+    final data = FormData.fromMap(
       {
-        'type': 'image',
-        'image': await MultipartFile.fromFile(
-          imagePath,
+        'operations': jsonEncode(
+          {
+            'query': GraphQLChatMutations.createChatImageMessage,
+            'variables': {
+              'chatId': chatId,
+              'senderId': senderId,
+              'type': 'image',
+              'content': 'Sent an image',
+              'file': null,
+            },
+          },
+        ),
+        'operationName': 'sendMessage',
+        'map': jsonEncode(
+          {
+            'file': ['variables.file'],
+          },
+        ),
+        'file': await MultipartFile.fromFile(
+          webp.path,
+          filename: webp.path.split('/').last,
         ),
       },
     );
 
+    bool isSuccess = false;
+    String? errorMessage;
+
     await _apiCaller.postFormData(
-      url: '${AppUrls.authorized}/chats/$chatId/messages',
+      url: AppUrls.authorized,
       token: token,
-      data: formData,
-      onSuccess: (
-        dynamic result,
-      ) {
+      data: data,
+      onSuccess: (dynamic result) {
         final data = result['data'] as Map<String, dynamic>?;
-        if (data != null) {
-          sentMessage = ChatMessage.fromJson(
-            data,
-          );
+        final response = data?['createChatMessage'] as Map<String, dynamic>?;
+        if (response != null && (response['status'] == 'success' || response['status'] == 'true' || response['status'] == true)) {
+          isSuccess = true;
+        } else {
+          errorMessage = response?['message']?.toString();
         }
       },
-      onError: (
-        _,
-        message,
-      ) {
-        throw Exception(
-          message,
-        );
+      onError: (_, message) {
+        throw Exception(message);
       },
     );
 
-    if (sentMessage == null) {
-      throw Exception(
-        'Failed to send image',
-      );
+    if (!isSuccess) {
+      throw Exception(errorMessage ?? 'Failed to send image');
     }
 
-    return sentMessage!;
+    return ChatMessage(
+      id: -DateTime.now().millisecondsSinceEpoch,
+      chatId: chatId,
+      senderId: senderId,
+      content: 'Sent an image',
+      type: ChatMessageType.image,
+      imageUrl: imagePath,
+      createdAt: DateTime.now(),
+      readAt: null,
+      status: MessageStatus.sent,
+    );
   }
 
   @override

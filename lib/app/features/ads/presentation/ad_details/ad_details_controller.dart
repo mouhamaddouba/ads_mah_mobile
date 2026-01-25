@@ -9,6 +9,8 @@ import '../../core/values/enums/ad_status_enum.dart';
 import '../../core/values/enums/publish_ad/publish_ad_mode_enum.dart';
 import '../../domain/entities/ad.dart';
 import '../../providers/ads_service_provider.dart';
+import '../../../../features/chat/providers/chat_repository_provider.dart';
+import '../../../../features/chat/domain/entities/chat.dart';
 import 'ui/ad_details_ui_state.dart';
 import 'view_models/ad_details_view_model.dart';
 
@@ -395,7 +397,7 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     final result = await adsService.deleteAd(
       ad: state.viewModel.data,
     );
-    result.fold(
+    await result.fold(
       (
         Failure failure,
       ) async {
@@ -455,13 +457,101 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
     final existingChatId = ad.existingChatId;
 
     if (existingChatId != null && existingChatId > 0) {
-      ref.adDetailsToChatDetails(
-        chatId: existingChatId,
+      if (state.chat?.id == existingChatId) {
+        // Chat already fetched and stored, navigate directly
+        ref.adDetailsToChatDetails(
+          chat: state.chat!,
+        );
+        return;
+      }
+
+      state = state.copyWith(
+        isFetchingChat: true,
       );
+
+      try {
+        final chatRepository = ref.read(
+          chatRepositoryProvider,
+        );
+        final chats = await chatRepository.fetchChatsGraphQL(
+          currentUserId: state.currentUser?.id ?? 0,
+        );
+        final chat = chats.firstWhere(
+          (c) => c.id == existingChatId,
+        );
+
+        state = state.copyWith(
+          chat: chat,
+        );
+
+        ref.adDetailsToChatDetails(
+          chat: chat,
+        );
+      } catch (e) {
+        // Fallback to contact if fetch fails or not found
+        ref.adDetailsToAdContact(
+          ad: ad,
+        );
+      } finally {
+        state = state.copyWith(
+          isFetchingChat: false,
+        );
+      }
     } else {
-      ref.adDetailsToAdContact(
-        ad: ad,
+      // Logic for when existingChatId is null/0.
+      // We attempt to fetch all chats to see if we can find one matching this ad.
+      state = state.copyWith(
+        isFetchingChat: true,
       );
+
+      try {
+        final currentUser = state.currentUser ?? await authService.user;
+
+        if (currentUser == null) {
+          ref.adDetailsToAdContact(
+            ad: ad,
+          );
+          return;
+        }
+
+        final chatRepository = ref.read(
+          chatRepositoryProvider,
+        );
+        final chats = await chatRepository.fetchChatsGraphQL(
+          currentUserId: currentUser.id,
+        );
+
+        // Find chat for this ad
+        Chat? foundChat;
+        try {
+          foundChat = chats.firstWhere(
+            (c) => c.adId == ad.id,
+          );
+        } catch (_) {}
+
+        if (foundChat != null) {
+          state = state.copyWith(
+            chat: foundChat,
+          );
+          ref.adDetailsToChatDetails(
+            chat: foundChat,
+          );
+        } else {
+          // No chat found, go to contact page
+          ref.adDetailsToAdContact(
+            ad: ad,
+          );
+        }
+      } catch (e) {
+        // Fallback on error
+        ref.adDetailsToAdContact(
+          ad: ad,
+        );
+      } finally {
+        state = state.copyWith(
+          isFetchingChat: false,
+        );
+      }
     }
   }
 

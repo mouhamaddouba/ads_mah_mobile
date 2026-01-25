@@ -8,26 +8,35 @@ import 'app_file_utils.dart';
 import 'app_image_video_utils.dart';
 
 abstract class AppMediaUtils {
-  static Future<List<XFile>> pickImagesFromGallery() async {
+  static Future<List<XFile>> pickImagesFromGallery({
+    bool withCropping = true,
+  }) async {
     if (AppPlatformUtils.isPlatformWindows || AppPlatformUtils.isPlatformMacOS) {
       return await AppImageVideoUtils.pickImagesFromGalleryForDesktop(
         allowMultiple: true,
+        withCropping: withCropping,
       );
     }
 
     return AppImageVideoUtils.pickImagesFromGallery(
       allowMultiple: true,
+      withCropping: withCropping,
     );
   }
 
-  static Future<List<XFile>> pickImagesFromCamera() async {
+  static Future<List<XFile>> pickImagesFromCamera({
+    bool withCropping = true,
+  }) async {
     if (AppPlatformUtils.isPlatformWindows || AppPlatformUtils.isPlatformMacOS) {
       return await AppImageVideoUtils.pickImagesFromGalleryForDesktop(
         allowMultiple: true,
+        withCropping: withCropping,
       );
     }
 
-    return await AppImageVideoUtils.pickImagesFromCamera();
+    return await AppImageVideoUtils.pickImagesFromCamera(
+      withCropping: withCropping,
+    );
   }
 
   static Future<List<XFile>> pickVideosFromGallery() async {

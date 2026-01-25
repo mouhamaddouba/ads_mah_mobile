@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/utils/app_alert_utils.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_blocking_loading_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_provider.dart';
 import 'package:ads_mah_mobile/l10n/localizations/app_localizations.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
@@ -28,11 +29,35 @@ extension WidgetRefExtensions on WidgetRef {
     );
   }
 
+  Future<void> showLoading(
+    Future<void> Function() future, {
+    String? title,
+    String? description,
+  }) async {
+    read(
+      appBlockingLoadingStateProvider.notifier,
+    ).state = AppBlockingLoadingState(
+      isLoading: true,
+      title: title,
+      description: description,
+    );
+
+    try {
+      await future();
+    } finally {
+      read(
+        appBlockingLoadingStateProvider.notifier,
+      ).state = AppBlockingLoadingState(
+        isLoading: false,
+      );
+    }
+  }
+
   GoRouter get router => read(
-    goRouterProvider,
-  );
+        goRouterProvider,
+      );
 
   AppLocalizations get localizations => read(
-    appLocalizationsProvider,
-  );
+        appLocalizationsProvider,
+      );
 }

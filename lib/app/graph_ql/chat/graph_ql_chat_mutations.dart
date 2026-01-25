@@ -6,37 +6,34 @@ class GraphQLChatMutations {
             senderId: $senderId,
             content: $content,
         ) {
-            id
-            sender {
-              id
-              username
-            }
-            ad {
-              id
-              title
-            }
-            chatMessages {
-              id
-              sender {
-                id
-                username
-              }
-              type
-              content
-              readAt
-              createdAt
-            }
+            status
+            message
         }
     }
   ''';
 
   static const String createChatMessage = r'''
-    mutation createChatMessage($chatId: Int!, $senderId: Int!, $type: String!, $content: String!) {
+    mutation sendMessage($chatId: Int!, $senderId: Int!, $type: String!, $content: String!) {
         createChatMessage(
             chatId: $chatId,
             senderId: $senderId,
             type: $type,
             content: $content,
+        ) {
+            status
+            message
+        }
+    }
+  ''';
+
+  static const String createChatImageMessage = r'''
+    mutation sendMessage($chatId: Int!, $senderId: Int!, $type: String!, $content: String!, $file: Upload) {
+        createChatMessage(
+            chatId: $chatId,
+            senderId: $senderId,
+            type: $type,
+            content: $content,
+            file: $file,
         ) {
             status
             message

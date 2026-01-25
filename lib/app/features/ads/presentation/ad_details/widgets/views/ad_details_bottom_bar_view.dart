@@ -6,6 +6,7 @@ import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dar
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +33,12 @@ class AdDetailsBottomBarView extends ConsumerWidget {
     final isLoadingAdDetailsViewModel = ref.watch(
       adDetailsControllerProvider.select(
         (value) => value.isLoadingAdDetailsViewModel,
+      ),
+    );
+
+    final isFetchingChat = ref.watch(
+      adDetailsControllerProvider.select(
+        (value) => value.isFetchingChat,
       ),
     );
 
@@ -120,11 +127,16 @@ class AdDetailsBottomBarView extends ConsumerWidget {
             // Message
             if (!isLoadingAdDetailsViewModel)
               AppButtonWidget(
-                text: context.localization.message,
+                text: isFetchingChat ? '' : context.localization.message,
+                icon: isFetchingChat
+                    ? AppProgressWidget(
+                        size: AppDimensions.spinSize24,
+                        color: context.theme.colorScheme.onPrimary,
+                      )
+                    : null,
                 padding: EdgeInsetsDirectional.symmetric(
                   horizontal: AppDimensions.marginOrPadding10,
                 ),
-                isGradient: false,
                 onPressed: () {
                   final controller = ref.read(
                     adDetailsControllerProvider.notifier,

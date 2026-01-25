@@ -283,7 +283,7 @@ enum AppRouterEnum {
 
   // Chat details
   chatDetails(
-    path: '/chat/:chatId',
+    path: '/chat-details',
     name: 'chatDetails',
   ),
 

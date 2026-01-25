@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../core/utils/media/app_image_video_utils.dart';
+import '../../features/ads/core/values/constants/ads_constants.dart';
 import '../../features/medias/domain/entities/media.dart';
 import '../../features/medias/providers/medias_service_provider.dart';
 import '../app_default_dialog_widget.dart';
@@ -71,12 +73,29 @@ class AttachmentsController extends AutoDisposeNotifier<AttachmentsUiState> {
       return;
     }
 
+    var fileToUpload = files.first;
+
+    final fileExtension = fileToUpload.path.split('.').last.toLowerCase();
+    final isImage = ['jpg', 'jpeg', 'png', 'webp', 'heic'].contains(fileExtension);
+
+    if (isImage) {
+      final webp = await AppImageVideoUtils.xFileToWebpXFileWithCompress(
+        originalFile: fileToUpload,
+        maxWidth: AdsConstants.webpMaxImageWidth,
+        maxHeight: AdsConstants.webpMaxImageHeight,
+      );
+
+      if (webp != null) {
+        fileToUpload = webp;
+      }
+    }
+
     final service = ref.read(
       mediasServiceProvider,
     );
 
     final result = await service.upload(
-      file: files.first,
+      file: fileToUpload,
       onSuccess: (
         Media media,
       ) async {

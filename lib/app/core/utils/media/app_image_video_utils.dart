@@ -138,6 +138,43 @@ abstract class AppImageVideoUtils {
     }
   }
 
+  static Future<XFile?> xFileToJpegXFileWithCompress({
+    required XFile originalFile,
+    int quality = 90, // 0 - 100
+    int maxWidth = 1920,
+    int maxHeight = 1080,
+  }) async {
+    try {
+      final tempDir = await getTemporaryDirectory();
+      final timestamp = DateTime.now().millisecondsSinceEpoch;
+      final jpegPath = path.join(
+        tempDir.path,
+        'compressed_$timestamp.jpg',
+      );
+
+      final result = await FlutterImageCompress.compressAndGetFile(
+        originalFile.path,
+        jpegPath,
+        quality: quality,
+        format: CompressFormat.jpeg,
+        minWidth: maxWidth,
+        minHeight: maxHeight,
+      );
+
+      return result != null
+          ? XFile(
+              result.path,
+              mimeType: 'image/jpeg',
+            )
+          : null;
+    } catch (exception) {
+      AppPrintUtils.appPrint(
+        'Compression conversion failed: $exception',
+      );
+      return null;
+    }
+  }
+
   static Future<String> xFileToBase64DataUrl({
     required XFile file,
   }) async {
@@ -160,7 +197,6 @@ abstract class AppImageVideoUtils {
   static Future<List<XFile>> pickImagesFromGalleryForDesktop({
     required bool allowMultiple,
     bool withCropping = true,
-    bool alwaysShowImgEditor = true,
   }) async {
     try {
       final files = await AppFileUtils.pickFiles(
@@ -168,7 +204,7 @@ abstract class AppImageVideoUtils {
         allowMultiple: allowMultiple,
       );
 
-      if (withCropping && files?.length == 1 && alwaysShowImgEditor) {
+      if (withCropping && files?.length == 1) {
         final croppedImage = await ImageEditorUtils.imageEditor(
           file: XFile(
             files!.first.path,
@@ -205,7 +241,6 @@ abstract class AppImageVideoUtils {
     double? maxHeight,
     int? quality,
     bool withCropping = true,
-    bool alwaysShowImgEditor = true,
     required bool allowMultiple,
   }) async {
     try {
@@ -226,7 +261,7 @@ abstract class AppImageVideoUtils {
       }
 
       // TODO: Uncomment after fixing forceful webp from backend
-      if (withCropping && pickedImages.length == 1 && alwaysShowImgEditor) {
+      if (withCropping && pickedImages.length == 1) {
         // Original, imageEditor might have bugs
 
         // final croppedImage = await ImageEditorUtils.imageEditor(
@@ -298,7 +333,6 @@ abstract class AppImageVideoUtils {
     double? maxHeight,
     int? quality,
     bool withCropping = true,
-    bool alwaysShowImgEditor = true,
   }) async {
     try {
       final pickedFile = await _picker.pickImage(
@@ -321,7 +355,7 @@ abstract class AppImageVideoUtils {
         imagePath: pickedFile.path,
       );
 
-      final finalFile = (withCropping && alwaysShowImgEditor)
+      final finalFile = withCropping
           ? await ImageEditorUtils.imageEditor(
               file: XFile(
                 file.path,

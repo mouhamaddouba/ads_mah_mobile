@@ -94,8 +94,8 @@ android {
         tarboosh {
             dimension "app"
             applicationId "com.novers.tarboosh"
-            versionCode 3
-            versionName "1.0.0.2"
+            versionCode 1
+            versionName "1.0.0.1"
             resValue "string", "app_name", "Tarboosh"
             signingConfig signingConfigs.tarboosh
         }
@@ -106,3 +106,11 @@ android {
 flutter {
     source = "../.."
 }
+
+//  fvm flutter build apk \
+//   --release \
+//   --obfuscate \
+//   --split-debug-info=symbols/android/tarboosh/1.0.0.1+1/ \
+//   --flavor tarboosh \
+//   --dart-define=FLAVOR=tarboosh \
+//   --dart-define=ENV=production

@@ -2,6 +2,7 @@ import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/generic/file_picker_sheet/file_picker_sheet_view.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
@@ -47,9 +48,14 @@ class ChatDetailsInputView extends HookConsumerWidget {
 
         // Content
         if (isBlocked)
-          Container(
-            margin: const EdgeInsets.all(AppDimensions.marginOrPadding16),
-            padding: const EdgeInsets.all(AppDimensions.marginOrPadding16),
+          // Block notification
+          AppContainerWidget(
+            margin: const EdgeInsets.all(
+              AppDimensions.marginOrPadding16,
+            ),
+            padding: const EdgeInsets.all(
+              AppDimensions.marginOrPadding16,
+            ),
             width: double.infinity,
             decoration: BoxDecoration(
               border: Border.all(
@@ -61,16 +67,24 @@ class ChatDetailsInputView extends HookConsumerWidget {
             ),
             child: Row(
               children: [
+                // Block icon
                 Icon(
                   Icons.block,
                   color: context.theme.colorScheme.outline, // Grey icon
                   size: 40,
                 ),
-                const Gap(AppDimensions.marginOrPadding16),
+
+                // Space
+                const Gap(
+                  AppDimensions.marginOrPadding16,
+                ),
+
+                // Block text
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // Status title
                       AppTextWidget(
                         (isBlockedByMe && isBlockedByOther)
                             ? context.localization.mutualBlock
@@ -80,7 +94,13 @@ class ChatDetailsInputView extends HookConsumerWidget {
                         fontWeight: FontWeight.bold,
                         fontSize: AppDimensions.fontSize16,
                       ),
-                      const Gap(4),
+
+                      // Space
+                      const Gap(
+                        4,
+                      ),
+
+                      // Reason description
                       AppTextWidget(
                         context.localization.cannotSendMessages,
                         textColor: context.theme.colorScheme.onSurfaceVariant,
@@ -118,6 +138,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
                   backgroundRadius: AppDimensions.radius12,
                 ),
 
+                // Space between plus button and text field
                 const Gap(
                   AppDimensions.marginOrPadding08,
                 ),
@@ -137,10 +158,11 @@ class ChatDetailsInputView extends HookConsumerWidget {
                         .onTextChanged(
                           text,
                         ),
-                    onFieldSubmitted: (_) => _sendMessage(
+                    onFieldSubmitted: (_) => _sendMessageWidget(
                       context,
                       ref,
                       textController,
+                      focusNode,
                     ),
                     hintText: context.localization.writeYourMessage,
                     verticalPadding: AppDimensions.marginOrPadding08,
@@ -148,6 +170,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
                   ),
                 ),
 
+                // Space between text field and send button
                 const Gap(
                   AppDimensions.marginOrPadding08,
                 ),
@@ -163,17 +186,21 @@ class ChatDetailsInputView extends HookConsumerWidget {
                     color: Colors.white,
                     size: AppDimensions.iconSize20,
                     withBackground: true,
-                    backgroundColor: const Color(0xFFEF4444),
+                    backgroundColor: const Color(
+                      0xFFEF4444,
+                    ),
                     backgroundSize: AppDimensions.iconSize40,
                     backgroundRadius: AppDimensions.radius12,
-                    onTap: () => _sendMessage(
+                    onTap: () => _sendMessageWidget(
                       context,
                       ref,
                       textController,
+                      focusNode,
                     ),
                   ),
 
                 if (canRequestReview || hasReviewPending || canSubmitReview)
+                  // Space between send button and star button
                   const Gap(
                     AppDimensions.marginOrPadding08,
                   ),
@@ -237,10 +264,11 @@ class ChatDetailsInputView extends HookConsumerWidget {
     );
   }
 
-  void _sendMessage(
+  void _sendMessageWidget(
     BuildContext context,
     WidgetRef ref,
     TextEditingController textController,
+    FocusNode focusNode,
   ) {
     final text = textController.text.trim();
     if (text.isEmpty) return;
@@ -263,6 +291,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
     );
 
     textController.clear();
+    focusNode.requestFocus();
   }
 
   Future<void> _showAttachmentOptions(
@@ -272,6 +301,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
     await context.showAppModalBottomSheet(
       isScrollControlled: false,
       widget: FilePickerSheetView(
+        withCropping: false,
         onFilesSelected: (
           List<XFile> files,
         ) async {
@@ -280,34 +310,30 @@ class ChatDetailsInputView extends HookConsumerWidget {
           }
 
           if (files.length > 1) {
-            return;
+            // Handle multiple files if needed, or restrict to one.
+            // For now, we only process the first file if multiple are selected.
+            // You might want to show a toast or alert here.
           }
 
-          final edited = files.first;
+          final file = files.first;
 
-          final cropped = await AppImageVideoUtils.cropImageWithImageCropper(
-            file: edited,
+          final controller = ref.read(
+            chatDetailsControllerProvider.notifier,
           );
 
-          if (cropped == null) {
-            context.showToast(
-              context.localization.someErrorHappened,
-            );
-
-            return;
-          }
-
-          final croppedXFile = XFile(
-            cropped.path,
+          await controller.sendImageMessage(
+            imagePath: file.path,
+            onFailure: (
+              message,
+              dialogType,
+            ) async {
+              await context.showAlertDialog(
+                message: message,
+                dialogTypeEnum: dialogType,
+                onOk: () => context.pop(),
+              );
+            },
           );
-
-          // final controller = ref.read(
-          //   profileControllerProvider.notifier,
-          // );
-          // await controller.updateProfilePicture(
-          //   context: context,
-          //   xFile: croppedXFile,
-          // );
         },
       ),
     );

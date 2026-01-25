@@ -1,9 +1,10 @@
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/l10n/providers/locale_name_provider.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +13,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../auth/providers/auth_service_provider.dart';
+import '../providers/chat_details_controller_provider.dart';
 
 /// Widget for a single message bubble.
 class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
@@ -38,10 +40,16 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
       alignment: _getAlignment(),
       child: FutureBuilder<String?>(
         future: authService.token,
-        builder: (context, snapshot) {
+        builder: (
+          context,
+          snapshot,
+        ) {
           final token = snapshot.data;
-          return _buildMainColumn(
+
+          // Main column with bubble and meta
+          return _buildMainColumnWidget(
             context,
+            ref,
             localeKey,
             token,
           );
@@ -50,8 +58,10 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
     );
   }
 
-  Widget _buildMainColumn(
+  // Bubble with tail and metadata
+  Widget _buildMainColumnWidget(
     BuildContext context,
+    WidgetRef ref,
     String? localeKey,
     String? token,
   ) {
@@ -61,13 +71,21 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: _getCrossAxisAlignment(),
         children: [
-          _buildBubbleWithTail(
+          // Bubble content
+          _buildBubbleWithTailWidget(
             context,
             token,
           ),
-          const Gap(AppDimensions.marginOrPadding04),
-          _buildMetadata(
+
+          // Space
+          const Gap(
+            AppDimensions.marginOrPadding04,
+          ),
+
+          // Message metadata
+          _buildMetadataWidget(
             context,
+            ref,
             localeKey,
           ),
         ],
@@ -75,94 +93,138 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
     );
   }
 
-  Widget _buildBubbleWithTail(
+  // Stack for bubble and tail
+  Widget _buildBubbleWithTailWidget(
     BuildContext context,
     String? token,
   ) {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        _buildBubbleContent(context, token),
-        _buildTailNip(context),
+        // Bubble body
+        _buildBubbleContentWidget(
+          context,
+          token,
+        ),
+
+        // Tail nip
+        _buildTailNipWidget(
+          context,
+        ),
       ],
     );
   }
 
-  Widget _buildBubbleContent(
+  // Decorative bubble container
+  Widget _buildBubbleContentWidget(
     BuildContext context,
     String? token,
   ) {
     return Container(
       padding: _getPadding(),
-      decoration: _getBubbleDecoration(context),
-      child: _buildMessageContent(context, token),
-    );
-  }
-
-  Widget _buildMessageContent(
-    BuildContext context,
-    String? token,
-  ) {
-    if (message.type == ChatMessageType.image) {
-      return _buildImageMessage(context, token);
-    }
-    return _buildTextMessage(context);
-  }
-
-  Widget _buildTextMessage(
-    BuildContext context,
-  ) {
-    return AppTextWidget(
-      message.content,
-      textColor: isMe ? Colors.white : Colors.black87,
-      fontSize: AppDimensions.fontSize14,
-    );
-  }
-
-  Widget _buildImageMessage(
-    BuildContext context,
-    String? token,
-  ) {
-    final imageUrl = message.imageUrl;
-    final filename = (imageUrl != null && imageUrl.contains('/')) ? imageUrl.split('/').last : imageUrl;
-
-    final path = '${AppUrls.serverUrl}/api/user/message/${message.id}/$filename';
-
-    return AppRippleWidget(
-      onTap: () {
-        debugPrint(
-          'Image clicked $path',
-        );
-      },
-      child: AppImageWidget(
-        path: path,
-        width: AppDimensions.width200,
-        height: AppDimensions.height150,
-        fit: BoxFit.cover,
-        borderRadius: _getBorderRadius(context), // Pass custom radius here
-        isRounded: true,
-        radius: AppDimensions.radius12,
-        disablePreview: true, // Allow previewing images
+      decoration: _getBubbleDecoration(
+        context,
+      ),
+      child: _buildMessageContentWidget(
+        context,
+        token,
       ),
     );
   }
 
-  Widget _buildMetadata(
+  // Content dispatcher
+  Widget _buildMessageContentWidget(
     BuildContext context,
+    String? token,
+  ) {
+    if (message.type == ChatMessageType.image) {
+      return _buildImageMessageWidget(
+        context,
+        token,
+      );
+    }
+
+    return _buildTextMessageWidget(
+      context,
+    );
+  }
+
+  // Text content widget
+  Widget _buildTextMessageWidget(
+    BuildContext context,
+  ) {
+    return AppTextWidget(
+      message.content,
+      textColor: isMe ? AppColors.white01 : AppColors.black02,
+      fontSize: AppDimensions.fontSize14,
+    );
+  }
+
+  // Image content widget
+  Widget _buildImageMessageWidget(
+    BuildContext context,
+    String? token,
+  ) {
+    final String path;
+
+    final imageUrl = message.imageUrl;
+
+    if (message.id < 0) {
+      // Optimistic message (local path)
+      path = imageUrl ?? '';
+    } else {
+      path = imageUrl?.toChatImageUrl(
+            messageId: message.id,
+          ) ??
+          '';
+    }
+
+    print('path $path');
+
+    return AppImageWidget(
+      path: path,
+      pathsToPreview: [
+        path,
+      ],
+      width: AppDimensions.width200,
+      height: AppDimensions.height150,
+      fit: BoxFit.cover,
+      isRounded: true,
+      radius: AppDimensions.radius12,
+      borderRadius: _getBorderRadius(
+        context,
+      ), // Pass custom radius here
+      headers: {
+        'Authorization': 'Bearer $token',
+      },
+      disablePreview: false,
+    );
+  }
+
+  // Row with seen status and time
+  Widget _buildMetadataWidget(
+    BuildContext context,
+    WidgetRef ref,
     String? localeKey,
   ) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (isMe) ...[
-          _buildReadStatus(
+          // Read/Seen status icon
+          _buildReadStatusWidget(
             context,
+            ref,
           ),
+
+          // Space
           const Gap(
             AppDimensions.marginOrPadding04,
           ),
         ],
-        _buildTimestamp(
+
+        // Message time
+        _buildTimestampWidget(
           context,
           localeKey,
         ),
@@ -170,8 +232,10 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
     );
   }
 
-  Widget _buildReadStatus(
+  // Status indicator widget
+  Widget _buildReadStatusWidget(
     BuildContext context,
+    WidgetRef ref,
   ) {
     if (message.status == MessageStatus.loading) {
       return SizedBox(
@@ -185,22 +249,34 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
     }
 
     if (message.status == MessageStatus.error) {
-      return Icon(
-        Icons.error_outline,
-        size: AppDimensions.iconSize14,
-        color: Colors.red,
+      return GestureDetector(
+        onTap: () {
+          ref.read(chatDetailsControllerProvider.notifier).retryMessage(
+                message: message,
+                onFailure: (msg, type) async {
+                  context.showToast(msg);
+                },
+              );
+        },
+        child: Icon(
+          Icons.error_outline,
+          size: AppDimensions.iconSize14,
+          color: AppColors.red02,
+        ),
       );
     }
 
     final isSeen = message.status == MessageStatus.seen;
+
     return Icon(
       isSeen ? Icons.done_all : Icons.done,
       size: AppDimensions.iconSize14,
-      color: isSeen ? Colors.blue : context.theme.colorScheme.outline,
+      color: isSeen ? AppColors.blue01 : context.theme.colorScheme.outline,
     );
   }
 
-  Widget _buildTimestamp(
+  // Formatted time widget
+  Widget _buildTimestampWidget(
     BuildContext context,
     String? localeKey,
   ) {
@@ -216,7 +292,8 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
     );
   }
 
-  Widget _buildTailNip(
+  // Tail triangle widget
+  Widget _buildTailNipWidget(
     BuildContext context,
   ) {
     return Positioned(
@@ -225,11 +302,16 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
       right: !isMe ? -6 : null, // Tail on the right for HIM
       child: CustomPaint(
         painter: _BubbleTailPainter(
-          color: _getBubbleColor(context),
+          color: _getBubbleColor(
+            context,
+          ),
           isMe: isMe,
           borderColor: !isMe ? context.theme.colorScheme.outlineVariant : null,
         ),
-        size: const Size(8, 6), // Slightly larger for better slope
+        size: const Size(
+          8,
+          6,
+        ), // Slightly larger for better slope
       ),
     );
   }
@@ -289,7 +371,7 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
     BuildContext context,
   ) {
     // Mine is filled (dark grey), His is white
-    return isMe ? Colors.grey[700]! : Colors.white;
+    return isMe ? AppColors.black02 : AppColors.white01;
   }
 
   BorderRadius _getBorderRadius(

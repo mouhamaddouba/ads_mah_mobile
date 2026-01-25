@@ -58,15 +58,11 @@ class DashboardDrawerProfileView extends ConsumerWidget {
                       path: profilePictureUrl ?? appAssets.user,
                       backgroundColor: profilePictureUrl != null ? null : AppColors.gray10,
                       isPadding: profilePictureUrl == null,
-                      paddingValue: profilePictureUrl != null
-                          ? AppDimensions.zero
-                          : AppDimensions.marginOrPadding12,
+                      paddingValue: profilePictureUrl != null ? AppDimensions.zero : AppDimensions.marginOrPadding12,
                       height: AppDimensions.height60,
                       width: AppDimensions.width60,
-                      radius: AppDimensions.radius60,
                       isRounded: true,
-                      isCircle: true,
-                      isCenter: true,
+                      radius: AppDimensions.radius60,
                       fit: BoxFit.cover,
                     ),
 

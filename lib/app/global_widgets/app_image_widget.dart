@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
@@ -50,6 +52,7 @@ class AppImageWidget extends ConsumerWidget {
     StackTrace? stackTrace,
   )? errorBuilder;
   final bool withOverlay;
+  final Map<String, String>? headers;
 
   const AppImageWidget({
     super.key,
@@ -81,6 +84,7 @@ class AppImageWidget extends ConsumerWidget {
     this.errorBuilder,
     this.deleteCashAfter1Day = false,
     this.withOverlay = false,
+    this.headers,
   });
 
   @override
@@ -128,7 +132,9 @@ class AppImageWidget extends ConsumerWidget {
     } else if (path?.contains("http") == true) {
       child = CachedNetworkImage(
         httpHeaders: {
+          'Accept': 'image/*, application/json',
           EnvConfigs.headerApplicationKey: EnvConfigs.headerApplicationValue,
+          ...?headers,
         },
         cacheManager: CacheManager(
           Config(
@@ -175,6 +181,10 @@ class AppImageWidget extends ConsumerWidget {
           String url,
           Object error,
         ) {
+          debugPrint(
+            'Image error $error',
+          );
+
           return LayoutBuilder(
             builder: (
               BuildContext context,
@@ -280,6 +290,7 @@ class AppImageWidget extends ConsumerWidget {
                     AppRouterKeys.selectedIndex: selectedIndex,
                     AppRouterKeys.heroTag: heroTag,
                     AppRouterKeys.color: color,
+                    AppRouterKeys.headers: headers,
                   },
                 );
               },

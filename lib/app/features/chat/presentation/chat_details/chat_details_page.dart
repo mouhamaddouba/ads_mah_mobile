@@ -7,17 +7,19 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
+
 import 'chat_details_content.dart';
 import 'providers/chat_details_controller_provider.dart';
 import 'widgets/views/chat_details_app_bar_view.dart';
 
 /// Chat details page displaying messages in a conversation.
 class ChatDetailsPage extends ConsumerStatefulWidget {
-  final int chatId;
+  final Chat chat;
 
   const ChatDetailsPage({
     super.key,
-    required this.chatId,
+    required this.chat,
   });
 
   @override
@@ -40,7 +42,7 @@ class _ChatDetailsPageState extends ConsumerState<ChatDetailsPage> {
         final authToken = await authService.token;
 
         await controller.afterViewReady(
-          chatId: widget.chatId,
+          chat: widget.chat,
           authToken: authToken,
           onChatDeleted: () {
             if (context.mounted) {
@@ -70,10 +72,10 @@ class _ChatDetailsPageState extends ConsumerState<ChatDetailsPage> {
   ) {
     return AppBasePage(
       appBar: ChatDetailsAppBarView(
-        chatId: widget.chatId,
+        chatId: widget.chat.id,
       ),
       content: ChatDetailsContent(
-        chatId: widget.chatId,
+        chatId: widget.chat.id,
       ),
       withHorizontalPadding: false,
       withAppBarHorizontalPadding: true,

@@ -9,7 +9,11 @@ import 'package:ads_mah_mobile/app/features/chat/presentation/chat/providers/cha
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/constants/ads_constants.dart';
+import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
+import 'package:image_picker/image_picker.dart';
 import 'ui/chat_details_ui_state.dart';
 
 /// Controller for the chat details screen.
@@ -50,7 +54,24 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
   ///region Events
 
   Future<void> afterViewReady({
-    required int chatId,
+    required Chat chat,
+    required String authToken,
+    required void Function() onChatDeleted,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    await _preprocessChatDetails(
+      chat: chat,
+      authToken: authToken,
+      onChatDeleted: onChatDeleted,
+      onFailure: onFailure,
+    );
+  }
+
+  Future<void> _preprocessChatDetails({
+    required Chat chat,
     required String authToken,
     required void Function() onChatDeleted,
     required Future<void> Function(
@@ -68,10 +89,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
     _onChatDeleted = onChatDeleted;
 
-    await _fetchChatDetails(
-      chatId: chatId,
-      onFailure: onFailure,
-    );
+    _applyChatToState(chat);
 
     if (state.chat != null) {
       // Clear unread count in the list locally for instant UI update
@@ -81,14 +99,14 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
               chatControllerProvider.notifier,
             )
             .markChatAsReadLocally(
-              chatId: chatId,
+              chatId: chat.id,
             );
       } catch (e) {
         // ChatController might not be initialized yet, ignore
       }
 
       await _markChatAsRead(
-        chatId: chatId,
+        chatId: chat.id,
         receiverId: state.chat!
             .getOtherParty(
               user?.id ?? 0,
@@ -98,7 +116,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
       // Connect and subscribe to realtime
       await _connectToRealtime(
-        chatId: chatId,
+        chatId: chat.id,
         authToken: authToken,
       );
     }
@@ -128,7 +146,9 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    if (content.trim().isEmpty || state.chat == null) return;
+    if (content.trim().isEmpty || state.chat == null) {
+      return;
+    }
 
     final optimisticMessage = ChatMessage(
       id: -DateTime.now().millisecondsSinceEpoch, // temporary unique negative ID
@@ -176,12 +196,18 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       );
     } catch (e) {
       // Update optimistic message to show error
-      final updatedMessages = state.messages.map((m) {
-        if (m.id == optimisticMessage.id) {
-          return m.copyWith(status: MessageStatus.error);
-        }
-        return m;
-      }).toList();
+      final updatedMessages = state.messages.map(
+        (
+          m,
+        ) {
+          if (m.id == optimisticMessage.id) {
+            return m.copyWith(
+              status: MessageStatus.error,
+            );
+          }
+          return m;
+        },
+      ).toList();
 
       state = state.copyWith(
         messages: updatedMessages,
@@ -201,10 +227,46 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    if (state.chat == null) return;
+    if (state.chat == null) {
+      return;
+    }
+
+    // Convert to jpeg
+    final jpeg = await AppImageVideoUtils.xFileToJpegXFileWithCompress(
+      originalFile: XFile(
+        imagePath,
+      ),
+      maxWidth: AdsConstants.webpMaxImageWidth,
+      maxHeight: AdsConstants.webpMaxImageHeight,
+    );
+
+    if (jpeg == null) {
+      await onFailure(
+        'Some error happened during image processing',
+        DialogTypeEnum.error,
+      );
+      return;
+    }
+
+    final finalImagePath = jpeg.path;
+
+    final optimisticMessage = ChatMessage(
+      id: -DateTime.now().millisecondsSinceEpoch, // temporary unique negative ID
+      chatId: state.chat!.id,
+      senderId: state.currentUserId,
+      content: 'Sent an image', // Placeholder content
+      type: ChatMessageType.image,
+      imageUrl: finalImagePath,
+      createdAt: DateTime.now(),
+      readAt: null,
+      status: MessageStatus.loading,
+    );
 
     state = state.copyWith(
-      isSendingMessage: true,
+      messages: [
+        optimisticMessage,
+        ...state.messages,
+      ],
     );
 
     try {
@@ -213,24 +275,48 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       );
       final message = await repository.sendImageMessage(
         chatId: state.chat!.id,
-        imagePath: imagePath,
+        imagePath: finalImagePath,
       );
 
       _lastTypingSent = null;
       _typingDebounce?.cancel();
 
+      // Replace optimistic message with real message
+      final updatedMessages = state.messages.map(
+        (
+          m,
+        ) {
+          if (m.id == optimisticMessage.id) {
+            return message.copyWith(
+              status: MessageStatus.sent,
+            );
+          }
+          return m;
+        },
+      ).toList();
+
       state = state.copyWith(
-        isSendingMessage: false,
-        messages: [
-          message,
-          ...state.messages,
-        ],
+        messages: updatedMessages,
         isOtherPartyOnline: true,
         otherPartyLastSeenAt: DateTime.now(),
       );
     } catch (e) {
+      // Update optimistic message to show error
+      final updatedMessages = state.messages.map(
+        (
+          m,
+        ) {
+          if (m.id == optimisticMessage.id) {
+            return m.copyWith(
+              status: MessageStatus.error,
+            );
+          }
+          return m;
+        },
+      ).toList();
+
       state = state.copyWith(
-        isSendingMessage: false,
+        messages: updatedMessages,
       );
       await onFailure(
         e.toString(),
@@ -402,128 +488,99 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     }
   }
 
-  ///endregion Events
-
-  ///region Private Methods
-
-  Future<void> _fetchChatDetails({
-    required int chatId,
+  Future<void> retryMessage({
+    required ChatMessage message,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
+    if (state.chat == null) return;
+
+    // Set message to loading again
+    final loadingMessages = state.messages.map(
+      (
+        m,
+      ) {
+        if (m.id == message.id) {
+          return m.copyWith(
+            status: MessageStatus.loading,
+          );
+        }
+        return m;
+      },
+    ).toList();
+
+    state = state.copyWith(
+      messages: loadingMessages,
+    );
+
     try {
       final repository = ref.read(
         chatRepositoryProvider,
       );
+      ChatMessage? sentMessage;
 
-      // Use GraphQL version to get full info and address "fill info" request
-      final chats = await repository.fetchChatsGraphQL(
-        currentUserId: state.currentUserId,
-      );
-
-      final chat = chats.firstWhere(
-        (
-          element,
-        ) =>
-            element.id == chatId,
-        orElse: () => throw Exception(
-          'Chat #$chatId not found',
-        ),
-      );
-
-      final otherParty = chat.getOtherParty(
-        state.currentUserId,
-      );
-
-      final isVendor = state.currentUserId == chat.adUser.id;
-      final isBuyer = state.currentUserId == chat.sender.id;
-
-      // Reciprocal Review Logic from user:
-      // 1. Initial: Vendor has Star (adPosterRequestedAReview = false).
-      // 2. Vendor requests -> Star disappears for Vendor, Section appears for Buyer.
-      // 3. Buyer clicks 'Ignore' -> Section disappears for Buyer, Star reappears for Vendor.
-      // 4. Buyer clicks 'Submit' -> Section disappears for Buyer, Star appears for Buyer.
-      // 5. Buyer requests -> Star disappears for Buyer, Section appears for Vendor.
-
-      bool hasReviewPending = false;
-      bool canRequestReview = false;
-      bool canSubmitReview = false;
-
-      if (isVendor) {
-        final hasRequested = chat.adPosterRequestedAReview;
-        final hasReviewed = chat.adPosterHasReviewedAlready;
-        final hasNegotiated = chat.chatInitiatorHasReviewedAlready;
-        final hasBeenIgnored = state.isReviewIgnored;
-
-        // Vendor can review voluntarily if they haven't reviewed yet
-        canSubmitReview = !hasReviewed;
-
-        // Has Review Pending (Incoming Request):
-        // If Buyer requested AND I haven't reviewed AND I didn't ignore it (or ignoring logic is handled by showReviewSection)
-        // Note: hasReviewPending usually drives the "Star" notification dot.
-        hasReviewPending = chat.chatInitiatorRequestedAReview && !hasReviewed;
-
-        // Can Request Review (Outgoing Request):
-        if (hasNegotiated) {
-          // Reciprocity: Buyer reviewed, I can request (if I haven't active request)
-          canRequestReview = !hasRequested;
-        } else {
-          // Initial: I can request if I haven't active request
-          canRequestReview = !hasRequested || hasBeenIgnored;
-        }
-      } else if (isBuyer) {
-        final hasRequested = chat.chatInitiatorRequestedAReview;
-        final hasReviewed = chat.chatInitiatorHasReviewedAlready;
-        final otherRequested = chat.adPosterRequestedAReview;
-
-        // Buyer can review voluntarily if they haven't reviewed yet
-        canSubmitReview = !hasReviewed;
-
-        // Has Review Pending (Incoming Request):
-        // If Seller requested AND I haven't reviewed AND (not ignored).
-        hasReviewPending = otherRequested && !hasReviewed && !state.isReviewIgnored;
-
-        // Can Request Review (Outgoing Request):
-        // Strict Reciprocity: Buyer can request ONLY IF they have reviewed AND haven't requested.
-        canRequestReview = hasReviewed && !hasRequested;
+      if (message.type == ChatMessageType.text) {
+        sentMessage = await repository.sendTextMessage(
+          chatId: state.chat!.id,
+          content: message.content,
+        );
+      } else if (message.type == ChatMessageType.image && message.imageUrl != null) {
+        sentMessage = await repository.sendImageMessage(
+          chatId: state.chat!.id,
+          imagePath: message.imageUrl!,
+        );
       }
 
-      final me = chat.sender.id == state.currentUserId ? chat.sender : chat.adUser;
+      if (sentMessage != null) {
+        final updatedMessages = state.messages.map(
+          (
+            m,
+          ) {
+            if (m.id == message.id) {
+              return sentMessage!.copyWith(
+                status: MessageStatus.sent,
+              );
+            }
+            return m;
+          },
+        ).toList();
+
+        state = state.copyWith(
+          messages: updatedMessages,
+          isOtherPartyOnline: true,
+          otherPartyLastSeenAt: DateTime.now(),
+        );
+      }
+    } catch (e) {
+      final errorMessages = state.messages.map(
+        (
+          m,
+        ) {
+          if (m.id == message.id) {
+            return m.copyWith(
+              status: MessageStatus.error,
+            );
+          }
+          return m;
+        },
+      ).toList();
 
       state = state.copyWith(
-        chat: chat,
-        messages: chat.messages,
-        isLoading: false,
-        canRequestReview: canRequestReview,
-        hasReviewPending: hasReviewPending,
-        showReviewSection: hasReviewPending, // Show automatically if pending
-        isOtherPartyOnline: otherParty.isOnline,
-        otherPartyLastSeenAt: otherParty.lastSeenAt != null
-            ? DateTime.tryParse(
-                otherParty.lastSeenAt!,
-              )
-            : null,
-        isBlockedByMe: otherParty.blockedCurrentUser,
-        isBlockedByOther: me.blockedCurrentUser,
-        canSubmitReview: canSubmitReview,
+        messages: errorMessages,
       );
-    } catch (exception, stackTrace) {
-      debugPrint('Error fetching chat details: $exception');
-      debugPrint('Stack trace: $stackTrace');
 
       await onFailure(
-        'حدث خطأ أثناء تحميل تفاصيل المحادثة: ${exception.toString()}',
+        e.toString(),
         DialogTypeEnum.error,
-      );
-
-      state = state.copyWith(
-        isLoading: false,
-        errorMessage: exception.toString(),
       );
     }
   }
+
+  ///endregion Events
+
+  ///region Private Methods
 
   Future<void> blockUser({
     required Future<void> Function(
@@ -754,13 +811,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     if (event.payload == null) {
       debugPrint('⚠️ ChatDetailsController($hashCode): Payload is null, refetching...');
       // Fallback to fetch if no payload
-      _fetchChatDetails(
-        chatId: state.chat!.id,
-        onFailure: (
-          _,
-          __,
-        ) async {},
-      );
+      _refreshChatDetails();
       return;
     }
 
@@ -773,7 +824,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
       final newMessage = ChatMessage.fromJson(
         Map<String, dynamic>.from(
-          messageData,
+          messageData as Map,
         ),
       );
 
@@ -841,13 +892,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     } catch (e) {
       debugPrint('❌ ChatDetailsController($hashCode): Error handling new message: $e');
       // Fallback to refetch
-      _fetchChatDetails(
-        chatId: state.chat!.id,
-        onFailure: (
-          _,
-          __,
-        ) async {},
-      );
+      _refreshChatDetails();
     }
   }
 
@@ -911,13 +956,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     ChatRealtimeEvent event,
   ) {
     // Refresh the chat details to update review badges/section
-    _fetchChatDetails(
-      chatId: state.chat!.id,
-      onFailure: (
-        _,
-        __,
-      ) async {},
-    );
+    _refreshChatDetails();
   }
 
   Future<void> _sendTypingIndicator() async {
@@ -934,6 +973,82 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     } catch (exception) {
       // Ignore errors for non-critical features
     }
+  }
+
+  Future<void> _refreshChatDetails() async {
+    if (state.chat == null) return;
+
+    try {
+      final repository = ref.read(
+        chatRepositoryProvider,
+      );
+
+      final chats = await repository.fetchChatsGraphQL(
+        currentUserId: state.currentUserId,
+      );
+
+      final chat = chats.firstWhere(
+        (element) => element.id == state.chat!.id,
+        orElse: () => throw Exception('Chat #${state.chat!.id} not found'),
+      );
+
+      _applyChatToState(chat);
+    } catch (e) {
+      debugPrint('Error refreshing chat details: $e');
+    }
+  }
+
+  void _applyChatToState(Chat chat) {
+    final otherParty = chat.getOtherParty(
+      state.currentUserId,
+    );
+
+    final isVendor = state.currentUserId == chat.adUser.id;
+    final isBuyer = state.currentUserId == chat.sender.id;
+
+    bool hasReviewPending = false;
+    bool canRequestReview = false;
+    bool canSubmitReview = false;
+
+    if (isVendor) {
+      final hasRequested = chat.adPosterRequestedAReview;
+      final hasReviewed = chat.adPosterHasReviewedAlready;
+      final hasNegotiated = chat.chatInitiatorHasReviewedAlready;
+      final hasBeenIgnored = state.isReviewIgnored;
+
+      canSubmitReview = !hasReviewed;
+      hasReviewPending = chat.chatInitiatorRequestedAReview && !hasReviewed;
+
+      if (hasNegotiated) {
+        canRequestReview = !hasRequested;
+      } else {
+        canRequestReview = !hasRequested || hasBeenIgnored;
+      }
+    } else if (isBuyer) {
+      final hasRequested = chat.chatInitiatorRequestedAReview;
+      final hasReviewed = chat.chatInitiatorHasReviewedAlready;
+      final otherRequested = chat.adPosterRequestedAReview;
+
+      canSubmitReview = !hasReviewed;
+      hasReviewPending = otherRequested && !hasReviewed && !state.isReviewIgnored;
+      canRequestReview = hasReviewed && !hasRequested;
+    }
+
+    final me = chat.sender.id == state.currentUserId ? chat.sender : chat.adUser;
+
+    state = state.copyWith(
+      chat: chat,
+      messages: chat.messages,
+      isLoading: false,
+      canRequestReview: canRequestReview,
+      hasReviewPending: hasReviewPending,
+      showReviewSection: hasReviewPending,
+      isOtherPartyOnline: otherParty.isOnline,
+      otherPartyLastSeenAt: otherParty.lastSeenAt != null ? DateTime.tryParse(otherParty.lastSeenAt!) : null,
+      isBlockedByMe: otherParty.blockedCurrentUser,
+      isBlockedByOther: me.blockedCurrentUser,
+      canSubmitReview: canSubmitReview,
+    );
   }
 
   ///endregion Private Methods

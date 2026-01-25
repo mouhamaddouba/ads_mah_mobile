@@ -10,8 +10,10 @@ class NotificationUpsertAddImageView extends HookConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context,
-      WidgetRef ref,) {
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
     return AppAttachmentsWidget(
       label: context.localization.image,
       withPhotoCamera: true,
@@ -19,8 +21,11 @@ class NotificationUpsertAddImageView extends HookConsumerWidget {
       withFile: false,
       medias: [],
       isForeDeleteEnabled: true,
-      onChanged: (List<Media> medias,) {},
+      onChanged: (
+        List<Media> medias,
+      ) {},
       isFromRemote: true,
+      withCropping: false,
     );
   }
 }

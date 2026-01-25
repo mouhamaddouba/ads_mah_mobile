@@ -103,4 +103,6 @@ abstract class AppRouterKeys {
   static const onlyMine = 'onlyMine';
   static const purpose = 'purpose';
   static const chatId = 'chatId';
+  static const chat = 'chat';
+  static const headers = 'headers';
 }

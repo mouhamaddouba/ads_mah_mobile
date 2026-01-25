@@ -65,9 +65,11 @@ class AdImageWidget extends ConsumerWidget {
 
     final imageWidget = AppImageWidget(
       path: adFirstImageUri ?? appAssets.ad,
+      pathsToPreview: adImages?.map((e) => e.uri).nonNulls.toList() ?? [],
       width: widgetVariation.isVertical ? AppDimensions.width125 : AppDimensions.width225,
       height: widgetVariation.isVertical ? AppDimensions.height200 : AppDimensions.height300,
       fit: BoxFit.cover,
+      disablePreview: true,
       isRounded: true,
       radius: switch (widgetVariation) {
         AdWidgetVariationEnum.horizontal => AppDimensions.radius08,
@@ -102,6 +104,7 @@ class AdImageWidget extends ConsumerWidget {
             ),
           ),
 
+        // Boosts
         PositionedDirectional(
           top: AppDimensions.offset10,
           start: AppDimensions.offset10,

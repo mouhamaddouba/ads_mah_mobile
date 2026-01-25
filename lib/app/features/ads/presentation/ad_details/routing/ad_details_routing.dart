@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
+import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -42,12 +43,12 @@ extension AdDetailsRoutingRef on Ref {
   }
 
   void adDetailsToChatDetails({
-    required int chatId,
+    required Chat chat,
   }) {
     router.pushNamed(
       AppRouterEnum.chatDetails.name,
-      pathParameters: {
-        AppRouterKeys.chatId: chatId.toString(),
+      extra: {
+        AppRouterKeys.chat: chat,
       },
     );
   }

@@ -57,6 +57,7 @@ import '../features/security/presentation/security_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import '../global_pages/app_image_preview_page.dart';
 import '../global_pages/app_video_preview_page.dart';
+import '../features/chat/domain/entities/chat.dart';
 import '../features/chat/presentation/chat/chat_page.dart';
 import '../features/chat/presentation/chat_details/chat_details_page.dart';
 
@@ -659,6 +660,7 @@ abstract class AppRouterRoutes {
           final selectedIndex = extra[AppRouterKeys.selectedIndex] as int;
           final tag = extra[AppRouterKeys.heroTag] as dynamic;
           final color = extra[AppRouterKeys.color] as Color?;
+          final headers = extra[AppRouterKeys.headers] as Map<String, String>?;
 
           return AppImagePreviewPage(
             path: path,
@@ -666,6 +668,7 @@ abstract class AppRouterRoutes {
             selectedIndex: selectedIndex,
             tag: tag,
             backgroundColor: color,
+            headers: headers,
           );
         }
 
@@ -819,18 +822,11 @@ abstract class AppRouterRoutes {
         BuildContext context,
         GoRouterState state,
       ) {
-        final chatId = state.pathParameters[AppRouterKeys.chatId];
-
-        if (chatId == null) {
-          return const AppErrorWidget(
-            message: 'Path parameter error, chat ID needed',
-          );
-        }
+        final extra = state.extra as Map<String, dynamic>?;
+        final chat = extra?[AppRouterKeys.chat] as Chat;
 
         return ChatDetailsPage(
-          chatId: int.parse(
-            chatId,
-          ),
+          chat: chat,
         );
       },
     ),

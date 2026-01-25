@@ -4,6 +4,10 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../domain/entities/ad.dart';
+import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
+import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
+import 'package:go_router/go_router.dart';
+import 'providers/ad_contact_controller_provider.dart';
 import 'widgets/views/ad_contact_message_view.dart';
 import 'widgets/views/ad_contact_seller_view.dart';
 
@@ -20,6 +24,20 @@ class AdContactContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    ref.listen(
+      adContactControllerProvider(ad),
+      (previous, next) {
+        if (next.existingChat != null && previous?.existingChat == null) {
+          context.pushReplacementNamed(
+            AppRouterEnum.chatDetails.name,
+            extra: {
+              AppRouterKeys.chat: next.existingChat,
+            },
+          );
+        }
+      },
+    );
+
     return SingleChildScrollView(
       child: Column(
         children: [

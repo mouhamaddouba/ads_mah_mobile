@@ -1,8 +1,8 @@
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/extensions/user_info_extensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_back_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
@@ -30,7 +30,9 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(
+        kToolbarHeight,
+      );
 
   @override
   Widget build(
@@ -90,7 +92,7 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
       appAssetsProvider,
     );
 
-    final profilePicUrl = otherParty?.profilePictureUri != null ? '${AppUrls.serverUrl}/storage/${otherParty!.profilePictureUri}' : null;
+    final profilePicUrl = otherParty?.profilePictureUri?.toServerUrl;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,

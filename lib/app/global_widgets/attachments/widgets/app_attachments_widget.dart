@@ -37,6 +37,7 @@ class AppAttachmentsWidget extends HookConsumerWidget {
   )? onChanged;
 
   final bool isFromRemote;
+  final bool withCropping;
 
   const AppAttachmentsWidget({
     super.key,
@@ -53,6 +54,7 @@ class AppAttachmentsWidget extends HookConsumerWidget {
     this.isForeDeleteEnabled = false,
     this.onChanged,
     required this.isFromRemote,
+    this.withCropping = true,
   });
 
   @override
@@ -96,6 +98,7 @@ class AppAttachmentsWidget extends HookConsumerWidget {
                             withAudioFile: withAudioFile,
                             withAudioRecorder: withAudioRecorder,
                             withFile: withFile,
+                            withCropping: withCropping,
                             onFilesSelected: (
                               List<XFile> files,
                             ) async {
@@ -108,8 +111,7 @@ class AppAttachmentsWidget extends HookConsumerWidget {
                                 onSuccess: (
                                   Media media,
                                 ) {
-                                  attachmentsViewModelState.value =
-                                      attachmentsViewModelState.value.copyWith(
+                                  attachmentsViewModelState.value = attachmentsViewModelState.value.copyWith(
                                     isUploading: false,
                                     sent: 0,
                                     total: 0,
@@ -130,8 +132,7 @@ class AppAttachmentsWidget extends HookConsumerWidget {
                                   int sent,
                                   int total,
                                 ) async {
-                                  attachmentsViewModelState.value =
-                                      attachmentsViewModelState.value.copyWith(
+                                  attachmentsViewModelState.value = attachmentsViewModelState.value.copyWith(
                                     isUploading: true,
                                     sent: sent,
                                     total: total,
@@ -141,8 +142,7 @@ class AppAttachmentsWidget extends HookConsumerWidget {
                                   String message,
                                   DialogTypeEnum dialogTypeEnum,
                                 ) async {
-                                  attachmentsViewModelState.value =
-                                      attachmentsViewModelState.value.copyWith(
+                                  attachmentsViewModelState.value = attachmentsViewModelState.value.copyWith(
                                     isUploading: false,
                                     sent: 0,
                                     total: 0,

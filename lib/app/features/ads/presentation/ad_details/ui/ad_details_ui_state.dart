@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../chat/domain/entities/chat.dart';
 import '../view_models/ad_details_view_model.dart';
 
 @immutable
@@ -12,6 +13,9 @@ class AdDetailsUiState {
   final bool isAdBeingFavoriteToggled;
   final bool isAdBeingStatusToggled;
   final bool isAdBeingDeleted;
+
+  final bool isFetchingChat;
+  final Chat? chat;
 
   bool get isDoingManageAdOperation {
     return isAdBeingStatusToggled || isAdBeingDeleted;
@@ -25,6 +29,8 @@ class AdDetailsUiState {
     required this.isAdBeingFavoriteToggled,
     required this.isAdBeingStatusToggled,
     required this.isAdBeingDeleted,
+    required this.isFetchingChat,
+    required this.chat,
   });
 
   AdDetailsUiState.defaultObj()
@@ -36,6 +42,8 @@ class AdDetailsUiState {
           isAdBeingFavoriteToggled: false,
           isAdBeingStatusToggled: false,
           isAdBeingDeleted: false,
+          isFetchingChat: false,
+          chat: null,
         );
 
   AdDetailsUiState copyWith({
@@ -46,6 +54,8 @@ class AdDetailsUiState {
     bool? isAdBeingFavoriteToggled,
     bool? isAdBeingStatusToggled,
     bool? isAdBeingDeleted,
+    bool? isFetchingChat,
+    Chat? chat,
   }) =>
       AdDetailsUiState(
         currentUser: currentUser ?? this.currentUser,
@@ -55,5 +65,7 @@ class AdDetailsUiState {
         isAdBeingFavoriteToggled: isAdBeingFavoriteToggled ?? this.isAdBeingFavoriteToggled,
         isAdBeingStatusToggled: isAdBeingStatusToggled ?? this.isAdBeingStatusToggled,
         isAdBeingDeleted: isAdBeingDeleted ?? this.isAdBeingDeleted,
+        isFetchingChat: isFetchingChat ?? this.isFetchingChat,
+        chat: chat ?? this.chat,
       );
 }

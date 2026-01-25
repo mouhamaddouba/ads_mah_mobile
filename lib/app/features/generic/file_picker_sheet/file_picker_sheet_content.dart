@@ -23,6 +23,8 @@ class FilePickerSheetContent extends ConsumerWidget {
     List<XFile> files,
   ) onFilesSelected;
 
+  final bool withCropping;
+
   const FilePickerSheetContent({
     super.key,
     this.withPhotoCamera = true,
@@ -33,6 +35,7 @@ class FilePickerSheetContent extends ConsumerWidget {
     this.withAudioRecorder = false,
     this.withFile = false,
     required this.onFilesSelected,
+    this.withCropping = true,
   });
 
   @override
@@ -61,7 +64,9 @@ class FilePickerSheetContent extends ConsumerWidget {
                 iconPath: AppAssets.photoByGallery,
                 text: context.localization.photo,
                 onTap: () async {
-                  final files = await AppMediaUtils.pickImagesFromGallery();
+                  final files = await AppMediaUtils.pickImagesFromGallery(
+                    withCropping: withCropping,
+                  );
 
                   context.pop();
 
@@ -79,7 +84,9 @@ class FilePickerSheetContent extends ConsumerWidget {
                 iconPath: AppAssets.photoByCamera,
                 text: context.localization.camera,
                 onTap: () async {
-                  final files = await AppMediaUtils.pickImagesFromCamera();
+                  final files = await AppMediaUtils.pickImagesFromCamera(
+                    withCropping: withCropping,
+                  );
 
                   context.pop();
 

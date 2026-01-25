@@ -18,6 +18,8 @@ class FilePickerSheetView extends ConsumerWidget {
     List<XFile> files,
   ) onFilesSelected;
 
+  final bool withCropping;
+
   const FilePickerSheetView({
     super.key,
     required this.onFilesSelected,
@@ -28,6 +30,7 @@ class FilePickerSheetView extends ConsumerWidget {
     this.withAudioFile = false,
     this.withAudioRecorder = false,
     this.withFile = false,
+    this.withCropping = true,
   });
 
   @override
@@ -45,6 +48,7 @@ class FilePickerSheetView extends ConsumerWidget {
         withAudioRecorder: withAudioRecorder,
         withFile: withFile,
         onFilesSelected: onFilesSelected,
+        withCropping: withCropping,
       ),
     );
   }

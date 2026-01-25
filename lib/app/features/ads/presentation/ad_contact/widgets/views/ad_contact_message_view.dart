@@ -11,8 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
-import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
+import 'package:ads_mah_mobile/app/features/chat/presentation/chat/routing/chat_routing.dart';
+import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
 
 import '../../../../domain/entities/ad.dart';
 import '../../providers/ad_contact_controller_provider.dart';
@@ -82,14 +82,13 @@ class AdContactMessageView extends ConsumerWidget {
             minLines: 6,
             maxLines: 6,
             maxLength: 1000,
-            onChanged:
-                (
-                  String value,
-                ) {
-                  controller.onMessageChanged(
-                    value,
-                  );
-                },
+            onChanged: (
+              String value,
+            ) {
+              controller.onMessageChanged(
+                value,
+              );
+            },
           ),
 
           // const Gap(
@@ -109,41 +108,40 @@ class AdContactMessageView extends ConsumerWidget {
 
           // Send Button
           AppButtonWidget(
-            text: state.isSending ? context.localization.pleaseWait : context.localization.send,
+            text: state.isSending ? '' : context.localization.send,
+            icon: state.isSending
+                ? SizedBox(
+                    width: AppDimensions.iconSize24,
+                    height: AppDimensions.iconSize24,
+                    child: CircularProgressIndicator(
+                      color: context.theme.colorScheme.onPrimary,
+                      strokeWidth: 2,
+                    ),
+                  )
+                : null,
             disabled: state.isSending || state.message.trim().isEmpty,
             onPressed: () {
               controller.onSendPressed(
-                onSuccess:
-                    (
-                      int? chatId,
-                    ) {
-                      context.pop(); // Go back from contact page
+                onSuccess: (
+                  Chat chat,
+                ) {
+                  context.pop(); // Go back from contact page
 
-                      if (chatId != null) {
-                        context.pushNamed(
-                          AppRouterEnum.chatDetails.name,
-                          pathParameters: {
-                            AppRouterKeys.chatId: chatId.toString(),
-                          },
-                        );
-                      } else {
-                        context.pushNamed(
-                          AppRouterEnum.chat.name,
-                        );
-                      }
+                  context.chatToChatDetails(
+                    chat: chat,
+                  );
+                },
+                onFailure: (
+                  String message,
+                ) {
+                  context.showAlertDialog(
+                    message: message,
+                    dialogTypeEnum: DialogTypeEnum.error,
+                    onOk: () {
+                      context.pop();
                     },
-                onFailure:
-                    (
-                      String message,
-                    ) {
-                      context.showAlertDialog(
-                        message: message,
-                        dialogTypeEnum: DialogTypeEnum.error,
-                        onOk: () {
-                          context.pop();
-                        },
-                      );
-                    },
+                  );
+                },
               );
             },
           ),

@@ -1,8 +1,8 @@
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
 import 'package:ads_mah_mobile/app/features/chat/presentation/chat/providers/chat_controller_provider.dart';
@@ -62,7 +62,7 @@ class ChatWidget extends ConsumerWidget {
     // Username for bottom line
     final usernameText = otherParty.username.isNotEmpty ? otherParty.username : '';
 
-    final adImageUrl = chat.adImageUrl != null ? '${AppUrls.serverUrl}/storage/${chat.adImageUrl}' : null;
+    final adImageUrl = chat.adImageUrl?.toServerUrl;
 
     final isSelectionMode = ref.watch(
       chatControllerProvider.select((value) => value.isSelectionMode),
@@ -268,7 +268,7 @@ class ChatWidget extends ConsumerWidget {
                 chatId: chat.id,
               );
           await context.chatToChatDetails(
-            chatId: chat.id,
+            chat: chat,
           );
 
           // Refresh chat list after returning from chat details

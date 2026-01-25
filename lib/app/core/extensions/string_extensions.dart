@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:jiffy/jiffy.dart';
 
 import '../log/app_log_utils.dart';
+import '../values/constants/app_urls.dart';
 import '../values/constants/enums/date_time_type_enum.dart';
 
 extension StringExtension on String {
@@ -136,6 +137,18 @@ extension StringExtension on String {
             0,
             length - number,
           );
+  }
+
+  String get toServerUrl => '${AppUrls.serverUrl}/storage/$this';
+
+  String toChatImageUrl({
+    required int messageId,
+  }) {
+    if (isEmpty || contains('http') || startsWith('asset') || startsWith('/') || endsWith('.svg')) {
+      return this;
+    }
+
+    return '${AppUrls.apiUrl}user/message/$messageId/$this';
   }
 }
 

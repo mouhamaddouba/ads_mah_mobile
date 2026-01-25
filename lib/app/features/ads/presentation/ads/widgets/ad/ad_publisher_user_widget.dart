@@ -41,15 +41,12 @@ class AdPublisherUserWidget extends ConsumerWidget {
           path: userProfilePictureUri ?? appAssets.user,
           width: AppDimensions.width30,
           height: AppDimensions.height30,
-          radius: AppDimensions.radius30,
           backgroundColor: userProfilePictureUri != null ? null : AppColors.gray10,
           isPadding: userProfilePictureUri == null,
-          paddingValue:
-              userProfilePictureUri != null ? AppDimensions.zero : AppDimensions.marginOrPadding06,
+          paddingValue: userProfilePictureUri != null ? AppDimensions.zero : AppDimensions.marginOrPadding06,
           fit: BoxFit.cover,
           isRounded: true,
-          isCircle: true,
-          isCenter: true,
+          radius: AppDimensions.radius30,
         ),
 
         // Space

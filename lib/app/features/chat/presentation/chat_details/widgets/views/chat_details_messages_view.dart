@@ -1,5 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -54,7 +56,10 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
     // 💡 Auto-scroll to bottom when new messages arrive
     ref.listen(
       chatDetailsControllerProvider.select(
-        (v) => v.messages.length,
+        (
+          v,
+        ) =>
+            v.messages.length,
       ),
       (
         previous,
@@ -65,7 +70,9 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
           if (_scrollController.hasClients && _scrollController.position.pixels < 100) {
             _scrollController.animateTo(
               0,
-              duration: const Duration(milliseconds: 300),
+              duration: const Duration(
+                milliseconds: 300,
+              ),
               curve: Curves.easeOut,
             );
           }
@@ -92,7 +99,12 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
     );
 
     final isLoadMoreLoading = ref.watch(
-      chatDetailsControllerProvider.select((v) => v.isLoadMoreLoading),
+      chatDetailsControllerProvider.select(
+        (
+          v,
+        ) =>
+            v.isLoadMoreLoading,
+      ),
     );
 
     // Build list with date separators
@@ -100,7 +112,7 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
 
     return ListView.builder(
       controller: _scrollController,
-      padding: EdgeInsets.all(
+      padding: const EdgeInsets.all(
         AppDimensions.marginOrPadding16,
       ),
       reverse: true,
@@ -179,10 +191,12 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
         final dayMessages = messagesByDate[date]!;
 
         return Column(
-          key: ValueKey('${date.millisecondsSinceEpoch}_${dayMessages.length}'),
+          key: ValueKey(
+            '${date.millisecondsSinceEpoch}_${dayMessages.length}',
+          ),
           children: [
             // Date separator
-            _buildDateSeparator(
+            _buildDateSeparatorWidget(
               context,
               date,
             ),
@@ -193,7 +207,9 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
                 message,
               ) =>
                   ChatDetailsMessageBubbleWidget(
-                key: ValueKey(message.id),
+                key: ValueKey(
+                  message.id,
+                ),
                 message: message,
                 isMe: message.senderId == currentUserId,
               ),
@@ -204,7 +220,7 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
     );
   }
 
-  Widget _buildDateSeparator(
+  Widget _buildDateSeparatorWidget(
     BuildContext context,
     DateTime date,
   ) {
@@ -213,17 +229,13 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
         vertical: AppDimensions.marginOrPadding12,
       ),
       child: Center(
-        child: Container(
+        child: AppContainerWidget(
           padding: const EdgeInsets.symmetric(
             horizontal: AppDimensions.marginOrPadding12,
             vertical: AppDimensions.marginOrPadding04,
           ),
-          decoration: BoxDecoration(
-            color: context.theme.colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(
-              AppDimensions.radius12,
-            ),
-          ),
+          color: context.theme.colorScheme.surfaceContainerHighest,
+          borderRadius: AppDimensions.radius12,
           child: AppTextWidget(
             _getDateText(context, date),
             textColor: context.theme.colorScheme.onSurfaceVariant,

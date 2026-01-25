@@ -1,6 +1,8 @@
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/chat/providers/chat_service_provider.dart';
+import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
+import 'package:ads_mah_mobile/app/features/chat/providers/chat_repository_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../domain/entities/ad.dart';
@@ -13,8 +15,7 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
   ) {
     _onInit();
 
-    final defaultMessage =
-        '${ref.localizations.howAreYou(ad.user?.username ?? '')} '
+    final defaultMessage = '${ref.localizations.howAreYou(ad.user?.username ?? '')} '
         '${ref.localizations.iFoundYourAdInteresting}';
 
     return AdContactUiState.defaultObj(
@@ -28,11 +29,33 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
     final authService = ref.read(
       authServiceProvider,
     );
+    final chatRepository = ref.read(
+      chatRepositoryProvider,
+    );
 
     final user = await authService.user;
 
+    Chat? existingChat;
+    if (user != null) {
+      try {
+        final chats = await chatRepository.fetchChatsGraphQL(
+          currentUserId: user.id,
+        );
+
+        for (final chat in chats) {
+          if (chat.adId == state.ad.id) {
+            existingChat = chat;
+            break;
+          }
+        }
+      } catch (e) {
+        // Ignore error
+      }
+    }
+
     state = state.copyWith(
       currentUser: user,
+      existingChat: existingChat,
     );
   }
 
@@ -46,23 +69,42 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
 
   Future<void> onSendPressed({
     required void Function(
-      int? chatId,
-    )
-    onSuccess,
+      Chat chat,
+    ) onSuccess,
     required void Function(
       String message,
-    )
-    onFailure,
+    ) onFailure,
   }) async {
     if (state.message.trim().isEmpty) {
       return;
     }
 
-    if (state.currentUser?.id == null) {
-      onFailure(
-        ref.localizations.pleaseLoginFirst,
+    var currentUser = state.currentUser;
+
+    if (currentUser?.id == null) {
+      final authService = ref.read(
+        authServiceProvider,
       );
-      return;
+
+      if (authService.isGuest) {
+        onFailure(
+          ref.localizations.pleaseLoginFirst,
+        );
+        return;
+      }
+
+      // Not guest, try to fetch user
+      currentUser = await authService.user;
+      if (currentUser == null) {
+        onFailure(
+          'Something went wrong',
+        );
+        return;
+      }
+
+      state = state.copyWith(
+        currentUser: currentUser,
+      );
     }
 
     state = state.copyWith(
@@ -76,17 +118,23 @@ class AdContactController extends AutoDisposeFamilyNotifier<AdContactUiState, Ad
 
       await chatService.startChat(
         adId: state.ad.id!,
-        senderId: state.currentUser!.id,
+        senderId: currentUser!.id,
         content: state.message,
       );
 
-      // await chatService.fetchChats();
-
-      onSuccess(
-        (state.ad.existingChatId != null && state.ad.existingChatId! > 0)
-            ? state.ad.existingChatId
-            : null,
+      // Fetch the newly created chat (or existing one)
+      final chatRepository = ref.read(
+        chatRepositoryProvider,
       );
+      final chats = await chatRepository.fetchChatsGraphQL(
+        currentUserId: currentUser.id,
+      );
+
+      final chat = chats.firstWhere(
+        (c) => c.adId == state.ad.id,
+      );
+
+      onSuccess(chat);
     } catch (e) {
       onFailure(
         e.toString(),

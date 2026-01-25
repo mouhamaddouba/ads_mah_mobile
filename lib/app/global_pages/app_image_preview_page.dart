@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+
 import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
@@ -23,6 +25,7 @@ class AppImagePreviewPage extends HookWidget {
   final Color? backgroundColor;
   final List<String> pathsToPreview;
   final int selectedIndex;
+  final Map<String, String>? headers;
 
   const AppImagePreviewPage({
     super.key,
@@ -31,6 +34,7 @@ class AppImagePreviewPage extends HookWidget {
     this.backgroundColor,
     this.pathsToPreview = const [],
     this.selectedIndex = 0,
+    this.headers,
   });
 
   @override
@@ -38,6 +42,25 @@ class AppImagePreviewPage extends HookWidget {
     BuildContext context,
   ) {
     final imagesPageController = usePageController();
+
+    final effectivePathsToPreview = useMemoized(
+      () {
+        final list = pathsToPreview.isEmpty
+            ? [
+                path,
+              ]
+            : pathsToPreview;
+        return list
+            .map(
+              (e) => e,
+            )
+            .toList();
+      },
+      [
+        pathsToPreview,
+        path,
+      ],
+    );
 
     final pathState = useState<String>(
       path,
@@ -49,8 +72,8 @@ class AppImagePreviewPage extends HookWidget {
 
     useEffect(
       () {
-        if (selectedIndexState.value >= 0 && selectedIndexState.value < pathsToPreview.length) {
-          pathState.value = pathsToPreview[selectedIndexState.value];
+        if (selectedIndexState.value >= 0 && selectedIndexState.value < effectivePathsToPreview.length) {
+          pathState.value = effectivePathsToPreview[selectedIndexState.value];
         }
 
         return null;
@@ -59,27 +82,6 @@ class AppImagePreviewPage extends HookWidget {
         selectedIndexState.value,
       ],
     );
-
-    late ImageProvider image;
-
-    if (pathState.value.contains("http")) {
-      image = CachedNetworkImageProvider(
-        pathState.value,
-        headers: {
-          EnvConfigs.headerApplicationKey: EnvConfigs.headerApplicationValue,
-        },
-      );
-    } else if (pathState.value.startsWith("asset") == true) {
-      image = AssetImage(
-        pathState.value,
-      );
-    } else {
-      image = FileImage(
-        File(
-          pathState.value,
-        ),
-      );
-    }
 
     return AppBasePage(
       withGestureDetector: false,
@@ -90,6 +92,7 @@ class AppImagePreviewPage extends HookWidget {
             child: AppImageWidget(
               path: pathState.value,
               fit: BoxFit.cover,
+              headers: headers,
             ),
           ),
 
@@ -111,7 +114,7 @@ class AppImagePreviewPage extends HookWidget {
           ),
 
           PageView.builder(
-            itemCount: pathsToPreview.length,
+            itemCount: effectivePathsToPreview.length,
             controller: imagesPageController,
             onPageChanged: (
               int page,
@@ -126,13 +129,30 @@ class AppImagePreviewPage extends HookWidget {
               BuildContext context,
               int index,
             ) {
-              return
-                  // Stack(
-                  // children: [
-                  // Photo
-                  //   Positioned.fill(
-                  // child:
-                  PhotoView(
+              final currentPath = effectivePathsToPreview[index];
+
+              final ImageProvider image;
+              if (currentPath.contains('http')) {
+                image = CachedNetworkImageProvider(
+                  currentPath,
+                  headers: {
+                    'Accept': 'image/*, application/json',
+                    EnvConfigs.headerApplicationKey: EnvConfigs.headerApplicationValue,
+                    ...?headers,
+                  },
+                );
+              } else if (currentPath.startsWith("asset") == true) {
+                image = AssetImage(
+                  currentPath,
+                );
+              } else {
+                image = FileImage(
+                  File(
+                    currentPath,
+                  ),
+                );
+              }
+              return PhotoView(
                 backgroundDecoration: BoxDecoration(
                   color: AppColors.transparent,
                 ),
@@ -142,15 +162,10 @@ class AppImagePreviewPage extends HookWidget {
                 loadingBuilder: (context, event) => Center(
                   child: CircularProgressIndicator(
                     color: context.theme.colorScheme.onPrimary,
-                    value: event == null
-                        ? 0.0
-                        : event.cumulativeBytesLoaded.toDouble() / (event.expectedTotalBytes ?? 0),
+                    value: event == null ? 0.0 : event.cumulativeBytesLoaded.toDouble() / (event.expectedTotalBytes ?? 0),
                   ),
                 ),
                 imageProvider: image,
-                // ),
-                // ),
-                // ],
               );
             },
           ),
@@ -168,7 +183,7 @@ class AppImagePreviewPage extends HookWidget {
           ),
 
           // Gallery
-          if (pathsToPreview.isNotEmpty)
+          if (effectivePathsToPreview.isNotEmpty)
             PositionedDirectional(
               start: AppDimensions.zero,
               end: AppDimensions.zero,
@@ -183,7 +198,7 @@ class AppImagePreviewPage extends HookWidget {
                   scrollDirection: Axis.horizontal,
                   primary: true,
                   physics: ClampingScrollPhysics(),
-                  itemCount: pathsToPreview.length,
+                  itemCount: effectivePathsToPreview.length,
                   itemBuilder: (
                     BuildContext context,
                     int index,
@@ -191,12 +206,13 @@ class AppImagePreviewPage extends HookWidget {
                     final isSelected = selectedIndexState.value == index;
 
                     return AppImageWidget(
-                      path: pathsToPreview[index],
+                      path: effectivePathsToPreview[index],
                       fit: BoxFit.cover,
                       width: isSelected ? AppDimensions.width60 : AppDimensions.width60,
                       height: isSelected ? AppDimensions.height60 : AppDimensions.width60,
                       radius: AppDimensions.radius08,
                       isRounded: true,
+                      headers: headers,
                       border: !isSelected
                           ? null
                           : Border.all(
