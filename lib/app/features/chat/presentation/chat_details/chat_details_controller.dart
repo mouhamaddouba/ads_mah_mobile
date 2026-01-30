@@ -14,6 +14,7 @@ import 'package:ads_mah_mobile/app/features/ads/core/values/constants/ads_consta
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../constants/chat_constants.dart';
 import 'ui/chat_details_ui_state.dart';
 
 /// Controller for the chat details screen.
@@ -130,7 +131,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     _activeStatusUpdateTimer?.cancel();
     _activeStatusUpdateTimer = Timer.periodic(
       const Duration(
-        seconds: 10,
+        seconds: ChatConstants.activeStatusUpdateIntervalSeconds,
       ),
       (
         timer,
@@ -353,7 +354,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
     final now = DateTime.now();
     // Throttle: Send immediately if first time or after a gap
-    if (_lastTypingSent == null || now.difference(_lastTypingSent!) > const Duration(seconds: 4)) {
+    if (_lastTypingSent == null || now.difference(_lastTypingSent!) > const Duration(seconds: ChatConstants.typingIndicatorThrottleSeconds)) {
       _lastTypingSent = now;
       _sendTypingIndicator();
       _updateLastSeen();
@@ -364,7 +365,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     _typingDebounce?.cancel();
     _typingDebounce = Timer(
       const Duration(
-        seconds: 2,
+        seconds: ChatConstants.typingIndicatorDebounceSeconds,
       ),
       () {
         _lastTypingSent = null;
@@ -821,7 +822,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     _incomingTypingTimer?.cancel();
     _incomingTypingTimer = Timer(
       const Duration(
-        seconds: 5,
+        seconds: ChatConstants.incomingTypingTimeoutSeconds,
       ),
       () {
         // Typing stopped.

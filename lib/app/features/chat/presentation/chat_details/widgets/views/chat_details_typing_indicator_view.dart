@@ -7,6 +7,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../constants/chat_constants.dart';
 import '../../providers/chat_details_controller_provider.dart';
 
 /// Displays typing indicator when other party is typing.
@@ -35,7 +36,7 @@ class ChatDetailsTypingIndicatorView extends HookConsumerWidget {
 
     final controller = useAnimationController(
       duration: const Duration(
-        milliseconds: 1000,
+        milliseconds: ChatConstants.typingIndicatorAnimationDurationMilliseconds,
       ),
     )..repeat(
         reverse: true,

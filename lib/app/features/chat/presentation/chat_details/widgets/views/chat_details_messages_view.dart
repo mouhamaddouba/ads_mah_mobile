@@ -2,7 +2,6 @@ import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -11,6 +10,7 @@ import 'package:intl/intl.dart';
 import 'package:ads_mah_mobile/app/features/users/domain/entities/user_info.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/users_info/widgets/user_info_widget.dart';
 
+import '../../../../constants/chat_constants.dart';
 import '../../providers/chat_details_controller_provider.dart';
 import '../chat_details_message_bubble_widget.dart';
 
@@ -41,9 +41,16 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
 
   void _onScroll() {
     // Since reverse: true, maxScrollExtent is the TOP of the conversation (oldest messages)
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200) {
-      ref.read(chatDetailsControllerProvider.notifier).fetchMoreMessages(
-        onFailure: (message, type) async {
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - ChatConstants.fetchMoreThreshold) {
+      ref
+          .read(
+        chatDetailsControllerProvider.notifier,
+      )
+          .fetchMoreMessages(
+        onFailure: (
+          message,
+          type,
+        ) async {
           // Failure handled by controller mostly, but we could show a snackbar here if needed
         },
       );
@@ -72,7 +79,7 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
             _scrollController.animateTo(
               0,
               duration: const Duration(
-                milliseconds: 300,
+                milliseconds: ChatConstants.autoScrollAnimationDurationMilliseconds,
               ),
               curve: Curves.easeOut,
             );

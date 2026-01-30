@@ -9,6 +9,7 @@ import 'package:ads_mah_mobile/app/features/chat/providers/realtime_service_prov
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import '../../constants/chat_constants.dart';
 
 import 'ui/chat_ui_state.dart';
 
@@ -386,7 +387,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     _typingTimers[chatId]?.cancel();
     _typingTimers[chatId] = Timer(
       const Duration(
-        seconds: 3,
+        seconds: ChatConstants.incomingTypingTimeoutSeconds,
       ),
       () {
         state = state.copyWith(

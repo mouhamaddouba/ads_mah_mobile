@@ -8,6 +8,7 @@ import 'package:ads_mah_mobile/app/graph_ql/chat/graph_ql_chat_mutations.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pusher_reverb_flutter/pusher_reverb_flutter.dart';
+import '../../constants/chat_constants.dart';
 
 class PusherRealtimeService implements IRealtimeService {
   static String? _latestAuthToken;
@@ -100,7 +101,7 @@ class PusherRealtimeService implements IRealtimeService {
 
   Future<void> _waitForConnection({
     Duration timeout = const Duration(
-      seconds: 10,
+      seconds: ChatConstants.realtimeConnectionTimeoutSeconds,
     ),
   }) async {
     final client = _client;
