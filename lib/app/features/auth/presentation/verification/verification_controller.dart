@@ -12,6 +12,8 @@ import '../../core/values/enums/auth_one_time_password_purpose_enum.dart';
 import 'ui/verification_ui_state.dart';
 
 class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
+  Timer? _codeResendTimer;
+
   @override
   VerificationUiState build() {
     ///region Lifecycle
@@ -45,7 +47,9 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
 
   VerificationUiState _onInit() => VerificationUiState.defaultObj();
 
-  void _onDispose() {}
+  void _onDispose() {
+    _codeResendTimer?.cancel();
+  }
 
   void _onResume() {}
 
@@ -95,7 +99,7 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    if (state.isCodeResendTimerActive) {
+    if (state.isCodeResendTimerActive || state.isSendingPinCode) {
       return;
     }
 
@@ -241,30 +245,34 @@ class VerificationController extends AutoDisposeNotifier<VerificationUiState> {
   void _startCodeResendTimer({
     required int seconds,
   }) {
-    state.timer?.cancel();
+    _codeResendTimer?.cancel();
 
     state = state.copyWith(
       isCodeResendTimerActive: true,
       remainingCodeResendTimerSeconds: seconds,
-      timer: Timer.periodic(
-        const Duration(
-          seconds: 1,
-        ),
-        (
-          Timer _timer,
-        ) {
-          final remainingSeconds = seconds - _timer.tick;
+    );
 
-          if (remainingSeconds >= 0) {
-            state = state.copyWith(
-              isCodeResendTimerActive: remainingSeconds > 0,
-              remainingCodeResendTimerSeconds: remainingSeconds,
-            );
-          } else {
-            state.timer?.cancel();
-          }
-        },
+    _codeResendTimer = Timer.periodic(
+      const Duration(
+        seconds: 1,
       ),
+      (
+        Timer _timer,
+      ) {
+        final remainingSeconds = state.remainingCodeResendTimerSeconds - 1;
+
+        if (remainingSeconds > 0) {
+          state = state.copyWith(
+            remainingCodeResendTimerSeconds: remainingSeconds,
+          );
+        } else {
+          _codeResendTimer?.cancel();
+          state = state.copyWith(
+            isCodeResendTimerActive: false,
+            remainingCodeResendTimerSeconds: 0,
+          );
+        }
+      },
     );
   }
 

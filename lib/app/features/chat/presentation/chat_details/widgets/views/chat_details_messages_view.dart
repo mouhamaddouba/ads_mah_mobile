@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
@@ -107,6 +108,16 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
       ),
     );
 
+    // Forces rebuild to update "time ago" texts in UserInfoWidget
+    ref.watch(
+      chatDetailsControllerProvider.select(
+        (
+          v,
+        ) =>
+            v.lastStatusUpdateAt,
+      ),
+    );
+
     // Build list with date separators
     final dateKeys = messagesByDate.keys.toList()..sort();
 
@@ -142,10 +153,10 @@ class _ChatDetailsMessagesViewState extends ConsumerState<ChatDetailsMessagesVie
           final userInfo = UserInfo(
             id: otherParty.id,
             username: otherParty.username,
-            profilePictureUri: otherParty.profilePictureUri,
+            profilePictureUri: otherParty.profilePictureUri?.toServerUrl,
             lastSeenAt: otherParty.lastSeenAt,
             memberSince: otherParty.memberSince,
-            isOnlineVisibilityActivated: true,
+            isOnlineVisibilityActivated: false,
           );
 
           return Padding(

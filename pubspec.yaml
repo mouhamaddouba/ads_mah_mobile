@@ -169,6 +169,8 @@ dev_dependencies:
 dependency_overrides:
   intl: ^0.20.0
   web_socket_channel: ^3.0.1
+  shared_preferences: 2.3.2
+  shared_preferences_android: 2.3.3
 
 flutter:
   generate: true

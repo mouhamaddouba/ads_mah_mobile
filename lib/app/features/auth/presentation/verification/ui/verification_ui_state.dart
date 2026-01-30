@@ -1,12 +1,8 @@
-import 'dart:async';
-
 import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_one_time_password_purpose_enum.dart';
 import 'package:flutter/widgets.dart';
 
 @immutable
 class VerificationUiState {
-  final Timer? timer;
-
   final bool isSendingPinCode;
   final bool isPinCodeSent;
   final bool isVerifyingEmail;
@@ -28,7 +24,6 @@ class VerificationUiState {
   final void Function()? onBack;
 
   const VerificationUiState({
-    required this.timer,
     required this.isSendingPinCode,
     required this.isPinCodeSent,
     required this.isVerifyingEmail,
@@ -49,8 +44,7 @@ class VerificationUiState {
 
   VerificationUiState.defaultObj()
       : this(
-          timer: null,
-          isSendingPinCode: true,
+          isSendingPinCode: false,
           isPinCodeSent: false,
           isVerifyingEmail: false,
           isEmailVerified: false,
@@ -69,7 +63,6 @@ class VerificationUiState {
         );
 
   VerificationUiState copyWith({
-    Timer? timer,
     bool? isSendingPinCode,
     bool? isPinCodeSent,
     bool? isVerifyingEmail,
@@ -90,14 +83,12 @@ class VerificationUiState {
     void Function()? onBack,
   }) =>
       VerificationUiState(
-        timer: timer ?? this.timer,
         isSendingPinCode: isSendingPinCode ?? this.isSendingPinCode,
         isPinCodeSent: isPinCodeSent ?? this.isPinCodeSent,
         isVerifyingEmail: isVerifyingEmail ?? this.isVerifyingEmail,
         isEmailVerified: isEmailVerified ?? this.isEmailVerified,
         isCodeResendTimerActive: isCodeResendTimerActive ?? this.isCodeResendTimerActive,
-        remainingCodeResendTimerSeconds:
-            remainingCodeResendTimerSeconds ?? this.remainingCodeResendTimerSeconds,
+        remainingCodeResendTimerSeconds: remainingCodeResendTimerSeconds ?? this.remainingCodeResendTimerSeconds,
         pinCode: pinCode ?? this.pinCode,
         email: email ?? this.email,
         isMessageWithCheckSpam: isMessageWithCheckSpam ?? this.isMessageWithCheckSpam,

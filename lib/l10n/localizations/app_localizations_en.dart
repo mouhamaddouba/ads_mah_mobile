@@ -2249,6 +2249,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidPhoneNumberOrEmail => 'Invalid phone number or e-mail';
 
   @override
+  String get passwordDoesNotMatch => 'Password does not match';
+
+  @override
   String get invalidPrice => 'Invalid price';
 
   @override
@@ -2736,9 +2739,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sure => 'Sure';
 
   @override
-  String get today => 'Today';
-
-  @override
   String get week => 'Week';
 
   @override
@@ -2955,6 +2955,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewSubmitted => 'Review submitted successfully';
 
   @override
+  String get today => 'Today';
+
+  @override
   String get yesterday => 'Yesterday';
 
   @override
@@ -2969,5 +2972,92 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pleaseLoginFirst => 'Please login first';
 
   @override
-  String get reviewRequestMessage => 'This user requested your rating';
+  String get undo => 'Undo';
+
+  @override
+  String get redo => 'Redo';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get doneLoadingMsg => 'Saving...';
+
+  @override
+  String get loadingDialogMsg => 'Loading...';
+
+  @override
+  String get closeEditorWarningTitle => 'Close Editor?';
+
+  @override
+  String get closeEditorWarningMessage => 'Are you sure you want to close the editor? You will lose all changes.';
+
+  @override
+  String get closeEditorWarningConfirmBtn => 'Yes';
+
+  @override
+  String get closeEditorWarningCancelBtn => 'No';
+
+  @override
+  String get paint => 'Paint';
+
+  @override
+  String get freestyle => 'Freestyle';
+
+  @override
+  String get arrow => 'Arrow';
+
+  @override
+  String get line => 'Line';
+
+  @override
+  String get rectangle => 'Rectangle';
+
+  @override
+  String get circle => 'Circle';
+
+  @override
+  String get dashLine => 'Dash Line';
+
+  @override
+  String get lineWidth => 'Line Width';
+
+  @override
+  String get toggleFill => 'Toggle Fill';
+
+  @override
+  String get cropRotate => 'Crop & Rotate';
+
+  @override
+  String get rotate => 'Rotate';
+
+  @override
+  String get ratio => 'Ratio';
+
+  @override
+  String get aspectRatioFree => 'Free';
+
+  @override
+  String get aspectRatioOriginal => 'Original';
+
+  @override
+  String get aspectRatioCustom => 'Custom';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get blur => 'Blur';
+
+  @override
+  String get stickers => 'Stickers';
+
+  @override
+  String get emojis => 'Emojis';
+
+  @override
+  String get reviewRequestMessage => 'Review Request Message';
 }

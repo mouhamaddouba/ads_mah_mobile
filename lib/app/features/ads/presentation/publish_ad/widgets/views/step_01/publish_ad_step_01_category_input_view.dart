@@ -15,93 +15,6 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
     super.key,
   });
 
-  Widget _buildDropDown({
-    required List<Category> categories,
-    Category? selectedCategory,
-    required WidgetRef ref,
-    required List<Widget> dropDowns,
-    required String title,
-  }) {
-    final localizations = ref.read(
-      appLocalizationsProvider,
-    );
-
-    final categoriesWithChooseCategory = [
-      Category.chooseCategoryObj(
-        hierarchyRank: categories.first.hierarchyRank!,
-        title: localizations.chooseCategory,
-      ),
-      ...categories,
-    ];
-
-    final categoriesTitles = categoriesWithChooseCategory
-        .map(
-          (
-            Category category,
-          ) =>
-              category.title ?? '',
-        )
-        .toList();
-
-    return AppLabelValueWidget(
-      label: title,
-      valueWidget: AppCustomDropDownWidget<Category>(
-        isFirstItemChoose: true,
-        // isEditingMode: !isSavingUserAccountInformation,
-        values: categoriesWithChooseCategory,
-        value: selectedCategory ?? categoriesWithChooseCategory.first,
-        valuesTitles: categoriesTitles,
-        onChanged: (
-          Category value,
-        ) {
-          _updateDropDowns(
-            category: value,
-            ref: ref,
-            dropDowns: dropDowns,
-          );
-
-          final controller = ref.read(
-            publishAdControllerProvider.notifier,
-          );
-          controller.updateSelectedCategory(
-            category: value,
-          );
-        },
-      ),
-      isRequired: true,
-    );
-  }
-
-  void _updateDropDowns({
-    required Category category,
-    required WidgetRef ref,
-    required List<Widget> dropDowns,
-  }) {
-    final localizations = ref.read(
-      appLocalizationsProvider,
-    );
-
-    dropDowns.removeRange(
-      category.hierarchyRank!,
-      dropDowns.length,
-    );
-
-    final categoryIsChooseCategory = category.id == Category.chooseCategoryObjId;
-    final categoryHasChildren = category.children != null && category.children!.isNotEmpty;
-
-    if (!categoryIsChooseCategory && categoryHasChildren) {
-      final dropDown = _buildDropDown(
-        categories: category.children!,
-        ref: ref,
-        dropDowns: dropDowns,
-        title: category.title ?? localizations.category,
-      );
-      dropDowns.add(
-        dropDown,
-      );
-    }
-  }
-
   @override
   Widget build(
     BuildContext context,
@@ -230,5 +143,92 @@ class PublishAdStep01CategoryInputView extends HookConsumerWidget {
           )
           .toList(),
     );
+  }
+
+  Widget _buildDropDown({
+    required List<Category> categories,
+    Category? selectedCategory,
+    required WidgetRef ref,
+    required List<Widget> dropDowns,
+    required String title,
+  }) {
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    final categoriesWithChooseCategory = [
+      Category.chooseCategoryObj(
+        hierarchyRank: categories.first.hierarchyRank!,
+        title: localizations.chooseCategory,
+      ),
+      ...categories,
+    ];
+
+    final categoriesTitles = categoriesWithChooseCategory
+        .map(
+          (
+            Category category,
+          ) =>
+              category.title ?? '',
+        )
+        .toList();
+
+    return AppLabelValueWidget(
+      label: title,
+      valueWidget: AppCustomDropDownWidget<Category>(
+        isFirstItemChoose: true,
+        // isEditingMode: !isSavingUserAccountInformation,
+        values: categoriesWithChooseCategory,
+        value: selectedCategory ?? categoriesWithChooseCategory.first,
+        valuesTitles: categoriesTitles,
+        onChanged: (
+          Category value,
+        ) {
+          _updateDropDowns(
+            category: value,
+            ref: ref,
+            dropDowns: dropDowns,
+          );
+
+          final controller = ref.read(
+            publishAdControllerProvider.notifier,
+          );
+          controller.updateSelectedCategory(
+            category: value,
+          );
+        },
+      ),
+      isRequired: true,
+    );
+  }
+
+  void _updateDropDowns({
+    required Category category,
+    required WidgetRef ref,
+    required List<Widget> dropDowns,
+  }) {
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    dropDowns.removeRange(
+      category.hierarchyRank!,
+      dropDowns.length,
+    );
+
+    final categoryIsChooseCategory = category.id == Category.chooseCategoryObjId;
+    final categoryHasChildren = category.children != null && category.children!.isNotEmpty;
+
+    if (!categoryIsChooseCategory && categoryHasChildren) {
+      final dropDown = _buildDropDown(
+        categories: category.children!,
+        ref: ref,
+        dropDowns: dropDowns,
+        title: category.title ?? localizations.category,
+      );
+      dropDowns.add(
+        dropDown,
+      );
+    }
   }
 }

@@ -48,6 +48,22 @@ class AppCustomDropDownWidget<T> extends StatefulWidget {
 }
 
 class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>> {
+  T? _currentValue;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentValue = widget.value ?? widget.initialValue;
+  }
+
+  @override
+  void didUpdateWidget(covariant AppCustomDropDownWidget<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.value != oldWidget.value) {
+      _currentValue = widget.value;
+    }
+  }
+
   @override
   Widget build(
     BuildContext context,
@@ -71,7 +87,7 @@ class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>>
         AppDimensions.radius08,
       ),
       elevation: 4,
-      value: widget.value,
+      value: _currentValue,
       isExpanded: true,
       decoration: InputDecoration(
         filled: true,
@@ -84,6 +100,24 @@ class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>>
           vertical: AppDimensions.marginOrPadding08,
         ),
       ),
+      selectedItemBuilder: (context) {
+        return widget.values.map(
+          (value) {
+            final index = widget.values.indexOf(value);
+            final title = widget.valuesTitles[index];
+
+            return AppTextWidget(
+              title,
+              maxLines: 1,
+              textColor: !widget.isEditingMode
+                  ? context.theme.disabledColor
+                  : (index == 0 && widget.isFirstItemChoose)
+                      ? AppColors.gray09
+                      : context.theme.textTheme.bodyMedium!.color,
+            );
+          },
+        ).toList();
+      },
       items: _dropdownItems(
         context,
       ),
@@ -95,6 +129,10 @@ class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>>
               if (value == null) {
                 return;
               }
+
+              setState(() {
+                _currentValue = value;
+              });
 
               widget.onChanged?.call(
                 value,
@@ -234,9 +272,7 @@ class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>>
               ? context.theme.disabledColor
               : index != 0
                   ? context.theme.textTheme.bodyMedium!.color
-                  : (widget.isFirstItemChoose
-                      ? AppColors.gray09
-                      : context.theme.textTheme.bodyMedium!.color),
+                  : (widget.isFirstItemChoose ? AppColors.gray09 : context.theme.textTheme.bodyMedium!.color),
         );
 
         return MenuItemButton(
@@ -272,6 +308,9 @@ class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>>
   List<DropdownMenuItem<T>> _dropdownItems(
     BuildContext context,
   ) {
+    // Calculate selected index once to ensure consistency with DropdownButton's selection logic
+    final selectedIndex = _currentValue != null ? widget.values.indexOf(_currentValue as T) : -1;
+
     return List.generate(
       widget.values.length,
       (
@@ -280,15 +319,18 @@ class _AppCustomDropDownWidgetState<T> extends State<AppCustomDropDownWidget<T>>
         final value = widget.values[index];
         final title = widget.valuesTitles[index];
 
+        // Use index comparison for robust selection state
+        final isSelected = index == selectedIndex;
+
         final textWidget = AppTextWidget(
           title,
           textColor: !widget.isEditingMode
               ? context.theme.disabledColor
-              : index != 0
-                  ? context.theme.textTheme.bodyMedium!.color
-                  : (widget.isFirstItemChoose
+              : isSelected
+                  ? context.theme.colorScheme.onPrimary
+                  : (index == 0 && widget.isFirstItemChoose)
                       ? AppColors.gray09
-                      : context.theme.textTheme.bodyMedium!.color),
+                      : context.theme.textTheme.bodyMedium!.color,
         );
 
         return DropdownMenuItem<T>(

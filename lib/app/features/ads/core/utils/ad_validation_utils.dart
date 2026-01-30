@@ -8,13 +8,13 @@ final class AdValidationUtils {
       return false;
     }
 
-    return title.isNotEmpty;
+    return title.trim().isNotEmpty;
   }
 
   static bool isDescriptionValid({
     required String? description,
   }) =>
-      description != null && description.isNotEmpty;
+      description != null && description.trim().isNotEmpty;
 
   static bool isQuantitativeValueValid({
     required String? value,

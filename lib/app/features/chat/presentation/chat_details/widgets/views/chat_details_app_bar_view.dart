@@ -71,7 +71,7 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
         (
           value,
         ) =>
-            value.isOtherPartyOnline,
+            value.isEffectiveOnline,
       ),
     );
 
@@ -81,6 +81,16 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
           value,
         ) =>
             value.otherPartyLastSeenAt,
+      ),
+    );
+
+    // Forces rebuild to update "time ago" texts
+    ref.watch(
+      chatDetailsControllerProvider.select(
+        (
+          value,
+        ) =>
+            value.lastStatusUpdateAt,
       ),
     );
 
@@ -134,8 +144,6 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                         height: AppDimensions.height40,
                         radius: AppDimensions.radius60,
                         isRounded: true,
-                        isCircle: true,
-                        isCenter: true,
                         fit: BoxFit.cover,
                         disablePreview: false,
                       ),
@@ -199,8 +207,8 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                       // Last seen
                       else if (otherPartyLastSeenAt != null)
                         AppTextWidget(
-                          '${context.localization.lastSeenAt} ${otherParty?.toUserInfo().lastSeenSince(ref: ref)}',
-                          textColor: context.theme.colorScheme.outline,
+                          '${context.localization.lastSeenSince} ${otherParty?.toUserInfo().lastSeenSince(ref: ref)}',
+                          textColor: AppColors.gray10,
                           fontSize: AppDimensions.fontSize10,
                           textAlign: TextAlign.start,
                           maxLines: 1,
@@ -238,19 +246,29 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
 
               if (chatId == null) return;
 
-              await chatController.deleteSingleChat(
-                chatId: chatId,
-                onFailure: (message, dialogType) async {
-                  await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: dialogType,
-                    onOk: () => context.pop(),
+              await context.showAlertDialog<void>(
+                title: context.localization.deleteChat,
+                message: context.localization.areYouSureToDelete,
+                dialogTypeEnum: DialogTypeEnum.warning,
+                textOk: context.localization.ok,
+                textCancel: context.localization.cancel,
+                onOk: () async {
+                  await chatController.deleteSingleChat(
+                    chatId: chatId,
+                    onFailure: (message, dialogType) async {
+                      await context.showAlertDialog<void>(
+                        message: message,
+                        dialogTypeEnum: dialogType,
+                        onOk: () => context.pop(),
+                      );
+                    },
+                    onSuccess: () {
+                      context.showToast(context.localization.chatDeletedSuccessfully);
+                      context.pop(); // Go back to chat list
+                    },
                   );
                 },
-                onSuccess: () {
-                  context.showToast(context.localization.chatDeletedSuccessfully);
-                  context.pop(); // Go back to chat list
-                },
+                onCancel: () => context.pop(),
               );
             } else if (value == 'block') {
               await controller.blockUser(

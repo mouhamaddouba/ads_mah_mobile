@@ -23,7 +23,7 @@
         </intent>
         <!-- If your application checks for inAppBrowserView launch mode support -->
         <intent>
-            <action android:name="android.support.customtabs.action.CustomTabsService" />
+            <action android:name="androidx.browser.customtabs.action.CustomTabsService" />
         </intent>
     </queries>
 
@@ -84,7 +84,7 @@
 
         <meta-data
                 android:name="com.google.android.geo.API_KEY"
-                android:value="AIzaSyCEbRUDAvy7CNUMi5_o61CI5wv7gwv6mZ4" />
+                android:value="[GCP_API_KEY]" />
 
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

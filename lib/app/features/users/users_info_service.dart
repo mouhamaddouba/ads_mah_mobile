@@ -17,7 +17,7 @@ class UsersInfoService {
     required this.ref,
   });
 
-  Future<Either<Failure, bool>> updateLastSeenStatus() async {
+  Future<Either<Failure, bool>> updateUserLastSeen() async {
     late final Either<Failure, bool> eitherResult;
 
     final authService = ref.read(

@@ -1,8 +1,10 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
+import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_one_time_password_purpose_enum.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -138,8 +140,10 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
     final isCodeTimerActive = !isLoading && isCodeResendTimerActive && !isEmailVerified;
     final isPinCodeTried = pinCode.length == AuthConstants.pinCodeLength;
     final isPinCodeDoesNotMatch = isPinCodeTried && !isLoading && !isEmailVerified;
+    final canResendCode = !isLoading && !isCodeResendTimerActive && isPinCodeSent && !isEmailVerified;
 
     return Column(
+      mainAxisSize: MainAxisSize.min,
       spacing: AppDimensions.marginOrPadding16,
       children: [
         // We sent you a 6-digits verification code
@@ -164,15 +168,31 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
         // if (canResendCode)
         //   Padding(
         //     padding: EdgeInsetsDirectional.only(
-        //       top: pinCodeDoesNotMatch ? AppDimensions.marginOrPadding06 : AppDimensions.marginOrPadding24,
+        //       top: isPinCodeDoesNotMatch ? AppDimensions.marginOrPadding06 : AppDimensions.marginOrPadding24,
         //     ),
         //     child: AppTextWidget(
         //       context.localization.resendCode,
         //       textColor: AppColors.blue01,
         //       fontSize: AppDimensions.fontSize14,
         //       fontWeight: FontWeight.w500,
-        //       onTap: () {
-        //
+        //       onTap: () async {
+        //         final controller = ref.read(
+        //           verificationControllerProvider.notifier,
+        //         );
+        //         await controller.sendCode(
+        //           onFailure: (
+        //             String message,
+        //             DialogTypeEnum dialogTypeEnum,
+        //           ) async {
+        //             await context.showAlertDialog(
+        //               message: message,
+        //               dialogTypeEnum: dialogTypeEnum,
+        //               onOk: () {
+        //                 context.pop();
+        //               },
+        //             );
+        //           },
+        //         );
         //       },
         //     ),
         //   ),

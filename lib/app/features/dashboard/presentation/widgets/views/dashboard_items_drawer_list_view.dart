@@ -1,6 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/chat/presentation/chat/providers/chat_controller_provider.dart';
@@ -9,7 +8,7 @@ import 'package:ads_mah_mobile/app/features/dashboard/presentation/widgets/drawe
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
-import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
+
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -146,9 +145,10 @@ class DashboardItemsDrawerListView extends ConsumerWidget {
                 title: context.localization.messages,
                 badgeCount: totalUnreadCount,
                 onTap: () async {
-                  ref.router.pushNamed(
-                    AppRouterEnum.chat.name,
+                  final controller = ref.read(
+                    dashboardControllerProvider.notifier,
                   );
+                  controller.toMessages();
                 },
               ),
             ),

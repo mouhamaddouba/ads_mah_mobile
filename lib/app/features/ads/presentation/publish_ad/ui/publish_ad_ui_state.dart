@@ -1,5 +1,6 @@
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/publish_ad/publish_ad_step_enum.dart';
 import 'package:ads_mah_mobile/app/features/auth/domain/entities/auth_user_data.dart';
+import 'package:ads_mah_mobile/app/features/categories/core/values/enums/category_spec_type_enum.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category_spec.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitative_category_spec.dart';
@@ -126,16 +127,11 @@ class PublishAdUiState {
         categoryIdToSiblingsIds: categoryIdToSiblingsIds ?? this.categoryIdToSiblingsIds,
         categoryIdToCategory: categoryIdToCategory ?? this.categoryIdToCategory,
         categorySpecIdToCategorySpec: categorySpecIdToCategorySpec ?? this.categorySpecIdToCategorySpec,
-        selectedCategoryLevelToCategory:
-            selectedCategoryLevelToCategory ?? this.selectedCategoryLevelToCategory,
-        selectableCategorySpecIdToValue:
-            selectableCategorySpecIdToValue ?? this.selectableCategorySpecIdToValue,
-        multipleCategorySpecIdToValues:
-            multipleCategorySpecIdToValues ?? this.multipleCategorySpecIdToValues,
-        quantitativeCategorySpecIdToValue:
-            quantitativeCategorySpecIdToValue ?? this.quantitativeCategorySpecIdToValue,
-        dependencyParentCategorySpecIdToChildrenIds: dependencyParentCategorySpecIdToChildrenIds ??
-            this.dependencyParentCategorySpecIdToChildrenIds,
+        selectedCategoryLevelToCategory: selectedCategoryLevelToCategory ?? this.selectedCategoryLevelToCategory,
+        selectableCategorySpecIdToValue: selectableCategorySpecIdToValue ?? this.selectableCategorySpecIdToValue,
+        multipleCategorySpecIdToValues: multipleCategorySpecIdToValues ?? this.multipleCategorySpecIdToValues,
+        quantitativeCategorySpecIdToValue: quantitativeCategorySpecIdToValue ?? this.quantitativeCategorySpecIdToValue,
+        dependencyParentCategorySpecIdToChildrenIds: dependencyParentCategorySpecIdToChildrenIds ?? this.dependencyParentCategorySpecIdToChildrenIds,
         isLoadingUser: isLoadingUser ?? this.isLoadingUser,
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
         isUpsertingAd: isUpsertingAd ?? this.isUpsertingAd,
@@ -171,5 +167,45 @@ class PublishAdUiState {
     final isWithinMaxConstraint = maxConstraint == null ? true : quantitativeValue <= maxConstraint;
 
     return isWithinMinConstraint && isWithinMaxConstraint;
+  }
+
+  bool get areRequiredCategorySpecsValid {
+    if (leafCategory == null) {
+      return false;
+    }
+
+    final specs = leafCategory!.specs;
+
+    if (specs == null || specs.isEmpty) {
+      return true;
+    }
+
+    for (final spec in specs) {
+      if (!spec.isRequired!) {
+        continue;
+      }
+
+      final isInputted = switch (spec.type) {
+        CategorySpecTypeEnum.selectable => selectableCategorySpecIdToValue[spec.id] != null,
+        CategorySpecTypeEnum.multiple => multipleCategorySpecIdToValues[spec.id]?.isNotEmpty ?? false,
+        CategorySpecTypeEnum.quantitative => quantitativeCategorySpecIdToValue[spec.id] != null,
+      };
+
+      if (!isInputted) {
+        return false;
+      }
+
+      if (spec.type == CategorySpecTypeEnum.quantitative) {
+        final isValid = isQuantitativeValueValid(
+          spec: spec as QuantitativeCategorySpec,
+        );
+
+        if (!isValid) {
+          return false;
+        }
+      }
+    }
+
+    return true;
   }
 }

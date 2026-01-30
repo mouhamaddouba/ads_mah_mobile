@@ -455,8 +455,8 @@ class AuthService {
       usersInfoServiceProvider,
     );
 
-    final result = await usersInfoService.updateLastSeenStatus();
-    result.fold(
+    final result = await usersInfoService.updateUserLastSeen();
+    await result.fold(
       (
         Failure failure,
       ) async {

@@ -21,6 +21,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
   StreamSubscription<ChatRealtimeEvent>? _realtimeSubscription;
   Timer? _typingDebounce;
   Timer? _incomingTypingTimer;
+  Timer? _activeStatusUpdateTimer;
   DateTime? _lastTypingSent;
   bool _isDisposed = false;
   void Function()? _onChatDeleted;
@@ -41,12 +42,13 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
   ///region Lifecycle
 
-  ChatDetailsUiState _onInit() => const ChatDetailsUiState.initial();
+  ChatDetailsUiState _onInit() => ChatDetailsUiState.initial();
 
   void _onDispose() {
     _realtimeSubscription?.cancel();
     _typingDebounce?.cancel();
     _incomingTypingTimer?.cancel();
+    _activeStatusUpdateTimer?.cancel();
   }
 
   ///endregion Lifecycle
@@ -119,7 +121,26 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         chatId: chat.id,
         authToken: authToken,
       );
+
+      _startActiveStatusUpdate();
     }
+  }
+
+  void _startActiveStatusUpdate() {
+    _activeStatusUpdateTimer?.cancel();
+    _activeStatusUpdateTimer = Timer.periodic(
+      const Duration(
+        seconds: 10,
+      ),
+      (
+        timer,
+      ) {
+        _updateLastSeen();
+        state = state.copyWith(
+          lastStatusUpdateAt: DateTime.now(),
+        );
+      },
+    );
   }
 
   Future<void> _markChatAsRead({
@@ -191,8 +212,6 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
       state = state.copyWith(
         messages: updatedMessages,
-        isOtherPartyOnline: true,
-        otherPartyLastSeenAt: DateTime.now(),
       );
     } catch (e) {
       // Update optimistic message to show error
@@ -297,8 +316,6 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
       state = state.copyWith(
         messages: updatedMessages,
-        isOtherPartyOnline: true,
-        otherPartyLastSeenAt: DateTime.now(),
       );
     } catch (e) {
       // Update optimistic message to show error
@@ -339,6 +356,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     if (_lastTypingSent == null || now.difference(_lastTypingSent!) > const Duration(seconds: 4)) {
       _lastTypingSent = now;
       _sendTypingIndicator();
+      _updateLastSeen();
     }
 
     // Debounce: Reset the "last sent" timestamp after 2 seconds of inactivity
@@ -549,8 +567,6 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
         state = state.copyWith(
           messages: updatedMessages,
-          isOtherPartyOnline: true,
-          otherPartyLastSeenAt: DateTime.now(),
         );
       }
     } catch (e) {
@@ -781,24 +797,58 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     ChatRealtimeEvent event,
   ) {
     // Other party typing
-    if (event.senderId == state.currentUserId) return;
+    if (event.senderId == state.currentUserId) {
+      return;
+    }
 
-    _updateOtherPartyOnlineStatus(
+    // User is typing -> User is Online
+    final otherParty = state.chat?.getOtherParty(state.currentUserId);
+    final updatedOtherParty = otherParty?.copyWith(
       isOnline: true,
+      lastSeenAt: null,
     );
 
     state = state.copyWith(
+      chat: state.chat?.copyWith(
+        sender: state.chat?.sender.id == otherParty?.id ? updatedOtherParty : state.chat?.sender,
+        adUser: state.chat?.adUser.id == otherParty?.id ? updatedOtherParty : state.chat?.adUser,
+      ),
       isOtherPartyTyping: true,
+      isOtherPartyOnline: true,
+      otherPartyLastSeenAt: null, // Online now
     );
 
     _incomingTypingTimer?.cancel();
     _incomingTypingTimer = Timer(
       const Duration(
-        seconds: 3,
+        seconds: 5,
       ),
       () {
+        // Typing stopped.
+        // We do NOT forcefully set offline here immediately as they might still be reading.
+        // However, to prevent "stuck" online if the backend is flaky with offline events,
+        // we revert to the last known state or just remove the typing indicator.
+        // Given the user request "Update in frontend accordingly", we will let the
+        // backend `userOnlineStatusChanged` event handle the offline switch mostly.
+        // BUT, since the user complained about stickiness, we can check if we should
+        // downgrade them to "potentially" offline if no other signal confirms it?
+        // For now, let's strictly follow the request: typing -> online.
+
+        final otherPartyOnStop = state.chat?.getOtherParty(state.currentUserId);
+        final lastSeenAtOnStop = DateTime.now();
+        final updatedOtherPartyOnStop = otherPartyOnStop?.copyWith(
+          isOnline: false,
+          lastSeenAt: lastSeenAtOnStop.toIso8601String(),
+        );
+
         state = state.copyWith(
+          chat: state.chat?.copyWith(
+            sender: state.chat?.sender.id == otherPartyOnStop?.id ? updatedOtherPartyOnStop : state.chat?.sender,
+            adUser: state.chat?.adUser.id == otherPartyOnStop?.id ? updatedOtherPartyOnStop : state.chat?.adUser,
+          ),
           isOtherPartyTyping: false,
+          isOtherPartyOnline: false,
+          otherPartyLastSeenAt: lastSeenAtOnStop,
         );
       },
     );
@@ -834,13 +884,6 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       if (newMessage.chatId != state.chat!.id) {
         debugPrint('🚫 ChatDetailsController($hashCode): Message chatId ${newMessage.chatId} does not match current chat id ${state.chat!.id}');
         return;
-      }
-
-      // If it's from others, they are online
-      if (newMessage.senderId != state.currentUserId) {
-        _updateOtherPartyOnlineStatus(
-          isOnline: true,
-        );
       }
 
       // Deduplication: check if message already exists by ID or content (for optimistic matches)
@@ -902,10 +945,6 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     // If our messages were read by the other party
     if (event.senderId == state.currentUserId) return;
 
-    _updateOtherPartyOnlineStatus(
-      isOnline: true,
-    );
-
     // Update messages local state to show read ticks
     final updatedMessages = state.messages.map(
       (
@@ -946,7 +985,17 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     required bool isOnline,
     DateTime? lastSeenAt,
   }) {
+    final otherParty = state.chat?.getOtherParty(state.currentUserId);
+    final updatedOtherParty = otherParty?.copyWith(
+      isOnline: isOnline,
+      lastSeenAt: lastSeenAt?.toIso8601String(),
+    );
+
     state = state.copyWith(
+      chat: state.chat?.copyWith(
+        sender: state.chat?.sender.id == otherParty?.id ? updatedOtherParty : state.chat?.sender,
+        adUser: state.chat?.adUser.id == otherParty?.id ? updatedOtherParty : state.chat?.adUser,
+      ),
       isOtherPartyOnline: isOnline,
       otherPartyLastSeenAt: isOnline ? null : (lastSeenAt ?? DateTime.now()),
     );
@@ -1043,12 +1092,23 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       canRequestReview: canRequestReview,
       hasReviewPending: hasReviewPending,
       showReviewSection: hasReviewPending,
-      isOtherPartyOnline: otherParty.isOnline,
+      isOtherPartyOnline: false, // Don't show online until typing or socket event
       otherPartyLastSeenAt: otherParty.lastSeenAt != null ? DateTime.tryParse(otherParty.lastSeenAt!) : null,
       isBlockedByMe: otherParty.blockedCurrentUser,
       isBlockedByOther: me.blockedCurrentUser,
       canSubmitReview: canSubmitReview,
     );
+  }
+
+  Future<void> _updateLastSeen() async {
+    try {
+      final authService = ref.read(
+        authServiceProvider,
+      );
+      await authService.updateLastSeenStatus();
+    } catch (_) {
+      // Ignore errors for background update
+    }
   }
 
   ///endregion Private Methods

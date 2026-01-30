@@ -104,6 +104,21 @@ class DashboardController extends Notifier<DashboardUiState> {
     ref.dashboardToPublishAd();
   }
 
+  void toMessages() {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final isGuest = authService.isGuest;
+
+    if (isGuest) {
+      ref.dashboardToLogin();
+
+      return;
+    }
+
+    ref.dashboardToMessages();
+  }
+
   void toFavoriteAds() {
     final authService = ref.read(
       authServiceProvider,

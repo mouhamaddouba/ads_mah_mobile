@@ -41,7 +41,9 @@ class AppImagePreviewPage extends HookWidget {
   Widget build(
     BuildContext context,
   ) {
-    final imagesPageController = usePageController();
+    final imagesPageController = usePageController(
+      initialPage: selectedIndex,
+    );
 
     final effectivePathsToPreview = useMemoized(
       () {
@@ -74,6 +76,11 @@ class AppImagePreviewPage extends HookWidget {
       () {
         if (selectedIndexState.value >= 0 && selectedIndexState.value < effectivePathsToPreview.length) {
           pathState.value = effectivePathsToPreview[selectedIndexState.value];
+          if (imagesPageController.hasClients && imagesPageController.page?.round() != selectedIndexState.value) {
+            imagesPageController.jumpToPage(
+              selectedIndexState.value,
+            );
+          }
         }
 
         return null;
@@ -183,7 +190,7 @@ class AppImagePreviewPage extends HookWidget {
           ),
 
           // Gallery
-          if (effectivePathsToPreview.isNotEmpty)
+          if (effectivePathsToPreview.length > 1)
             PositionedDirectional(
               start: AppDimensions.zero,
               end: AppDimensions.zero,

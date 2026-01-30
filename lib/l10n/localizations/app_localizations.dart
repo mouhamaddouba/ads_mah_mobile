@@ -4533,6 +4533,12 @@ abstract class AppLocalizations {
   /// **'Invalid phone number or e-mail'**
   String get invalidPhoneNumberOrEmail;
 
+  /// No description provided for @passwordDoesNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Password does not match'**
+  String get passwordDoesNotMatch;
+
   /// No description provided for @invalidPrice.
   ///
   /// In en, this message translates to:
@@ -5505,12 +5511,6 @@ abstract class AppLocalizations {
   /// **'Sure'**
   String get sure;
 
-  /// No description provided for @today.
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get today;
-
   /// No description provided for @week.
   ///
   /// In en, this message translates to:
@@ -5943,6 +5943,12 @@ abstract class AppLocalizations {
   /// **'Review submitted successfully'**
   String get reviewSubmitted;
 
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
   /// No description provided for @yesterday.
   ///
   /// In en, this message translates to:
@@ -5967,10 +5973,184 @@ abstract class AppLocalizations {
   /// **'Please login first'**
   String get pleaseLoginFirst;
 
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @redo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get redo;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @doneLoadingMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get doneLoadingMsg;
+
+  /// No description provided for @loadingDialogMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get loadingDialogMsg;
+
+  /// No description provided for @closeEditorWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Editor?'**
+  String get closeEditorWarningTitle;
+
+  /// No description provided for @closeEditorWarningMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to close the editor? You will lose all changes.'**
+  String get closeEditorWarningMessage;
+
+  /// No description provided for @closeEditorWarningConfirmBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get closeEditorWarningConfirmBtn;
+
+  /// No description provided for @closeEditorWarningCancelBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get closeEditorWarningCancelBtn;
+
+  /// No description provided for @paint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint'**
+  String get paint;
+
+  /// No description provided for @freestyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Freestyle'**
+  String get freestyle;
+
+  /// No description provided for @arrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrow'**
+  String get arrow;
+
+  /// No description provided for @line.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get line;
+
+  /// No description provided for @rectangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectangle'**
+  String get rectangle;
+
+  /// No description provided for @circle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle'**
+  String get circle;
+
+  /// No description provided for @dashLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Dash Line'**
+  String get dashLine;
+
+  /// No description provided for @lineWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Line Width'**
+  String get lineWidth;
+
+  /// No description provided for @toggleFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle Fill'**
+  String get toggleFill;
+
+  /// No description provided for @cropRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop & Rotate'**
+  String get cropRotate;
+
+  /// No description provided for @rotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get rotate;
+
+  /// No description provided for @ratio.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratio'**
+  String get ratio;
+
+  /// No description provided for @aspectRatioFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get aspectRatioFree;
+
+  /// No description provided for @aspectRatioOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get aspectRatioOriginal;
+
+  /// No description provided for @aspectRatioCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get aspectRatioCustom;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @blur.
+  ///
+  /// In en, this message translates to:
+  /// **'Blur'**
+  String get blur;
+
+  /// No description provided for @stickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Stickers'**
+  String get stickers;
+
+  /// No description provided for @emojis.
+  ///
+  /// In en, this message translates to:
+  /// **'Emojis'**
+  String get emojis;
+
   /// No description provided for @reviewRequestMessage.
   ///
   /// In en, this message translates to:
-  /// **'This user requested your rating'**
+  /// **'Review Request Message'**
   String get reviewRequestMessage;
 }
 

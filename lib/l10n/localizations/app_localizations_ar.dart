@@ -269,7 +269,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get username => 'اسم المستخدم';
 
   @override
-  String get youWillBeLoggedOutOfAllOtherLoggedInDevices => 'سيتم تسجيل خروجك من كافة الأجهزة الأخرى المسحلة دخولها باستخدام كلمة المرور القديمة';
+  String get youWillBeLoggedOutOfAllOtherLoggedInDevices => 'سيتم تسجيل خروجك من كافة الأجهزة الأخرى المسجلة دخولها باستخدام كلمة المرور القديمة';
 
   @override
   String get phoneNumber => 'رقم الجوال';
@@ -1193,7 +1193,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get residenceLocationEdittedSuccessfully => 'تم تعديل عنوان السكن بنجاح';
 
   @override
-  String get onlineStatusVisibilityEdittedSuccessfully => 'تم تعديل ظهور حالة الاتصال الآن بنجاج';
+  String get onlineStatusVisibilityEdittedSuccessfully => 'تم تعديل ظهور حالة الاتصال الآن بنجاح';
 
   @override
   String get accountDeletedSuccessfully => 'تم حذف الحساب بنجاح';
@@ -2244,6 +2244,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidPhoneNumberOrEmail => 'رقم الهاتف أو البريد الإلكتروني غير صالح';
 
   @override
+  String get passwordDoesNotMatch => 'كلمة المرور غير متطابقة';
+
+  @override
   String get invalidPrice => 'السعر غير صالح';
 
   @override
@@ -2322,7 +2325,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deliveryUser => 'مستخدم التوصيل';
 
   @override
-  String get deliveryNotes => 'ملاجظات التوصيل';
+  String get deliveryNotes => 'ملاحظات التوصيل';
 
   @override
   String get theApplicant => 'صاحب الطلب';
@@ -2457,7 +2460,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sparePartNo => 'رقم القطعة المستبدلة';
 
   @override
-  String get deviceStatus => 'حالة الجهاز بعد الإنتهاء';
+  String get deviceStatus => 'حالة الجهاز بعد الانتهاء';
 
   @override
   String get detailedExplanation => 'شرح تفصيلي';
@@ -2647,7 +2650,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get storeDetails => 'تفاصيل المتجر';
 
   @override
-  String get storeProducts => 'منتجات المتحر';
+  String get storeProducts => 'منتجات المتجر';
 
   @override
   String get storeMenu => 'قائمة المتجر';
@@ -2729,9 +2732,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sure => 'متأكد';
-
-  @override
-  String get today => 'اليوم';
 
   @override
   String get week => 'اسبوع';
@@ -2824,7 +2824,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onSomeProducts => 'على بعض المنتجات';
 
   @override
-  String get suggestions => 'الأقتراحات';
+  String get suggestions => 'الاقتراحات';
 
   @override
   String get relatedProducts => 'منتجات ذات صلة';
@@ -2860,7 +2860,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get storeQuestion => 'كيف كانت تجربتك مع المتجر؟';
 
   @override
-  String get productQuestion => 'كيف كانت تجربتك معهذا المنتج؟';
+  String get productQuestion => 'كيف كانت تجربتك مع هذا المنتج؟';
 
   @override
   String get productVariationQuestion => 'كيف كانت تجربتك مع المنتج؟';
@@ -2869,7 +2869,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deliveryUserQuestion => 'كيف كانت خدمة التوصيل؟';
 
   @override
-  String get rateNow => 'قيّم الأن';
+  String get rateNow => 'قيّم الآن';
 
   @override
   String get thisReviewWillBePermanentlyDeletedAreYouSure => 'سيتم حذف هذا التقييم نهائياً. هل أنت متأكد؟';
@@ -2890,7 +2890,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get completeTheOrder => 'إكمال الطلب';
 
   @override
-  String get proceedToCompleteTheOrderAt => 'الإنتقال لإتمام الطلب في';
+  String get proceedToCompleteTheOrderAt => 'الانتقال لإتمام الطلب في';
 
   @override
   String get sorryThisPageIsNotAvailableForGuests => 'عذراً، هذه الصفحة غير متاحة للضيوف.';
@@ -2905,7 +2905,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noInternet => 'يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
 
   @override
-  String get youMustLogin => 'يجب تسجبل الدخول.';
+  String get youMustLogin => 'يجب تسجيل الدخول.';
 
   @override
   String get agent => 'وكيل';
@@ -2950,6 +2950,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reviewSubmitted => 'تم إرسال التقييم بنجاح';
 
   @override
+  String get today => 'اليوم';
+
+  @override
   String get yesterday => 'أمس';
 
   @override
@@ -2964,5 +2967,92 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pleaseLoginFirst => 'يرجى تسجيل الدخول أولاً';
 
   @override
-  String get reviewRequestMessage => 'قام هذا المستخدم بطلب تقييمك له';
+  String get undo => 'تراجع';
+
+  @override
+  String get redo => 'إعادة';
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String get remove => 'حذف';
+
+  @override
+  String get doneLoadingMsg => 'جاري الحفظ...';
+
+  @override
+  String get loadingDialogMsg => 'جاري التحميل...';
+
+  @override
+  String get closeEditorWarningTitle => 'إغلاق المحرر؟';
+
+  @override
+  String get closeEditorWarningMessage => 'هل أنت متأكد من إغلاق المحرر؟ ستفقد جميع التعديلات.';
+
+  @override
+  String get closeEditorWarningConfirmBtn => 'نعم';
+
+  @override
+  String get closeEditorWarningCancelBtn => 'لا';
+
+  @override
+  String get paint => 'رسم';
+
+  @override
+  String get freestyle => 'حر';
+
+  @override
+  String get arrow => 'سهم';
+
+  @override
+  String get line => 'خط';
+
+  @override
+  String get rectangle => 'مستطيل';
+
+  @override
+  String get circle => 'دائرة';
+
+  @override
+  String get dashLine => 'خط متقطّع';
+
+  @override
+  String get lineWidth => 'حجم الخط';
+
+  @override
+  String get toggleFill => 'تعبئة';
+
+  @override
+  String get cropRotate => 'قص وتدوير';
+
+  @override
+  String get rotate => 'تدوير';
+
+  @override
+  String get ratio => 'نسبة';
+
+  @override
+  String get aspectRatioFree => 'حر';
+
+  @override
+  String get aspectRatioOriginal => 'أصلي';
+
+  @override
+  String get aspectRatioCustom => 'مخصص';
+
+  @override
+  String get filters => 'فلاتر';
+
+  @override
+  String get blur => 'ضبابية';
+
+  @override
+  String get stickers => 'ملصقات';
+
+  @override
+  String get emojis => 'إيموجي';
+
+  @override
+  String get reviewRequestMessage => 'رسالة طلب التقييم';
 }

@@ -68,6 +68,12 @@ extension DashboardRoutingRef on Ref {
     );
   }
 
+  void dashboardToMessages() {
+    router.pushNamed(
+      AppRouterEnum.chat.name,
+    );
+  }
+
   void dashboardToFavoriteAds() {
     router.pushNamed(
       AppRouterEnum.favoriteAds.name,

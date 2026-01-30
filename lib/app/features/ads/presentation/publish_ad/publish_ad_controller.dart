@@ -18,6 +18,7 @@ import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:collection/collection.dart';
 
 import '../../core/values/enums/publish_ad/publish_ad_mode_enum.dart';
 import '../../core/values/enums/publish_ad/publish_ad_step_enum.dart';
@@ -175,7 +176,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       if (categorySpec.type == CategorySpecTypeEnum.selectable) {
         final selectableSpec = categorySpec as SelectableCategorySpec;
 
-        final value = selectableSpec.values!.firstWhere(
+        final value = selectableSpec.values?.firstWhereOrNull(
           (
             SelectableCategorySpecValue element,
           ) {
@@ -183,10 +184,12 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
           },
         );
 
-        updateSelectableCategorySpecValue(
-          specId: selectableSpec.id!,
-          value: value,
-        );
+        if (value != null) {
+          updateSelectableCategorySpecValue(
+            specId: selectableSpec.id!,
+            value: value,
+          );
+        }
       } else if (categorySpec.type == CategorySpecTypeEnum.multiple) {
         final multipleSpec = categorySpec as SelectableCategorySpec;
 
@@ -202,15 +205,16 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
           },
         ).toList();
 
-        final values = multipleSpec.values!.where(
-          (
-            SelectableCategorySpecValue element,
-          ) {
-            return stringValues.contains(
-              element.value,
-            );
-          },
-        ).toList();
+        final values = multipleSpec.values?.where(
+              (
+                SelectableCategorySpecValue element,
+              ) {
+                return stringValues.contains(
+                  element.value,
+                );
+              },
+            ).toList() ??
+            [];
 
         for (final value in values) {
           updateMultipleCategorySpecValue(
@@ -284,8 +288,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     final isCategoryChosen = state.leafCategory != null;
     final isTitleChosen = state.ad.isTitleValid;
 
-    final isAbleToSaveAsDraft =
-        isNotLoading && isNotModeEdit && isNotUpsertingAd && isCategoryChosen && isTitleChosen;
+    final isAbleToSaveAsDraft = isNotLoading && isNotModeEdit && isNotUpsertingAd && isCategoryChosen && isTitleChosen;
 
     if (!isAbleToSaveAsDraft) {
       ref.router.pop();
@@ -939,8 +942,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
 
     current[specId] = value;
 
-    final valueIsChooseSelectableCategorySpec =
-        value.id == SelectableCategorySpecValue.chooseSelectableCategorySpecValueObjId;
+    final valueIsChooseSelectableCategorySpec = value.id == SelectableCategorySpecValue.chooseSelectableCategorySpecValueObjId;
     if (valueIsChooseSelectableCategorySpec) {
       current.remove(
         specId,
@@ -973,8 +975,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       current[specId] = <SelectableCategorySpecValue>{};
     }
     if (!reset) {
-      final valueIsChooseSelectableCategorySpec =
-          value.id == SelectableCategorySpecValue.chooseSelectableCategorySpecValueObjId;
+      final valueIsChooseSelectableCategorySpec = value.id == SelectableCategorySpecValue.chooseSelectableCategorySpecValueObjId;
 
       if (!valueIsChooseSelectableCategorySpec) {
         final currentSet = Set<SelectableCategorySpecValue>.from(

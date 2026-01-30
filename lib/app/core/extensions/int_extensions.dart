@@ -1,7 +1,7 @@
 extension IntExtension on int {
   String get formatSecondsToMinutesAndSeconds {
     final minutes = this ~/ 60;
-    final seconds = (((this / 60) - minutes) * 60).toInt();
+    final seconds = this % 60;
 
     // Format minutes and seconds with leading zeros if needed
     final formattedMinutes = minutes < 10 ? '0$minutes' : '$minutes';

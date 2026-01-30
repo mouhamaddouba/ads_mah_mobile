@@ -33,7 +33,7 @@ linter:
     require_trailing_commas: true
     sort_child_properties_last: true
     unawaited_futures: true
-    use_key_in_widget_constructors: true
+    use_key_in_widget_constructors: true 
 
 formatter:
   page_width: 150

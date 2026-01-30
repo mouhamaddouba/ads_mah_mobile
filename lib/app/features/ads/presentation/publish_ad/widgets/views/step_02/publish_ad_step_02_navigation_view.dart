@@ -16,35 +16,13 @@ class PublishAdStep02NavigationView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final leafCategory = ref.watch(
+    final areRequiredCategorySpecsValid = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.leafCategory,
-      ),
-    );
-    final selectableCategorySpecIdToValue = ref.watch(
-      publishAdControllerProvider.select(
-        (value) => value.selectableCategorySpecIdToValue,
-      ),
-    );
-    final multipleCategorySpecIdToValues = ref.watch(
-      publishAdControllerProvider.select(
-        (value) => value.multipleCategorySpecIdToValues,
-      ),
-    );
-    final quantitativeCategorySpecIdToValue = ref.watch(
-      publishAdControllerProvider.select(
-        (value) => value.quantitativeCategorySpecIdToValue,
+        (value) => value.areRequiredCategorySpecsValid,
       ),
     );
 
-    final isRequiredCategorySpecsInputted = leafCategory?.isRequiredCategorySpecsInputted(
-          selectableCategorySpecIdToValue: selectableCategorySpecIdToValue,
-          multipleCategorySpecIdToValues: multipleCategorySpecIdToValues,
-          quantitativeCategorySpecIdToValue: quantitativeCategorySpecIdToValue,
-        ) ??
-        false;
-
-    final isInputValid = isRequiredCategorySpecsInputted;
+    final isInputValid = areRequiredCategorySpecsValid;
 
     return Row(
       children: [
