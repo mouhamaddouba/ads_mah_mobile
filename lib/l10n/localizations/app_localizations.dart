@@ -6164,6 +6164,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review Request Message'**
   String get reviewRequestMessage;
+
+  /// No description provided for @adBoostPrioritizedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Be Visible at the Top of Search Results'**
+  String get adBoostPrioritizedTitle;
+
+  /// No description provided for @adBoostPrioritizedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your classified ad will appear first among the **top two ads** in the category your ad belongs to.'**
+  String get adBoostPrioritizedDescription;
+
+  /// No description provided for @adBoostPrioritizedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'30,000 S.P'**
+  String get adBoostPrioritizedPrice;
+
+  /// No description provided for @adBoostPrioritizedDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'For 7 days'**
+  String get adBoostPrioritizedDuration;
+
+  /// No description provided for @adBoostSpecialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost Your Ad'**
+  String get adBoostSpecialTitle;
+
+  /// No description provided for @adBoostSpecialDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically **boost your classified ad again** in the search results related to the category it belongs to.'**
+  String get adBoostSpecialDescription;
+
+  /// No description provided for @adBoostSpecialPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'15,000 S.P'**
+  String get adBoostSpecialPrice;
+
+  /// No description provided for @adBoostSpecialDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'For 7 days'**
+  String get adBoostSpecialDuration;
+
+  /// No description provided for @adBoostUrgentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent Ad'**
+  String get adBoostUrgentTitle;
+
+  /// No description provided for @adBoostUrgentDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Take advantage of the \"Urgent\" tag next to **your classified ad** to make it easier to find and stand out in search results.'**
+  String get adBoostUrgentDescription;
+
+  /// No description provided for @adBoostUrgentPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'15,000 S.P'**
+  String get adBoostUrgentPrice;
+
+  /// No description provided for @adBoostUrgentDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Throughout your classified ad\'s publication period'**
+  String get adBoostUrgentDuration;
+
+  /// No description provided for @recommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get recommended;
+
+  /// No description provided for @boostYourClassifiedAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost the effectiveness of publishing your classified ad!'**
+  String get boostYourClassifiedAd;
+
+  /// No description provided for @adBoostBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get adBoostBuy;
+
+  /// No description provided for @adBoostTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} S.P'**
+  String adBoostTotal(String total);
+
+  /// No description provided for @adBoostSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'A request to activate the selected effective boosts for your classified ad has been successfully sent; the boosts will be activated upon approval by the platform administration.'**
+  String get adBoostSuccess;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1018,5 +1018,29 @@
   "blur": "Blur",
   "stickers": "Stickers",
   "emojis": "Emojis",
-  "reviewRequestMessage": "Review Request Message"
+  "reviewRequestMessage": "Review Request Message",
+  "adBoostPrioritizedTitle": "Be Visible at the Top of Search Results",
+  "adBoostPrioritizedDescription": "Your classified ad will appear first among the **top two ads** in the category your ad belongs to.",
+  "adBoostPrioritizedPrice": "30,000 S.P",
+  "adBoostPrioritizedDuration": "For 7 days",
+  "adBoostSpecialTitle": "Boost Your Ad",
+  "adBoostSpecialDescription": "Automatically **boost your classified ad again** in the search results related to the category it belongs to.",
+  "adBoostSpecialPrice": "15,000 S.P",
+  "adBoostSpecialDuration": "For 7 days",
+  "adBoostUrgentTitle": "Urgent Ad",
+  "adBoostUrgentDescription": "Take advantage of the \"Urgent\" tag next to **your classified ad** to make it easier to find and stand out in search results.",
+  "adBoostUrgentPrice": "15,000 S.P",
+  "adBoostUrgentDuration": "Throughout your classified ad's publication period",
+  "recommended": "Recommended",
+  "boostYourClassifiedAd": "Boost the effectiveness of publishing your classified ad!",
+  "adBoostBuy": "Buy",
+  "adBoostTotal": "{total} S.P",
+  "@adBoostTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "adBoostSuccess": "A request to activate the selected effective boosts for your classified ad has been successfully sent; the boosts will be activated upon approval by the platform administration."
 }

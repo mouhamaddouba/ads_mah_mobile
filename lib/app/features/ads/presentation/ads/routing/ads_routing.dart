@@ -30,6 +30,17 @@ extension AdsRouting on BuildContext {
       },
     );
   }
+
+  void adsToAdBoosts({
+    required int adId,
+  }) {
+    pushNamed(
+      AppRouterEnum.adBoosts.name,
+      extra: {
+        AppRouterKeys.adId: adId,
+      },
+    );
+  }
 }
 
 extension AdsRoutingRef on Ref {

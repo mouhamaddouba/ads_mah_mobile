@@ -3066,4 +3066,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewRequestMessage => 'Review Request Message';
+
+  @override
+  String get adBoostPrioritizedTitle => 'Be Visible at the Top of Search Results';
+
+  @override
+  String get adBoostPrioritizedDescription => 'Your classified ad will appear first among the **top two ads** in the category your ad belongs to.';
+
+  @override
+  String get adBoostPrioritizedPrice => '30,000 S.P';
+
+  @override
+  String get adBoostPrioritizedDuration => 'For 7 days';
+
+  @override
+  String get adBoostSpecialTitle => 'Boost Your Ad';
+
+  @override
+  String get adBoostSpecialDescription =>
+      'Automatically **boost your classified ad again** in the search results related to the category it belongs to.';
+
+  @override
+  String get adBoostSpecialPrice => '15,000 S.P';
+
+  @override
+  String get adBoostSpecialDuration => 'For 7 days';
+
+  @override
+  String get adBoostUrgentTitle => 'Urgent Ad';
+
+  @override
+  String get adBoostUrgentDescription =>
+      'Take advantage of the \"Urgent\" tag next to **your classified ad** to make it easier to find and stand out in search results.';
+
+  @override
+  String get adBoostUrgentPrice => '15,000 S.P';
+
+  @override
+  String get adBoostUrgentDuration => 'Throughout your classified ad\'s publication period';
+
+  @override
+  String get recommended => 'Recommended';
+
+  @override
+  String get boostYourClassifiedAd => 'Boost the effectiveness of publishing your classified ad!';
+
+  @override
+  String get adBoostBuy => 'Buy';
+
+  @override
+  String adBoostTotal(String total) {
+    return '$total S.P';
+  }
+
+  @override
+  String get adBoostSuccess =>
+      'A request to activate the selected effective boosts for your classified ad has been successfully sent; the boosts will be activated upon approval by the platform administration.';
 }

@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/ads/presentation/ads/routing/ads_routing.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
@@ -60,7 +61,11 @@ class ManageAdControlsWidget extends ConsumerWidget {
             child: AppButtonWidget(
               text: context.localization.sellFaster,
               isGradient: false,
-              onPressed: () {},
+              onPressed: () {
+                context.adsToAdBoosts(
+                  adId: id,
+                );
+              },
             ).addMargin(
               bottom: AppDimensions.marginOrPadding10,
             ),
@@ -70,16 +75,10 @@ class ManageAdControlsWidget extends ConsumerWidget {
         if (status != AdStatusEnum.draft)
           GestureDetector(
             child: AppButtonWidget(
-              text: status == AdStatusEnum.published
-                  ? context.localization.temporarilyPausePublication
-                  : context.localization.resumePublication,
+              text: status == AdStatusEnum.published ? context.localization.temporarilyPausePublication : context.localization.resumePublication,
               isGradient: false,
-              color: status == AdStatusEnum.published
-                  ? context.theme.colorScheme.secondary
-                  : context.theme.colorScheme.primary,
-              textColor: status == AdStatusEnum.published
-                  ? context.theme.colorScheme.onSurface
-                  : context.theme.colorScheme.onPrimary,
+              color: status == AdStatusEnum.published ? context.theme.colorScheme.secondary : context.theme.colorScheme.primary,
+              textColor: status == AdStatusEnum.published ? context.theme.colorScheme.onSurface : context.theme.colorScheme.onPrimary,
               onPressed: () async {
                 final controller = ref.read(
                   adsControllerProvider.notifier,

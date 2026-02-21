@@ -1017,5 +1017,29 @@
   "blur": "ضبابية",
   "stickers": "ملصقات",
   "emojis": "إيموجي",
-  "reviewRequestMessage": "رسالة طلب التقييم"
+  "reviewRequestMessage": "رسالة طلب التقييم",
+  "adBoostPrioritizedTitle": "كن ظاهراً في مقدمة نتائج البحث",
+  "adBoostPrioritizedDescription": "سيظهر إعلانك المبوب بترتيب **الأول من بين ثاني أول إعلانين** ذو ترتيب في الصنف الذي ينتمي إليه الإعلان.",
+  "adBoostPrioritizedPrice": "30,000 ل.س",
+  "adBoostPrioritizedDuration": "لمدة 7 أيام",
+  "adBoostSpecialTitle": "ارفع إعلانك",
+  "adBoostSpecialDescription": "ارفع **إعلانك المبوب من جديد بشكل تلقائي** في نتائج البحث المتعلقة بالصنف الذي ينتمي إليه الإعلان.",
+  "adBoostSpecialPrice": "15,000 ل.س",
+  "adBoostSpecialDuration": "لمدة 7 أيام",
+  "adBoostUrgentTitle": "إعلان عاجل",
+  "adBoostUrgentDescription": "استفد من إشارة \"عاجل\" بجانب **إعلانك المبوب** لتسهيل العثور عليه وتمييزه في نتائج البحث.",
+  "adBoostUrgentPrice": "15,000 ل.س",
+  "adBoostUrgentDuration": "طيلة فترة نشر إعلانك المبوب",
+  "recommended": "موصى به",
+  "boostYourClassifiedAd": "عزّز من فعالية نشر إعلانك المبوب!",
+  "adBoostBuy": "شراء",
+  "adBoostTotal": "{total} ل.س",
+  "@adBoostTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "adBoostSuccess": "تم إرسال طلب بتفعيل معززات الفعالية المنتقاة لإعلانك المبوب بنجاح؛ سيتم تفعيل المعززات عند الموافقة عليها من قبل إدارة المنصة"
 }

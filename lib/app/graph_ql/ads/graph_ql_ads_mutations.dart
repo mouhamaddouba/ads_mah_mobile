@@ -158,4 +158,28 @@ class GraphQLAdsMutations {
       }
     ''';
   }
+
+  static String createAdBoost() {
+    // Parameters
+    final variables = <String>[];
+    final arguments = <String>[];
+
+    variables.add('\$adId: Int!');
+    arguments.add('adId: \$adId');
+
+    variables.add('\$type: String!');
+    arguments.add('type: \$type');
+
+    final variableString = variables.join(', ');
+    final argumentString = arguments.join(', ');
+
+    return '''
+      mutation createAdBoost($variableString) {
+        createAdBoost($argumentString) {
+          status
+          message
+        }
+      }
+    ''';
+  }
 }

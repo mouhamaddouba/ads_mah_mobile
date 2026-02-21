@@ -60,6 +60,7 @@ import '../global_pages/app_video_preview_page.dart';
 import '../features/chat/domain/entities/chat.dart';
 import '../features/chat/presentation/chat/chat_page.dart';
 import '../features/chat/presentation/chat_details/chat_details_page.dart';
+import '../features/ads/presentation/boosts/ad_boosts_page.dart';
 
 part 'app_router_enum.dart';
 
@@ -260,6 +261,27 @@ abstract class AppRouterRoutes {
         GoRouterState state,
       ) {
         return const FavoriteAdsPage();
+      },
+    ),
+
+    // Ad boosts
+    GoRoute(
+      path: AppRouterEnum.adBoosts.path,
+      name: AppRouterEnum.adBoosts.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        final extra = state.extra as Map<String, dynamic>?;
+        final adId = extra?[AppRouterKeys.adId] as int?;
+
+        if (adId == null) {
+          return const AppErrorWidget(
+            message: 'adId is required for adBoosts',
+          );
+        }
+
+        return AdBoostsPage(adId: adId);
       },
     ),
 

@@ -994,6 +994,54 @@ class AdsService {
     return eitherResult;
   }
 
+  Future<Either<Failure, bool>> createAdBoost({
+    required int adId,
+    required String type,
+  }) async {
+    late final Either<Failure, bool> eitherResult;
+
+    final graphQLService = ref.read(
+      graphQLServiceProvider,
+    );
+    await graphQLService.mutation(
+      path: AppUrls.authorized,
+      document: GraphQLAdsMutations.createAdBoost(),
+      variables: {
+        'adId': adId,
+        'type': type,
+      },
+      onSuccess: (
+        Map<String, dynamic> result,
+      ) async {
+        final createAdBoostResponse = result['createAdBoost'] as Map<String, dynamic>?;
+        final status = createAdBoostResponse?['status'] as String?;
+        final message = createAdBoostResponse?['message'] as String?;
+
+        if (status == 'success') {
+          eitherResult = Right(
+            true,
+          );
+        }
+        if (status != 'success') {
+          eitherResult = Right(
+            false,
+          );
+        }
+      },
+      onFailure: (
+        String message,
+      ) async {
+        eitherResult = Left(
+          Failure(
+            message: message,
+          ),
+        );
+      },
+    );
+
+    return eitherResult;
+  }
+
   Future<Either<Failure, List<List<Ad>>>> getHomeAds() async {
     final authService = ref.read(
       authServiceProvider,

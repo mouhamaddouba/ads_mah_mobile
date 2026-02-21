@@ -3061,4 +3061,59 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reviewRequestMessage => 'رسالة طلب التقييم';
+
+  @override
+  String get adBoostPrioritizedTitle => 'كن ظاهراً في مقدمة نتائج البحث';
+
+  @override
+  String get adBoostPrioritizedDescription =>
+      'سيظهر إعلانك المبوب بترتيب **الأول من بين ثاني أول إعلانين** ذو ترتيب في الصنف الذي ينتمي إليه الإعلان.';
+
+  @override
+  String get adBoostPrioritizedPrice => '30,000 ل.س';
+
+  @override
+  String get adBoostPrioritizedDuration => 'لمدة 7 أيام';
+
+  @override
+  String get adBoostSpecialTitle => 'ارفع إعلانك';
+
+  @override
+  String get adBoostSpecialDescription => 'ارفع **إعلانك المبوب من جديد بشكل تلقائي** في نتائج البحث المتعلقة بالصنف الذي ينتمي إليه الإعلان.';
+
+  @override
+  String get adBoostSpecialPrice => '15,000 ل.س';
+
+  @override
+  String get adBoostSpecialDuration => 'لمدة 7 أيام';
+
+  @override
+  String get adBoostUrgentTitle => 'إعلان عاجل';
+
+  @override
+  String get adBoostUrgentDescription => 'استفد من إشارة \"عاجل\" بجانب **إعلانك المبوب** لتسهيل العثور عليه وتمييزه في نتائج البحث.';
+
+  @override
+  String get adBoostUrgentPrice => '15,000 ل.س';
+
+  @override
+  String get adBoostUrgentDuration => 'طيلة فترة نشر إعلانك المبوب';
+
+  @override
+  String get recommended => 'موصى به';
+
+  @override
+  String get boostYourClassifiedAd => 'عزّز من فعالية نشر إعلانك المبوب!';
+
+  @override
+  String get adBoostBuy => 'شراء';
+
+  @override
+  String adBoostTotal(String total) {
+    return '$total ل.س';
+  }
+
+  @override
+  String get adBoostSuccess =>
+      'تم إرسال طلب بتفعيل معززات الفعالية المنتقاة لإعلانك المبوب بنجاح؛ سيتم تفعيل المعززات عند الموافقة عليها من قبل إدارة المنصة';
 }

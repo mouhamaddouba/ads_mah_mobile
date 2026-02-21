@@ -62,6 +62,10 @@ enum AppRouterEnum {
     path: '/adsSearch',
     name: 'adsSearch',
   ),
+  adBoosts(
+    path: '/adBoosts',
+    name: 'adBoosts',
+  ),
 
   // Users
   userDetails(

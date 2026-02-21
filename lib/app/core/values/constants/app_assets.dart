@@ -143,6 +143,10 @@ class AppAssets {
   //
   // String get settings => '$_svgsFlavors/img_settings.svg';
 
+  String get boost01 => '$_svgsFlavors/boost_01.svg';
+  String get boost02 => '$_svgsFlavors/boost_02.svg';
+  String get boost03 => '$_svgsFlavors/boost_03.svg';
+
   ///endregion Svgs
 
   ///region Jsons
