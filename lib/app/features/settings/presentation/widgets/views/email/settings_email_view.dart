@@ -21,6 +21,7 @@ class SettingsEmailView extends StatelessWidget {
     BuildContext context,
   ) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Row(
           children: [

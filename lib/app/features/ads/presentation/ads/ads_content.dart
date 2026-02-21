@@ -199,7 +199,7 @@ class AdsContent extends ConsumerWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppDimensions.marginOrPadding24,
+      spacing: AppDimensions.marginOrPadding16,
       children: [
         // Title and go to search
         if (title.isNotNullOrEmpty || isWithGoToSearch)

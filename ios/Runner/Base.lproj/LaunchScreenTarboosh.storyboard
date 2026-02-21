@@ -38,7 +38,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="LaunchImageTarboosh" width="1152" height="1152"/>
+        <image name="LaunchImageTarboosh" width="617" height="404"/>
         <image name="LaunchBackgroundTarboosh" width="1" height="1"/>
     </resources>
 </document>

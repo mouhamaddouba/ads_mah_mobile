@@ -30,22 +30,25 @@ class PublishAdContent extends ConsumerWidget {
       );
     }
 
-    return ListView(
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
       padding: EdgeInsetsDirectional.all(
         AppDimensions.marginOrPadding24,
       ),
-      children: [
-        // Step title and order
-        const PublishAdStepTitleAndOrderView(),
+      child: Column(
+        children: [
+          // Step title and order
+          const PublishAdStepTitleAndOrderView(),
 
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding50,
-        ),
+          // Space
+          const Gap(
+            AppDimensions.marginOrPadding50,
+          ),
 
-        // Steps container
-        PublishAdStepsContainerView(),
-      ],
+          // Steps container
+          PublishAdStepsContainerView(),
+        ],
+      ),
     );
   }
 }

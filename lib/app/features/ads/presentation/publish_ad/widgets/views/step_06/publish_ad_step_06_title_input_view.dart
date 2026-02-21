@@ -8,8 +8,8 @@ import '../../../../../core/values/constants/ads_constants.dart';
 import '../../../hooks/publish_ad_title_hook.dart';
 import '../../../providers/publish_ad_controller_provider.dart';
 
-class PublishAdStep05TitleInputView extends HookConsumerWidget {
-  const PublishAdStep05TitleInputView({
+class PublishAdStep06TitleInputView extends HookConsumerWidget {
+  const PublishAdStep06TitleInputView({
     super.key,
   });
 

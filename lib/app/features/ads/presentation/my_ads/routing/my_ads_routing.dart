@@ -12,8 +12,8 @@ extension MyAdsRouting on BuildContext {
 }
 
 extension MyAdsRoutingRef on Ref {
-  void myAdsToPublishAd() {
-    router.pushNamed(
+  Future<Object?> myAdsToPublishAd() {
+    return router.pushNamed(
       AppRouterEnum.publishAd.name,
     );
   }

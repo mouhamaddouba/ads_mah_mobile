@@ -50,11 +50,11 @@ extension AdsRoutingRef on Ref {
     );
   }
 
-  void adsToPublishAd({
+  Future<Object?> adsToPublishAd({
     required Ad ad,
     PublishAdModeEnum? mode,
-  }) {
-    router.pushNamed(
+  }) async {
+    return await router.pushNamed(
       AppRouterEnum.publishAd.name,
       extra: {
         if (mode != null) AppRouterKeys.publishAdMode: mode,

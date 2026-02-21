@@ -25,7 +25,7 @@ class AdsView extends ConsumerStatefulWidget {
   final bool isWithFilter;
   final List<String>? activeFilters;
   final bool isWithCategoryTitleFilter;
-  final bool isWithLocationFilter;
+  final bool isWithAddressFilter;
   final bool isWithBoostsTags;
   final bool isWithFavorite;
   final String? title;
@@ -55,7 +55,7 @@ class AdsView extends ConsumerStatefulWidget {
     this.isWithFilter = false,
     this.activeFilters,
     this.isWithCategoryTitleFilter = false,
-    this.isWithLocationFilter = false,
+    this.isWithAddressFilter = false,
     this.isWithBoostsTags = true,
     this.isWithFavorite = true,
     this.isWithGoToSearch = true,
@@ -94,7 +94,7 @@ class _AdsViewState extends ConsumerState<AdsView> {
           isWithFilter: widget.isWithFilter,
           activeFilters: widget.activeFilters,
           isWithCategoryTitleFilter: widget.isWithCategoryTitleFilter,
-          isWithLocationFilter: widget.isWithLocationFilter,
+          isWithAddressFilter: widget.isWithAddressFilter,
           isWithBoostsTags: widget.isWithBoostsTags,
           isWithFavorite: widget.isWithFavorite,
           isWithGoToSearch: widget.isWithGoToSearch,

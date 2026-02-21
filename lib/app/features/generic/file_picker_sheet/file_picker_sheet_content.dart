@@ -24,6 +24,10 @@ class FilePickerSheetContent extends ConsumerWidget {
   ) onFilesSelected;
 
   final bool withCropping;
+  final double? maxWidth;
+  final double? maxHeight;
+  final int? quality;
+  final int? maxFiles;
 
   const FilePickerSheetContent({
     super.key,
@@ -36,6 +40,10 @@ class FilePickerSheetContent extends ConsumerWidget {
     this.withFile = false,
     required this.onFilesSelected,
     this.withCropping = true,
+    this.maxWidth,
+    this.maxHeight,
+    this.quality,
+    this.maxFiles,
   });
 
   @override
@@ -66,13 +74,17 @@ class FilePickerSheetContent extends ConsumerWidget {
                 onTap: () async {
                   final files = await AppMediaUtils.pickImagesFromGallery(
                     withCropping: withCropping,
+                    maxWidth: maxWidth,
+                    maxHeight: maxHeight,
+                    quality: quality,
                   );
 
                   context.pop();
 
                   if (files.isNotEmpty) {
+                    final selectedFiles = maxFiles != null ? files.take(maxFiles!).toList() : files;
                     onFilesSelected(
-                      files,
+                      selectedFiles,
                     );
                   }
                 },
@@ -86,13 +98,17 @@ class FilePickerSheetContent extends ConsumerWidget {
                 onTap: () async {
                   final files = await AppMediaUtils.pickImagesFromCamera(
                     withCropping: withCropping,
+                    maxWidth: maxWidth,
+                    maxHeight: maxHeight,
+                    quality: quality,
                   );
 
                   context.pop();
 
                   if (files.isNotEmpty) {
+                    final selectedFiles = maxFiles != null ? files.take(maxFiles!).toList() : files;
                     onFilesSelected(
-                      files,
+                      selectedFiles,
                     );
                   }
                 },

@@ -1,6 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_register_step_enum.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -41,8 +40,9 @@ class PublishAdStepTitleAndOrderView extends ConsumerWidget {
               PublishAdStepEnum.step01 => context.localization.gettingStarted,
               PublishAdStepEnum.step02 => context.localization.tellUsMore,
               PublishAdStepEnum.step03 => context.localization.addImages,
-              PublishAdStepEnum.step04 => isSupplyAd ? context.localization.setYourPrice : context.localization.nameYourPrice,
-              PublishAdStepEnum.step05 => context.localization.describeYourAdAccurately,
+              PublishAdStepEnum.step04 => context.localization.address,
+              PublishAdStepEnum.step05 => isSupplyAd ? context.localization.setYourPrice : context.localization.nameYourPrice,
+              PublishAdStepEnum.step06 => context.localization.describeYourAdAccurately,
             },
             textColor: context.theme.textTheme.titleMedium!.color,
             fontSize: AppDimensions.fontSize24,
@@ -56,7 +56,7 @@ class PublishAdStepTitleAndOrderView extends ConsumerWidget {
 
         // Step order
         AppTextWidget(
-          '${context.localization.step} ${publishAdStep.order} / ${AuthRegisterStepEnum.values.length}',
+          '${context.localization.step} ${publishAdStep.order} / ${PublishAdStepEnum.values.length}',
           textColor: context.theme.colorScheme.onSurface,
           fontSize: AppDimensions.fontSize14,
           fontWeight: FontWeight.w600,

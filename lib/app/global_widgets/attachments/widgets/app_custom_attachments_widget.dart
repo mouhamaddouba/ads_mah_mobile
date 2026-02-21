@@ -27,6 +27,7 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
   final Function(
     List<XFile> images,
   )? onChanged;
+  final int maxImagesCount;
 
   const AppCustomAttachmentsWidget({
     super.key,
@@ -38,6 +39,7 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
     this.withRemove = true,
     this.initialImages,
     this.onChanged,
+    this.maxImagesCount = AppDimensions.maxAdImagesCount,
   });
 
   @override
@@ -48,6 +50,18 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
     final imagesState = useState<List<XFile>>(
       [
         ...initialImages ?? [],
+      ],
+    );
+
+    useEffect(
+      () {
+        imagesState.value = [
+          ...initialImages ?? [],
+        ];
+        return;
+      },
+      [
+        initialImages,
       ],
     );
 
@@ -221,54 +235,59 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
         ),
 
         // Add
-        Center(
-          child: DottedBorder(
-            options: const RoundedRectDottedBorderOptions(
-              padding: EdgeInsets.zero,
-              radius: Radius.circular(
-                AppDimensions.radius08,
-              ),
-              color: AppColors.gray02,
-              dashPattern: [
-                10,
-                5,
-              ],
-            ),
-            child: AppContainerWidget(
-              width: AppDimensions.width150,
-              height: AppDimensions.height150,
-              borderRadius: AppDimensions.radius08,
-              child: AppIconWidget(
-                iconData: Icons.add,
-                size: AppDimensions.iconSize50,
+        if (imagesState.value.length < maxImagesCount)
+          Center(
+            child: DottedBorder(
+              options: const RoundedRectDottedBorderOptions(
+                padding: EdgeInsets.zero,
+                radius: Radius.circular(
+                  AppDimensions.radius08,
+                ),
                 color: AppColors.gray02,
+                dashPattern: [
+                  10,
+                  5,
+                ],
               ),
-              onTap: () async {
-                await context.showAppModalBottomSheet(
-                  isScrollControlled: false,
-                  widget: FilePickerSheetView(
-                    withPhotoCamera: withPhotoCamera,
-                    withPhotoGallery: withPhotoGallery,
-                    onFilesSelected: (
-                      List<XFile> files,
-                    ) async {
-                      imagesState.value = [
-                        ...imagesState.value,
-                        ...files,
-                      ];
-
-                      onChanged?.call(
-                        [
+              child: AppContainerWidget(
+                width: AppDimensions.width150,
+                height: AppDimensions.height150,
+                borderRadius: AppDimensions.radius08,
+                child: AppIconWidget(
+                  iconData: Icons.add,
+                  size: AppDimensions.iconSize50,
+                  color: AppColors.gray02,
+                ),
+                onTap: () async {
+                  await context.showAppModalBottomSheet(
+                    isScrollControlled: false,
+                    widget: FilePickerSheetView(
+                      withPhotoCamera: withPhotoCamera,
+                      withPhotoGallery: withPhotoGallery,
+                      maxWidth: AppDimensions.adImageMaxWidth,
+                      maxHeight: AppDimensions.adImageMaxHeight,
+                      quality: AppDimensions.adImageQuality,
+                      maxFiles: maxImagesCount - imagesState.value.length,
+                      onFilesSelected: (
+                        List<XFile> files,
+                      ) async {
+                        imagesState.value = [
                           ...imagesState.value,
-                        ],
-                      );
-                    },
-                  ),
-                );
-              },
+                          ...files,
+                        ];
+
+                        onChanged?.call(
+                          [
+                            ...imagesState.value,
+                          ],
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
             ),
           ),
-        ),
       ],
     );
   }

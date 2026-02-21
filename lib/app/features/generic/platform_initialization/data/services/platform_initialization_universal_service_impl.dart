@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+
 import 'package:ads_mah_mobile/app/core/firebase/firebase_crashlytics_utils.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/app_hive_adapter_enum.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/app_hive_db.dart';
@@ -120,15 +120,9 @@ class PlatformInitializationUniversalServiceImpl implements PlatformInitializati
     ErrorWidget.builder = (
       FlutterErrorDetails details,
     ) {
-      return Scaffold(
-        appBar: AppBar(
-          backgroundColor: AppColors.red01,
-          title: Text(
-            'An error occurred'.hardcoded,
-          ),
-        ),
-        backgroundColor: AppColors.red01,
-        body: SingleChildScrollView(
+      return Material(
+        color: AppColors.red01,
+        child: SingleChildScrollView(
           child: AppTextWidget(
             details.toString(),
             textColor: AppColors.white01,

@@ -16,7 +16,7 @@ abstract class AppLauncherUtils {
       uri,
     );
 
-    if (result) {
+    if (!result) {
       throw 'Could not launch $url';
     }
 

@@ -37,7 +37,7 @@ class GraphQLChatQueries {
           image {
             uri
           }
-          location
+          address
         }
         chatMessages {
           id

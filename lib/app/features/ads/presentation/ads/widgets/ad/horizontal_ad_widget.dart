@@ -8,8 +8,8 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/ad_widget_view_model_provider.dart';
+import 'ad_address_widget.dart';
 import 'ad_image_widget.dart';
-import 'ad_location_widget.dart';
 import 'ad_price_widget.dart';
 import 'ad_publisher_user_widget.dart';
 import 'ad_timestamp_widget.dart';
@@ -36,7 +36,7 @@ class HorizontalAdWidget extends ConsumerWidget {
     final user = viewModel.data.user;
     final title = viewModel.data.title;
     final price = viewModel.data.price;
-    final location = viewModel.data.location;
+    final address = viewModel.data.address;
     final formattedPublishedAt = viewModel.data.formattedPublishedAt!;
 
     return AppContainerWidget(
@@ -75,10 +75,10 @@ class HorizontalAdWidget extends ConsumerWidget {
             top: AppDimensions.marginOrPadding04,
           ),
 
-          // Location
-          if (location != null)
-            AdLocationWidget(
-              location: location,
+          // Address
+          if (address != null)
+            AdAddressWidget(
+              address: address,
             ).addMargin(
               bottom: AppDimensions.marginOrPadding04,
             ),

@@ -122,20 +122,20 @@ class ChatDetailsReviewView extends HookConsumerWidget {
                 SizedBox(
                   width: 70,
                   child: isSubmitting.value
-                      ? const Center(
+                      ? Center(
                           child: SizedBox(
                             height: 20,
                             width: 20,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Color(0xFFEF4444),
+                              color: context.theme.colorScheme.primary,
                             ),
                           ),
                         )
                       : AppButtonWidget(
                           text: context.localization.submit,
                           isGradient: false,
-                          color: const Color(0xFFEF4444), // App Red
+                          color: context.theme.colorScheme.primary, // App Red
                           radius: AppDimensions.radius08,
                           height: 40,
                           onPressed: () async {
@@ -215,7 +215,7 @@ class ChatDetailsReviewView extends HookConsumerWidget {
                     controller: commentController,
                     textAlign: TextAlign.right,
                     decoration: InputDecoration(
-                      hintText: "اكتب نص المراجعة (اختياري)",
+                      hintText: 'اكتب نص المراجعة (اختياري)',
                       hintStyle: context.theme.textTheme.bodySmall?.copyWith(
                         color: Colors.grey.shade400,
                       ),

@@ -26,7 +26,7 @@ class AdsUiState {
   final bool isWithFilter;
   final List<String>? activeFilters;
   final bool isWithCategoryTitleFilter;
-  final bool isWithLocationFilter;
+  final bool isWithAddressFilter;
   final bool isWithBoostsTags;
   final bool isWithFavorite;
   final bool isWithGoToSearch;
@@ -185,7 +185,7 @@ class AdsUiState {
     required this.isWithFilter,
     required this.activeFilters,
     required this.isWithCategoryTitleFilter,
-    required this.isWithLocationFilter,
+    required this.isWithAddressFilter,
     required this.isWithBoostsTags,
     required this.isWithFavorite,
     required this.isWithGoToSearch,
@@ -219,7 +219,7 @@ class AdsUiState {
           isWithFilter: false,
           activeFilters: null,
           isWithCategoryTitleFilter: false,
-          isWithLocationFilter: false,
+          isWithAddressFilter: false,
           isWithBoostsTags: false,
           isWithFavorite: false,
           isWithGoToSearch: true,
@@ -252,7 +252,7 @@ class AdsUiState {
     bool? isWithFilter,
     List<String>? activeFilters,
     bool? isWithCategoryTitleFilter,
-    bool? isWithLocationFilter,
+    bool? isWithAddressFilter,
     bool? isWithBoostsTags,
     bool? isWithFavorite,
     bool? isWithGoToSearch,
@@ -289,19 +289,16 @@ class AdsUiState {
         isWithFilter: isWithFilter ?? this.isWithFilter,
         activeFilters: activeFilters ?? this.activeFilters,
         isWithCategoryTitleFilter: isWithCategoryTitleFilter ?? this.isWithCategoryTitleFilter,
-        isWithLocationFilter: isWithLocationFilter ?? this.isWithLocationFilter,
+        isWithAddressFilter: isWithAddressFilter ?? this.isWithAddressFilter,
         isWithBoostsTags: isWithBoostsTags ?? this.isWithBoostsTags,
         isWithFavorite: isWithFavorite ?? this.isWithFavorite,
         isWithGoToSearch: isWithGoToSearch ?? this.isWithGoToSearch,
         title: title ?? this.title,
         isShowOnlyFavorited: isShowOnlyFavorited ?? this.isShowOnlyFavorited,
-        adCategoryTitleToAdOccurrences:
-            adCategoryTitleToAdOccurrences ?? this.adCategoryTitleToAdOccurrences,
+        adCategoryTitleToAdOccurrences: adCategoryTitleToAdOccurrences ?? this.adCategoryTitleToAdOccurrences,
         selectedCategoryTitleFilter: selectedCategoryTitleFilter ?? this.selectedCategoryTitleFilter,
-        currentAdIdsBeingFavoriteToggled:
-            currentAdIdsBeingFavoriteToggled ?? this.currentAdIdsBeingFavoriteToggled,
-        currentAdIdsBeingStatusToggled:
-            currentAdIdsBeingStatusToggled ?? this.currentAdIdsBeingStatusToggled,
+        currentAdIdsBeingFavoriteToggled: currentAdIdsBeingFavoriteToggled ?? this.currentAdIdsBeingFavoriteToggled,
+        currentAdIdsBeingStatusToggled: currentAdIdsBeingStatusToggled ?? this.currentAdIdsBeingStatusToggled,
         currentAdIdsBeingDeleted: currentAdIdsBeingDeleted ?? this.currentAdIdsBeingDeleted,
         currentSelectedAdIds: currentSelectedAdIds ?? this.currentSelectedAdIds,
         onAdFavoriteToggled: onAdFavoriteToggled ?? this.onAdFavoriteToggled,

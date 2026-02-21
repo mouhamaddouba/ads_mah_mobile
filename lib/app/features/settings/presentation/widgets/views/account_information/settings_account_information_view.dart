@@ -20,6 +20,7 @@ class SettingsAccountInformationView extends StatelessWidget {
     BuildContext context,
   ) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: const [
         // Personal title
         SettingsAccountInformationPersonalTitleView(),

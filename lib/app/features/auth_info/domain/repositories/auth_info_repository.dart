@@ -13,6 +13,9 @@ abstract class AuthInfoRepository {
   Future<Either<Failure, DataState<AuthInfoData>>> update({
     required String username,
     required bool twoFactorEnabled,
+    int? governorateId,
+    int? cityId,
+    int? areaId,
   });
 
   Future<Either<Failure, DataState<AuthInfoData>>> changePassword({

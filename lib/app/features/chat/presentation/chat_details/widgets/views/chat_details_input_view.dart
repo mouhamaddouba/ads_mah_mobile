@@ -186,9 +186,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
                     color: Colors.white,
                     size: AppDimensions.iconSize20,
                     withBackground: true,
-                    backgroundColor: const Color(
-                      0xFFEF4444,
-                    ),
+                    backgroundColor: context.theme.colorScheme.primary,
                     backgroundSize: AppDimensions.iconSize40,
                     backgroundRadius: AppDimensions.radius12,
                     onTap: () => _sendMessageWidget(
@@ -221,11 +219,9 @@ class ChatDetailsInputView extends HookConsumerWidget {
                     iconData: (hasReviewPending || canSubmitReview)
                         ? (showReviewSection ? Icons.star_rounded : Icons.star_outline_rounded)
                         : Icons.star_border,
-                    color: const Color(0xFFEF4444),
-                    size: AppDimensions.iconSize24,
+                    color: context.theme.colorScheme.primary,
                     withBorder: true,
-                    borderColor: const Color(0xFFEF4444),
-                    borderWidth: AppDimensions.thickness01,
+                    borderColor: context.theme.colorScheme.primary,
                     withBackground: true,
                     backgroundColor: Colors.white,
                     backgroundSize: AppDimensions.iconSize40,

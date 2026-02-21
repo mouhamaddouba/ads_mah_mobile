@@ -17,8 +17,8 @@ class GraphQLUserPostedAdField extends GraphQLField {
   static const price = GraphQLUserPostedAdField(
     name: 'price',
   );
-  static const location = GraphQLUserPostedAdField(
-    name: 'location',
+  static const address = GraphQLUserPostedAdField(
+    name: 'address',
   );
   static const isFavorited = GraphQLUserPostedAdField(
     name: 'isFavorited',

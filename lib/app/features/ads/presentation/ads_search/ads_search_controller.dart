@@ -322,8 +322,12 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
 
     final selectableCategorySpecIdToValue = state.adsFilterData.selectableCategorySpecIdToValue;
     final multipleCategorySpecIdToValues = state.adsFilterData.multipleCategorySpecIdToValues;
-    final quantitativeCategorySpecIdToMinAndMaxValues =
-        state.adsFilterData.quantitativeCategorySpecIdToMinAndMaxValues;
+    final quantitativeCategorySpecIdToMinAndMaxValues = state.adsFilterData.quantitativeCategorySpecIdToMinAndMaxValues;
+
+    final addressSelection = state.adsFilterData.addressSelection;
+    final governorateId = addressSelection?.governorate?.id;
+    final cityId = addressSelection?.city?.id;
+    final areaId = addressSelection?.area?.id;
 
     final adsService = ref.read(
       adsServiceProvider,
@@ -335,6 +339,9 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       sortType: sortType,
       minPrice: minPrice,
       maxPrice: maxPrice,
+      governorateId: governorateId,
+      cityId: cityId,
+      areaId: areaId,
       selectableCategorySpecIdToValue: selectableCategorySpecIdToValue,
       multipleCategorySpecIdToValues: multipleCategorySpecIdToValues,
       quantitativeCategorySpecIdToMinAndMaxValues: quantitativeCategorySpecIdToMinAndMaxValues,
@@ -398,9 +405,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       appLocalizationsProvider,
     );
 
-    final category = categoryId != null
-        ? state.adsFilterData.categoryIdToCategory[categoryId]!
-        : state.adsFilterData.selectedCategoryFilter;
+    final category = categoryId != null ? state.adsFilterData.categoryIdToCategory[categoryId]! : state.adsFilterData.selectedCategoryFilter;
 
     final isDefinedCategory = categoryId != null;
     bool isDefinedSelectableSpec = false;
@@ -415,9 +420,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       state.adsFilterData.selectedAdMaxPriceFilter,
     );
 
-    final featuredCategorySpec = selectableCategorySpecId == null
-        ? null
-        : state.adsFilterData.categorySpecIdToCategorySpec[selectableCategorySpecId];
+    final featuredCategorySpec = selectableCategorySpecId == null ? null : state.adsFilterData.categorySpecIdToCategorySpec[selectableCategorySpecId];
 
     if (featuredCategorySpec != null) {
       if (featuredCategorySpec.type == CategorySpecTypeEnum.selectable) {
@@ -429,17 +432,14 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
 
     updateAdsFilterData(
       data: state.adsFilterData.copyWith(
-        selectedCategoryFilter:
-            !isDefinedCategory ? state.adsFilterData.selectedCategoryFilter : category,
+        selectedCategoryFilter: !isDefinedCategory ? state.adsFilterData.selectedCategoryFilter : category,
         selectableCategorySpecIdToValue: !isDefinedSelectableSpec
             ? state.adsFilterData.selectableCategorySpecIdToValue
             : {
                 ...state.adsFilterData.selectableCategorySpecIdToValue,
-                featuredCategorySpec!.id!:
-                    (featuredCategorySpec as SelectableCategorySpec).values!.firstWhere(
-                          (SelectableCategorySpecValue value) =>
-                              value.id == selectableCategorySpecSelectedValueId,
-                        ),
+                featuredCategorySpec!.id!: (featuredCategorySpec as SelectableCategorySpec).values!.firstWhere(
+                      (SelectableCategorySpecValue value) => value.id == selectableCategorySpecSelectedValueId,
+                    ),
               },
         multipleCategorySpecIdToValues: !isDefinedMultipleSpec
             ? state.adsFilterData.multipleCategorySpecIdToValues
@@ -447,8 +447,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
                 ...state.adsFilterData.multipleCategorySpecIdToValues,
                 featuredCategorySpec!.id!: {
                   (featuredCategorySpec as SelectableCategorySpec).values!.firstWhere(
-                        (SelectableCategorySpecValue value) =>
-                            value.id == selectableCategorySpecSelectedValueId,
+                        (SelectableCategorySpecValue value) => value.id == selectableCategorySpecSelectedValueId,
                       ),
                 },
               },
@@ -457,8 +456,12 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
 
     final selectableCategorySpecIdToValue = state.adsFilterData.selectableCategorySpecIdToValue;
     final multipleCategorySpecIdToValues = state.adsFilterData.multipleCategorySpecIdToValues;
-    final quantitativeCategorySpecIdToMinAndMaxValues =
-        state.adsFilterData.quantitativeCategorySpecIdToMinAndMaxValues;
+    final quantitativeCategorySpecIdToMinAndMaxValues = state.adsFilterData.quantitativeCategorySpecIdToMinAndMaxValues;
+
+    final addressSelection = state.adsFilterData.addressSelection;
+    final governorateId = addressSelection?.governorate?.id;
+    final cityId = addressSelection?.city?.id;
+    final areaId = addressSelection?.area?.id;
 
     final adsService = ref.read(
       adsServiceProvider,
@@ -470,6 +473,9 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       sortType: sortType,
       minPrice: minPrice,
       maxPrice: maxPrice,
+      governorateId: governorateId,
+      cityId: cityId,
+      areaId: areaId,
       selectableCategorySpecIdToValue: selectableCategorySpecIdToValue,
       multipleCategorySpecIdToValues: multipleCategorySpecIdToValues,
       quantitativeCategorySpecIdToMinAndMaxValues: quantitativeCategorySpecIdToMinAndMaxValues,
@@ -548,8 +554,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
               );
             } else if (spec.type == CategorySpecTypeEnum.quantitative) {
               final quantitativeSpec = spec as QuantitativeCategorySpec;
-              final selectedMinAndMax =
-                  quantitativeCategorySpecIdToMinAndMaxValues[quantitativeSpec.id!];
+              final selectedMinAndMax = quantitativeCategorySpecIdToMinAndMaxValues[quantitativeSpec.id!];
 
               final hasMin = (selectedMinAndMax?.value1).isNotNullOrEmpty;
               final hasMax = (selectedMinAndMax?.value2).isNotNullOrEmpty;

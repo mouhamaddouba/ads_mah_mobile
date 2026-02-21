@@ -10,6 +10,7 @@ import 'step_02/publish_ad_step_02_view.dart';
 import 'step_03/publish_ad_step_03_view.dart';
 import 'step_04/publish_ad_step_04_view.dart';
 import 'step_05/publish_ad_step_05_view.dart';
+import 'step_06/publish_ad_step_06_view.dart';
 
 class PublishAdStepsContainerView extends HookConsumerWidget {
   const PublishAdStepsContainerView({
@@ -50,6 +51,7 @@ class PublishAdStepsContainerView extends HookConsumerWidget {
       PublishAdStepEnum.step03 => const PublishAdStep03View(),
       PublishAdStepEnum.step04 => const PublishAdStep04View(),
       PublishAdStepEnum.step05 => const PublishAdStep05View(),
+      PublishAdStepEnum.step06 => const PublishAdStep06View(),
     };
   }
 }

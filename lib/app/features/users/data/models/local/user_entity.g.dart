@@ -73,5 +73,8 @@ class UserEntityAdapter extends TypeAdapter<UserEntity> {
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) || other is UserEntityAdapter && runtimeType == other.runtimeType && typeId == other.typeId;
+      identical(this, other) ||
+      other is UserEntityAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
 }

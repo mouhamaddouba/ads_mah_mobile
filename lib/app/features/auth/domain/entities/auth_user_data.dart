@@ -5,6 +5,7 @@ import 'package:ads_mah_mobile/app/core/values/constants/enums/date_time_type_en
 import 'package:intl/intl.dart';
 
 import '../../core/values/enums/auth_personal_title_enum.dart';
+import 'package:ads_mah_mobile/app/features/generic/location_selector/domain/entities/location_models.dart';
 
 class AuthUserData {
   final int id;
@@ -26,6 +27,9 @@ class AuthUserData {
   final bool isOnlineVisible;
   final bool isTwoFactorAuthEnabled;
   final String? profilePictureUri;
+  final LocationGovernorate? governorate;
+  final LocationCity? city;
+  final LocationArea? area;
 
   const AuthUserData({
     required this.id,
@@ -47,6 +51,9 @@ class AuthUserData {
     required this.isOnlineVisible,
     required this.isTwoFactorAuthEnabled,
     required this.profilePictureUri,
+    this.governorate,
+    this.city,
+    this.area,
   });
 
   AuthUserData.defaultObj()
@@ -70,6 +77,9 @@ class AuthUserData {
           isOnlineVisible: false,
           isTwoFactorAuthEnabled: false,
           profilePictureUri: null,
+          governorate: null,
+          city: null,
+          area: null,
         );
 
   bool get isUsernameValid => AppValidationUtils.isUsernameValid(
@@ -192,6 +202,9 @@ class AuthUserData {
         isOnlineVisible: json['is_online'],
         isTwoFactorAuthEnabled: json['mfa_required'],
         profilePictureUri: json['profile_pic'] as String?,
+        governorate: json['governorate'] is Map<String, dynamic> ? LocationGovernorate.fromJson(json['governorate'] as Map<String, dynamic>) : null,
+        city: json['city'] is Map<String, dynamic> ? LocationCity.fromJson(json['city'] as Map<String, dynamic>) : null,
+        area: json['area'] is Map<String, dynamic> ? LocationArea.fromJson(json['area'] as Map<String, dynamic>) : null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -214,6 +227,9 @@ class AuthUserData {
         'is_online': isOnlineVisible,
         'mfa_required': isTwoFactorAuthEnabled,
         'profile_pic': profilePictureUri,
+        'governorate': governorate?.toJson(),
+        'city': city?.toJson(),
+        'area': area?.toJson(),
       };
 
   AuthUserData copyWith({
@@ -236,6 +252,9 @@ class AuthUserData {
     bool? isOnlineVisible,
     bool? isTwoFactorAuthEnabled,
     String? profilePictureUri,
+    LocationGovernorate? governorate,
+    LocationCity? city,
+    LocationArea? area,
   }) =>
       AuthUserData(
         id: id ?? this.id,
@@ -257,5 +276,8 @@ class AuthUserData {
         isOnlineVisible: isOnlineVisible ?? this.isOnlineVisible,
         isTwoFactorAuthEnabled: isTwoFactorAuthEnabled ?? this.isTwoFactorAuthEnabled,
         profilePictureUri: profilePictureUri ?? this.profilePictureUri,
+        governorate: governorate ?? this.governorate,
+        city: city ?? this.city,
+        area: area ?? this.area,
       );
 }

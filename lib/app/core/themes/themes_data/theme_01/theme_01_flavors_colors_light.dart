@@ -8,7 +8,7 @@ abstract class Theme01FlavorsColorsLight {
 
   static const scaffoldBackgroundColor = Color(0xfff1f1f1);
 
-  static const primaryTarboosh = Color(0xFFDC3545);
+  static const primaryTarboosh = Color(0xFF4CAF50);
   static const onPrimaryTarboosh = Color(0xFFFCFCFC);
   static final primaryContainerTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.2);
   static final onPrimaryContainerTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.8);

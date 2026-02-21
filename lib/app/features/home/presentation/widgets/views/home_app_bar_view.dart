@@ -22,7 +22,7 @@ class HomeAppBarView extends ConsumerWidget {
   const HomeAppBarView({
     super.key,
     required this.openDrawer,
-    required this.scrollController,
+    this.scrollController,
   });
 
   @override

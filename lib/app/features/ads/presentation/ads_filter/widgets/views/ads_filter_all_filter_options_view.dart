@@ -12,6 +12,7 @@ import 'ads_filter_ad_type_view.dart';
 import 'ads_filter_all_filter_options_selected_category_specs_view.dart';
 import 'ads_filter_category_view.dart';
 import 'ads_filter_clear_view.dart';
+import 'ads_filter_address_view.dart';
 import 'ads_filter_sort_type_view.dart';
 import 'ads_filter_submit_view.dart';
 
@@ -75,6 +76,15 @@ class AdsFilterAllFilterOptionsView extends StatelessWidget {
 
           // Selected category specs
           const AdsFilterAllFilterOptionsSelectedCategorySpecsView(),
+
+          // Divider
+          const AppDividerWidget(
+            color: AppColors.gray03,
+            height: AppDimensions.marginOrPadding24,
+          ),
+
+          // Address
+          const AdsFilterAddressView(),
 
           // Divider
           const AppDividerWidget(

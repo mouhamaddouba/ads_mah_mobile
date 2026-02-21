@@ -50,7 +50,16 @@ class AdDetailsController extends AutoDisposeNotifier<AdDetailsUiState> {
 
   void _onDispose() {}
 
-  void _onResume() {}
+  void _onResume() {
+    final adId = state.viewModel.data.id;
+    if (adId != null) {
+      _getAd(
+        id: adId,
+        onSuccess: (message) async {},
+        onFailure: (message, dialogTypeEnum) async {},
+      );
+    }
+  }
 
   void _onCancel() {}
 

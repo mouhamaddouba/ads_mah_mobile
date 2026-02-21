@@ -407,4 +407,9 @@ abstract class AppDimensions {
   static const zoom20 = 20.0;
 
   ///endregion Zoom.
+
+  static const maxAdImagesCount = 10;
+  static const adImageMaxWidth = 1080.0;
+  static const adImageMaxHeight = 1080.0;
+  static const adImageQuality = 80;
 }

@@ -55,7 +55,7 @@ class GraphQLUsersQueries {
     bool? postedAdIdField,
     bool? postedAdTitleField,
     bool? postedAdPriceField,
-    bool? postedAdLocationField,
+    bool? postedAdAddressField,
     bool? postedAdIsFavoritedField,
     bool? postedAdPublishedAtField,
     bool? postedAdFormattedPublishedAtField,
@@ -128,8 +128,8 @@ class GraphQLUsersQueries {
     if ((postedAdPriceField == true) || (allFields == true && postedAdPriceField != false)) {
       fields.add(GraphQLUserPostedAdField.price);
     }
-    if ((postedAdLocationField == true) || (allFields == true && postedAdLocationField != false)) {
-      fields.add(GraphQLUserPostedAdField.location);
+    if ((postedAdAddressField == true) || (allFields == true && postedAdAddressField != false)) {
+      fields.add(GraphQLUserPostedAdField.address);
     }
     if ((postedAdIsFavoritedField == true) || (allFields == true && postedAdIsFavoritedField != false)) {
       fields.add(GraphQLUserPostedAdField.isFavorited);
@@ -137,8 +137,7 @@ class GraphQLUsersQueries {
     if ((postedAdPublishedAtField == true) || (allFields == true && postedAdPublishedAtField != false)) {
       fields.add(GraphQLUserPostedAdField.publishedAt);
     }
-    if ((postedAdFormattedPublishedAtField == true) ||
-        (allFields == true && postedAdFormattedPublishedAtField != false)) {
+    if ((postedAdFormattedPublishedAtField == true) || (allFields == true && postedAdFormattedPublishedAtField != false)) {
       fields.add(GraphQLUserPostedAdField.formattedPublishedAt);
     }
 
@@ -146,12 +145,10 @@ class GraphQLUsersQueries {
     if ((postedAdCategoryIdField == true) || (allFields == true && postedAdCategoryIdField != false)) {
       fields.add(GraphQLUserPostedAdCategoryField.id);
     }
-    if ((postedAdCategoryParentCategoryIdField == true) ||
-        (allFields == true && postedAdCategoryParentCategoryIdField != false)) {
+    if ((postedAdCategoryParentCategoryIdField == true) || (allFields == true && postedAdCategoryParentCategoryIdField != false)) {
       fields.add(GraphQLUserPostedAdCategoryField.parentCategoryId);
     }
-    if ((postedAdCategoryTitleField == true) ||
-        (allFields == true && postedAdCategoryTitleField != false)) {
+    if ((postedAdCategoryTitleField == true) || (allFields == true && postedAdCategoryTitleField != false)) {
       fields.add(GraphQLUserPostedAdCategoryField.title);
     }
 
@@ -177,14 +174,12 @@ class GraphQLUsersQueries {
     if ((othersReviewTextField == true) || (allFields == true && othersReviewTextField != false)) {
       fields.add(GraphQLUserOthersReviewField.text);
     }
-    if ((othersReviewCreatedAtField == true) ||
-        (allFields == true && othersReviewCreatedAtField != false)) {
+    if ((othersReviewCreatedAtField == true) || (allFields == true && othersReviewCreatedAtField != false)) {
       fields.add(GraphQLUserOthersReviewField.createdAt);
     }
 
     // Others reviews user
-    if ((othersReviewUserUsernameField == true) ||
-        (allFields == true && othersReviewUserUsernameField != false)) {
+    if ((othersReviewUserUsernameField == true) || (allFields == true && othersReviewUserUsernameField != false)) {
       fields.add(GraphQLUserOthersReviewUserField.username);
     }
 
@@ -198,8 +193,7 @@ class GraphQLUsersQueries {
     if ((deviceSessionTitleField == true) || (allFields == true && deviceSessionTitleField != false)) {
       fields.add(GraphQLUserConnectedDeviceField.sessionTitle);
     }
-    if ((deviceAdditionalInfoField == true) ||
-        (allFields == true && deviceAdditionalInfoField != false)) {
+    if ((deviceAdditionalInfoField == true) || (allFields == true && deviceAdditionalInfoField != false)) {
       fields.add(GraphQLUserConnectedDeviceField.additionalInfo);
     }
     if ((deviceIsCurrentField == true) || (allFields == true && deviceIsCurrentField != false)) {
@@ -242,7 +236,7 @@ $selectedFields
     bool? postedAdIdField,
     bool? postedAdTitleField,
     bool? postedAdPriceField,
-    bool? postedAdLocationField,
+    bool? postedAdAddressField,
     bool? postedAdStatusField,
     bool? postedAdIsFavoritedField,
     bool? postedAdCreatedAtField,
@@ -291,22 +285,18 @@ $selectedFields
     }
 
     // User others reviews
-    if ((userOthersReviewRatingField == true) ||
-        (allFields == true && userOthersReviewRatingField != false)) {
+    if ((userOthersReviewRatingField == true) || (allFields == true && userOthersReviewRatingField != false)) {
       fields.add(GraphQLFollowedUserOthersReviewField.rating);
     }
-    if ((userOthersReviewTextField == true) ||
-        (allFields == true && userOthersReviewTextField != false)) {
+    if ((userOthersReviewTextField == true) || (allFields == true && userOthersReviewTextField != false)) {
       fields.add(GraphQLFollowedUserOthersReviewField.text);
     }
-    if ((userOthersReviewCreatedAtField == true) ||
-        (allFields == true && userOthersReviewCreatedAtField != false)) {
+    if ((userOthersReviewCreatedAtField == true) || (allFields == true && userOthersReviewCreatedAtField != false)) {
       fields.add(GraphQLFollowedUserOthersReviewField.createdAt);
     }
 
     // User others reviews user
-    if ((userOthersReviewUsernameField == true) ||
-        (allFields == true && userOthersReviewUsernameField != false)) {
+    if ((userOthersReviewUsernameField == true) || (allFields == true && userOthersReviewUsernameField != false)) {
       fields.add(GraphQLFollowedUserOthersReviewUserField.username);
     }
 
@@ -320,8 +310,8 @@ $selectedFields
     if ((postedAdPriceField == true) || (allFields == true && postedAdPriceField != false)) {
       fields.add(GraphQLUserPostedAdField.price);
     }
-    if ((postedAdLocationField == true) || (allFields == true && postedAdLocationField != false)) {
-      fields.add(GraphQLUserPostedAdField.location);
+    if ((postedAdAddressField == true) || (allFields == true && postedAdAddressField != false)) {
+      fields.add(GraphQLUserPostedAdField.address);
     }
     if ((postedAdStatusField == true) || (allFields == true && postedAdStatusField != false)) {
       fields.add(GraphQLUserPostedAdField.status);
@@ -332,8 +322,7 @@ $selectedFields
     if ((postedAdCreatedAtField == true) || (allFields == true && postedAdCreatedAtField != false)) {
       fields.add(GraphQLUserPostedAdField.createdAt);
     }
-    if ((postedAdFormattedPublishedAtField == true) ||
-        (allFields == true && postedAdFormattedPublishedAtField != false)) {
+    if ((postedAdFormattedPublishedAtField == true) || (allFields == true && postedAdFormattedPublishedAtField != false)) {
       fields.add(GraphQLUserPostedAdField.formattedPublishedAt);
     }
 
@@ -343,8 +332,7 @@ $selectedFields
     }
 
     // Posted ad category
-    if ((postedAdCategoryTitleField == true) ||
-        (allFields == true && postedAdCategoryTitleField != false)) {
+    if ((postedAdCategoryTitleField == true) || (allFields == true && postedAdCategoryTitleField != false)) {
       fields.add(GraphQLUserPostedAdCategoryField.title);
     }
 

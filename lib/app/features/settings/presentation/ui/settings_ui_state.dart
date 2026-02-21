@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/utils/app_validation_utils.dart';
 import '../../../auth/domain/entities/auth_user_data.dart';
+import '../../../generic/location_selector/domain/entities/location_models.dart';
 import '../../core/values/enums/settings_email_step_enum.dart';
 
 @immutable
@@ -20,13 +21,10 @@ class SettingsUiState {
   final bool isEditingResidenceLocation;
   final bool isEditingOnlineStatusVisibility;
   final bool isDeletingUser;
+  final LocationSelection? locationSelection;
 
   bool get isDoingOperation =>
-      isEditingAccountInformation ||
-      isEditingEmail ||
-      isEditingResidenceLocation ||
-      isEditingOnlineStatusVisibility ||
-      isDeletingUser;
+      isEditingAccountInformation || isEditingEmail || isEditingResidenceLocation || isEditingOnlineStatusVisibility || isDeletingUser;
 
   bool get isNewEmailValid => AppValidationUtils.isEmailValid(
         email: newEmail,
@@ -55,6 +53,7 @@ class SettingsUiState {
     required this.totalFromUploadingImage,
     required this.isUploading,
     required this.currentUserInfo,
+    this.locationSelection,
   });
 
   SettingsUiState.defaultObj()
@@ -75,6 +74,7 @@ class SettingsUiState {
           totalFromUploadingImage: 0,
           isUploading: false,
           currentUserInfo: AuthUserInfoEnum.employee,
+          locationSelection: null,
         );
 
   SettingsUiState copyWith({
@@ -94,6 +94,7 @@ class SettingsUiState {
     int? totalFromUploadingImage,
     bool? isUploading,
     AuthUserInfoEnum? currentUserInfo,
+    LocationSelection? locationSelection,
   }) =>
       SettingsUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -106,12 +107,12 @@ class SettingsUiState {
         isEditingAccountInformation: isEditingAccountInformation ?? this.isEditingAccountInformation,
         isEditingEmail: isEditingEmail ?? this.isEditingEmail,
         isEditingResidenceLocation: isEditingResidenceLocation ?? this.isEditingResidenceLocation,
-        isEditingOnlineStatusVisibility:
-            isEditingOnlineStatusVisibility ?? this.isEditingOnlineStatusVisibility,
+        isEditingOnlineStatusVisibility: isEditingOnlineStatusVisibility ?? this.isEditingOnlineStatusVisibility,
         isDeletingUser: isDeletingUser ?? this.isDeletingUser,
         sentFromUploadingImage: sentFromUploadingImage ?? this.sentFromUploadingImage,
         totalFromUploadingImage: totalFromUploadingImage ?? this.totalFromUploadingImage,
         isUploading: isUploading ?? this.isUploading,
         currentUserInfo: currentUserInfo ?? this.currentUserInfo,
+        locationSelection: locationSelection ?? this.locationSelection,
       );
 }

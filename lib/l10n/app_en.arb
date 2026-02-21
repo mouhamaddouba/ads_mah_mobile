@@ -1,6 +1,8 @@
 {
   "@@locale": "en",
-  "appName": "Tarboosh",
+  "appName": "طلبك هون",
+  "governorate": "Governorate",
+  "area": "Area",
   "pleaseEnterYourEmail": "Please enter your e-mail",
   "weSentASixDigitCodeToYourEmail": "We sent you a 6-digit verification code to your e-mail",
   "pleaseCheckSpam": "If you don't find the message in your inbox, please make sure to check your spam/unwanted folder as messages sometimes get miscategorized by e-mail service providers like Gmail",

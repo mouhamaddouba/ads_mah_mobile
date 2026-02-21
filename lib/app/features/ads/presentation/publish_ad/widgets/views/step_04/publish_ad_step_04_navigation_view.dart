@@ -16,20 +16,13 @@ class PublishAdStep04NavigationView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isPriceValid = ref.watch(
+    final addressSelection = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.ad.isPriceValid,
-      ),
-    );
-    final isGiveAway = ref.watch(
-      publishAdControllerProvider.select(
-        (value) => value.isGiveAway,
+        (value) => value.addressSelection,
       ),
     );
 
-    final isGiveAwayOrValidPrice = isGiveAway ? true : isPriceValid;
-
-    final isInputValid = isGiveAwayOrValidPrice;
+    final isInputValid = addressSelection != null;
 
     return Row(
       children: [

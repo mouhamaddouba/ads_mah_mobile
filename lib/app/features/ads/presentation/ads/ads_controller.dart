@@ -84,7 +84,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
     required bool isWithFilter,
     required List<String>? activeFilters,
     required bool isWithCategoryTitleFilter,
-    required bool isWithLocationFilter,
+    required bool isWithAddressFilter,
     required bool isWithBoostsTags,
     required bool isWithFavorite,
     required bool isWithGoToSearch,
@@ -121,7 +121,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       isWithFilter: isWithFilter,
       activeFilters: activeFilters,
       isWithCategoryTitleFilter: isWithCategoryTitleFilter,
-      isWithLocationFilter: isWithLocationFilter,
+      isWithAddressFilter: isWithAddressFilter,
       isWithBoostsTags: isWithBoostsTags,
       isWithFavorite: isWithFavorite,
       isWithGoToSearch: isWithGoToSearch,
@@ -1108,9 +1108,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
                       ),
                     viewModels: [...state.viewModels]..[viewModelIndex] = AdViewModel(
                         data: viewModel.data.copyWith(
-                          status: viewModel.data.status == AdStatusEnum.published
-                              ? AdStatusEnum.paused
-                              : AdStatusEnum.published,
+                          status: viewModel.data.status == AdStatusEnum.published ? AdStatusEnum.paused : AdStatusEnum.published,
                         ),
                       ),
                   );
@@ -1175,9 +1173,13 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    ref.adsToPublishAd(
+    await ref.adsToPublishAd(
       mode: PublishAdModeEnum.edit,
       ad: ad,
+    );
+
+    await _refreshAd(
+      adId: ad.id!,
     );
   }
 
@@ -1191,9 +1193,51 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    ref.adsToPublishAd(
+    await ref.adsToPublishAd(
       mode: PublishAdModeEnum.draftFinish,
       ad: ad,
+    );
+
+    await _refreshAd(
+      adId: ad.id!,
+    );
+  }
+
+  Future<void> _refreshAd({
+    required int adId,
+  }) async {
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+
+    final result = await adsService.get(
+      idParameter: adId,
+    );
+
+    result.fold(
+      (
+        Failure failure,
+      ) {},
+      (
+        Ad ad,
+      ) {
+        final viewModelIndex = state.viewModels.indexWhere(
+          (
+            AdViewModel viewModel,
+          ) {
+            return viewModel.data.id == ad.id;
+          },
+        );
+
+        if (viewModelIndex != -1) {
+          state = state.copyWith(
+            viewModels: [...state.viewModels]..[viewModelIndex] = AdViewModel(
+                data: ad,
+              ),
+          );
+          _filter();
+        }
+      },
     );
   }
 

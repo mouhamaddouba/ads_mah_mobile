@@ -82,6 +82,10 @@ class PublishAdStep03ImagesInputView extends ConsumerWidget {
                 widget: FilePickerSheetView(
                   withPhotoCamera: true,
                   withPhotoGallery: true,
+                  maxWidth: AppDimensions.adImageMaxWidth,
+                  maxHeight: AppDimensions.adImageMaxHeight,
+                  quality: AppDimensions.adImageQuality,
+                  maxFiles: AppDimensions.maxAdImagesCount,
                   onFilesSelected: (
                     List<XFile> files,
                   ) async {
@@ -120,13 +124,16 @@ class PublishAdStep03ImagesInputView extends ConsumerWidget {
     }
 
     return AppCustomAttachmentsWidget(
-      initialImages: images?.map(
-        (
-          AdImage image,
-        ) {
-          return image.file!;
-        },
-      ).toList(),
+      initialImages: images
+          ?.map(
+            (
+              AdImage image,
+            ) {
+              return image.file;
+            },
+          )
+          .whereType<XFile>()
+          .toList(),
       onChanged: (
         List<XFile> images,
       ) {

@@ -9,7 +9,13 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Tarboosh';
+  String get appName => 'طلبك هون';
+
+  @override
+  String get governorate => 'Governorate';
+
+  @override
+  String get area => 'Area';
 
   @override
   String get pleaseEnterYourEmail => 'Please enter your e-mail';

@@ -1,13 +1,9 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/ads/core/values/enums/publish_ad/publish_ad_mode_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/providers/publish_ad_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class PublishAdStep05NavigationView extends ConsumerWidget {
@@ -20,39 +16,20 @@ class PublishAdStep05NavigationView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isTitleValid = ref.watch(
+    final isPriceValid = ref.watch(
       publishAdControllerProvider.select(
-        (value) => value.ad.isTitleValid,
+        (value) => value.ad.isPriceValid,
+      ),
+    );
+    final isGiveAway = ref.watch(
+      publishAdControllerProvider.select(
+        (value) => value.isGiveAway,
       ),
     );
 
-    final mode = ref.watch(
-      publishAdControllerProvider.select(
-        (value) => value.mode,
-      ),
-    );
+    final isGiveAwayOrValidPrice = isGiveAway ? true : isPriceValid;
 
-    final isDescriptionValid = ref.watch(
-      publishAdControllerProvider.select(
-        (value) => value.ad.isDescriptionValid,
-      ),
-    );
-
-    final isInputValid = isTitleValid && isDescriptionValid;
-
-    final isUpsertingAd = ref.watch(
-      publishAdControllerProvider.select(
-        (value) => value.isUpsertingAd,
-      ),
-    );
-
-    if (isUpsertingAd) {
-      return const Center(
-        child: AppProgressWidget(
-          size: AppDimensions.circleSize44,
-        ),
-      );
-    }
+    final isInputValid = isGiveAwayOrValidPrice;
 
     return Row(
       children: [
@@ -78,44 +55,18 @@ class PublishAdStep05NavigationView extends ConsumerWidget {
           AppDimensions.marginOrPadding10,
         ),
 
-        // Publish / Edit / Finish
+        // Next
         Expanded(
           flex: 2,
           child: AppButtonWidget(
-            text: switch (mode) {
-              PublishAdModeEnum.create => context.localization.publish,
-              PublishAdModeEnum.edit => context.localization.saveChanges,
-              PublishAdModeEnum.draftFinish => context.localization.publish,
-            },
+            text: context.localization.next,
             disabled: !isInputValid,
             isGradient: false,
             onPressed: () async {
               final controller = ref.read(
                 publishAdControllerProvider.notifier,
               );
-              await controller.step05Next(
-                onSuccess: (
-                  String message,
-                ) async {
-                  context.pop();
-
-                  context.showToast(
-                    message,
-                  );
-                },
-                onFailure: (
-                  String message,
-                  DialogTypeEnum dialogTypeEnum,
-                ) async {
-                  await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: dialogTypeEnum,
-                    onOk: () {
-                      context.pop();
-                    },
-                  );
-                },
-              );
+              await controller.step05Next();
             },
           ),
         ),

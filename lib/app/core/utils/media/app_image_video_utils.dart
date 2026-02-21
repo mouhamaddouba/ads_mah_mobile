@@ -22,8 +22,10 @@ import 'package:image_size_getter/image_size_getter.dart';
 import 'package:mime/mime.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../features/generic/image_editor/core/utils/app_image_editor_utils.dart';
+import '../../env/env_configs.dart';
 import '../../log/app_log_utils.dart';
 import '../app_platform_utils.dart';
 import 'app_file_utils.dart';
@@ -38,6 +40,10 @@ abstract class AppImageVideoUtils {
       Uri.parse(
         url,
       ),
+      headers: {
+        'Accept': 'image/*, application/json',
+        EnvConfigs.headerApplicationKey: EnvConfigs.headerApplicationValue,
+      },
     );
 
     if (response.statusCode != 200) {
@@ -110,9 +116,10 @@ abstract class AppImageVideoUtils {
     try {
       final tempDir = await getTemporaryDirectory();
       final timestamp = DateTime.now().millisecondsSinceEpoch;
+      final uuid = const Uuid().v4();
       final webpPath = path.join(
         tempDir.path,
-        'compressed_$timestamp.webp',
+        'compressed_${timestamp}_$uuid.webp',
       );
 
       final result = await FlutterImageCompress.compressAndGetFile(
@@ -147,9 +154,10 @@ abstract class AppImageVideoUtils {
     try {
       final tempDir = await getTemporaryDirectory();
       final timestamp = DateTime.now().millisecondsSinceEpoch;
+      final uuid = const Uuid().v4();
       final jpegPath = path.join(
         tempDir.path,
-        'compressed_$timestamp.jpg',
+        'compressed_${timestamp}_$uuid.jpg',
       );
 
       final result = await FlutterImageCompress.compressAndGetFile(

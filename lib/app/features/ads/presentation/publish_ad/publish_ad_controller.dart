@@ -27,6 +27,7 @@ import '../../domain/entities/ad_image.dart';
 import '../../providers/ads_service_provider.dart';
 import 'ui/publish_ad_ui_state.dart';
 import 'widgets/views/publish_ad_save_as_draft_pop_view.dart';
+import '../../../generic/location_selector/domain/entities/location_models.dart';
 
 class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
   @override
@@ -108,6 +109,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       _selectCategorySpecsViaAd();
       await _fetchImagesViaAd();
       _selectPriceAndGiveAwayViaAd();
+      _selectAddressViaAd();
 
       //   final base64Images = await Future.wait(
       //     ad.images!.map(
@@ -248,7 +250,11 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
               (
                 AdImage image,
               ) async {
-                final uri = image.uri!;
+                final uri = image.uri;
+
+                if (uri == null) {
+                  return image;
+                }
 
                 final xFile = await AppImageVideoUtils.xFileFromUrl(
                   url: uri,
@@ -277,6 +283,41 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
         isGiveAway: true,
       );
     }
+  }
+
+  void _selectAddressViaAd() {
+    final ad = state.ad;
+
+    if (ad.governorate == null && ad.city == null && ad.area == null) {
+      return;
+    }
+
+    final selection = LocationSelection(
+      governorate: ad.governorate == null
+          ? null
+          : LocationGovernorate(
+              id: ad.governorateId ?? ad.governorate!.id,
+              name: ad.governorate!.name,
+              cities: const [],
+            ),
+      city: ad.city == null
+          ? null
+          : LocationCity(
+              id: ad.cityId ?? ad.city!.id,
+              name: ad.city!.name,
+              areas: const [],
+            ),
+      area: ad.area == null
+          ? null
+          : LocationArea(
+              id: ad.areaId ?? ad.area!.id,
+              name: ad.area!.name,
+            ),
+    );
+
+    updateAddressSelection(
+      selection: selection,
+    );
   }
 
   Future<void> saveAsDraftPop({
@@ -339,7 +380,15 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     goToPreviousStep();
   }
 
-  Future<void> step05Next({
+  Future<void> step05Next() async {
+    goToNextStep();
+  }
+
+  Future<void> step05Back() async {
+    goToPreviousStep();
+  }
+
+  Future<void> step06Next({
     required Future<void> Function(
       String message,
     ) onSuccess,
@@ -362,7 +411,7 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
     }
   }
 
-  Future<void> step05Back() async {
+  Future<void> step06Back() async {
     goToPreviousStep();
   }
 
@@ -724,6 +773,20 @@ class PublishAdController extends AutoDisposeNotifier<PublishAdUiState> {
       isGiveAway: isGiveAway,
       ad: state.ad.copyWith(
         priceText: '',
+      ),
+    );
+  }
+
+  void updateAddressSelection({
+    required LocationSelection selection,
+  }) {
+    state = state.copyWith(
+      addressSelection: selection,
+      ad: state.ad.copyWith(
+        address: selection.fullAddress,
+        governorateId: selection.governorate?.id,
+        cityId: selection.city?.id,
+        areaId: selection.area?.id,
       ),
     );
   }

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/values/enums/publish_ad/publish_ad_mode_enum.dart';
 import '../../../domain/entities/ad.dart';
+import '../../../../generic/location_selector/domain/entities/location_models.dart';
 
 @immutable
 class PublishAdUiState {
@@ -32,6 +33,7 @@ class PublishAdUiState {
   final bool isLoadingCategories;
   final bool isUpsertingAd;
   final bool isLoadingAd;
+  final LocationSelection? addressSelection;
 
   bool get isLoading => isLoadingCategories || isLoadingUser || isLoadingAd;
 
@@ -73,6 +75,7 @@ class PublishAdUiState {
     required this.isLoadingCategories,
     required this.isUpsertingAd,
     required this.isLoadingAd,
+    required this.addressSelection,
   });
 
   PublishAdUiState.defaultObj()
@@ -95,6 +98,7 @@ class PublishAdUiState {
           isLoadingCategories: true,
           isUpsertingAd: false,
           isLoadingAd: true,
+          addressSelection: null,
         );
 
   PublishAdUiState copyWith({
@@ -116,6 +120,7 @@ class PublishAdUiState {
     bool? isLoadingCategories,
     bool? isUpsertingAd,
     bool? isLoadingAd,
+    LocationSelection? addressSelection,
   }) =>
       PublishAdUiState(
         step: step ?? this.step,
@@ -136,6 +141,7 @@ class PublishAdUiState {
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
         isUpsertingAd: isUpsertingAd ?? this.isUpsertingAd,
         isLoadingAd: isLoadingAd ?? this.isLoadingAd,
+        addressSelection: addressSelection ?? this.addressSelection,
       );
 
   bool isQuantitativeValueValid({

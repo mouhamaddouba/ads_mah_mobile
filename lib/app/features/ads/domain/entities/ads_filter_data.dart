@@ -7,6 +7,7 @@ import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectabl
 import 'package:dartz/dartz.dart';
 
 import '../../../categories/domain/entities/category.dart';
+import '../../../generic/location_selector/domain/entities/location_models.dart';
 import '../../core/utils/ad_validation_utils.dart';
 import '../../core/values/enums/ads_filter_options_type_enum.dart';
 import '../../core/values/enums/ads_sort_type_enum.dart';
@@ -21,6 +22,7 @@ class AdsFilterData {
   final Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues;
   final Map<int, Tuple2<String, String>> quantitativeCategorySpecIdToMinAndMaxValues;
 
+  final LocationSelection? addressSelection;
   final AdTypeEnum selectedAdTypeFilter;
   final AdsSortTypeEnum selectedAdSortTypeFilter;
   final String selectedAdMinPriceFilter;
@@ -140,17 +142,13 @@ class AdsFilterData {
 
     if (!isForMaxValue) {
       if (hasMinConstraint) {
-        return !minDefined
-            ? true
-            : min >= minConstraint && (hasMaxConstraint ? min <= maxConstraint : true);
+        return !minDefined ? true : min >= minConstraint && (hasMaxConstraint ? min <= maxConstraint : true);
       }
     }
 
     if (isForMaxValue) {
       if (hasMaxConstraint) {
-        return !maxDefined
-            ? true
-            : max <= maxConstraint && (hasMinConstraint ? max >= minConstraint : true);
+        return !maxDefined ? true : max <= maxConstraint && (hasMinConstraint ? max >= minConstraint : true);
       }
     }
 
@@ -166,6 +164,7 @@ class AdsFilterData {
     required this.selectableCategorySpecIdToValue,
     required this.multipleCategorySpecIdToValues,
     required this.quantitativeCategorySpecIdToMinAndMaxValues,
+    required this.addressSelection,
     required this.selectedAdTypeFilter,
     required this.selectedAdSortTypeFilter,
     required this.selectedAdMinPriceFilter,
@@ -185,6 +184,7 @@ class AdsFilterData {
           selectableCategorySpecIdToValue: const {},
           multipleCategorySpecIdToValues: const {},
           quantitativeCategorySpecIdToMinAndMaxValues: const {},
+          addressSelection: null,
           selectedAdTypeFilter: AdTypeEnum.values.first,
           selectedAdSortTypeFilter: AdsSortTypeEnum.values.first,
           selectedAdMinPriceFilter: '',
@@ -207,6 +207,7 @@ class AdsFilterData {
     Map<int, SelectableCategorySpecValue>? selectableCategorySpecIdToValue,
     Map<int, Set<SelectableCategorySpecValue>>? multipleCategorySpecIdToValues,
     Map<int, Tuple2<String, String>>? quantitativeCategorySpecIdToMinAndMaxValues,
+    LocationSelection? addressSelection,
     AdTypeEnum? selectedAdTypeFilter,
     AdsSortTypeEnum? selectedAdSortTypeFilter,
     String? selectedAdMinPriceFilter,
@@ -221,14 +222,11 @@ class AdsFilterData {
         categoryIdToCategory: categoryIdToCategory ?? this.categoryIdToCategory,
         categorySpecIdToCategorySpec: categorySpecIdToCategorySpec ?? this.categorySpecIdToCategorySpec,
         selectedCategoryFilterSpecIdToChildrenDependencySpecIds:
-            selectedCategoryFilterSpecIdToChildrenDependencySpecIds ??
-                this.selectedCategoryFilterSpecIdToChildrenDependencySpecIds,
-        selectableCategorySpecIdToValue:
-            selectableCategorySpecIdToValue ?? this.selectableCategorySpecIdToValue,
-        multipleCategorySpecIdToValues:
-            multipleCategorySpecIdToValues ?? this.multipleCategorySpecIdToValues,
-        quantitativeCategorySpecIdToMinAndMaxValues: quantitativeCategorySpecIdToMinAndMaxValues ??
-            this.quantitativeCategorySpecIdToMinAndMaxValues,
+            selectedCategoryFilterSpecIdToChildrenDependencySpecIds ?? this.selectedCategoryFilterSpecIdToChildrenDependencySpecIds,
+        selectableCategorySpecIdToValue: selectableCategorySpecIdToValue ?? this.selectableCategorySpecIdToValue,
+        multipleCategorySpecIdToValues: multipleCategorySpecIdToValues ?? this.multipleCategorySpecIdToValues,
+        quantitativeCategorySpecIdToMinAndMaxValues: quantitativeCategorySpecIdToMinAndMaxValues ?? this.quantitativeCategorySpecIdToMinAndMaxValues,
+        addressSelection: addressSelection ?? this.addressSelection,
         selectedAdTypeFilter: selectedAdTypeFilter ?? this.selectedAdTypeFilter,
         selectedAdSortTypeFilter: selectedAdSortTypeFilter ?? this.selectedAdSortTypeFilter,
         selectedAdMinPriceFilter: selectedAdMinPriceFilter ?? this.selectedAdMinPriceFilter,

@@ -2,12 +2,12 @@ import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 
-class AdLocationWidget extends StatelessWidget {
-  final String? location;
+class AdAddressWidget extends StatelessWidget {
+  final String? address;
 
-  const AdLocationWidget({
+  const AdAddressWidget({
     super.key,
-    required this.location,
+    required this.address,
   });
 
   @override
@@ -15,7 +15,7 @@ class AdLocationWidget extends StatelessWidget {
     BuildContext context,
   ) {
     return AppTextWidget(
-      location ?? '',
+      address ?? '',
       maxLines: 2,
       textColor: AppColors.gray10,
     );

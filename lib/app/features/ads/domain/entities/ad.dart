@@ -6,6 +6,7 @@ import '../../../categories/domain/entities/category.dart';
 import '../../../users/domain/entities/user_info.dart';
 import '../../core/utils/ad_validation_utils.dart';
 import '../../core/values/enums/ad_status_enum.dart';
+import 'ad_address_item.dart';
 import 'ad_boost.dart';
 import 'ad_image.dart';
 import 'ad_spec.dart';
@@ -20,7 +21,10 @@ class Ad {
   final String? priceText;
   final List<AdBoost>? boosts;
   final List<AdImage>? images;
-  final String? location;
+  final String? address;
+  final int? governorateId;
+  final int? cityId;
+  final int? areaId;
   final AdStatusEnum? status;
   final bool? isFavorited;
   final DateTime? createdAt;
@@ -32,6 +36,9 @@ class Ad {
   final int? views;
   final List<AdSpec>? specs;
   final List<Ad>? relevantAds;
+  final AdAddressItem? governorate;
+  final AdAddressItem? city;
+  final AdAddressItem? area;
 
   int? get price {
     final isValid = AdValidationUtils.isQuantitativeValueValid(
@@ -69,7 +76,7 @@ class Ad {
     this.priceText,
     this.boosts,
     this.images,
-    this.location,
+    this.address,
     this.status,
     this.isFavorited,
     this.createdAt,
@@ -81,6 +88,12 @@ class Ad {
     this.views,
     this.specs,
     this.relevantAds,
+    this.governorateId,
+    this.cityId,
+    this.areaId,
+    this.governorate,
+    this.city,
+    this.area,
   });
 
   Ad.defaultObj()
@@ -94,7 +107,7 @@ class Ad {
           priceText: '',
           boosts: const [],
           images: const [],
-          location: 'موقع تجريبي',
+          address: 'موقع تجريبي',
           status: AdStatusEnum.values.first,
           isFavorited: false,
           createdAt: DateTime.now(),
@@ -106,6 +119,12 @@ class Ad {
           views: -1,
           specs: const [],
           relevantAds: const [],
+          governorateId: -1,
+          cityId: -1,
+          areaId: -1,
+          governorate: null,
+          city: null,
+          area: null,
         );
 
   factory Ad.fromJson(
@@ -237,7 +256,7 @@ class Ad {
       priceText: price?.toString(),
       boosts: boosts,
       images: images,
-      location: json['location'] as String?,
+      address: json['address'] as String?,
       status: (json['status'] as String?) == null
           ? null
           : AdStatusEnum.values.firstWhere(
@@ -260,6 +279,24 @@ class Ad {
       views: json['views'] as int?,
       specs: specs,
       relevantAds: relevantAds,
+      governorateId: json['governorateId'] as int?,
+      cityId: json['cityId'] as int?,
+      areaId: json['areaId'] as int?,
+      governorate: json['governorate'] == null
+          ? null
+          : AdAddressItem.fromJson(
+              json['governorate'] as Map<String, dynamic>,
+            ),
+      city: json['city'] == null
+          ? null
+          : AdAddressItem.fromJson(
+              json['city'] as Map<String, dynamic>,
+            ),
+      area: json['area'] == null
+          ? null
+          : AdAddressItem.fromJson(
+              json['area'] as Map<String, dynamic>,
+            ),
     );
   }
 
@@ -273,7 +310,7 @@ class Ad {
     String? priceText,
     List<AdBoost>? boosts,
     List<AdImage>? images,
-    String? location,
+    String? address,
     AdStatusEnum? status,
     bool? isFavorited,
     DateTime? createdAt,
@@ -285,6 +322,12 @@ class Ad {
     int? views,
     List<AdSpec>? specs,
     List<Ad>? relevantAds,
+    int? governorateId,
+    int? cityId,
+    int? areaId,
+    AdAddressItem? governorate,
+    AdAddressItem? city,
+    AdAddressItem? area,
   }) =>
       Ad(
         type: type ?? this.type,
@@ -296,7 +339,7 @@ class Ad {
         priceText: priceText ?? this.priceText,
         boosts: boosts ?? this.boosts,
         images: images ?? this.images,
-        location: location ?? this.location,
+        address: address ?? this.address,
         status: status ?? this.status,
         isFavorited: isFavorited ?? this.isFavorited,
         createdAt: createdAt ?? this.createdAt,
@@ -308,6 +351,12 @@ class Ad {
         views: views ?? this.views,
         specs: specs ?? this.specs,
         relevantAds: relevantAds ?? this.relevantAds,
+        governorateId: governorateId ?? this.governorateId,
+        cityId: cityId ?? this.cityId,
+        areaId: areaId ?? this.areaId,
+        governorate: governorate ?? this.governorate,
+        city: city ?? this.city,
+        area: area ?? this.area,
       );
 
   static DateTime? _parseStupidDate(

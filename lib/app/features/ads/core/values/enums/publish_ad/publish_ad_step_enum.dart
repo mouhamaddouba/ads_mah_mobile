@@ -14,6 +14,9 @@ enum PublishAdStepEnum {
   step05(
     order: 5,
   ),
+  step06(
+    order: 6,
+  ),
   ;
 
   final int order;

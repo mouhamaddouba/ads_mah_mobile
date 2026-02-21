@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/features/ads/domain/entities/ad.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/ads_controller.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
@@ -35,19 +36,19 @@ class HomeContent extends HookConsumerWidget {
   ) {
     final scrollController = useScrollController();
 
-    final categoryIdToCategoryTitle = ref.watch(
+    final homeAds = ref.watch(
       homeControllerProvider.select(
-        (value) => value.categoryIdToCategoryTitle,
+        (value) => value.homeAds,
       ),
     );
 
-    final isLoadingCategoryIdToTitle = ref.watch(
+    final isLoadingHomeAds = ref.watch(
       homeControllerProvider.select(
-        (value) => value.isLoadingCategoryIdToTitle,
+        (value) => value.isLoadingHomeAds,
       ),
     );
 
-    if (isLoadingCategoryIdToTitle) {
+    if (isLoadingHomeAds) {
       return const Center(
         child: AppProgressWidget(),
       );
@@ -149,10 +150,16 @@ class HomeContent extends HookConsumerWidget {
                     AppDimensions.marginOrPadding24,
                   ),
 
-                  ...categoryIdToCategoryTitle.entries.map(
+                  ...homeAds.map(
                     (
-                      MapEntry<int, String> categoryIdToTitle,
+                      List<Ad> adsList,
                     ) {
+                      if (adsList.isEmpty) {
+                        return const SizedBox.shrink();
+                      }
+
+                      final categoryTitle = adsList.first.category?.title ?? '';
+
                       return ProviderScope(
                         overrides: [
                           adsControllerProvider.overrideWith(
@@ -160,8 +167,9 @@ class HomeContent extends HookConsumerWidget {
                           ),
                         ],
                         child: AdsView(
-                          title: categoryIdToTitle.value,
-                          categoryId: categoryIdToTitle.key,
+                          title: categoryTitle,
+                          categoryId: adsList.first.category?.id,
+                          ads: adsList,
                         ).addMargin(
                           bottom: AppDimensions.marginOrPadding24,
                         ),

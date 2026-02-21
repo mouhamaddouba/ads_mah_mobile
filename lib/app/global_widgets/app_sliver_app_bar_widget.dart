@@ -75,45 +75,7 @@ class AppSliverAppBarWidget extends HookConsumerWidget {
       0.0,
     );
 
-    useEffect(
-      () {
-        if (scrollController == null) {
-          return null;
-        }
-
-        void listener() {
-          scrollOffsetState.value = scrollController?.offset ?? 0.0;
-        }
-
-        scrollController?.addListener(
-          listener,
-        );
-
-        return () => scrollController?.removeListener(
-              listener,
-            );
-      },
-      [],
-    );
-
     final mExpandedBarHeight = expandedBarHeight ?? context.height * 0.30;
-
-    useEffect(
-      () {
-        isCollapsedState.value = scrollOffsetState.value > (mExpandedBarHeight - AppDimensions.collapsedBarHeight);
-        deltaState.value = scrollController?.hasClients == true
-            ? (scrollOffsetState.value / (mExpandedBarHeight - AppDimensions.collapsedBarHeight)).clamp(
-                0.0,
-                1.0,
-              )
-            : 0.0;
-
-        return null;
-      },
-      [
-        scrollOffsetState.value,
-      ],
-    );
 
     final actionBackgroundColor = Color.lerp(
       expandedActionBackgroundColor ?? context.theme.colorScheme.secondary.applyOpacity(),
@@ -133,83 +95,96 @@ class AppSliverAppBarWidget extends HookConsumerWidget {
       deltaState.value,
     );
 
-    return SliverAppBar(
-      pinned: pinned,
-      floating: floating,
-      snap: false,
-      stretch: true,
-      expandedHeight: mExpandedBarHeight,
-      collapsedHeight: AppDimensions.collapsedBarHeight,
-      leadingWidth: AppDimensions.zero,
-      leading: const SizedBox.shrink(),
-      surfaceTintColor: backgroundColor ?? context.theme.scaffoldBackgroundColor,
-      backgroundColor: backgroundColor ?? context.theme.scaffoldBackgroundColor,
-      flexibleSpace: FlexibleSpaceBar(
-        title: const SizedBox.shrink(),
-        background: flexibleSpaceBarWidget,
-        collapseMode: collapseMode ?? CollapseMode.parallax,
-        expandedTitleScale: 1.0,
-        centerTitle: true,
-        titlePadding: EdgeInsetsDirectional.only(
-          start: AppDimensions.marginOrPadding16,
-          top: AppDimensions.marginOrPadding10,
-          end: AppDimensions.marginOrPadding16,
-          bottom: AppDimensions.marginOrPadding10,
+    return NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        if (notification is ScrollUpdateNotification) {
+          scrollOffsetState.value = notification.metrics.pixels;
+          isCollapsedState.value = scrollOffsetState.value > (mExpandedBarHeight - AppDimensions.collapsedBarHeight);
+          deltaState.value = (scrollOffsetState.value / (mExpandedBarHeight - AppDimensions.collapsedBarHeight)).clamp(
+            0.0,
+            1.0,
+          );
+        }
+        return false;
+      },
+      child: SliverAppBar(
+        pinned: pinned,
+        floating: floating,
+        snap: false,
+        stretch: true,
+        expandedHeight: mExpandedBarHeight,
+        collapsedHeight: AppDimensions.collapsedBarHeight,
+        leadingWidth: AppDimensions.zero,
+        leading: const SizedBox.shrink(),
+        surfaceTintColor: backgroundColor ?? context.theme.scaffoldBackgroundColor,
+        backgroundColor: backgroundColor ?? context.theme.scaffoldBackgroundColor,
+        flexibleSpace: FlexibleSpaceBar(
+          title: const SizedBox.shrink(),
+          background: flexibleSpaceBarWidget,
+          collapseMode: collapseMode ?? CollapseMode.parallax,
+          expandedTitleScale: 1.0,
+          centerTitle: true,
+          titlePadding: EdgeInsetsDirectional.only(
+            start: AppDimensions.marginOrPadding16,
+            top: AppDimensions.marginOrPadding10,
+            end: AppDimensions.marginOrPadding16,
+            bottom: AppDimensions.marginOrPadding10,
+          ),
         ),
-      ),
-      title: Row(
-        children: [
-          // Prefix
-          if (prefixBuilder != null)
-            prefixBuilder!.call(
-              actionBackgroundColor,
-              actionColor,
-            ),
-
-          // Space
-          if (prefixBuilder != null)
-            Gap(
-              AppDimensions.marginOrPadding10,
-            ),
-
-          // Spacer
-          if (title == null && titleBuilder == null) Spacer(),
-
-          // Title builder
-          if (titleBuilder != null)
-            Expanded(
-              child: titleBuilder!.call(
+        title: Row(
+          children: [
+            // Prefix
+            if (prefixBuilder != null)
+              prefixBuilder!.call(
                 actionBackgroundColor,
                 actionColor,
               ),
-            ),
 
-          // Title
-          if (title != null && titleBuilder == null)
-            Expanded(
-              child: AppTextWidget(
-                title ?? '',
-                fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-                textColor: titleColor,
-                fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-                // textColor: isDark ? context.theme.colorScheme.onPrimary : context.theme.textTheme.titleLarge!.color,
-                maxLines: 2,
+            // Space
+            if (prefixBuilder != null)
+              Gap(
+                AppDimensions.marginOrPadding10,
               ),
-            ),
 
-          // Space
-          if (suffixBuilder != null)
-            Gap(
-              AppDimensions.marginOrPadding10,
-            ),
+            // Spacer
+            if (title == null && titleBuilder == null) Spacer(),
 
-          // Suffix
-          if (suffixBuilder != null)
-            suffixBuilder!.call(
-              actionBackgroundColor,
-              actionColor,
-            ),
-        ],
+            // Title builder
+            if (titleBuilder != null)
+              Expanded(
+                child: titleBuilder!.call(
+                  actionBackgroundColor,
+                  actionColor,
+                ),
+              ),
+
+            // Title
+            if (title != null && titleBuilder == null)
+              Expanded(
+                child: AppTextWidget(
+                  title ?? '',
+                  fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
+                  textColor: titleColor,
+                  fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
+                  // textColor: isDark ? context.theme.colorScheme.onPrimary : context.theme.textTheme.titleLarge!.color,
+                  maxLines: 2,
+                ),
+              ),
+
+            // Space
+            if (suffixBuilder != null)
+              Gap(
+                AppDimensions.marginOrPadding10,
+              ),
+
+            // Suffix
+            if (suffixBuilder != null)
+              suffixBuilder!.call(
+                actionBackgroundColor,
+                actionColor,
+              ),
+          ],
+        ),
       ),
     );
   }

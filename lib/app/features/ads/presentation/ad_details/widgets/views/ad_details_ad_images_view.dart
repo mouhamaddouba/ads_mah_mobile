@@ -40,14 +40,14 @@ class AdDetailsAdImagesView extends HookConsumerWidget {
       ),
     );
 
-    final images = viewModel.data.images!;
+    final images = viewModel.data.images ?? [];
 
     final imagesUrls = images
         .map(
           (
             AdImage image,
           ) =>
-              image.uri!,
+              image.uri ?? '',
         )
         .toList();
 

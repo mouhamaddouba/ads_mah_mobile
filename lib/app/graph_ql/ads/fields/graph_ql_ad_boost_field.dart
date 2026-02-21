@@ -11,4 +11,13 @@ class GraphQLAdBoostField extends GraphQLField {
   static const type = GraphQLAdBoostField(
     name: 'type',
   );
+  static const timeout = GraphQLAdBoostField(
+    name: 'timeout',
+  );
+  static const enabled = GraphQLAdBoostField(
+    name: 'enabled',
+  );
+  static const createdAt = GraphQLAdBoostField(
+    name: 'createdAt',
+  );
 }

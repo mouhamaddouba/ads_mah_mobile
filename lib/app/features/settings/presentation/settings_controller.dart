@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../core/values/constants/app_urls.dart';
 import '../../auth/domain/entities/auth_user_data.dart';
+import '../../generic/location_selector/domain/entities/location_models.dart';
 import '../core/values/enums/settings_email_step_enum.dart';
 import '../core/values/enums/settings_type_enum.dart';
 import 'ui/settings_ui_state.dart';
@@ -109,7 +110,6 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
     final mutationDocument = switch (settingsType) {
       SettingsTypeEnum.accountInformation => GraphQLUsersMutations.updateUser(
           allParameters: true,
-          addressParameter: false,
           isOnlineParameter: false,
           mfaRequiredParameter: false,
         ),
@@ -117,7 +117,9 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
           all: true,
         ),
       SettingsTypeEnum.residenceLocation => GraphQLUsersMutations.updateUser(
-          addressParameter: true,
+          governorateIdParameter: true,
+          cityIdParameter: true,
+          areaIdParameter: true,
         ),
       SettingsTypeEnum.onlineStatusVisibility => GraphQLUsersMutations.updateUser(
           isOnlineParameter: true,
@@ -140,7 +142,9 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
         },
       SettingsTypeEnum.residenceLocation => {
           'id': state.user.id,
-          'address': state.user.residenceLocation,
+          'governorateId': state.locationSelection?.governorate?.id,
+          'cityId': state.locationSelection?.city?.id,
+          'areaId': state.locationSelection?.area?.id,
         },
       SettingsTypeEnum.onlineStatusVisibility => {
           'id': state.user.id,
@@ -199,8 +203,7 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
             SettingsTypeEnum.accountInformation => localizations.accountInformationEdittedSuccessfully,
             SettingsTypeEnum.email => localizations.emailEdittedSuccessfully,
             SettingsTypeEnum.residenceLocation => localizations.residenceLocationEdittedSuccessfully,
-            SettingsTypeEnum.onlineStatusVisibility =>
-              localizations.onlineStatusVisibilityEdittedSuccessfully,
+            SettingsTypeEnum.onlineStatusVisibility => localizations.onlineStatusVisibilityEdittedSuccessfully,
           };
 
           await authService.saveAuthUserData(
@@ -541,6 +544,20 @@ class SettingsController extends AutoDisposeNotifier<SettingsUiState> {
 
     state = state.copyWith(
       newEmail: newEmail,
+    );
+  }
+
+  void updateLocationSelection({
+    required LocationSelection selection,
+  }) {
+    state = state.copyWith(
+      locationSelection: selection,
+      user: state.user.copyWith(
+        residenceLocation: selection.fullAddress,
+        governorate: selection.governorate,
+        city: selection.city,
+        area: selection.area,
+      ),
     );
   }
 

@@ -17,8 +17,8 @@ class GraphQLAdRelevantAdField extends GraphQLField {
   static const price = GraphQLAdRelevantAdField(
     name: 'price',
   );
-  static const location = GraphQLAdRelevantAdField(
-    name: 'location',
+  static const address = GraphQLAdRelevantAdField(
+    name: 'address',
   );
   static const isFavorited = GraphQLAdRelevantAdField(
     name: 'isFavorited',

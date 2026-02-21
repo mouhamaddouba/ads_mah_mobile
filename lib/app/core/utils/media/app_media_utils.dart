@@ -10,6 +10,9 @@ import 'app_image_video_utils.dart';
 abstract class AppMediaUtils {
   static Future<List<XFile>> pickImagesFromGallery({
     bool withCropping = true,
+    double? maxWidth,
+    double? maxHeight,
+    int? quality,
   }) async {
     if (AppPlatformUtils.isPlatformWindows || AppPlatformUtils.isPlatformMacOS) {
       return await AppImageVideoUtils.pickImagesFromGalleryForDesktop(
@@ -21,11 +24,17 @@ abstract class AppMediaUtils {
     return AppImageVideoUtils.pickImagesFromGallery(
       allowMultiple: true,
       withCropping: withCropping,
+      maxWidth: maxWidth,
+      maxHeight: maxHeight,
+      quality: quality,
     );
   }
 
   static Future<List<XFile>> pickImagesFromCamera({
     bool withCropping = true,
+    double? maxWidth,
+    double? maxHeight,
+    int? quality,
   }) async {
     if (AppPlatformUtils.isPlatformWindows || AppPlatformUtils.isPlatformMacOS) {
       return await AppImageVideoUtils.pickImagesFromGalleryForDesktop(
@@ -36,6 +45,9 @@ abstract class AppMediaUtils {
 
     return await AppImageVideoUtils.pickImagesFromCamera(
       withCropping: withCropping,
+      maxWidth: maxWidth,
+      maxHeight: maxHeight,
+      quality: quality,
     );
   }
 

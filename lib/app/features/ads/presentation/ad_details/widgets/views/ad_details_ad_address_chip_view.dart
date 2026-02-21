@@ -8,8 +8,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/ad_details_controller_provider.dart';
 
-class AdDetailsAdLocationChipView extends ConsumerWidget {
-  const AdDetailsAdLocationChipView({
+class AdDetailsAdAddressChipView extends ConsumerWidget {
+  const AdDetailsAdAddressChipView({
     super.key,
   });
 
@@ -28,10 +28,10 @@ class AdDetailsAdLocationChipView extends ConsumerWidget {
       appAssetsProvider,
     );
 
-    final location = viewModel.data.location!;
+    final address = viewModel.data.address ?? '';
 
     return AppTextWidget(
-      location,
+      address,
       fontSize: AppDimensions.fontSize14,
       fontWeight: FontWeight.w600,
       isChip: true,
@@ -39,8 +39,8 @@ class AdDetailsAdLocationChipView extends ConsumerWidget {
       backgroundColor: AppColors.blue04,
       backgroundHorizontalPadding: AppDimensions.marginOrPadding10,
       prefix: AppIconWidget(
-        // iconData: Icons.my_location,
-        iconPath: appAssets.location,
+        // iconData: Icons.my_address,
+        iconPath: appAssets.address,
         size: AppDimensions.iconSize18,
       ),
       isFlexible: true,

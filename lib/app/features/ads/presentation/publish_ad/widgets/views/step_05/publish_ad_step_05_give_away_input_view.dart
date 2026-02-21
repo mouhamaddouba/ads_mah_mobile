@@ -5,8 +5,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../providers/publish_ad_controller_provider.dart';
 
-class PublishAdStep04GiveAwayInputView extends ConsumerWidget {
-  const PublishAdStep04GiveAwayInputView({
+class PublishAdStep05GiveAwayInputView extends ConsumerWidget {
+  const PublishAdStep05GiveAwayInputView({
     super.key,
   });
 

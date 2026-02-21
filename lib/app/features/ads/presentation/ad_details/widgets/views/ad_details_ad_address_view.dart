@@ -10,8 +10,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/ad_details_controller_provider.dart';
 
-class AdDetailsAdLocationView extends ConsumerWidget {
-  const AdDetailsAdLocationView({
+class AdDetailsAdAddressView extends ConsumerWidget {
+  const AdDetailsAdAddressView({
     super.key,
   });
 
@@ -26,7 +26,7 @@ class AdDetailsAdLocationView extends ConsumerWidget {
       ),
     );
 
-    final location = viewModel.data.location!;
+    final address = viewModel.data.address!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,9 +44,9 @@ class AdDetailsAdLocationView extends ConsumerWidget {
               AppDimensions.marginOrPadding10,
             ),
 
-            // Location
+            // Address
             AppTextWidget(
-              location,
+              address,
               fontSize: AppDimensions.fontSize24,
             ),
           ],

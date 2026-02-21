@@ -17,8 +17,8 @@ class GraphQLAdAdField extends GraphQLField {
   static const price = GraphQLAdAdField(
     name: 'price',
   );
-  static const location = GraphQLAdAdField(
-    name: 'location',
+  static const address = GraphQLAdAdField(
+    name: 'address',
   );
   static const status = GraphQLAdAdField(
     name: 'status',

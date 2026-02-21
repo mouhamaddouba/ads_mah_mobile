@@ -37,11 +37,12 @@ class _ProfilePageState extends ConsumerState<HomePage> {
             DialogTypeEnum dialogTypeEnum,
           ) async {
             await context.showAlertDialog(
-                message: message,
-                dialogTypeEnum: dialogTypeEnum,
-                onOk: () {
-                  context.pop();
-                });
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                context.pop();
+              },
+            );
           },
         );
       },

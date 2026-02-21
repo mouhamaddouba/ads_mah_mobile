@@ -29,6 +29,7 @@ import '../../auth_info/domain/entities/auth_info_data.dart';
 import '../../auth_info/domain/use_cases/auth_info_update_use_case.dart' as update_name;
 import '../../auth_info/providers/auth_info_update_use_case_provider.dart';
 import '../../profile/presentation/ui/profile_ui_state.dart';
+import '../../generic/location_selector/domain/entities/location_models.dart';
 
 class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
   @override
@@ -198,16 +199,9 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         );
       },
       (DataState<AuthInfoData> dataState) async {
-        final authInfoUserData = dataState.data.user;
         final authInfoTokenData = dataState.data.tokens;
 
-        final updatedUserData = state.user?.copyWith(
-            // id: authInfoUserData.id,
-            // username: authInfoUserData.username,
-            // email: authInfoUserData.email,
-            // phoneNumber: authInfoUserData.phoneNumber,
-            // countryCode: authInfoUserData.countryCode,
-            );
+        final updatedUserData = state.user?.copyWith();
 
         if (updatedUserData != null) {
           final authService = ref.read(
@@ -228,6 +222,93 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
           isLoading: false,
           user: updatedUserData,
           isEditingMode: false,
+        );
+
+        onSuccess(
+          localizations.operationIsDone,
+        );
+      },
+    );
+  }
+
+  void updateLocation({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+    required void Function(
+      String message,
+    ) onSuccess,
+  }) async {
+    final updateUseCase = ref.read(
+      authInfoUpdateUseCaseProvider,
+    );
+
+    final localizations = ref.read(
+      appLocalizationsProvider,
+    );
+
+    final locationSelection = state.locationSelection;
+
+    if (locationSelection == null) {
+      await onFailure(
+        localizations.invalidResidenceLocation,
+        DialogTypeEnum.warning,
+      );
+      return;
+    }
+
+    state = state.copyWith(
+      isLoading: true,
+    );
+
+    final result = await updateUseCase.call(
+      update_name.Params(
+        username: '',
+        twoFactorEnabled: false,
+        governorateId: locationSelection.governorate?.id,
+        cityId: locationSelection.city?.id,
+        areaId: locationSelection.area?.id,
+      ),
+    );
+
+    result.fold(
+      (Failure failure) async {
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (DataState<AuthInfoData> dataState) async {
+        final authInfoTokenData = dataState.data.tokens;
+
+        final updatedUserData = state.user?.copyWith(
+          residenceLocation: locationSelection.fullAddress,
+        );
+
+        if (updatedUserData != null) {
+          final authService = ref.read(
+            authServiceProvider,
+          );
+          authService.saveAuthUserData(
+            authUserData: updatedUserData,
+          );
+          authService.saveTokens(
+            tokens: AuthTokensData(
+              token: authInfoTokenData.token,
+              refreshToken: authInfoTokenData.refreshToken,
+            ),
+          );
+        }
+
+        state = state.copyWith(
+          isLoading: false,
+          user: updatedUserData,
+          // We might want a separate editing mode for location, but for now we can just turn off general editing mode or do nothing
         );
 
         onSuccess(
@@ -386,6 +467,18 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
     );
   }
 
+  void updateLocationSelection({
+    required LocationSelection selection,
+  }) {
+    state = state.copyWith(
+      locationSelection: selection,
+      user: state.user?.copyWith(
+        residenceLocation: selection.fullAddress,
+      ),
+      isSubmitButtonEnabled: true,
+    );
+  }
+
   void toggleEditingMode() {
     state = state.copyWith(
       isEditingMode: !state.isEditingMode,
@@ -485,7 +578,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         isUploading: false,
       );
 
-      await context.showAlertDialog(
+      await context.showAlertDialog<void>(
           message: localizations.someErrorHappened,
           dialogTypeEnum: DialogTypeEnum.error,
           onOk: () {
@@ -503,7 +596,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
           isUploading: false,
         );
 
-        await context.showAlertDialog(
+        await context.showAlertDialog<void>(
             message:
                 '${localizations.youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs} ${AdsConstants.maxImageSizeMegaBytes} ${localizations.megaBytes}',
             dialogTypeEnum: DialogTypeEnum.error,
@@ -584,7 +677,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
             isUploading: false,
           );
 
-          await context.showAlertDialog(
+          await context.showAlertDialog<void>(
               message: message ?? 'Data error',
               dialogTypeEnum: DialogTypeEnum.error,
               onOk: () {
@@ -600,7 +693,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
           isUploading: false,
         );
 
-        await context.showAlertDialog(
+        await context.showAlertDialog<void>(
             message: message,
             dialogTypeEnum: DialogTypeEnum.error,
             onOk: () {
@@ -664,7 +757,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
             isDeleting: false,
           );
 
-          await context.showAlertDialog(
+          await context.showAlertDialog<void>(
               message: message ?? 'Data error',
               dialogTypeEnum: DialogTypeEnum.error,
               onOk: () {
@@ -679,7 +772,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
           isDeleting: false,
         );
 
-        await context.showAlertDialog(
+        await context.showAlertDialog<void>(
             message: message,
             dialogTypeEnum: DialogTypeEnum.error,
             onOk: () {

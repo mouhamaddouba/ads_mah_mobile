@@ -78,8 +78,18 @@ class MyAdsController extends AutoDisposeNotifier<MyAdsUiState> {
     );
   }
 
-  void toPublishAd() {
-    ref.myAdsToPublishAd();
+  Future<void> toPublishAd() async {
+    await ref.myAdsToPublishAd();
+
+    await getAds(
+      onSuccess: (
+        String message,
+      ) async {},
+      onFailure: (
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+      ) async {},
+    );
   }
 
   // Future<void> _getCurrentUser({

@@ -8,8 +8,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../../../core/values/constants/ads_constants.dart';
 import '../../../hooks/publish_ad_description_hook.dart';
 
-class PublishAdStep05DescriptionInputView extends HookConsumerWidget {
-  const PublishAdStep05DescriptionInputView({
+class PublishAdStep06DescriptionInputView extends HookConsumerWidget {
+  const PublishAdStep06DescriptionInputView({
     super.key,
   });
 

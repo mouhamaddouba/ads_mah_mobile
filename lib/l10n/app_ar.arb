@@ -1,6 +1,8 @@
 {
   "@@locale": "ar",
-  "appName": "طربوش",
+  "appName": "طلبك هون",
+  "governorate": "المحافظة",
+  "area": "المنطقة",
   "pleaseEnterYourEmail": "يرجى إدخال عنوان البريد الإلكتروني الخاص بحسابك.",
   "weSentASixDigitCodeToYourEmail": "لقد قمنا بإرسال كود مؤلف من 6 أرقام إلى بريدك الإلكتروني؛ قم بإدخاله في المكان المخصص.",
   "pleaseCheckSpam": "تأكد من تفقدك لمجلد الرسائل الغير مرغوب فيها في بريدك الإلكتروني؛ من الممكن أن يتم تصنيفها ضمن هذا المجلد بشكل غير دقيق في بعض الأحيان من قبل مزودي خدمة البريد الإلكتروني مثل Gmail.",
@@ -64,7 +66,7 @@
   "changeImage": "تغيير الصورة",
   "removeImage": "إزالة الصورة",
   "gettingStarted": "فلنبدأ بالأساسيات",
-  "tarbooshPlatformForClassifiedAds": "منصة طربوش للإعلانات المبوبة",
+  "tarbooshPlatformForClassifiedAds": "منصة طلبك هون للإعلانات المبوبة",
   "tellUsMore": "أخبرنا أكثر",
   "addImages": "أضف صوراً",
   "addRelevantImagesForYourClassifiedAd": "أضف صور ذات صلة بالإعلان المبوب",

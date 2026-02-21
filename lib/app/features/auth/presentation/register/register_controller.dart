@@ -11,6 +11,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/network/api_caller_provider.dart';
 import '../../domain/entities/auth_user_data.dart';
+import '../../../generic/location_selector/domain/entities/location_models.dart';
 import 'ui/register_ui_state.dart';
 
 class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
@@ -380,6 +381,19 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
 
     state = state.copyWith(
       passwordConfirm: passwordConfirm,
+    );
+  }
+
+  void updateLocationSelection({
+    required LocationSelection selection,
+  }) {
+    state = state.copyWith(
+      locationSelection: selection,
+    );
+    updateUser(
+      user: state.user.copyWith(
+        residenceLocation: selection.fullAddress,
+      ),
     );
   }
 

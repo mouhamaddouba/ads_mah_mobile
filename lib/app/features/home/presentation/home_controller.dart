@@ -3,14 +3,15 @@ import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/features/@application/category_types/domain/entities/category_type.dart';
 import 'package:ads_mah_mobile/app/features/@application/category_types/providers/category_types_get_all_use_case_provider.dart';
+import 'package:ads_mah_mobile/app/features/ads/domain/entities/ad.dart';
+import 'package:ads_mah_mobile/app/features/ads/providers/ads_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/home/presentation/routing/home_routing.dart';
 import 'package:ads_mah_mobile/app/features/home/presentation/ui/home_ui_state.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../@application/category_types/domain/use_cases/category_types_get_all_use_case.dart'
-    as get_all_use_case;
+import '../../@application/category_types/domain/use_cases/category_types_get_all_use_case.dart' as get_all_use_case;
 import '../../categories/domain/entities/category.dart';
 import '../../categories/providers/categories_service_provider.dart';
 
@@ -77,7 +78,7 @@ class HomeController extends AutoDisposeNotifier<HomeUiState> {
 
     await Future.wait(
       [
-        _getHomeCategoryIdToCategoryTitle(
+        _getHomeAds(
           onSuccess: (
             String message,
           ) async {},
@@ -94,11 +95,11 @@ class HomeController extends AutoDisposeNotifier<HomeUiState> {
     ) onFailure,
   }) async {
     state = state.copyWith(
-      isLoadingCategoryTitles: true,
-      categoryIdToCategoryTitle: {},
+      isLoadingHomeAds: true,
+      homeAds: [],
     );
 
-    _getHomeCategoryIdToCategoryTitle(
+    _getHomeAds(
       onSuccess: (
         String message,
       ) async {},
@@ -186,6 +187,47 @@ class HomeController extends AutoDisposeNotifier<HomeUiState> {
         state = state.copyWith(
           isLoadingCategoryTitles: false,
           categoryIdToCategoryTitle: categoryIdToCategoryTitle,
+        );
+
+        await onSuccess(
+          '',
+        );
+      },
+    );
+  }
+
+  Future<void> _getHomeAds({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+    final result = await adsService.getHomeAds();
+    result.fold(
+      (
+        Failure failure,
+      ) async {
+        state = state.copyWith(
+          isLoadingHomeAds: false,
+        );
+
+        await onFailure(
+          failure.message,
+          DialogTypeEnum.error,
+        );
+      },
+      (
+        List<List<Ad>> homeAds,
+      ) async {
+        state = state.copyWith(
+          isLoadingHomeAds: false,
+          homeAds: homeAds,
         );
 
         await onSuccess(

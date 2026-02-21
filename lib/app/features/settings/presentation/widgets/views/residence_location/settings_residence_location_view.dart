@@ -15,6 +15,7 @@ class SettingsResidenceLocationView extends StatelessWidget {
     BuildContext context,
   ) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: const [
         // Residence location
         SettingsResidenceLocationInputView(),

@@ -8,9 +8,11 @@ class GraphQLUsersMutations {
     bool? lastNameParameter,
     bool? dateOfBirthParameter,
     bool? bioParameter,
-    bool? addressParameter,
     bool? isOnlineParameter,
     bool? mfaRequiredParameter,
+    bool? governorateIdParameter,
+    bool? cityIdParameter,
+    bool? areaIdParameter,
   }) {
     // Parameters
     final variables = <String>[];
@@ -43,10 +45,6 @@ class GraphQLUsersMutations {
       variables.add('\$bio: String!');
       arguments.add('bio: \$bio');
     }
-    if ((addressParameter == true) || (allParameters == true && addressParameter != false)) {
-      variables.add('\$address: String!');
-      arguments.add('address: \$address');
-    }
     if ((isOnlineParameter == true) || (allParameters == true && isOnlineParameter != false)) {
       variables.add('\$isOnline: Boolean!');
       arguments.add('isOnline: \$isOnline');
@@ -54,6 +52,18 @@ class GraphQLUsersMutations {
     if ((mfaRequiredParameter == true) || (allParameters == true && mfaRequiredParameter != false)) {
       variables.add('\$mfaRequired: Boolean!');
       arguments.add('mfaRequired: \$mfaRequired');
+    }
+    if ((governorateIdParameter == true) || (allParameters == true && governorateIdParameter != false)) {
+      variables.add('\$governorateId: Int!');
+      arguments.add('governorateId: \$governorateId');
+    }
+    if ((cityIdParameter == true) || (allParameters == true && cityIdParameter != false)) {
+      variables.add('\$cityId: Int!');
+      arguments.add('cityId: \$cityId');
+    }
+    if ((areaIdParameter == true) || (allParameters == true && areaIdParameter != false)) {
+      variables.add('\$areaId: Int!');
+      arguments.add('areaId: \$areaId');
     }
 
     final variableString = variables.join(', ');

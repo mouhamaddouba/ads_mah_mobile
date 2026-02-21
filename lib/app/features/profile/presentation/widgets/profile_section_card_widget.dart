@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
@@ -49,7 +50,7 @@ class ProfileSectionCardWidget extends StatelessWidget {
             path: imagePath,
             width: AppDimensions.width80,
             height: AppDimensions.height80,
-            // color: context.theme.colorScheme.primary,
+            color: context.theme.colorScheme.primary,
           ),
 
           // Space

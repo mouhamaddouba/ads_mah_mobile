@@ -17,6 +17,7 @@ class SettingsOnlineStatusVisibilityView extends StatelessWidget {
     BuildContext context,
   ) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         // Online status visibility
         const SettingsOnlineStatusVisibilityInputView(),

@@ -19,10 +19,11 @@ import 'providers/ad_details_controller_provider.dart';
 import 'widgets/views/ad_details_ad_complaint_view.dart';
 import 'widgets/views/ad_details_ad_description_view.dart';
 import 'widgets/views/ad_details_ad_images_view.dart';
-import 'widgets/views/ad_details_ad_location_chip_view.dart';
+import 'widgets/views/ad_details_ad_address_chip_view.dart';
 import 'widgets/views/ad_details_ad_price_view.dart';
 import 'widgets/views/ad_details_ad_title_view.dart';
 import 'widgets/views/ad_details_manage_my_ad_view.dart';
+// import 'widgets/views/ad_details_ad_address_view.dart'; // Future use?
 
 class AdDetailsContent extends ConsumerWidget {
   const AdDetailsContent({
@@ -34,6 +35,7 @@ class AdDetailsContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    // ... existing imports ...
     final isLoadingAdDetailsViewModel = ref.watch(
       adDetailsControllerProvider.select(
         (value) => value.isLoadingAdDetailsViewModel,
@@ -58,7 +60,7 @@ class AdDetailsContent extends ConsumerWidget {
       ),
     );
 
-    final isCurrentUserAd = viewModel.data.user?.id! == currentUser?.id;
+    final isCurrentUserAd = viewModel.data.user?.id == currentUser?.id;
 
     // No data
     if (isFailedLoading) {
@@ -107,11 +109,11 @@ class AdDetailsContent extends ConsumerWidget {
                 AppDimensions.marginOrPadding10,
               ),
 
-              // Ad location chip
+              // Ad address chip
               AppSkeletonizerWidget(
                 isLoading: isLoadingAdDetailsViewModel,
                 isShade: true,
-                child: const AdDetailsAdLocationChipView(),
+                child: const AdDetailsAdAddressChipView(),
               ),
 
               // Manage my ad space
@@ -130,12 +132,13 @@ class AdDetailsContent extends ConsumerWidget {
               ),
 
               // Ad publisher user
-              UserInfoWidget(
-                isCurrentUser: isCurrentUserAd,
-                userInfo: viewModel.data.user!,
-                currentUserId: currentUser?.id ?? -1,
-                isLoading: isLoadingAdDetailsViewModel,
-              ),
+              if (viewModel.data.user != null)
+                UserInfoWidget(
+                  isCurrentUser: isCurrentUserAd,
+                  userInfo: viewModel.data.user!,
+                  currentUserId: currentUser?.id ?? -1,
+                  isLoading: isLoadingAdDetailsViewModel,
+                ),
 
               // Space
               const Gap(
@@ -199,8 +202,8 @@ class AdDetailsContent extends ConsumerWidget {
                     height: AppDimensions.marginOrPadding60,
                   ),
 
-              // Ad location
-              // AdDetailsAdLocationView(),
+              // Ad address
+              // AdDetailsAdAddressView(),
 
               // Divider
               // const AppDividerWidget(
@@ -209,18 +212,19 @@ class AdDetailsContent extends ConsumerWidget {
               // ),
 
               // Ad publisher user follow
-              UserInfoWidget(
-                isCurrentUser: isCurrentUserAd,
-                userInfo: viewModel.data.user!,
-                isWithBorder: false,
-                isWithGoToUserProfile: false,
-                isWithPostedAdCount: false,
-                isWithFollow: true,
-                isWithMemberSince: true,
-                isWithLastSeenAt: true,
-                currentUserId: currentUser?.id ?? -1,
-                isLoading: isLoadingAdDetailsViewModel,
-              ),
+              if (viewModel.data.user != null)
+                UserInfoWidget(
+                  isCurrentUser: isCurrentUserAd,
+                  userInfo: viewModel.data.user!,
+                  isWithBorder: false,
+                  isWithGoToUserProfile: false,
+                  isWithPostedAdCount: false,
+                  isWithFollow: true,
+                  isWithMemberSince: true,
+                  isWithLastSeenAt: true,
+                  currentUserId: currentUser?.id ?? -1,
+                  isLoading: isLoadingAdDetailsViewModel,
+                ),
 
               // Divider
               if (!isLoadingAdDetailsViewModel)

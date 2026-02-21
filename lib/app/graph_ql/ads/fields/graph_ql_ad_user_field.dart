@@ -32,4 +32,7 @@ class GraphQLAdUserField extends GraphQLField {
   static const aggregateRating = GraphQLAdUserField(
     name: 'aggregateRating',
   );
+  static const reviewsCount = GraphQLAdUserField(
+    name: 'reviewsCount',
+  );
 }

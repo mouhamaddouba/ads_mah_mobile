@@ -6,10 +6,13 @@ import 'fields/graph_ql_ad_ad_category_field.dart';
 import 'fields/graph_ql_ad_ad_field.dart';
 import 'fields/graph_ql_ad_ad_image_field.dart';
 import 'fields/graph_ql_ad_ad_user_field.dart';
+import 'fields/graph_ql_ad_area_field.dart';
 import 'fields/graph_ql_ad_boost_field.dart';
 import 'fields/graph_ql_ad_category_field.dart';
 import 'fields/graph_ql_ad_category_parent_category_field.dart';
+import 'fields/graph_ql_ad_city_field.dart';
 import 'fields/graph_ql_ad_field.dart';
+import 'fields/graph_ql_ad_governorate_field.dart';
 import 'fields/graph_ql_ad_image_field.dart';
 import 'fields/graph_ql_ad_relevant_ad_boost_field.dart';
 import 'fields/graph_ql_ad_relevant_ad_category_field.dart';
@@ -75,6 +78,18 @@ class GraphQLAdsQueries {
 
     // Ad images
     bool? imagesUriField,
+
+    // Ad governorate
+    bool? adGovernorateIdField,
+    bool? adGovernorateNameField,
+
+    // Ad city
+    bool? adCityIdField,
+    bool? adCityNameField,
+
+    // Ad area
+    bool? adAreaIdField,
+    bool? adAreaNameField,
   }) {
     // Parameters
     final variables = <String>[];
@@ -112,7 +127,7 @@ class GraphQLAdsQueries {
       fields.add(GraphQLAdField.price);
     }
     if ((adLocationField == true) || (allFields && adLocationField != false)) {
-      fields.add(GraphQLAdField.location);
+      fields.add(GraphQLAdField.address);
     }
     if ((adDescriptionField == true) || (allFields && adDescriptionField != false)) {
       fields.add(GraphQLAdField.description);
@@ -163,14 +178,12 @@ class GraphQLAdsQueries {
     if ((userOthersReviewsTextField == true) || (allFields && userOthersReviewsTextField != false)) {
       fields.add(GraphQLAdUserOthersReviewField.text);
     }
-    if ((userOthersReviewsCreatedAtField == true) ||
-        (allFields && userOthersReviewsCreatedAtField != false)) {
+    if ((userOthersReviewsCreatedAtField == true) || (allFields && userOthersReviewsCreatedAtField != false)) {
       fields.add(GraphQLAdUserOthersReviewField.createdAt);
     }
 
     // Ad user others reviews user
-    if ((userOthersReviewsUserUsernameField == true) ||
-        (allFields && userOthersReviewsUserUsernameField != false)) {
+    if ((userOthersReviewsUserUsernameField == true) || (allFields && userOthersReviewsUserUsernameField != false)) {
       fields.add(GraphQLAdUserOthersReviewUserField.username);
     }
 
@@ -201,6 +214,30 @@ class GraphQLAdsQueries {
     // Ad images
     if ((imagesUriField == true) || (allFields && imagesUriField != false)) {
       fields.add(GraphQLAdImageField.uri);
+    }
+
+    // Ad governorate
+    if ((adGovernorateIdField == true) || (allFields && adGovernorateIdField != false)) {
+      fields.add(GraphQLAdGovernorateField.id);
+    }
+    if ((adGovernorateNameField == true) || (allFields && adGovernorateNameField != false)) {
+      fields.add(GraphQLAdGovernorateField.nameField);
+    }
+
+    // Ad city
+    if ((adCityIdField == true) || (allFields && adCityIdField != false)) {
+      fields.add(GraphQLAdCityField.id);
+    }
+    if ((adCityNameField == true) || (allFields && adCityNameField != false)) {
+      fields.add(GraphQLAdCityField.nameField);
+    }
+
+    // Ad area
+    if ((adAreaIdField == true) || (allFields && adAreaIdField != false)) {
+      fields.add(GraphQLAdAreaField.id);
+    }
+    if ((adAreaNameField == true) || (allFields && adAreaNameField != false)) {
+      fields.add(GraphQLAdAreaField.nameField);
     }
 
     final selectedFields = GraphQLField.buildSelectionSet(
@@ -295,6 +332,18 @@ $selectedFields
 
     // Ad images
     bool? imagesUriField,
+
+    // Ad governorate
+    bool? adGovernorateIdField,
+    bool? adGovernorateNameField,
+
+    // Ad city
+    bool? adCityIdField,
+    bool? adCityNameField,
+
+    // Ad area
+    bool? adAreaIdField,
+    bool? adAreaNameField,
   }) {
     // Parameters
     final variables = <String>[];
@@ -326,7 +375,7 @@ $selectedFields
       fields.add(GraphQLAdField.type);
     }
     if ((adLocationField == true) || (allFields && adLocationField != false)) {
-      fields.add(GraphQLAdField.location);
+      fields.add(GraphQLAdField.address);
     }
     if ((adDescriptionField == true) || (allFields && adDescriptionField != false)) {
       fields.add(GraphQLAdField.description);
@@ -386,14 +435,12 @@ $selectedFields
     if ((userOthersReviewsTextField == true) || (allFields && userOthersReviewsTextField != false)) {
       fields.add(GraphQLAdUserOthersReviewField.text);
     }
-    if ((userOthersReviewsCreatedAtField == true) ||
-        (allFields && userOthersReviewsCreatedAtField != false)) {
+    if ((userOthersReviewsCreatedAtField == true) || (allFields && userOthersReviewsCreatedAtField != false)) {
       fields.add(GraphQLAdUserOthersReviewField.createdAt);
     }
 
     // Ad user others reviews user
-    if ((userOthersReviewsUserUsernameField == true) ||
-        (allFields && userOthersReviewsUserUsernameField != false)) {
+    if ((userOthersReviewsUserUsernameField == true) || (allFields && userOthersReviewsUserUsernameField != false)) {
       fields.add(GraphQLAdUserOthersReviewUserField.username);
     }
 
@@ -439,8 +486,7 @@ $selectedFields
     if ((specCategoryValueTypeField == true) || (allFields && specCategoryValueTypeField != false)) {
       fields.add(GraphQLAdSpecCategorySpecField.valueType);
     }
-    if ((specCategoryMeasurementUnitField == true) ||
-        (allFields && specCategoryMeasurementUnitField != false)) {
+    if ((specCategoryMeasurementUnitField == true) || (allFields && specCategoryMeasurementUnitField != false)) {
       fields.add(GraphQLAdSpecCategorySpecField.measurementUnit);
     }
 
@@ -455,13 +501,12 @@ $selectedFields
       fields.add(GraphQLAdRelevantAdField.price);
     }
     if ((relevantAdLocationField == true) || (allFields && relevantAdLocationField != false)) {
-      fields.add(GraphQLAdRelevantAdField.location);
+      fields.add(GraphQLAdRelevantAdField.address);
     }
     if ((relevantAdIsFavoritedField == true) || (allFields && relevantAdIsFavoritedField != false)) {
       fields.add(GraphQLAdRelevantAdField.isFavorited);
     }
-    if ((relevantAdFormattedPublishedAtField == true) ||
-        (allFields && relevantAdFormattedPublishedAtField != false)) {
+    if ((relevantAdFormattedPublishedAtField == true) || (allFields && relevantAdFormattedPublishedAtField != false)) {
       fields.add(GraphQLAdRelevantAdField.formattedPublishedAt);
     }
 
@@ -486,6 +531,30 @@ $selectedFields
     // Ad images
     if ((imagesUriField == true) || (allFields && imagesUriField != false)) {
       fields.add(GraphQLAdImageField.uri);
+    }
+
+    // Ad governorate
+    if ((adGovernorateIdField == true) || (allFields && adGovernorateIdField != false)) {
+      fields.add(GraphQLAdGovernorateField.id);
+    }
+    if ((adGovernorateNameField == true) || (allFields && adGovernorateNameField != false)) {
+      fields.add(GraphQLAdGovernorateField.nameField);
+    }
+
+    // Ad city
+    if ((adCityIdField == true) || (allFields && adCityIdField != false)) {
+      fields.add(GraphQLAdCityField.id);
+    }
+    if ((adCityNameField == true) || (allFields && adCityNameField != false)) {
+      fields.add(GraphQLAdCityField.nameField);
+    }
+
+    // Ad area
+    if ((adAreaIdField == true) || (allFields && adAreaIdField != false)) {
+      fields.add(GraphQLAdAreaField.id);
+    }
+    if ((adAreaNameField == true) || (allFields && adAreaNameField != false)) {
+      fields.add(GraphQLAdAreaField.nameField);
     }
 
     final selectedFields = GraphQLField.buildSelectionSet(fields: fields);
@@ -544,7 +613,7 @@ $selectedFields
       fields.add(GraphQLAdField.price);
     }
     if ((adLocationField == true) || (allFields && adLocationField != false)) {
-      fields.add(GraphQLAdField.location);
+      fields.add(GraphQLAdField.address);
     }
     if ((adStatusField == true) || (allFields && adStatusField != false)) {
       fields.add(GraphQLAdField.status);
@@ -627,6 +696,15 @@ $selectedFields
     variables.add('\$categoryId: Int');
     arguments.add('categoryId: \$categoryId');
 
+    variables.add('\$governorateId: Int');
+    arguments.add('governorateId: \$governorateId');
+
+    variables.add('\$cityId: Int');
+    arguments.add('cityId: \$cityId');
+
+    variables.add('\$areaId: Int');
+    arguments.add('areaId: \$areaId');
+
     variables.add('\$defaultFilters: String');
     arguments.add('defaultFilters: \$defaultFilters');
 
@@ -655,7 +733,7 @@ $selectedFields
       fields.add(GraphQLAdAdField.price);
     }
     if ((adsAdLocationField == true) || (allFields && adsAdLocationField != false)) {
-      fields.add(GraphQLAdAdField.location);
+      fields.add(GraphQLAdAdField.address);
     }
     if ((adsAdStatusField == true) || (allFields && adsAdStatusField != false)) {
       fields.add(GraphQLAdAdField.status);
@@ -672,8 +750,7 @@ $selectedFields
     if ((adsAdPublishedAtField == true) || (allFields && adsAdPublishedAtField != false)) {
       fields.add(GraphQLAdAdField.publishedAt);
     }
-    if ((adsAdFormattedPublishedAtField == true) ||
-        (allFields && adsAdFormattedPublishedAtField != false)) {
+    if ((adsAdFormattedPublishedAtField == true) || (allFields && adsAdFormattedPublishedAtField != false)) {
       fields.add(GraphQLAdAdField.formattedPublishedAt);
     }
 
@@ -736,8 +813,14 @@ $selectedFields
     variables.add('\$description: String!');
     arguments.add('description: \$description');
 
-    variables.add('\$location: String!');
-    arguments.add('location: \$location');
+    variables.add('\$governorateId: Int!');
+    arguments.add('governorateId: \$governorateId');
+
+    variables.add('\$cityId: Int!');
+    arguments.add('cityId: \$cityId');
+
+    variables.add('\$areaId: Int!');
+    arguments.add('areaId: \$areaId');
 
     variables.add('\$categorySpecs: [String!]');
     arguments.add('categorySpecs: \$categorySpecs');
@@ -786,8 +869,14 @@ mutation createAd($variableString) {
     variables.add('\$description: String!');
     arguments.add('description: \$description');
 
-    variables.add('\$location: String!');
-    arguments.add('location: \$location');
+    variables.add('\$governorateId: Int!');
+    arguments.add('governorateId: \$governorateId');
+
+    variables.add('\$cityId: Int!');
+    arguments.add('cityId: \$cityId');
+
+    variables.add('\$areaId: Int!');
+    arguments.add('areaId: \$areaId');
 
     variables.add('\$categorySpecs: [String!]');
     arguments.add('categorySpecs: \$categorySpecs');
@@ -806,6 +895,145 @@ mutation updateAd($variableString) {
   updateAd($argumentString) {
     status
     message    
+  }
+}''';
+  }
+
+  static String homeAds({
+    bool allFields = false,
+
+    // Fields
+    // Ad
+    bool? adIdField,
+    bool? adTitleField,
+    bool? adPriceField,
+    bool? adLocationField,
+    bool? adDescriptionField,
+    bool? adStatusField,
+    bool? adTypeField,
+    bool? adFavoritesCountField,
+    bool? adViewsField,
+    bool? adIsFavoritedField,
+    bool? adPublishedAtField,
+    bool? adFormattedPublishedAtField,
+    bool? adCreatedAtField,
+    bool? adFormattedCreatedAt,
+
+    // Ad user
+    bool? userUsernameField,
+    bool? userProfilePicField,
+    bool? userReviewsCountField,
+    bool? userAggregateRatingField,
+
+    // Ad category
+    bool? categoryIdField,
+    bool? categoryTitleField,
+
+    // Ad boosts
+    bool? boostsTypeField,
+    bool? boostsTimeoutField,
+    bool? boostsEnabledField,
+    bool? boostsCreatedAtField,
+
+    // Ad images
+    bool? imagesUriField,
+  }) {
+    // Fields
+    final fields = <GraphQLField>[];
+
+    // Ad
+    if ((adIdField == true) || (allFields && adIdField != false)) {
+      fields.add(GraphQLAdField.id);
+    }
+    if ((adTitleField == true) || (allFields && adTitleField != false)) {
+      fields.add(GraphQLAdField.title);
+    }
+    if ((adPriceField == true) || (allFields && adPriceField != false)) {
+      fields.add(GraphQLAdField.price);
+    }
+    if ((adLocationField == true) || (allFields && adLocationField != false)) {
+      fields.add(GraphQLAdField.address);
+    }
+    if ((adDescriptionField == true) || (allFields && adDescriptionField != false)) {
+      fields.add(GraphQLAdField.description);
+    }
+    if ((adStatusField == true) || (allFields && adStatusField != false)) {
+      fields.add(GraphQLAdField.status);
+    }
+    if ((adTypeField == true) || (allFields && adTypeField != false)) {
+      fields.add(GraphQLAdField.type);
+    }
+    if ((adFavoritesCountField == true) || (allFields && adFavoritesCountField != false)) {
+      fields.add(GraphQLAdField.favoritesCount);
+    }
+    if ((adViewsField == true) || (allFields && adViewsField != false)) {
+      fields.add(GraphQLAdField.views);
+    }
+    if ((adIsFavoritedField == true) || (allFields && adIsFavoritedField != false)) {
+      fields.add(GraphQLAdField.isFavorited);
+    }
+    if ((adPublishedAtField == true) || (allFields && adPublishedAtField != false)) {
+      fields.add(GraphQLAdField.publishedAt);
+    }
+    if ((adFormattedPublishedAtField == true) || (allFields && adFormattedPublishedAtField != false)) {
+      fields.add(GraphQLAdField.formattedPublishedAt);
+    }
+    if ((adCreatedAtField == true) || (allFields && adCreatedAtField != false)) {
+      fields.add(GraphQLAdField.createdAt);
+    }
+    if ((adFormattedCreatedAt == true) || (allFields && adFormattedCreatedAt != false)) {
+      fields.add(GraphQLAdField.formattedCreatedAt);
+    }
+
+    // Ad user
+    if ((userUsernameField == true) || (allFields && userUsernameField != false)) {
+      fields.add(GraphQLAdUserField.username);
+    }
+    if ((userProfilePicField == true) || (allFields && userProfilePicField != false)) {
+      fields.add(GraphQLAdUserField.profilePic);
+    }
+    if ((userReviewsCountField == true) || (allFields && userReviewsCountField != false)) {
+      fields.add(GraphQLAdUserField.reviewsCount);
+    }
+    if ((userAggregateRatingField == true) || (allFields && userAggregateRatingField != false)) {
+      fields.add(GraphQLAdUserField.aggregateRating);
+    }
+
+    // Ad category
+    if ((categoryIdField == true) || (allFields && categoryIdField != false)) {
+      fields.add(GraphQLAdCategoryField.id);
+    }
+    if ((categoryTitleField == true) || (allFields && categoryTitleField != false)) {
+      fields.add(GraphQLAdCategoryField.title);
+    }
+
+    // Ad boosts
+    if ((boostsTypeField == true) || (allFields && boostsTypeField != false)) {
+      fields.add(GraphQLAdBoostField.type);
+    }
+    if ((boostsTimeoutField == true) || (allFields && boostsTimeoutField != false)) {
+      fields.add(GraphQLAdBoostField.timeout);
+    }
+    if ((boostsEnabledField == true) || (allFields && boostsEnabledField != false)) {
+      fields.add(GraphQLAdBoostField.enabled);
+    }
+    if ((boostsCreatedAtField == true) || (allFields && boostsCreatedAtField != false)) {
+      fields.add(GraphQLAdBoostField.createdAt);
+    }
+
+    // Ad images
+    if ((imagesUriField == true) || (allFields && imagesUriField != false)) {
+      fields.add(GraphQLAdImageField.uri);
+    }
+
+    final selectedFields = GraphQLField.buildSelectionSet(
+      fields: fields,
+    );
+
+    return '''
+query fetchHomeAds {
+  homeAds {
+    $selectedFields
   }
 }''';
   }

@@ -149,6 +149,7 @@ class AppLabelValueWidget extends StatelessWidget {
 
     return isVertical
         ? Column(
+            mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: content,

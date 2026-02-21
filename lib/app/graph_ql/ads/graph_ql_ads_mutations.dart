@@ -9,7 +9,7 @@ class GraphQLAdsMutations {
     bool? title,
     bool? status,
     bool? description,
-    bool? location,
+    bool? address,
     bool? images,
   }) {
     final variables = <String>[];
@@ -47,9 +47,9 @@ class GraphQLAdsMutations {
       variables.add('\$description: String!');
       arguments.add('description: \$description');
     }
-    if ((location == true) || (all == true && location != false)) {
-      variables.add('\$location: String!');
-      arguments.add('location: \$location');
+    if ((address == true) || (all == true && address != false)) {
+      variables.add('\$address: String!');
+      arguments.add('address: \$address');
     }
     if ((images == true) || (all == true && images != false)) {
       variables.add('\$images: [Upload!]!');

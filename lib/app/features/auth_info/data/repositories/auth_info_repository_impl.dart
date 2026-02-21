@@ -102,6 +102,9 @@ class AuthInfoRepositoryImpl implements AuthInfoRepository {
   Future<Either<Failure, DataState<AuthInfoData>>> update({
     required String username,
     required bool twoFactorEnabled,
+    int? governorateId,
+    int? cityId,
+    int? areaId,
   }) async {
     try {
       final isConnected = await AppNetworkUtilsImpl.instance.isConnected;
@@ -115,6 +118,9 @@ class AuthInfoRepositoryImpl implements AuthInfoRepository {
         data: AuthInfoUpdateRequestDto(
           username: username,
           twoFactorEnabled: twoFactorEnabled,
+          governorateId: governorateId,
+          cityId: cityId,
+          areaId: areaId,
         ),
       );
 

@@ -21,7 +21,7 @@ class AdDetailsAdTitleView extends ConsumerWidget {
       ),
     );
 
-    final title = viewModel.data.title!;
+    final title = viewModel.data.title ?? '';
 
     return AppTextWidget(
       title,

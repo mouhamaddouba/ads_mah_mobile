@@ -23,8 +23,8 @@ class GraphQLAdField extends GraphQLField {
   static const type = GraphQLAdField(
     name: 'type',
   );
-  static const location = GraphQLAdField(
-    name: 'location',
+  static const address = GraphQLAdField(
+    name: 'address',
   );
   static const description = GraphQLAdField(
     name: 'description',

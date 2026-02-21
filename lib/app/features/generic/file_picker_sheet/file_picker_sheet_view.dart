@@ -19,6 +19,10 @@ class FilePickerSheetView extends ConsumerWidget {
   ) onFilesSelected;
 
   final bool withCropping;
+  final double? maxWidth;
+  final double? maxHeight;
+  final int? quality;
+  final int? maxFiles;
 
   const FilePickerSheetView({
     super.key,
@@ -31,6 +35,10 @@ class FilePickerSheetView extends ConsumerWidget {
     this.withAudioRecorder = false,
     this.withFile = false,
     this.withCropping = true,
+    this.maxWidth,
+    this.maxHeight,
+    this.quality,
+    this.maxFiles,
   });
 
   @override
@@ -49,6 +57,10 @@ class FilePickerSheetView extends ConsumerWidget {
         withFile: withFile,
         onFilesSelected: onFilesSelected,
         withCropping: withCropping,
+        maxWidth: maxWidth,
+        maxHeight: maxHeight,
+        quality: quality,
+        maxFiles: maxFiles,
       ),
     );
   }

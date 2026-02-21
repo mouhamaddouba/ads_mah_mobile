@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../auth/domain/entities/auth_user_data.dart';
+import '../../../generic/location_selector/domain/entities/location_models.dart';
 
 @immutable
 class ProfileUiState {
@@ -22,6 +23,7 @@ class ProfileUiState {
   }
 
   final AuthUserInfoEnum currentUserInfo;
+  final LocationSelection? locationSelection;
 
   const ProfileUiState({
     required this.isLoading,
@@ -34,6 +36,7 @@ class ProfileUiState {
     required this.isUploading,
     required this.isDeleting,
     required this.currentUserInfo,
+    required this.locationSelection,
   });
 
   const ProfileUiState.defaultObj()
@@ -48,6 +51,7 @@ class ProfileUiState {
           isUploading: false,
           isDeleting: false,
           currentUserInfo: AuthUserInfoEnum.employee,
+          locationSelection: null,
         );
 
   ProfileUiState copyWith({
@@ -61,6 +65,7 @@ class ProfileUiState {
     bool? isUploading,
     bool? isDeleting,
     AuthUserInfoEnum? currentUserInfo,
+    LocationSelection? locationSelection,
   }) =>
       ProfileUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -73,5 +78,6 @@ class ProfileUiState {
         isUploading: isUploading ?? this.isUploading,
         isDeleting: isDeleting ?? this.isDeleting,
         currentUserInfo: currentUserInfo ?? this.currentUserInfo,
+        locationSelection: locationSelection ?? this.locationSelection,
       );
 }

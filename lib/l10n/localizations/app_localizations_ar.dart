@@ -9,7 +9,13 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appName => 'طربوش';
+  String get appName => 'طلبك هون';
+
+  @override
+  String get governorate => 'المحافظة';
+
+  @override
+  String get area => 'المنطقة';
 
   @override
   String get pleaseEnterYourEmail => 'يرجى إدخال عنوان البريد الإلكتروني الخاص بحسابك.';
@@ -205,7 +211,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gettingStarted => 'فلنبدأ بالأساسيات';
 
   @override
-  String get tarbooshPlatformForClassifiedAds => 'منصة طربوش للإعلانات المبوبة';
+  String get tarbooshPlatformForClassifiedAds => 'منصة طلبك هون للإعلانات المبوبة';
 
   @override
   String get tellUsMore => 'أخبرنا أكثر';

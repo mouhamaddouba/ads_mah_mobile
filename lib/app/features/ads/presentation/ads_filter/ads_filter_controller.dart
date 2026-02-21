@@ -10,6 +10,7 @@ import '../../../categories/domain/entities/selectable_category_spec_value.dart'
 import '../../core/values/enums/ad_type_enum.dart';
 import '../../core/values/enums/ads_filter_options_type_enum.dart';
 import '../../core/values/enums/ads_sort_type_enum.dart';
+import '../../../generic/location_selector/domain/entities/location_models.dart';
 import '../../domain/entities/ads_filter_data.dart';
 import 'ui/ads_filter_ui_state.dart';
 
@@ -103,8 +104,7 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
 
     state = state.copyWith(
       data: state.data.copyWith(
-        selectedCategoryFilterSpecIdToChildrenDependencySpecIds:
-            selectedCategoryFilterSpecIdToChildrenDependencySpecIds,
+        selectedCategoryFilterSpecIdToChildrenDependencySpecIds: selectedCategoryFilterSpecIdToChildrenDependencySpecIds,
       ),
     );
 
@@ -336,6 +336,16 @@ class AdsFilterController extends Notifier<AdsFilterUiState> {
     state = state.copyWith(
       data: state.data.copyWith(
         currentFilterOptions: currentFilterOptions,
+      ),
+    );
+  }
+
+  void updateAddressSelection({
+    required LocationSelection selection,
+  }) {
+    state = state.copyWith(
+      data: state.data.copyWith(
+        addressSelection: selection,
       ),
     );
   }

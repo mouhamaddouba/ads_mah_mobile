@@ -21,7 +21,7 @@ class AdDetailsAdDescriptionView extends ConsumerWidget {
       ),
     );
 
-    final description = viewModel.data.description!;
+    final description = viewModel.data.description ?? '';
 
     return AppTextWidget(
       description,
