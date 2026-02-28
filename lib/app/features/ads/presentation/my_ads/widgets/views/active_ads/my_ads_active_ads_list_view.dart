@@ -110,13 +110,13 @@ class MyAdsActiveAdsListView extends ConsumerWidget {
 
     return AdsView(
       widgetVariation: AdWidgetVariationEnum.manage,
-      allowedSortTypes: [...AdsSortTypeEnum.values]..removeWhere(
+      allowedSortTypes: [
+        ...AdsSortTypeEnum.values,
+      ]..removeWhere(
           (
             AdsSortTypeEnum sortType,
           ) {
-            return sortType == AdsSortTypeEnum.popular ||
-                sortType == AdsSortTypeEnum.saveLatest ||
-                sortType == AdsSortTypeEnum.saveOldest;
+            return sortType == AdsSortTypeEnum.popular || sortType == AdsSortTypeEnum.saveLatest || sortType == AdsSortTypeEnum.saveOldest;
           },
         ),
       isWithSort: true,

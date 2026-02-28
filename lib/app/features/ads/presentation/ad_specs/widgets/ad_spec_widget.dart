@@ -39,12 +39,11 @@ class AdSpecWidget extends ConsumerWidget {
 
     final adSpec = viewModel.data;
 
-    final categorySpecTitle = adSpec.categorySpec.title!;
+    final categorySpecTitle = adSpec.categorySpec.title ?? '';
     final value = adSpec.value;
 
     final isQuantitative = adSpec.categorySpec.type == CategorySpecTypeEnum.quantitative;
-    final measurementUnit =
-        !isQuantitative ? null : (adSpec.categorySpec as QuantitativeCategorySpec).measurementUnit;
+    final measurementUnit = !isQuantitative ? null : (adSpec.categorySpec as QuantitativeCategorySpec).measurementUnit;
 
     if (value.isNullOrEmpty) {
       return const SizedBox.shrink();
@@ -91,7 +90,7 @@ class AdSpecWidget extends ConsumerWidget {
                     ? null
                     : [
                         AppTextWidget(
-                          ' ${measurementUnit!}',
+                          ' ${measurementUnit ?? ''}',
                           fontWeight: FontWeight.w800,
                         )
                       ],

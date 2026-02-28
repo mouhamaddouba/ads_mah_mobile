@@ -1,16 +1,15 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
-
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
+import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/services/i_realtime_service.dart';
 import 'package:ads_mah_mobile/app/features/chat/providers/chat_repository_provider.dart';
 import 'package:ads_mah_mobile/app/features/chat/providers/realtime_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
+import 'package:flutter/foundation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import '../../constants/chat_constants.dart';
 
+import '../../constants/chat_constants.dart';
 import 'ui/chat_ui_state.dart';
 
 /// Controller for the chat list screen.
@@ -18,6 +17,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
   StreamSubscription<ChatRealtimeEvent>? _realtimeSubscription;
   StreamSubscription<bool>? _connectionSubscription;
   final Map<int, Timer> _typingTimers = {};
+  bool _isDisposed = false;
 
   @override
   ChatUiState build() {
@@ -49,6 +49,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
   ChatUiState _onInit() => const ChatUiState.initial();
 
   void _onDispose() {
+    _isDisposed = true;
     _realtimeSubscription?.cancel();
     _connectionSubscription?.cancel();
     for (final timer in _typingTimers.values) {
@@ -75,7 +76,9 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
       authServiceProvider,
     );
     final user = await authService.user;
+    if (_isDisposed) return;
     final token = await authService.token;
+    if (_isDisposed) return;
 
     final currentUserId = user?.id;
     final authToken = token;
@@ -90,6 +93,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     await fetchChats(
       onFailure: onFailure,
     );
+    if (_isDisposed) return;
     await _connectToRealtime(
       currentUserId: currentUserId,
       authToken: authToken,
@@ -108,6 +112,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     await fetchChats(
       onFailure: onFailure,
     );
+    if (_isDisposed) return;
     state = state.copyWith(
       isRefreshing: false,
     );
@@ -128,6 +133,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
       await repository.deleteChats(
         chatIds: chatIds,
       );
+      if (_isDisposed) return;
 
       final updatedChats = state.chats
           .where(
@@ -246,6 +252,9 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
         isLoading: true,
         errorMessage: null,
       );
+    } else {
+      if (state.isLoadMoreLoading || !state.hasMoreChats) return;
+      state = state.copyWith(isLoadMoreLoading: true);
     }
 
     try {
@@ -256,6 +265,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
         currentUserId: state.currentUserId,
         offset: isLoadMore ? state.chats.length : 0,
       );
+      if (_isDisposed) return;
 
       if (isLoadMore) {
         state = state.copyWith(
@@ -263,16 +273,21 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
             ...state.chats,
             ...chats,
           ],
+          isLoadMoreLoading: false,
+          hasMoreChats: chats.isNotEmpty,
         );
       } else {
         state = state.copyWith(
           isLoading: false,
           chats: chats,
+          hasMoreChats: chats.isNotEmpty,
         );
       }
     } catch (e) {
+      if (_isDisposed) return;
       state = state.copyWith(
         isLoading: false,
+        isLoadMoreLoading: false,
         errorMessage: e.toString(),
       );
 
@@ -309,13 +324,16 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     await realtimeService.connect(
       authToken: authToken,
     );
+    if (_isDisposed) return;
     await realtimeService.subscribeToMessaging(
       userId: currentUserId,
     );
+    if (_isDisposed) return;
     for (final chat in state.chats) {
       await realtimeService.subscribeToChat(
         chatId: chat.id,
       );
+      if (_isDisposed) return;
     }
   }
 

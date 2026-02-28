@@ -131,23 +131,23 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       onGoToSearch: onGoToSearch,
     );
 
-    if (ads != null) {
-      updateAds(
-        ads: ads,
-      );
-      await onSuccess(
-        '',
-      );
+    // if (ads != null) {
+    updateAds(
+      ads: ads ?? [],
+    );
+    await onSuccess(
+      '',
+    );
 
-      if (state.isWithFilter) {
-        // await _getAllCategories(
-        //   onSuccess: onSuccess,
-        //   onFailure: onFailure,
-        // );
-      }
-
-      return;
+    if (state.isWithFilter) {
+      // await _getAllCategories(
+      //   onSuccess: onSuccess,
+      //   onFailure: onFailure,
+      // );
     }
+
+    // return;
+    // }
 
     await Future.wait(
       [
@@ -263,7 +263,7 @@ class AdsController extends AutoDisposeNotifier<AdsUiState> {
       categoryIdParameterValue: categoryId,
       statusParameterValue: status,
     );
-    result.fold(
+    await result.fold(
       (
         Failure failure,
       ) async {

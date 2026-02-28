@@ -154,6 +154,7 @@ class UserInfoDetailsController extends AutoDisposeNotifier<UserInfoDetailsUiSta
       deviceIsCurrentField: false,
       deviceDeviceTypeField: false,
       deviceSessionTitleField: false,
+      userAddressField: false,
     );
     user.fold(
       (

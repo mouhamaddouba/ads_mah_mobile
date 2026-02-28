@@ -71,10 +71,12 @@ class _ChatListViewState extends ConsumerState<ChatListView> {
             String message,
             DialogTypeEnum dialogTypeEnum,
           ) async {
+            if (!mounted) return;
             await context.showAlertDialog(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
+                if (!mounted) return;
                 context.pop();
               },
             );

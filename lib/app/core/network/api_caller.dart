@@ -135,24 +135,15 @@ class ApiCaller {
           responseType: ResponseType.json,
         );
 
-        try {
-          final response = await _dio.post(
-            url,
-            data: data,
-            queryParameters: queryParameters,
-            options: requestOptions,
-            cancelToken: cancelToken,
-            onSendProgress: onSendProgress,
-            onReceiveProgress: onReceiveProgress,
-          );
-
-          return response;
-        } catch (exception, stackTrace) {
-          Error.throwWithStackTrace(
-            exception,
-            stackTrace,
-          );
-        }
+        return _dio.post(
+          url,
+          data: data,
+          queryParameters: queryParameters,
+          options: requestOptions,
+          cancelToken: cancelToken,
+          onSendProgress: onSendProgress,
+          onReceiveProgress: onReceiveProgress,
+        );
       },
       onSuccess: onSuccess,
       onError: onError,
@@ -515,7 +506,8 @@ class ApiCaller {
 
         return;
         // END ADDED BY AZEZY
-      } else if (exception.response?.statusCode == AppStatusCodeEnum.badRequest.code) {
+      } else if (exception.response?.statusCode == AppStatusCodeEnum.badRequest.code ||
+          exception.response?.statusCode == AppStatusCodeEnum.unprocessableEntity.code) {
         final message = _processApiErrors(
           response: exception.response?.data ?? <String, dynamic>{},
         );

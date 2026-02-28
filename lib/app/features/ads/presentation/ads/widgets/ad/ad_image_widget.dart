@@ -145,7 +145,7 @@ class AdImageWidget extends ConsumerWidget {
                             backgroundColor: switch (boost.type) {
                               AdBoostTypeEnum.special => AppColors.green05,
                               AdBoostTypeEnum.prioritized => AppColors.blue01,
-                              AdBoostTypeEnum.urgent => AppColors.red02,
+                              AdBoostTypeEnum.urgent => AppColors.orange03,
                             },
                           ),
                         );

@@ -30,11 +30,11 @@ class AdsContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isLoadingAdViewModels = ref.watch(
-      adsControllerProvider.select(
-        (value) => value.isLoadingAdViewModels,
-      ),
-    );
+    // final isLoadingAdViewModels = ref.watch(
+    //   adsControllerProvider.select(
+    //     (value) => value.isLoadingAdViewModels,
+    //   ),
+    // );
 
     final viewModels = ref.watch(
       adsControllerProvider.select(

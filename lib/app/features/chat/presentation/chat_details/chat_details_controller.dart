@@ -86,6 +86,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       authServiceProvider,
     );
     final user = await authService.user;
+    if (_isDisposed) return;
     state = state.copyWith(
       currentUserId: user?.id,
     );
@@ -122,6 +123,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         chatId: chat.id,
         authToken: authToken,
       );
+      if (_isDisposed) return;
 
       _startActiveStatusUpdate();
     }
@@ -156,6 +158,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         chatId: chatId,
         receiverId: receiverId,
       );
+      if (_isDisposed) return;
     } catch (e) {
       // Non-critical error, can ignore or log
     }
@@ -199,6 +202,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         chatId: state.chat!.id,
         content: content,
       );
+      if (_isDisposed) return;
 
       _lastTypingSent = null;
       _typingDebounce?.cancel();
@@ -259,6 +263,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       maxWidth: AdsConstants.webpMaxImageWidth,
       maxHeight: AdsConstants.webpMaxImageHeight,
     );
+    if (_isDisposed) return;
 
     if (jpeg == null) {
       await onFailure(
@@ -297,6 +302,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         chatId: state.chat!.id,
         imagePath: finalImagePath,
       );
+      if (_isDisposed) return;
 
       _lastTypingSent = null;
       _typingDebounce?.cancel();
@@ -394,6 +400,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
             )
             .id,
       );
+      if (_isDisposed) return;
 
       state = state.copyWith(
         showReviewSection: false,
@@ -427,6 +434,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         chatId: state.chat!.id,
         receiverId: state.chat!.getOtherParty(state.currentUserId).id,
       );
+      if (_isDisposed) return;
 
       state = state.copyWith(
         canRequestReview: false,
@@ -461,6 +469,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         rating: rating,
         comment: comment,
       );
+      if (_isDisposed) return;
 
       state = state.copyWith(
         showReviewSection: false,
@@ -498,6 +507,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       await repository.deleteChat(
         chatId: state.chat!.id,
       );
+      if (_isDisposed) return;
       onSuccess();
     } catch (e) {
       await onFailure(
@@ -551,6 +561,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
           imagePath: message.imageUrl!,
         );
       }
+      if (_isDisposed) return;
 
       if (sentMessage != null) {
         final updatedMessages = state.messages.map(
@@ -618,6 +629,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       await repository.blockUser(
         userId: otherParty.id,
       );
+      if (_isDisposed) return;
 
       state = state.copyWith(
         isBlockedByMe: true,
@@ -652,6 +664,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       await repository.unblockUser(
         userId: otherParty.id,
       );
+      if (_isDisposed) return;
 
       state = state.copyWith(
         isBlockedByMe: false,
@@ -690,6 +703,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         chatId: state.chat!.id,
         lastMessageId: lastMessageId,
       );
+      if (_isDisposed) return;
 
       debugPrint('📥 ChatDetailsController($hashCode): Fetched ${moreMessages.length} more messages');
 
@@ -1041,6 +1055,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         (element) => element.id == state.chat!.id,
         orElse: () => throw Exception('Chat #${state.chat!.id} not found'),
       );
+      if (_isDisposed) return;
 
       _applyChatToState(chat);
     } catch (e) {

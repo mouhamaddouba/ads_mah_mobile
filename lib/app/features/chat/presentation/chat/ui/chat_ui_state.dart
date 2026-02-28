@@ -7,6 +7,8 @@ import '../../../domain/entities/chat.dart';
 class ChatUiState {
   final bool isLoading;
   final bool isRefreshing;
+  final bool isLoadMoreLoading;
+  final bool hasMoreChats;
   final List<Chat> chats;
   final String? errorMessage;
   final bool isSelectionMode;
@@ -17,6 +19,8 @@ class ChatUiState {
   const ChatUiState({
     required this.isLoading,
     required this.isRefreshing,
+    required this.isLoadMoreLoading,
+    required this.hasMoreChats,
     required this.chats,
     required this.errorMessage,
     required this.isConnectedToRealtime,
@@ -29,6 +33,8 @@ class ChatUiState {
       : this(
           isLoading: false,
           isRefreshing: false,
+          isLoadMoreLoading: false,
+          hasMoreChats: true,
           chats: const [],
           errorMessage: null,
           isConnectedToRealtime: false,
@@ -55,6 +61,8 @@ class ChatUiState {
   ChatUiState copyWith({
     bool? isLoading,
     bool? isRefreshing,
+    bool? isLoadMoreLoading,
+    bool? hasMoreChats,
     List<Chat>? chats,
     String? errorMessage,
     bool? isConnectedToRealtime,
@@ -65,6 +73,8 @@ class ChatUiState {
       ChatUiState(
         isLoading: isLoading ?? this.isLoading,
         isRefreshing: isRefreshing ?? this.isRefreshing,
+        isLoadMoreLoading: isLoadMoreLoading ?? this.isLoadMoreLoading,
+        hasMoreChats: hasMoreChats ?? this.hasMoreChats,
         chats: chats ?? this.chats,
         errorMessage: errorMessage,
         isConnectedToRealtime: isConnectedToRealtime ?? this.isConnectedToRealtime,

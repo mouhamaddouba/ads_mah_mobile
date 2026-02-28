@@ -52,7 +52,7 @@ class UserInfoDetailsPublishedAdsAdsListView extends ConsumerWidget {
       // isWithFilter: true, // TODO: Implement after backend fixes it
       isWithGoToSearch: false,
       isWithFavorite: true,
-      ads: publishedAds,
+      ads: publishedAds ?? [],
     );
   }
 }

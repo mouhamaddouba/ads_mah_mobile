@@ -144,13 +144,23 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
             );
           }
         }
-        if (status != 'resultsPositive') {
+
+        if (status == 'resultsNegative') {
           state = state.copyWith(
             isChangingPassword: false,
           );
 
+          var newMessage = message;
+          if (message == 'passwordDoesNotMatch') {
+            newMessage = ref
+                .read(
+                  appLocalizationsProvider,
+                )
+                .passwordDoesNotMatch;
+          }
+
           await onFailure(
-            message ?? 'Data error',
+            newMessage ?? 'Data error',
             DialogTypeEnum.error,
           );
         }
@@ -387,8 +397,7 @@ class SecurityController extends AutoDisposeNotifier<SecurityUiState> {
       ) async {
         // needs error handling, maybe a try catch or nullability checking
         final userResponse = result['user'];
-        final connectedDevicesResponse =
-            (userResponse['connectedDevices'] as List<dynamic>).cast<Map<String, dynamic>>();
+        final connectedDevicesResponse = (userResponse['connectedDevices'] as List<dynamic>).cast<Map<String, dynamic>>();
 
         final connectedDevices = connectedDevicesResponse.map(
           (

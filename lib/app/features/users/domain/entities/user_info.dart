@@ -130,32 +130,45 @@ class UserInfo {
       return null;
     }
 
-    final format = DateFormat(
-      "yyyy-MM-dd HH:mm:ss",
-    );
-    final parsed = format.parse(
-      dateTime!,
-    );
-
-    return parsed;
+    try {
+      if (dateTime!.contains('T')) {
+        final format = DateFormat(
+          "yyyy-MM-ddTHH:mm:ss.SSS",
+        );
+        return format.parse(
+          dateTime,
+        );
+      } else {
+        final format = DateFormat(
+          "yyyy-MM-dd HH:mm:ss",
+        );
+        return format.parse(
+          dateTime,
+        );
+      }
+    } catch (_) {
+      return DateTime.tryParse(
+        dateTime!,
+      );
+    }
   }
 
   const UserInfo.defaultObj()
-    : this(
-        id: -1,
-        username: '',
-        profilePictureUri: '',
-        memberSince: '',
-        lastSeenAt: '',
-        postedAdCount: -1,
-        aggregateRating: -1,
-        isOnlineVisibilityActivated: true,
-        bio: '',
-        address: '',
-        postedAds: const [],
-        followers: const [],
-        reviews: const [],
-      );
+      : this(
+          id: -1,
+          username: '',
+          profilePictureUri: '',
+          memberSince: '',
+          lastSeenAt: '',
+          postedAdCount: -1,
+          aggregateRating: -1,
+          isOnlineVisibilityActivated: true,
+          bio: '',
+          address: '',
+          postedAds: const [],
+          followers: const [],
+          reviews: const [],
+        );
 
   factory UserInfo.fromJson(
     Map<String, dynamic> json,
@@ -214,16 +227,12 @@ class UserInfo {
     return UserInfo(
       id: json['id'] as int?,
       username: json['username'] as String?,
-      profilePictureUri: (json['profilePic'] as String?) == null
-          ? null
-          : '${AppUrls.serverUrl}/storage/${json['profilePic'] as String}',
+      profilePictureUri: (json['profilePic'] as String?) == null ? null : '${AppUrls.serverUrl}/storage/${json['profilePic'] as String}',
       memberSince: json['memberSince'] as String?,
       lastSeenAt: json['lastSeenAt'] as String?,
       postedAdCount: json['postedAdCount'] as int?,
       aggregateRating: json['aggregateRating'] as int?,
-      isOnlineVisibilityActivated: (json['isOnline'] as String?) == null
-          ? null
-          : (json['isOnline'] as String) == '1',
+      isOnlineVisibilityActivated: (json['isOnline'] as String?) == null ? null : (json['isOnline'] as String) == '1',
       bio: json['bio'] as String?,
       address: json['address'] as String?,
       postedAds: postedAds.isNullOrEmpty ? null : postedAds,
@@ -243,16 +252,17 @@ class UserInfo {
     List<UserInfo>? followers,
     List<UserInfoReview>? reviews,
     bool? isOnlineVisibilityActivated,
-  }) => UserInfo(
-    id: id ?? this.id,
-    username: username ?? this.username,
-    profilePictureUri: profilePictureUri ?? this.profilePictureUri,
-    memberSince: memberSince ?? this.memberSince,
-    lastSeenAt: lastSeenAt ?? this.lastSeenAt,
-    postedAdCount: postedAdCount ?? this.postedAdCount,
-    aggregateRating: aggregateRating ?? this.aggregateRating,
-    followers: followers ?? this.followers,
-    reviews: reviews ?? this.reviews,
-    isOnlineVisibilityActivated: isOnlineVisibilityActivated ?? this.isOnlineVisibilityActivated,
-  );
+  }) =>
+      UserInfo(
+        id: id ?? this.id,
+        username: username ?? this.username,
+        profilePictureUri: profilePictureUri ?? this.profilePictureUri,
+        memberSince: memberSince ?? this.memberSince,
+        lastSeenAt: lastSeenAt ?? this.lastSeenAt,
+        postedAdCount: postedAdCount ?? this.postedAdCount,
+        aggregateRating: aggregateRating ?? this.aggregateRating,
+        followers: followers ?? this.followers,
+        reviews: reviews ?? this.reviews,
+        isOnlineVisibilityActivated: isOnlineVisibilityActivated ?? this.isOnlineVisibilityActivated,
+      );
 }

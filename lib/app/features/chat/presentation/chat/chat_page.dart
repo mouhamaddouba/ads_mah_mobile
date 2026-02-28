@@ -28,6 +28,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
 
     AppFunctionUtils.delay(
       callback: () async {
+        if (!mounted) return;
         final controller = ref.read(
           chatControllerProvider.notifier,
         );
@@ -36,10 +37,12 @@ class _ChatPageState extends ConsumerState<ChatPage> {
             String message,
             DialogTypeEnum dialogTypeEnum,
           ) async {
+            if (!context.mounted) return;
             await context.showAlertDialog(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
+                if (!context.mounted) return;
                 context.pop();
               },
             );

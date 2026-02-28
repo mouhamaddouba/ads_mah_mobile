@@ -14,6 +14,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../ad_specs/ad_specs_view.dart';
 import '../ads/ads_controller.dart';
 import '../ads/ads_view.dart';
+import '../ads/providers/ads_ads_provider.dart';
 import '../ads/providers/ads_controller_provider.dart';
 import 'providers/ad_details_controller_provider.dart';
 import 'widgets/views/ad_details_ad_complaint_view.dart';

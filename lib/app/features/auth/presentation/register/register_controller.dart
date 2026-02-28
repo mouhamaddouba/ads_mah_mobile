@@ -6,12 +6,14 @@ import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_register
 import 'package:ads_mah_mobile/app/features/auth/presentation/register/routing/register_routing.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localization_provider.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/network/api_caller_provider.dart';
-import '../../domain/entities/auth_user_data.dart';
 import '../../../generic/location_selector/domain/entities/location_models.dart';
+import '../../domain/entities/auth_user_data.dart';
 import 'ui/register_ui_state.dart';
 
 class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
@@ -205,7 +207,6 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
         data: FormData.fromMap(
           {
             'email': state.user.email,
-            'password': state.password,
             'pinCode': state.pinCode,
             'personalTitle': state.user.personalTitle.key,
             'firstName': state.user.firstName,
@@ -213,7 +214,12 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
             'dateOfBirth': state.user.formattedDateOfBirth,
             'username': state.user.username,
             'bio': state.user.bio,
+            'governorateId': state.user.governorate?.id,
+            'cityId': state.user.city?.id,
+            'areaId': state.user.area?.id,
             'address': state.user.residenceLocation,
+            'password': state.password,
+            'confirmPassword': state.passwordConfirm,
           },
         ),
         onSuccess: (
@@ -222,6 +228,15 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
           final authService = ref.read(
             authServiceProvider,
           );
+          // var newMessage = message;
+          // if (message == 'emailExists') {
+          //   newMessage = ref
+          //       .read(
+          //         appLocalizationsProvider,
+          //       )
+          //       .emailAlreadyExists;
+          // }
+
           await authService.login(
             email: state.user.email,
             password: state.password,
@@ -392,6 +407,9 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
     );
     updateUser(
       user: state.user.copyWith(
+        governorate: selection.governorate,
+        city: selection.city,
+        area: selection.area,
         residenceLocation: selection.fullAddress,
       ),
     );
