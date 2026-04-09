@@ -30,6 +30,7 @@ class AdsFilterData {
   final Category selectedCategoryFilter;
   final CategorySpec selectedCategorySpecFilter;
   final AdsFilterOptionsTypeEnum currentFilterOptions;
+  final String? selectedTitleFilter;
 
   List<Category> get rootCategories {
     return categories.where(
@@ -172,6 +173,7 @@ class AdsFilterData {
     required this.selectedCategoryFilter,
     required this.selectedCategorySpecFilter,
     required this.currentFilterOptions,
+    required this.selectedTitleFilter,
   });
 
   AdsFilterData.defaultObj()
@@ -196,6 +198,7 @@ class AdsFilterData {
             id: -1,
           ),
           currentFilterOptions: AdsFilterOptionsTypeEnum.values.first,
+          selectedTitleFilter: null,
         );
 
   AdsFilterData copyWith({
@@ -215,6 +218,7 @@ class AdsFilterData {
     Category? selectedCategoryFilter,
     CategorySpec? selectedCategorySpecFilter,
     AdsFilterOptionsTypeEnum? currentFilterOptions,
+    String? selectedTitleFilter,
   }) =>
       AdsFilterData(
         isLoadingCategories: isLoadingCategories ?? this.isLoadingCategories,
@@ -234,5 +238,6 @@ class AdsFilterData {
         selectedCategoryFilter: selectedCategoryFilter ?? this.selectedCategoryFilter,
         selectedCategorySpecFilter: selectedCategorySpecFilter ?? this.selectedCategorySpecFilter,
         currentFilterOptions: currentFilterOptions ?? this.currentFilterOptions,
+        selectedTitleFilter: selectedTitleFilter ?? this.selectedTitleFilter,
       );
 }

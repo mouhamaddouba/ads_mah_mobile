@@ -1,28 +1,33 @@
 import 'dart:async';
 
-import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
-import 'package:ads_mah_mobile/app/features/chat/domain/services/i_realtime_service.dart';
-import 'package:ads_mah_mobile/app/features/chat/providers/chat_repository_provider.dart';
-import 'package:ads_mah_mobile/app/features/chat/providers/realtime_service_provider.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/app/features/chat/presentation/chat/providers/chat_controller_provider.dart';
-import 'package:flutter/material.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/constants/ads_constants.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
+import 'package:ads_mah_mobile/app/features/chat/domain/services/i_realtime_service.dart';
+import 'package:ads_mah_mobile/app/features/chat/presentation/chat/providers/chat_controller_provider.dart';
+import 'package:ads_mah_mobile/app/features/chat/providers/chat_repository_provider.dart';
+import 'package:ads_mah_mobile/app/features/chat/providers/realtime_service_provider.dart';
+import 'package:ads_mah_mobile/app/features/users/core/values/constants/users_constants.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
+
 import '../../constants/chat_constants.dart';
 import 'ui/chat_details_ui_state.dart';
 
 /// Controller for the chat details screen.
 class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
   StreamSubscription<ChatRealtimeEvent>? _realtimeSubscription;
+  StreamSubscription<bool>? _connectionSubscription;
   Timer? _typingDebounce;
   Timer? _incomingTypingTimer;
   Timer? _activeStatusUpdateTimer;
+  Timer? _statusRefreshTimer;
   DateTime? _lastTypingSent;
   bool _isDisposed = false;
   void Function()? _onChatDeleted;
@@ -43,13 +48,28 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
   ///region Lifecycle
 
-  ChatDetailsUiState _onInit() => ChatDetailsUiState.initial();
+  ChatDetailsUiState _onInit() {
+    _startStatusRefreshTimer();
+    return ChatDetailsUiState.initial();
+  }
 
   void _onDispose() {
+    _isDisposed = true;
+
+    final realtimeService = ref.read(realtimeServiceProvider);
+    if (state.currentUserId != 0) {
+      realtimeService.unsubscribeFromMessaging(userId: state.currentUserId);
+    }
+    if (state.chat != null) {
+      realtimeService.unsubscribeFromChat(chatId: state.chat!.id);
+    }
+
+    _connectionSubscription?.cancel();
     _realtimeSubscription?.cancel();
     _typingDebounce?.cancel();
     _incomingTypingTimer?.cancel();
     _activeStatusUpdateTimer?.cancel();
+    _statusRefreshTimer?.cancel();
   }
 
   ///endregion Lifecycle
@@ -89,11 +109,13 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     if (_isDisposed) return;
     state = state.copyWith(
       currentUserId: user?.id,
+      isLoading: true, // Keep loading while we fetch fresh data
     );
 
     _onChatDeleted = onChatDeleted;
 
-    _applyChatToState(chat);
+    // Apply chat data immediately with messages so the screen is not empty
+    await _applyChatToState(chat);
 
     if (state.chat != null) {
       // Clear unread count in the list locally for instant UI update
@@ -111,11 +133,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
       await _markChatAsRead(
         chatId: chat.id,
-        receiverId: state.chat!
-            .getOtherParty(
-              user?.id ?? 0,
-            )
-            .id,
+        receiverId: state.currentUserId ?? 0,
       );
 
       // Connect and subscribe to realtime
@@ -124,6 +142,17 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         authToken: authToken,
       );
       if (_isDisposed) return;
+
+      // Send real-time read receipt to notify the other party we opened and read the chat
+      try {
+        final realtimeService = ref.read(
+          realtimeServiceProvider,
+        );
+        await realtimeService.sendReadReceipt(
+          chatId: chat.id,
+          receiverId: state.currentUserId ?? 0,
+        );
+      } catch (_) {}
 
       _startActiveStatusUpdate();
     }
@@ -426,21 +455,35 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
   }) async {
     if (state.chat == null) return;
 
+    state = state.copyWith(
+      isRequestingReview: true,
+    );
+
     try {
       final repository = ref.read(
         chatRepositoryProvider,
       );
       await repository.requestReview(
         chatId: state.chat!.id,
-        receiverId: state.chat!.getOtherParty(state.currentUserId).id,
+        receiverId: state.chat!
+            .getOtherParty(
+              state.currentUserId,
+            )
+            .id,
       );
       if (_isDisposed) return;
 
       state = state.copyWith(
         canRequestReview: false,
+        isRequestingReview: false,
       );
       onSuccess();
     } catch (e) {
+      if (_isDisposed) return;
+
+      state = state.copyWith(
+        isRequestingReview: false,
+      );
       await onFailure(
         e.toString(),
         DialogTypeEnum.error,
@@ -474,7 +517,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       state = state.copyWith(
         showReviewSection: false,
         hasReviewPending: false,
-        canRequestReview: true, // Now buyer can request review from vendor
+        canRequestReview: false,
       );
       onSuccess();
     } catch (e) {
@@ -635,6 +678,20 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         isBlockedByMe: true,
         isBlockLoading: false,
       );
+
+      // Proactively update local auth user data to maintain consistency before next refresh
+      final authService = ref.read(authServiceProvider);
+      final currentUser = await authService.user;
+      if (currentUser != null) {
+        final updatedBlockedIds = List<int>.from(currentUser.blockedUserIds ?? []);
+        if (!updatedBlockedIds.contains(otherParty.id)) {
+          updatedBlockedIds.add(otherParty.id);
+          await authService.saveAuthUserData(
+            authUserData: currentUser.copyWith(blockedUserIds: updatedBlockedIds),
+          );
+        }
+      }
+
       onSuccess();
     } catch (e) {
       state = state.copyWith(isBlockLoading: false);
@@ -670,6 +727,20 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         isBlockedByMe: false,
         isBlockLoading: false,
       );
+
+      // Proactively update local auth user data
+      final authService = ref.read(authServiceProvider);
+      final currentUser = await authService.user;
+      if (currentUser != null) {
+        final updatedBlockedIds = List<int>.from(currentUser.blockedUserIds ?? []);
+        if (updatedBlockedIds.contains(otherParty.id)) {
+          updatedBlockedIds.remove(otherParty.id);
+          await authService.saveAuthUserData(
+            authUserData: currentUser.copyWith(blockedUserIds: updatedBlockedIds),
+          );
+        }
+      }
+
       onSuccess();
     } catch (e) {
       state = state.copyWith(isBlockLoading: false);
@@ -736,6 +807,23 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     );
 
     try {
+      // 💡 Listen for reconnects to recover missed messages
+      await _connectionSubscription?.cancel();
+      _connectionSubscription = realtimeService.connectionStatusStream.listen(
+        (isConnected) {
+          if (isConnected && !_isDisposed && state.chat != null) {
+            debugPrint('🔄 ChatDetailsController($hashCode): Reconnected! Fetching missed messages...');
+            _refreshChatDetails();
+          }
+        },
+      );
+
+      // 💡 Attach listener BEFORE subscribing to ensure no events are missed during initialization
+      await _realtimeSubscription?.cancel();
+      _realtimeSubscription = realtimeService.eventStream.listen(
+        _handleRealtimeEvent,
+      );
+
       if (!realtimeService.isConnected) {
         await realtimeService.connect(
           authToken: authToken,
@@ -752,10 +840,6 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
           userId: state.currentUserId,
         );
       }
-
-      _realtimeSubscription = realtimeService.eventStream.listen(
-        _handleRealtimeEvent,
-      );
     } catch (exception) {
       debugPrint(
         'Error connecting to realtime: $exception',
@@ -1057,61 +1141,85 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       );
       if (_isDisposed) return;
 
-      _applyChatToState(chat);
+      await _applyChatToState(chat);
     } catch (e) {
       debugPrint('Error refreshing chat details: $e');
     }
   }
 
-  void _applyChatToState(Chat chat) {
+  Future<void> _applyChatToState(
+    Chat chat,
+  ) async {
+    final isVendor = state.currentUserId == chat.adUser.id;
+    final isBuyer = state.currentUserId == chat.sender.id;
+
+    var hasReviewPending = false;
+    var canRequestReview = false;
+    var canSubmitReview = false;
+
+    if (isVendor) {
+      final hasReviewed = chat.adPosterHasReviewedAlready;
+      canSubmitReview = !hasReviewed;
+
+      // Logic from Star Button for Vendor
+      canRequestReview = !chat.chatInitiatorHasReviewedAlready && !chat.adPosterRequestedAReview;
+
+      // Logic from Request Evaluation for Vendor
+      hasReviewPending = chat.chatInitiatorHasReviewedAlready && !chat.adPosterHasReviewedAlready && chat.chatInitiatorRequestedAReview;
+    } else if (isBuyer) {
+      final hasReviewed = chat.chatInitiatorHasReviewedAlready;
+      canSubmitReview = !hasReviewed;
+
+      // Logic from Star Button for Buyer
+      canRequestReview = !chat.chatInitiatorRequestedAReview &&
+          chat.chatInitiatorHasReviewedAlready &&
+          !chat.adPosterRequestedAReview &&
+          !chat.adPosterHasReviewedAlready;
+
+      // Logic from Request Evaluation  for Buyer
+      hasReviewPending = !chat.chatInitiatorHasReviewedAlready && chat.adPosterRequestedAReview;
+    }
+
     final otherParty = chat.getOtherParty(
       state.currentUserId,
     );
 
-    final isVendor = state.currentUserId == chat.adUser.id;
-    final isBuyer = state.currentUserId == chat.sender.id;
+    // Source of truth for blocking based on user provided  logic:
 
-    bool hasReviewPending = false;
-    bool canRequestReview = false;
-    bool canSubmitReview = false;
+    // 1. I blocked them: check our own blocked_users list (mapped to AuthUserData.blockedUserIds)
+    // 2. They blocked me: check otherParty.blockedCurrentUser
+    // 3. Mutual: both of above
 
-    if (isVendor) {
-      final hasRequested = chat.adPosterRequestedAReview;
-      final hasReviewed = chat.adPosterHasReviewedAlready;
-      final hasNegotiated = chat.chatInitiatorHasReviewedAlready;
-      final hasBeenIgnored = state.isReviewIgnored;
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final currentUser = await authService.user;
+    final blockedUserIds = currentUser?.blockedUserIds ?? [];
 
-      canSubmitReview = !hasReviewed;
-      hasReviewPending = chat.chatInitiatorRequestedAReview && !hasReviewed;
-
-      if (hasNegotiated) {
-        canRequestReview = !hasRequested;
-      } else {
-        canRequestReview = !hasRequested || hasBeenIgnored;
-      }
-    } else if (isBuyer) {
-      final hasRequested = chat.chatInitiatorRequestedAReview;
-      final hasReviewed = chat.chatInitiatorHasReviewedAlready;
-      final otherRequested = chat.adPosterRequestedAReview;
-
-      canSubmitReview = !hasReviewed;
-      hasReviewPending = otherRequested && !hasReviewed && !state.isReviewIgnored;
-      canRequestReview = hasReviewed && !hasRequested;
-    }
-
-    final me = chat.sender.id == state.currentUserId ? chat.sender : chat.adUser;
+    final isBlockedByMe = blockedUserIds.contains(otherParty.id);
+    final isBlockedByOther = otherParty.blockedCurrentUser;
 
     state = state.copyWith(
       chat: chat,
-      messages: chat.messages,
+      // 💡 Merge chat.messages (from ChatController, includes new real-time messages)
+      // with state.messages (full history already loaded). Deduplicate by id, newest first.
+      messages: _mergeMessages(
+        fresh: chat.messages,
+        existing: state.messages,
+      ),
       isLoading: false,
       canRequestReview: canRequestReview,
       hasReviewPending: hasReviewPending,
       showReviewSection: hasReviewPending,
-      isOtherPartyOnline: false, // Don't show online until typing or socket event
+      isOtherPartyOnline: (isBlockedByMe || isBlockedByOther)
+          ? false
+          : (_isOnlineByLastSeenAt(
+                otherParty.lastSeenAt,
+              ) ??
+              false),
       otherPartyLastSeenAt: otherParty.lastSeenAt != null ? DateTime.tryParse(otherParty.lastSeenAt!) : null,
-      isBlockedByMe: otherParty.blockedCurrentUser,
-      isBlockedByOther: me.blockedCurrentUser,
+      isBlockedByMe: isBlockedByMe,
+      isBlockedByOther: isBlockedByOther,
       canSubmitReview: canSubmitReview,
     );
   }
@@ -1127,5 +1235,137 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
     }
   }
 
+  bool? _isOnlineByLastSeenAt(String? lastSeenAt) {
+    if (lastSeenAt.isNullOrEmpty) {
+      return null;
+    }
+
+    final lastSeenAtDateTime = _parseStupidDateTime(
+      lastSeenAt,
+    );
+
+    if (lastSeenAtDateTime == null) {
+      return null;
+    }
+
+    final now = DateTime.now();
+
+    final difference = now
+        .difference(
+          lastSeenAtDateTime,
+        )
+        .inSeconds;
+
+    return difference.abs() <= UsersConstants.isOnlineTimeMarginSeconds;
+  }
+
+  DateTime? _parseStupidDateTime(
+    String? dateTime,
+  ) {
+    if (dateTime.isNullOrEmpty) {
+      return null;
+    }
+
+    try {
+      if (dateTime!.contains('T')) {
+        final format = DateFormat(
+          "yyyy-MM-ddTHH:mm:ss.SSS",
+        );
+        return format.parse(
+          dateTime,
+        );
+      } else {
+        final format = DateFormat(
+          "yyyy-MM-dd HH:mm:ss",
+        );
+        return format.parse(
+          dateTime,
+        );
+      }
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// Merges two message lists, deduplicating by id.
+  /// Puts [fresh] messages on top (newest first), then appends any [existing]
+  /// messages whose ids are not already covered. This way:
+  /// - New real-time messages from [ChatController] are visible immediately on entry.
+  /// - The full history already loaded into state is preserved.
+  List<ChatMessage> _mergeMessages({
+    required List<ChatMessage> fresh,
+    required List<ChatMessage> existing,
+  }) {
+    if (fresh.isEmpty) return existing;
+    if (existing.isEmpty) return fresh;
+
+    final seenIds = <int>{};
+    final merged = <ChatMessage>[];
+
+    for (final msg in fresh) {
+      if (seenIds.add(msg.id)) {
+        merged.add(msg);
+      }
+    }
+
+    for (final msg in existing) {
+      if (seenIds.add(msg.id)) {
+        merged.add(msg);
+      }
+    }
+
+    return merged;
+  }
+
   ///endregion Private Methods
+
+  ///region Timer Methods
+
+  void _startStatusRefreshTimer() {
+    _statusRefreshTimer?.cancel();
+    _statusRefreshTimer = Timer.periodic(
+      const Duration(
+        seconds: 10,
+      ),
+      (
+        timer,
+      ) {
+        if (_isDisposed) {
+          timer.cancel();
+          return;
+        }
+        _refreshOnlineStatus();
+      },
+    );
+  }
+
+  void _refreshOnlineStatus() {
+    final chat = state.chat;
+    if (chat == null) return;
+
+    if (state.isBlocked) {
+      if (state.isOtherPartyOnline) {
+        state = state.copyWith(
+          isOtherPartyOnline: false,
+        );
+      }
+      return;
+    }
+
+    final otherParty = chat.getOtherParty(
+      state.currentUserId,
+    );
+    final isOnline = _isOnlineByLastSeenAt(
+          otherParty.lastSeenAt,
+        ) ??
+        false;
+
+    if (isOnline != state.isOtherPartyOnline) {
+      state = state.copyWith(
+        isOtherPartyOnline: isOnline,
+      );
+    }
+  }
+
+  ///endregion Timer Methods
 }

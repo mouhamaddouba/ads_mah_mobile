@@ -24,6 +24,7 @@ class ChatDetailsUiState {
   final bool isBlockedByOther;
   final bool isBlockLoading;
   final bool canSubmitReview;
+  final bool isRequestingReview;
   final DateTime lastStatusUpdateAt;
 
   const ChatDetailsUiState({
@@ -46,6 +47,7 @@ class ChatDetailsUiState {
     required this.isBlockedByOther,
     required this.isBlockLoading,
     required this.canSubmitReview,
+    required this.isRequestingReview,
     required this.lastStatusUpdateAt,
   });
 
@@ -70,12 +72,15 @@ class ChatDetailsUiState {
           isBlockedByOther: false,
           isBlockLoading: false,
           canSubmitReview: false,
+          isRequestingReview: false,
           lastStatusUpdateAt: DateTime.fromMillisecondsSinceEpoch(0),
         );
 
   bool get hasMessages => messages.isNotEmpty;
 
   bool get isEffectiveOnline => isOtherPartyOnline || isOtherPartyTyping;
+
+  bool get isBlocked => isBlockedByMe || isBlockedByOther;
 
   /// Groups messages by date for section headers.
   Map<DateTime, List<ChatMessage>> get messagesByDate {
@@ -118,6 +123,7 @@ class ChatDetailsUiState {
     bool? isBlockedByOther,
     bool? isBlockLoading,
     bool? canSubmitReview,
+    bool? isRequestingReview,
     DateTime? lastStatusUpdateAt,
   }) =>
       ChatDetailsUiState(
@@ -140,6 +146,7 @@ class ChatDetailsUiState {
         isBlockedByOther: isBlockedByOther ?? this.isBlockedByOther,
         isBlockLoading: isBlockLoading ?? this.isBlockLoading,
         canSubmitReview: canSubmitReview ?? this.canSubmitReview,
+        isRequestingReview: isRequestingReview ?? this.isRequestingReview,
         lastStatusUpdateAt: lastStatusUpdateAt ?? this.lastStatusUpdateAt,
       );
 }

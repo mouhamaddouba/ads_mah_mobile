@@ -174,6 +174,7 @@ class AdsService {
     required Map<int, SelectableCategorySpecValue> selectableCategorySpecIdToValue,
     required Map<int, Set<SelectableCategorySpecValue>> multipleCategorySpecIdToValues,
     required Map<int, Tuple2<String, String>> quantitativeCategorySpecIdToMinAndMaxValues,
+    String? title,
   }) async {
     // ref.updateLastSeenStatus();
 
@@ -199,6 +200,7 @@ class AdsService {
         if (governorateId != null) 'governorateId': governorateId,
         if (cityId != null) 'cityId': cityId,
         if (areaId != null) 'areaId': areaId,
+        if (title != null && title.isNotEmpty) 'title': title,
         'defaultFilters': AdsServiceHelper.buildDefaultFilters(
           sortType: sortType,
           adType: adType,

@@ -16,12 +16,14 @@ class AdsSearchPage extends ConsumerStatefulWidget {
   final int? categoryId;
   final int? selectableCategorySpecId;
   final int? selectableCategorySpecSelectedValueId;
+  final String? initialSearchText;
 
   const AdsSearchPage({
     super.key,
     this.categoryId,
     this.selectableCategorySpecId,
     this.selectableCategorySpecSelectedValueId,
+    this.initialSearchText,
   });
 
   @override
@@ -47,6 +49,7 @@ class _AdsSearchViewState extends ConsumerState<AdsSearchPage> {
           categoryId: widget.categoryId,
           selectableCategorySpecId: widget.selectableCategorySpecId,
           selectableCategorySpecSelectedValueId: widget.selectableCategorySpecSelectedValueId,
+          initialSearchText: widget.initialSearchText,
           adsController: adsController,
           onFailure: (
             String message,

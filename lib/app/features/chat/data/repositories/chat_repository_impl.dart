@@ -413,13 +413,20 @@ class ChatRepositoryImpl implements IChatRepository {
     if (user == null) throw Exception('User not authenticated');
 
     await _graphQLService.mutation(
+      path: AppUrls.authorized,
       document: GraphQLChatMutations.requestUserReview,
       variables: {
         'userId': user.id,
         'targetId': receiverId,
       },
       onSuccess: (_) async {},
-      onFailure: (_) async {},
+      onFailure: (
+        message,
+      ) async {
+        throw Exception(
+          message,
+        );
+      },
     );
   }
 

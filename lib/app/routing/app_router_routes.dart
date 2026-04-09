@@ -310,6 +310,7 @@ abstract class AppRouterRoutes {
         final categoryId = extraMap?[AppRouterKeys.categoryId] as int?;
         final selectableCategorySpecId = extraMap?[AppRouterKeys.selectableCategorySpecId] as int?;
         final selectableCategorySpecSelectedValueId = extraMap?[AppRouterKeys.selectableCategorySpecSelectedValueId] as int?;
+        final initialSearchText = extraMap?[AppRouterKeys.initialSearchText] as String?;
 
         return ProviderScope(
           overrides: [
@@ -327,6 +328,7 @@ abstract class AppRouterRoutes {
             categoryId: categoryId,
             selectableCategorySpecId: selectableCategorySpecId,
             selectableCategorySpecSelectedValueId: selectableCategorySpecSelectedValueId,
+            initialSearchText: initialSearchText,
           ),
         );
       },

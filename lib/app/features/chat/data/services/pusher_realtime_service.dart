@@ -6,11 +6,11 @@ import 'package:ads_mah_mobile/app/features/chat/constants/chat_realtime_constan
 import 'package:ads_mah_mobile/app/features/chat/domain/services/i_realtime_service.dart';
 import 'package:ads_mah_mobile/app/graph_ql/chat/graph_ql_chat_mutations.dart';
 import 'package:ads_mah_mobile/app/graph_ql/graph_ql_service.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' hide ConnectionState;
 import 'package:pusher_reverb_flutter/pusher_reverb_flutter.dart';
 import '../../constants/chat_constants.dart';
 
-class PusherRealtimeService implements IRealtimeService {
+class PusherRealtimeService with WidgetsBindingObserver implements IRealtimeService {
   static String? _latestAuthToken;
 
   ReverbClient? _client;
@@ -29,9 +29,93 @@ class PusherRealtimeService implements IRealtimeService {
   /// ChannelName -> list of specific event subscriptions (channel.on('X'))
   final Map<String, List<StreamSubscription<dynamic>>> _channelEventSubs = {};
 
+  /// ChannelName -> Reference count for listeners
+  final Map<String, int> _channelRefCounts = {};
+
+  bool _isReconnecting = false;
+  Timer? _reconnectTimer;
+
   PusherRealtimeService({
     required this.graphQLService,
-  });
+  }) {
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      debugPrint('🔄 App Resumed: Checking Reverb connection...');
+      recoverConnectionIfNeeded();
+    }
+  }
+
+  Future<void> recoverConnectionIfNeeded() async {
+    if (_latestAuthToken == null || _isReconnecting) return;
+
+    if (!isConnected) {
+      debugPrint('⚠️ Reverb is disconnected. Attempting silent recovery...');
+      _scheduleSilentReconnect(delay: Duration.zero);
+    }
+  }
+
+  void _scheduleSilentReconnect({Duration delay = const Duration(seconds: 2)}) {
+    if (_isReconnecting) return;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = Timer(delay, () async {
+      if (_latestAuthToken == null || isConnected) return;
+
+      _isReconnecting = true;
+      try {
+        debugPrint('🔄 Reconnecting Reverb silently...');
+        // Disconnect but don't clear the active refs!
+        await _temporarilyDisconnect();
+
+        // Re-connect
+        await connect(authToken: _latestAuthToken!);
+
+        // Re-bind all active channels
+        final activeChannels = _channelRefCounts.keys.toList();
+        for (final channelName in activeChannels) {
+          final refCount = _channelRefCounts[channelName] ?? 0;
+          if (refCount > 0) {
+            if (channelName.startsWith(ChatRealtimeConstants.chatChannelPrefix)) {
+              final chatIdStr = channelName.replaceFirst(ChatRealtimeConstants.chatChannelPrefix, '');
+              final chatId = int.tryParse(chatIdStr);
+              if (chatId != null) {
+                await _bindChat(chatId: chatId, channelName: channelName);
+              }
+            } else if (channelName.startsWith(ChatRealtimeConstants.messagingChannelPrefix)) {
+              final userIdStr = channelName.replaceFirst(ChatRealtimeConstants.messagingChannelPrefix, '');
+              final userId = int.tryParse(userIdStr);
+              if (userId != null) {
+                await _bindMessaging(userId: userId, channelName: channelName);
+              }
+            }
+          }
+        }
+        debugPrint('✅ Slient reconnect and channel re-bind complete.');
+      } catch (e) {
+        debugPrint('❌ Silent reconnect failed: $e');
+        _isReconnecting = false;
+        _scheduleSilentReconnect(delay: const Duration(seconds: 5)); // Retry with backoff
+      } finally {
+        _isReconnecting = false;
+      }
+    });
+  }
+
+  Future<void> _temporarilyDisconnect() async {
+    await _connectionSub?.cancel();
+    _connectionSub = null;
+    await _cancelAllChannelListeners();
+    try {
+      _client?.disconnect();
+    } catch (_) {}
+    _client = null;
+    if (!_connectionController.isClosed) {
+      _connectionController.add(false);
+    }
+  }
 
   @override
   bool get isConnected => (_client?.connectionState ?? ConnectionState.disconnected) == ConnectionState.connected;
@@ -42,15 +126,35 @@ class PusherRealtimeService implements IRealtimeService {
   @override
   Stream<ChatRealtimeEvent> get eventStream => _eventController.stream;
 
+  Future<void>? _connectionPromise;
+
   @override
   Future<void> connect({
     required String authToken,
   }) async {
+    if (_connectionPromise != null) {
+      return _connectionPromise;
+    }
+
+    _connectionPromise = _doConnect(authToken: authToken);
+    try {
+      await _connectionPromise;
+    } finally {
+      _connectionPromise = null;
+    }
+  }
+
+  Future<void> _doConnect({
+    required String authToken,
+  }) async {
     _latestAuthToken = authToken;
 
-    await disconnect();
+    // Standard disconnect clears refs. If called manually, it resets state.
+    // If called via _reconnectSilently, it bypasses this and uses _temporarilyDisconnect
+    if (!_isReconnecting) {
+      await disconnect();
+    }
 
-    // FORCE RESET: ReverbClient is a singleton.
     // ignore: invalid_use_of_visible_for_testing_member
     ReverbClient.resetInstance();
 
@@ -64,10 +168,6 @@ class PusherRealtimeService implements IRealtimeService {
         String channelName,
         String socketId,
       ) async {
-        debugPrint(
-          '🔐 Reverb Authorizing: $channelName (Socket: $socketId)',
-        );
-
         return {
           'Authorization': 'Bearer ${_latestAuthToken ?? authToken}',
         };
@@ -78,9 +178,15 @@ class PusherRealtimeService implements IRealtimeService {
 
     _connectionSub = client.onConnectionStateChange.listen(
       (state) {
-        _connectionController.add(
-          state == ConnectionState.connected,
-        );
+        if (!_connectionController.isClosed) {
+          _connectionController.add(
+            state == ConnectionState.connected,
+          );
+        }
+
+        if (state == ConnectionState.disconnected) {
+          _scheduleSilentReconnect();
+        }
       },
     );
 
@@ -153,6 +259,8 @@ class PusherRealtimeService implements IRealtimeService {
 
     await _cancelAllChannelListeners();
 
+    _channelRefCounts.clear();
+
     try {
       _client?.disconnect();
     } catch (e) {
@@ -185,10 +293,24 @@ class PusherRealtimeService implements IRealtimeService {
 
     final channelName = ChatRealtimeConstants.getChatChannel(chatId);
 
-    // 💡 Avoid double-subscribing and clearing if already listening
+    // 💡 Increment reference count
+    _channelRefCounts[channelName] = (_channelRefCounts[channelName] ?? 0) + 1;
+    debugPrint('🔔 Reverb: Subscribing to chat channel $channelName (Refs: ${_channelRefCounts[channelName]})');
+
+    // 💡 Avoid double-attaching listeners if already listening
     if (_channelEventSubs.containsKey(channelName) && _channelEventSubs[channelName]!.isNotEmpty) {
       return;
     }
+
+    await _bindChat(chatId: chatId, channelName: channelName);
+  }
+
+  Future<void> _bindChat({
+    required int chatId,
+    required String channelName,
+  }) async {
+    final client = _client;
+    if (client == null) return;
 
     await _cancelChannelListeners(
       channelName: channelName,
@@ -240,9 +362,13 @@ class PusherRealtimeService implements IRealtimeService {
 
     final channelName = ChatRealtimeConstants.getChatChannel(chatId);
 
-    // 💡 Avoid clearing listeners if already subscribed (shared between controllers)
-    if (_channelEventSubs.containsKey(channelName) && _channelEventSubs[channelName]!.isNotEmpty) {
-      debugPrint('ℹ️ Reverb: Already subscribed to chat channel $channelName, skipping listener re-attach');
+    // 💡 Decrement reference count
+    final count = (_channelRefCounts[channelName] ?? 0) - 1;
+    _channelRefCounts[channelName] = count > 0 ? count : 0;
+    debugPrint('🔕 Reverb: Unsubscribing from chat channel $channelName (Refs Remaining: ${_channelRefCounts[channelName]})');
+
+    // 💡 Only truly unsubscribe if no more references
+    if (_channelRefCounts[channelName]! > 0) {
       return;
     }
 
@@ -270,12 +396,24 @@ class PusherRealtimeService implements IRealtimeService {
 
     final channelName = ChatRealtimeConstants.getMessagingChannel(userId);
 
+    // 💡 Increment reference count
+    _channelRefCounts[channelName] = (_channelRefCounts[channelName] ?? 0) + 1;
+    debugPrint('🔔 Reverb: Subscribing to messaging channel $channelName (Refs: ${_channelRefCounts[channelName]})');
+
     // 💡 Check if already subscribed with listeners to avoid clearing them
-    // This allows ChatController (global) and ChatDetailsController (local) to share
     if (_channelEventSubs.containsKey(channelName) && _channelEventSubs[channelName]!.isNotEmpty) {
-      debugPrint('ℹ️ Reverb: Already subscribed to messaging channel $channelName, skipping listener re-attach');
       return;
     }
+
+    await _bindMessaging(userId: userId, channelName: channelName);
+  }
+
+  Future<void> _bindMessaging({
+    required int userId,
+    required String channelName,
+  }) async {
+    final client = _client;
+    if (client == null) return;
 
     await _cancelChannelListeners(
       channelName: channelName,
@@ -389,10 +527,13 @@ class PusherRealtimeService implements IRealtimeService {
 
     final channelName = ChatRealtimeConstants.getMessagingChannel(userId);
 
-    // 💡 Check if already subscribed with listeners to avoid clearing them
-    // This allows ChatController (global) and ChatDetailsController (local) to share
-    if (_channelEventSubs.containsKey(channelName) && _channelEventSubs[channelName]!.isNotEmpty) {
-      debugPrint('ℹ️ Reverb: Already subscribed to messaging channel $channelName, skipping listener re-attach');
+    // 💡 Decrement reference count
+    final count = (_channelRefCounts[channelName] ?? 0) - 1;
+    _channelRefCounts[channelName] = count > 0 ? count : 0;
+    debugPrint('🔕 Reverb: Unsubscribing from messaging channel $channelName (Refs Remaining: ${_channelRefCounts[channelName]})');
+
+    // 💡 Only truly unsubscribe if no more references
+    if (_channelRefCounts[channelName]! > 0) {
       return;
     }
 
@@ -492,7 +633,12 @@ class PusherRealtimeService implements IRealtimeService {
       });
 
       // Get the channel to send the message through
-      final channel = client.getChannel(channelName) ?? client.subscribeToPrivateChannel(channelName);
+      final channel = client.getChannel(
+            channelName,
+          ) ??
+          client.subscribeToPrivateChannel(
+            channelName,
+          );
 
       // ignore: avoid_dynamic_calls
       (channel as dynamic).sendMessage(whisperMessage);
@@ -642,6 +788,7 @@ class PusherRealtimeService implements IRealtimeService {
   }
 
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _eventController.close();
     _connectionController.close();
 

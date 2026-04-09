@@ -70,6 +70,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
     int? categoryId,
     int? selectableCategorySpecId,
     int? selectableCategorySpecSelectedValueId,
+    String? initialSearchText,
     required AdsController adsController,
     required Future<void> Function(
       String message,
@@ -82,6 +83,14 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
     state = state.copyWith(
       adsController: adsController,
     );
+
+    if (initialSearchText.isNotNullOrEmpty) {
+      updateAdsFilterData(
+        data: state.adsFilterData.copyWith(
+          selectedTitleFilter: initialSearchText,
+        ),
+      );
+    }
 
     if (categoryId == null && selectableCategorySpecId == null) {
       await Future.wait(
@@ -320,6 +329,8 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       state.adsFilterData.selectedAdMaxPriceFilter,
     );
 
+    final title = state.adsFilterData.selectedTitleFilter;
+
     final selectableCategorySpecIdToValue = state.adsFilterData.selectableCategorySpecIdToValue;
     final multipleCategorySpecIdToValues = state.adsFilterData.multipleCategorySpecIdToValues;
     final quantitativeCategorySpecIdToMinAndMaxValues = state.adsFilterData.quantitativeCategorySpecIdToMinAndMaxValues;
@@ -345,6 +356,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       selectableCategorySpecIdToValue: selectableCategorySpecIdToValue,
       multipleCategorySpecIdToValues: multipleCategorySpecIdToValues,
       quantitativeCategorySpecIdToMinAndMaxValues: quantitativeCategorySpecIdToMinAndMaxValues,
+      title: title,
     );
     result.fold(
       (
@@ -420,6 +432,8 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       state.adsFilterData.selectedAdMaxPriceFilter,
     );
 
+    final title = state.adsFilterData.selectedTitleFilter;
+
     final featuredCategorySpec = selectableCategorySpecId == null ? null : state.adsFilterData.categorySpecIdToCategorySpec[selectableCategorySpecId];
 
     if (featuredCategorySpec != null) {
@@ -479,6 +493,7 @@ class AdsSearchController extends AutoDisposeNotifier<AdsSearchUiState> {
       selectableCategorySpecIdToValue: selectableCategorySpecIdToValue,
       multipleCategorySpecIdToValues: multipleCategorySpecIdToValues,
       quantitativeCategorySpecIdToMinAndMaxValues: quantitativeCategorySpecIdToMinAndMaxValues,
+      title: title,
     );
     result.fold(
       (

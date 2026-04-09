@@ -102,6 +102,7 @@ extension DashboardRoutingRef on Ref {
     int? categoryId,
     int? selectableCategorySpecId,
     int? selectableCategorySpecSelectedValueId,
+    String? initialSearchText,
   }) {
     router.pushNamed(
       AppRouterEnum.adsSearch.name,
@@ -109,6 +110,7 @@ extension DashboardRoutingRef on Ref {
         AppRouterKeys.categoryId: categoryId,
         AppRouterKeys.selectableCategorySpecId: selectableCategorySpecId,
         AppRouterKeys.selectableCategorySpecSelectedValueId: selectableCategorySpecSelectedValueId,
+        AppRouterKeys.initialSearchText: initialSearchText,
       },
     );
   }

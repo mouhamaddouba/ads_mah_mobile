@@ -7,15 +7,18 @@ import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_drawer_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_sliver_app_bar_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../dashboard/presentation/providers/dashboard_controller_provider.dart';
 import '../../providers/home_controller_provider.dart';
 import 'home_actions_view.dart';
 
-class HomeAppBarView extends ConsumerWidget {
+class HomeAppBarView extends HookConsumerWidget {
   final void Function() openDrawer;
   final ScrollController? scrollController;
 
@@ -40,6 +43,9 @@ class HomeAppBarView extends ConsumerWidget {
       appAssetsProvider,
     );
 
+    final isSearchMode = useState<bool>(false);
+    final textController = useTextEditingController();
+
     return AppSliverAppBarWidget(
       scrollController: scrollController,
       // expandedBarHeight: AppDimensions.height140,
@@ -54,15 +60,14 @@ class HomeAppBarView extends ConsumerWidget {
         ),
         radiusTopStart: false,
         radiusTopEnd: false,
-        // child: Align(
-        //   alignment: AlignmentDirectional.bottomCenter,
-        //   child: HomeSearchFieldView(),
-        // ),
       ),
       prefixBuilder: (
         Color? actionBackgroundColor,
         Color? actionColor,
       ) {
+        if (isSearchMode.value) {
+          return const SizedBox.shrink();
+        }
         return AppDrawerWidget(
           openDrawer: openDrawer,
           backgroundColor: AppColors.transparent,
@@ -73,21 +78,35 @@ class HomeAppBarView extends ConsumerWidget {
         Color? actionBackgroundColor,
         Color? actionColor,
       ) {
-        // if (isGuest) {
-        // return AppTextWidget(
-        //   context.localization.home,
-        //   textAlign: TextAlign.start,
-        //   textColor: context.theme.colorScheme.onPrimary,
-        //   fontSize: context.theme.textTheme.titleLarge!.fontSize!,
-        //   maxLines: 1,
-        //   isExpanded: false,
-        //   isFlexible: false,
-        //   height: AppDimensions.height40,
-        //   withBackground: true,
-        //   backgroundColor: AppColors.transparent,
-        //   backgroundHorizontalPadding: AppDimensions.marginOrPadding02,
-        //   isCenterVertical: true,
-        // );
+        if (isSearchMode.value) {
+          return Padding(
+            padding: EdgeInsetsDirectional.only(
+              end: AppDimensions.marginOrPadding48,
+            ), // Padding so it avoids overlapping suffix
+            child: AppTextFieldWidget(
+              hintText: context.localization.theSearch,
+              textController: textController,
+              textInputAction: TextInputAction.search,
+              maxLines: 1,
+              prefixIconData: Icons.search,
+              suffixIconData: Icons.clear,
+              onSuffixIconTap: () {
+                isSearchMode.value = false;
+                textController.clear();
+              },
+              onFieldSubmitted: (String text) {
+                final controller = ref.read(
+                  dashboardControllerProvider.notifier,
+                );
+                controller.toAdsSearch(
+                  initialSearchText: text.isEmpty ? null : text,
+                );
+                isSearchMode.value = false;
+                textController.clear();
+              },
+            ),
+          );
+        }
 
         return Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -125,16 +144,19 @@ class HomeAppBarView extends ConsumerWidget {
             ),
           ],
         );
-        // }
-
-        // Address
-        // return HomeAppBarAddressView();
       },
       suffixBuilder: (
         Color? actionBackgroundColor,
         Color? actionColor,
       ) {
-        return HomeActionsView();
+        if (isSearchMode.value) {
+          return const SizedBox.shrink();
+        }
+        return HomeActionsView(
+          onSearchTap: () {
+            isSearchMode.value = true;
+          },
+        );
       },
       title: null,
     );

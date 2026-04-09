@@ -1,17 +1,17 @@
-import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:ads_mah_mobile/app/features/complaints/core/values/enums/complaint_target_type_enum.dart';
+import 'package:ads_mah_mobile/app/features/complaints/presentation/complaints_view.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/extensions/user_info_extensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_back_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
-import 'package:ads_mah_mobile/app/features/complaints/core/values/enums/complaint_target_type_enum.dart';
-import 'package:ads_mah_mobile/app/features/complaints/presentation/complaints_view.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -66,6 +66,15 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
       ),
     );
 
+    final isBlocked = ref.watch(
+      chatDetailsControllerProvider.select(
+        (
+          value,
+        ) =>
+            value.isBlocked,
+      ),
+    );
+
     final isOtherPartyOnline = ref.watch(
       chatDetailsControllerProvider.select(
         (
@@ -105,7 +114,6 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
     final profilePicUrl = otherParty?.profilePictureUri?.toServerUrl;
 
     return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         // Back
         AppBackWidget(),
@@ -131,7 +139,6 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Profile picture
                 if (otherParty != null)
                   Stack(
                     children: [
@@ -147,7 +154,7 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                         fit: BoxFit.cover,
                         disablePreview: false,
                       ),
-                      if (isOtherPartyOnline)
+                      if (isOtherPartyOnline && !isBlocked)
                         PositionedDirectional(
                           bottom: 0,
                           end: 0,
@@ -167,6 +174,7 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                     ],
                   ),
 
+                // Space
                 const Gap(
                   AppDimensions.marginOrPadding10,
                 ),
@@ -187,7 +195,7 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                       ),
 
                       // Status
-                      if (isOtherPartyTyping)
+                      if (isOtherPartyTyping && !isBlocked)
                         AppTextWidget(
                           context.localization.typing,
                           textColor: context.theme.colorScheme.primary,
@@ -196,7 +204,7 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                         )
 
                       // Online
-                      else if (isOtherPartyOnline)
+                      else if (isOtherPartyOnline && !isBlocked)
                         AppTextWidget(
                           context.localization.online,
                           textColor: Colors.green,
@@ -205,7 +213,7 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                         )
 
                       // Last seen
-                      else if (otherPartyLastSeenAt != null)
+                      else if (otherPartyLastSeenAt != null && !isBlocked)
                         AppTextWidget(
                           '${context.localization.lastSeenSince} ${otherParty?.toUserInfo().lastSeenSince(ref: ref)}',
                           textColor: AppColors.gray10,
@@ -216,6 +224,8 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                     ],
                   ),
                 ),
+
+                // Profile picture
               ],
             ),
           ),
@@ -238,11 +248,12 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
               final chatController = ref.read(
                 chatControllerProvider.notifier,
               );
-              final chatId = ref.read(
-                chatDetailsControllerProvider.select(
-                  (value) => value.chat?.id,
-                ),
-              );
+              final chatId = ref
+                  .read(
+                    chatDetailsControllerProvider,
+                  )
+                  .chat
+                  ?.id;
 
               if (chatId == null) return;
 
@@ -315,17 +326,17 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
           itemBuilder: (
             context,
           ) {
-            final isBlocked = ref.read(
-              chatDetailsControllerProvider.select(
-                (value) => value.isBlockedByMe,
-              ),
-            );
+            final isBlockedByMe = ref
+                .read(
+                  chatDetailsControllerProvider,
+                )
+                .isBlockedByMe;
 
             return [
               PopupMenuItem(
-                value: isBlocked ? 'unblock' : 'block',
+                value: isBlockedByMe ? 'unblock' : 'block',
                 child: AppTextWidget(
-                  isBlocked ? context.localization.unblockUser : context.localization.blockUser,
+                  isBlockedByMe ? context.localization.unblockUser : context.localization.blockUser,
                 ),
               ),
               PopupMenuItem(
@@ -338,7 +349,7 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                 value: 'delete',
                 child: AppTextWidget(
                   context.localization.deleteChat,
-                  textColor: const Color(0xFFEF4444),
+                  textColor: AppColors.red01,
                 ),
               ),
             ];

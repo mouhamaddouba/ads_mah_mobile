@@ -1,5 +1,4 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/generic/file_picker_sheet/file_picker_sheet_view.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
@@ -34,7 +33,6 @@ class ChatDetailsInputView extends HookConsumerWidget {
     final chatState = ref.watch(chatDetailsControllerProvider);
     final canRequestReview = chatState.canRequestReview;
     final hasReviewPending = chatState.hasReviewPending;
-    final canSubmitReview = chatState.canSubmitReview;
     final isSendingMessage = chatState.isSendingMessage;
     final isBlockedByMe = chatState.isBlockedByMe;
     final isBlockedByOther = chatState.isBlockedByOther;
@@ -70,7 +68,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
                 // Block icon
                 Icon(
                   Icons.block,
-                  color: context.theme.colorScheme.outline, // Grey icon
+                  color: context.theme.colorScheme.outline,
                   size: 40,
                 ),
 
@@ -197,36 +195,43 @@ class ChatDetailsInputView extends HookConsumerWidget {
                     ),
                   ),
 
-                if (canRequestReview || hasReviewPending || canSubmitReview)
+                if (canRequestReview || hasReviewPending)
                   // Space between send button and star button
                   const Gap(
                     AppDimensions.marginOrPadding08,
                   ),
 
                 // 4. Star Button (Review) - Visual Far Left in RTL
-                if (canRequestReview || hasReviewPending || canSubmitReview)
-                  AppIconWidget(
-                    onTap: () {
-                      if (hasReviewPending || canSubmitReview) {
-                        ref.read(chatDetailsControllerProvider.notifier).toggleReviewSection();
-                      } else {
-                        _requestReview(
-                          context,
-                          ref,
-                        );
-                      }
-                    },
-                    iconData: (hasReviewPending || canSubmitReview)
-                        ? (showReviewSection ? Icons.star_rounded : Icons.star_outline_rounded)
-                        : Icons.star_border,
-                    color: context.theme.colorScheme.primary,
-                    withBorder: true,
-                    borderColor: context.theme.colorScheme.primary,
-                    withBackground: true,
-                    backgroundColor: Colors.white,
-                    backgroundSize: AppDimensions.iconSize40,
-                    backgroundRadius: AppDimensions.radius12,
-                  ),
+                if (canRequestReview || hasReviewPending)
+                  if (chatState.isRequestingReview)
+                    AppProgressWidget(
+                      size: AppDimensions.spinSize24,
+                    )
+                  else
+                    AppIconWidget(
+                      onTap: () {
+                        if (hasReviewPending) {
+                          ref
+                              .read(
+                                chatDetailsControllerProvider.notifier,
+                              )
+                              .toggleReviewSection();
+                        } else {
+                          _requestReview(
+                            context,
+                            ref,
+                          );
+                        }
+                      },
+                      iconData: hasReviewPending ? (showReviewSection ? Icons.star_rounded : Icons.star_outline_rounded) : Icons.star_border,
+                      color: context.theme.colorScheme.primary,
+                      withBorder: true,
+                      borderColor: context.theme.colorScheme.primary,
+                      withBackground: true,
+                      backgroundColor: Colors.white,
+                      backgroundSize: AppDimensions.iconSize40,
+                      backgroundRadius: AppDimensions.radius12,
+                    ),
               ],
             ),
           ),

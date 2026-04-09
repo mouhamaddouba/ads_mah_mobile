@@ -165,11 +165,13 @@ class DashboardController extends Notifier<DashboardUiState> {
     int? categoryId,
     int? selectableCategorySpecId,
     int? selectableCategorySpecSelectedValueId,
+    String? initialSearchText,
   }) {
     ref.dashboardToAdsSearch(
       categoryId: categoryId,
       selectableCategorySpecId: selectableCategorySpecId,
       selectableCategorySpecSelectedValueId: selectableCategorySpecSelectedValueId,
+      initialSearchText: initialSearchText,
     );
   }
 

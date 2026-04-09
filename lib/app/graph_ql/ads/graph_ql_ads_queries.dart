@@ -705,6 +705,9 @@ $selectedFields
     variables.add('\$areaId: Int');
     arguments.add('areaId: \$areaId');
 
+    variables.add('\$title: String');
+    arguments.add('title: \$title');
+
     variables.add('\$defaultFilters: String');
     arguments.add('defaultFilters: \$defaultFilters');
 

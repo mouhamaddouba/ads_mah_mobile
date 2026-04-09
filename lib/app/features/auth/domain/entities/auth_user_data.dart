@@ -27,7 +27,9 @@ class AuthUserData {
   final bool isOnlineVisible;
   final bool isTwoFactorAuthEnabled;
   final String? profilePictureUri;
+  final List<int>? blockedUserIds;
   final LocationGovernorate? governorate;
+
   final LocationCity? city;
   final LocationArea? area;
 
@@ -51,6 +53,7 @@ class AuthUserData {
     required this.isOnlineVisible,
     required this.isTwoFactorAuthEnabled,
     required this.profilePictureUri,
+    this.blockedUserIds,
     this.governorate,
     this.city,
     this.area,
@@ -77,6 +80,7 @@ class AuthUserData {
           isOnlineVisible: false,
           isTwoFactorAuthEnabled: false,
           profilePictureUri: null,
+          blockedUserIds: const [],
           governorate: null,
           city: null,
           area: null,
@@ -202,6 +206,12 @@ class AuthUserData {
         isOnlineVisible: json['is_online'],
         isTwoFactorAuthEnabled: json['mfa_required'],
         profilePictureUri: json['profile_pic'] as String?,
+        blockedUserIds: (json['blocked_users'] as List?)
+                ?.map(
+                  (e) => int.tryParse(e is Map ? (e['id']?.toString() ?? '0') : e.toString()) ?? 0,
+                )
+                .toList() ??
+            [],
         governorate: json['governorate'] is Map<String, dynamic> ? LocationGovernorate.fromJson(json['governorate'] as Map<String, dynamic>) : null,
         city: json['city'] is Map<String, dynamic> ? LocationCity.fromJson(json['city'] as Map<String, dynamic>) : null,
         area: json['area'] is Map<String, dynamic> ? LocationArea.fromJson(json['area'] as Map<String, dynamic>) : null,
@@ -227,6 +237,7 @@ class AuthUserData {
         'is_online': isOnlineVisible,
         'mfa_required': isTwoFactorAuthEnabled,
         'profile_pic': profilePictureUri,
+        'blocked_users': blockedUserIds,
         'governorate': governorate?.toJson(),
         'city': city?.toJson(),
         'area': area?.toJson(),
@@ -252,6 +263,7 @@ class AuthUserData {
     bool? isOnlineVisible,
     bool? isTwoFactorAuthEnabled,
     String? profilePictureUri,
+    List<int>? blockedUserIds,
     LocationGovernorate? governorate,
     LocationCity? city,
     LocationArea? area,
@@ -276,6 +288,7 @@ class AuthUserData {
         isOnlineVisible: isOnlineVisible ?? this.isOnlineVisible,
         isTwoFactorAuthEnabled: isTwoFactorAuthEnabled ?? this.isTwoFactorAuthEnabled,
         profilePictureUri: profilePictureUri ?? this.profilePictureUri,
+        blockedUserIds: blockedUserIds ?? this.blockedUserIds,
         governorate: governorate ?? this.governorate,
         city: city ?? this.city,
         area: area ?? this.area,

@@ -93,6 +93,7 @@ abstract class AppDimensions {
   static const marginOrPadding32 = 32.0;
   static const marginOrPadding36 = 36.0;
   static const marginOrPadding40 = 40.0;
+  static const marginOrPadding48 = 48.0;
   static const marginOrPadding50 = 50.0;
   static const marginOrPadding60 = 60.0;
   static const marginOrPadding70 = 70.0;

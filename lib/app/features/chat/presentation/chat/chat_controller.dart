@@ -50,6 +50,15 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
 
   void _onDispose() {
     _isDisposed = true;
+
+    final realtimeService = ref.read(realtimeServiceProvider);
+    if (state.currentUserId != 0) {
+      realtimeService.unsubscribeFromMessaging(userId: state.currentUserId);
+    }
+    for (final chat in state.chats) {
+      realtimeService.unsubscribeFromChat(chatId: chat.id);
+    }
+
     _realtimeSubscription?.cancel();
     _connectionSubscription?.cancel();
     for (final timer in _typingTimers.values) {
@@ -307,13 +316,24 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
     );
 
     // Listen to connection status
+    await _connectionSubscription?.cancel();
     _connectionSubscription = realtimeService.connectionStatusStream.listen(
       (
         isConnected,
       ) {
-        state = state.copyWith(
-          isConnectedToRealtime: isConnected,
-        );
+        if (!_isDisposed) {
+          state = state.copyWith(
+            isConnectedToRealtime: isConnected,
+          );
+          if (isConnected && state.chats.isNotEmpty) {
+            debugPrint('🔄 ChatController($hashCode): Reconnected! Fetching missed chats...');
+            fetchChats(
+              onFailure: (msg, type) async {
+                debugPrint('❌ ChatController($hashCode): Failed to refetch after reconnect: $msg');
+              },
+            );
+          }
+        }
       },
     );
 
@@ -507,8 +527,13 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
 
     final isFromOthers = lastMsg.senderId != state.currentUserId;
 
+    // 💡 Also prepend the new message to chat.messages so that when ChatDetailsController
+    // initializes with this Chat object, the message is immediately visible.
+    final updatedMessages = [lastMsg, ...chat.messages];
+
     final updatedChat = chat.copyWith(
       lastMessage: lastMsg,
+      messages: updatedMessages,
       unreadCount: isFromOthers ? (chat.unreadCount + 1) : chat.unreadCount,
       updatedAt: DateTime.now(),
       isOtherPartyTyping: false,

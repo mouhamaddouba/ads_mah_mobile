@@ -137,7 +137,7 @@ class ChatWidget extends ConsumerWidget {
                   lastMessageText,
                   fontSize: AppDimensions.fontSize14,
                   textColor: chat.isOtherPartyTyping
-                      ? const Color(0xFFEF4444) // Vibrant red for typing
+                      ? context.theme.colorScheme.primary // Vibrant red for typing
                       : (chat.unreadCount > 0 ? context.theme.colorScheme.onSurface : context.theme.colorScheme.onSurfaceVariant),
                   fontWeight: (chat.isOtherPartyTyping || chat.unreadCount > 0) ? FontWeight.w700 : FontWeight.normal,
                   maxLines: 1,
@@ -398,9 +398,7 @@ class ChatWidget extends ConsumerWidget {
         minHeight: AppDimensions.height20,
       ),
       decoration: BoxDecoration(
-        color: const Color(
-          0xFFEF4444,
-        ), // Vibrant red
+        color: context.theme.colorScheme.primary, // Vibrant red
         shape: isLarge && chat.unreadCount > 9 ? BoxShape.rectangle : BoxShape.circle,
         borderRadius: isLarge && chat.unreadCount > 9 ? BorderRadius.circular(AppDimensions.radius10) : null,
       ),

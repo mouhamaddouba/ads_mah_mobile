@@ -11,6 +11,7 @@ class ChatMember {
   final String? memberSince;
   final bool isOnline;
   final bool blockedCurrentUser;
+  final int rawBlockedStatus;
 
   const ChatMember({
     required this.id,
@@ -22,6 +23,7 @@ class ChatMember {
     required this.memberSince,
     required this.isOnline,
     required this.blockedCurrentUser,
+    this.rawBlockedStatus = 0,
   });
 
   ChatMember.defaultObj()
@@ -55,10 +57,16 @@ class ChatMember {
 
     final blockedValue = json['blockedCurrentUser'];
     bool blocked = false;
+    int rawBlocked = 0;
     if (blockedValue is bool) {
       blocked = blockedValue;
+      rawBlocked = blocked ? 1 : 0;
     } else if (blockedValue is int) {
-      blocked = blockedValue == 1;
+      blocked = blockedValue != 0;
+      rawBlocked = blockedValue;
+    } else if (blockedValue is String) {
+      rawBlocked = int.tryParse(blockedValue) ?? 0;
+      blocked = rawBlocked != 0;
     }
 
     return ChatMember(
@@ -71,6 +79,7 @@ class ChatMember {
       memberSince: json['member_since']?.toString(),
       isOnline: isOnline,
       blockedCurrentUser: blocked,
+      rawBlockedStatus: rawBlocked,
     );
   }
 
@@ -107,10 +116,16 @@ class ChatMember {
 
       final blockedValue = json['blockedCurrentUser'];
       bool blocked = false;
+      int rawBlocked = 0;
       if (blockedValue is bool) {
         blocked = blockedValue;
+        rawBlocked = blocked ? 1 : 0;
       } else if (blockedValue is int) {
-        blocked = blockedValue == 1;
+        blocked = blockedValue != 0;
+        rawBlocked = blockedValue;
+      } else if (blockedValue is String) {
+        rawBlocked = int.tryParse(blockedValue) ?? 0;
+        blocked = rawBlocked != 0;
       }
 
       return ChatMember(
@@ -123,6 +138,7 @@ class ChatMember {
         memberSince: json['memberSince']?.toString(),
         isOnline: isOnline,
         blockedCurrentUser: blocked,
+        rawBlockedStatus: rawBlocked,
       );
     } catch (e) {
       // Return default but could also rethrow with context

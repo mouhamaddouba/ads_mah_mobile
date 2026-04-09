@@ -2,10 +2,10 @@ import 'app_constants.dart';
 
 abstract class AppUrls {
   // static var serverUrl = EnvConfigs.serverUrl;
-  static var serverUrl = 'https://tarboosh.cloud';
+  static var serverUrl = 'https://talabakhon.com';
   static var apiUrl = '$serverUrl/api/';
 
-  static const reverbHost = 'socket.tarboosh.cloud';
+  static const reverbHost = 'socket.talabakhon.com';
   static const reverbPort = 8090;
   static const reverbAppKey = 'OeSjW5SpZCDQy3zSt5Ma';
   static const reverbAppId = '543024';

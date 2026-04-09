@@ -105,4 +105,5 @@ abstract class AppRouterKeys {
   static const chatId = 'chatId';
   static const chat = 'chat';
   static const headers = 'headers';
+  static const initialSearchText = 'initialSearchText';
 }

@@ -150,6 +150,10 @@ extension StringExtension on String {
 
     return '${AppUrls.apiUrl}user/message/$messageId/$this';
   }
+
+  String get cleanErrorMessage {
+    return replaceAll(RegExp(r'^(DioException|Exception)(\s*\[.*?\])?:\s*'), '').trim();
+  }
 }
 
 extension StringNullableExtension on String? {

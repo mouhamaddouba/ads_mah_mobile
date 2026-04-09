@@ -1,11 +1,16 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_back_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class AdsSearchAppBarView extends StatelessWidget {
+import '../../providers/ads_search_controller_provider.dart';
+
+class AdsSearchAppBarView extends HookConsumerWidget {
   const AdsSearchAppBarView({
     super.key,
   });
@@ -13,7 +18,33 @@ class AdsSearchAppBarView extends StatelessWidget {
   @override
   Widget build(
     BuildContext context,
+    WidgetRef ref,
   ) {
+    final selectedTitleFilter = ref.watch(
+      adsSearchControllerProvider.select(
+        (value) => value.adsFilterData.selectedTitleFilter,
+      ),
+    );
+
+    final textEditingController = useTextEditingController(
+      text: selectedTitleFilter ?? '',
+    );
+
+    useEffect(
+      () {
+        if (selectedTitleFilter != textEditingController.text) {
+          textEditingController.text = selectedTitleFilter ?? '';
+        }
+        return null;
+      },
+      [selectedTitleFilter],
+    );
+
+    final isTextEmpty = useListenableSelector(
+      textEditingController,
+      () => textEditingController.text.isEmpty,
+    );
+
     return Row(
       children: [
         // Back
@@ -24,44 +55,46 @@ class AdsSearchAppBarView extends StatelessWidget {
           AppDimensions.marginOrPadding10,
         ),
 
-        // Title
-        AppTextWidget(
-          context.localization.theSearch,
-          textAlign: TextAlign.start,
-          fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-          // textColor: context.theme.textTheme.headlineSmall!.color,
-          fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-          maxLines: 1,
+        // Search Input
+        Expanded(
+          child: AppTextFieldWidget(
+            hintText: context.localization.theSearch,
+            textController: textEditingController,
+            textInputAction: TextInputAction.search,
+            maxLines: 1,
+            prefixIconData: Icons.search,
+            suffixIconData: isTextEmpty ? null : Icons.clear,
+            onSuffixIconTap: () {
+              textEditingController.clear();
+              final controller = ref.read(
+                adsSearchControllerProvider.notifier,
+              );
+              controller.updateAdsFilterData(
+                data: controller.state.adsFilterData.copyWith(
+                  selectedTitleFilter: '',
+                ),
+              );
+              controller.getAllFilteredAds(
+                onSuccess: (String message) async {},
+                onFailure: (String message, DialogTypeEnum dialogTypeEnum) async {},
+              );
+            },
+            onFieldSubmitted: (String text) {
+              final controller = ref.read(
+                adsSearchControllerProvider.notifier,
+              );
+              controller.updateAdsFilterData(
+                data: controller.state.adsFilterData.copyWith(
+                  selectedTitleFilter: text.isEmpty ? '' : text,
+                ),
+              );
+              controller.getAllFilteredAds(
+                onSuccess: (String message) async {},
+                onFailure: (String message, DialogTypeEnum dialogTypeEnum) async {},
+              );
+            },
+          ),
         ),
-
-        // Breadcrumb nav
-        // Expanded(
-        //   // Profile
-        //   child: AppTextWidget(
-        //     '${context.localization.profile} / ',
-        //     textAlign: TextAlign.start,
-        //     fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-        //     textColor: context.theme.textTheme.headlineSmall!.color,
-        //     fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-        //     maxLines: 1,
-        //     onTap: () {
-        //       // context.settingsToProfile();
-        //     },
-        //     children: [
-        //       // Settings
-        //       AppTextWidget(
-        //         context.localization.settings,
-        //         textAlign: TextAlign.start,
-        //         fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-        //         // textColor: context.theme.textTheme.headlineSmall!.color,
-        //         textColor: context.theme.colorScheme.primary,
-        //         fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-        //         maxLines: 1,
-        //         onTap: () {},
-        //       ),
-        //     ],
-        //   ),
-        // ),
       ],
     );
   }

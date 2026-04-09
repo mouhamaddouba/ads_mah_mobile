@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../utils/app_alert_utils.dart';
+import 'string_extensions.dart';
 
 extension ContextExtensions on BuildContext {
   ThemeData get theme => Theme.of(
@@ -164,7 +165,7 @@ extension ContextExtensions on BuildContext {
 
         return AppDefaultDialogWidget(
           title: title ?? localization.alertWarning,
-          message: message,
+          message: message.cleanErrorMessage,
           icon: icon,
           dialogTypeEnum: dialogTypeEnum,
           textOk: textOk,
@@ -191,7 +192,7 @@ extension ContextExtensions on BuildContext {
     toastGravity = ToastGravity.BOTTOM,
   }) {
     AppAlertUtils.showToast(
-      message,
+      message.cleanErrorMessage,
       this,
       isSuccess: isSuccess,
       isError: isError,

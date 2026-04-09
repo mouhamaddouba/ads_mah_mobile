@@ -89,9 +89,7 @@ class DrawerItemWidget extends ConsumerWidget {
         vertical: AppDimensions.marginOrPadding02,
       ),
       decoration: BoxDecoration(
-        color: const Color(
-          0xFFEF4444,
-        ), // Vibrant red
+        color: context.theme.colorScheme.primary, // Vibrant red
         borderRadius: BorderRadius.circular(
           AppDimensions.radius16,
         ),

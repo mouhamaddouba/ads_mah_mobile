@@ -3,6 +3,8 @@ import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
+import 'package:ads_mah_mobile/app/core/error/enums/app_failures_enum.dart';
+import 'package:ads_mah_mobile/app/providers/app_global_words_translation_provider.dart';
 import 'package:graphql/client.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -142,7 +144,7 @@ class GraphQLService {
         result.exception.toString().log();
 
         await onFailure(
-          'Query result exception: ${result.exception}',
+          _getErrorMessage(result.exception),
         );
 
         return;
@@ -150,7 +152,7 @@ class GraphQLService {
 
       if (result.data == null) {
         await onFailure(
-          'Query null data',
+          ref.read(appGlobalWordsTranslationProvider(AppFailuresEnum.serverFailure.messageKey)),
         );
 
         return;
@@ -161,7 +163,7 @@ class GraphQLService {
       );
     } catch (exception) {
       await onFailure(
-        'Query exception: $exception',
+        _getErrorMessage(exception),
       );
     }
   }
@@ -224,7 +226,7 @@ class GraphQLService {
         result.exception.toString().log();
 
         await onFailure(
-          'Mutation result exception: ${result.exception}',
+          _getErrorMessage(result.exception),
         );
 
         return;
@@ -232,7 +234,7 @@ class GraphQLService {
 
       if (result.data == null) {
         await onFailure(
-          'Mutation null data',
+          ref.read(appGlobalWordsTranslationProvider(AppFailuresEnum.serverFailure.messageKey)),
         );
 
         return;
@@ -243,9 +245,50 @@ class GraphQLService {
       );
     } catch (exception) {
       await onFailure(
-        'Mutation exception: $exception',
+        _getErrorMessage(exception),
       );
     }
+  }
+
+  String _getErrorMessage(dynamic exception) {
+    final exceptionStr = exception.toString().toLowerCase();
+
+    // Check for common connection errors first
+    if (exceptionStr.contains('socketexception') ||
+        exceptionStr.contains('failed host lookup') ||
+        exceptionStr.contains('connection refused') ||
+        exceptionStr.contains('network is unreachable')) {
+      return ref.read(
+        appGlobalWordsTranslationProvider(
+          AppFailuresEnum.noInternetConnection.messageKey,
+        ),
+      );
+    }
+
+    if (exceptionStr.contains('timeout')) {
+      return ref.read(
+        appGlobalWordsTranslationProvider(
+          AppFailuresEnum.serverFailure.messageKey,
+        ),
+      );
+    }
+
+    if (exception is OperationException && exception.graphqlErrors.isNotEmpty) {
+      return exception.graphqlErrors
+          .map(
+            (e) => e.message,
+          )
+          .join(
+            '\n',
+          );
+    }
+
+    // Default generic server error if we couldn't parse a friendly one
+    return ref.read(
+      appGlobalWordsTranslationProvider(
+        AppFailuresEnum.serverFailure.messageKey,
+      ),
+    );
   }
 
 // Stream<FetchResult> subscribe(String document, { Map<String, dynamic>? variables }) {
