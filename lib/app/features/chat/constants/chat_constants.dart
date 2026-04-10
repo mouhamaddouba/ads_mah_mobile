@@ -11,7 +11,7 @@ final class ChatConstants {
   static const typingIndicatorDebounceSeconds = 2;
 
   /// Time after which an incoming typing indicator is automatically hidden.
-  static const incomingTypingTimeoutSeconds = 5;
+  static const incomingTypingTimeoutSeconds = 3;
 
   /// Duration for auto-scroll animations in the message list.
   static const autoScrollAnimationDurationMilliseconds = 300;

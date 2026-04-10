@@ -157,6 +157,7 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
       message.content,
       textColor: isMe ? AppColors.white01 : AppColors.black02,
       fontSize: AppDimensions.fontSize14,
+      fontWeight: FontWeight.w700,
     );
   }
 
@@ -371,7 +372,8 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
     BuildContext context,
   ) {
     // Mine is filled (dark grey), His is white
-    return isMe ? AppColors.black02 : AppColors.white01;
+    // return isMe ? AppColors.black02 : AppColors.white01;
+    return isMe ? context.theme.colorScheme.primary : AppColors.white01;
   }
 
   BorderRadius _getBorderRadius(

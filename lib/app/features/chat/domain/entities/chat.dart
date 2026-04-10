@@ -106,11 +106,11 @@ class Chat {
             const [],
         createdAt: DateTime.tryParse(
               json['created_at']?.toString() ?? '',
-            ) ??
+            )?.toLocal() ??
             DateTime.now(),
         updatedAt: DateTime.tryParse(
               json['updated_at']?.toString() ?? '',
-            ) ??
+            )?.toLocal() ??
             DateTime.now(),
       );
 

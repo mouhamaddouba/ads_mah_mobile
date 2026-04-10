@@ -45,7 +45,7 @@ class ChatDetailsTypingIndicatorView extends HookConsumerWidget {
     return Container(
       padding: EdgeInsetsDirectional.only(
         start: AppDimensions.marginOrPadding32,
-        top: AppDimensions.zero,
+        top: AppDimensions.marginOrPadding08,
         end: AppDimensions.marginOrPadding32,
         bottom: AppDimensions.marginOrPadding16,
       ),

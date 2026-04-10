@@ -65,7 +65,11 @@ class ChatMessage {
     Map<String, dynamic> json,
   ) {
     final readAtValue = json['read_at'] ?? json['readAt'];
-    final readAt = readAtValue != null ? DateTime.tryParse(readAtValue.toString()) : null;
+    final readAt = readAtValue != null
+        ? DateTime.tryParse(
+            readAtValue.toString(),
+          )?.toLocal()
+        : null;
 
     final senderId = int.tryParse(json['sender_id']?.toString() ?? '') ??
         int.tryParse(json['senderId']?.toString() ?? '') ??
@@ -94,7 +98,7 @@ class ChatMessage {
     }
 
     final createdAtValue = json['created_at'] ?? json['createdAt'] ?? '';
-    final createdAt = DateTime.tryParse(createdAtValue.toString()) ?? DateTime.now();
+    final createdAt = (DateTime.tryParse(createdAtValue.toString()))?.toLocal() ?? DateTime.now();
 
     return ChatMessage(
       id: id,
@@ -138,7 +142,7 @@ class ChatMessage {
       final readAt = json['readAt'] != null
           ? DateTime.tryParse(
               json['readAt'].toString(),
-            )
+            )?.toLocal()
           : null;
 
       final content = json['content']?.toString() ?? '';
@@ -165,7 +169,7 @@ class ChatMessage {
         imageUrl: imageUrl,
         createdAt: DateTime.tryParse(
               json['createdAt']?.toString() ?? '',
-            ) ??
+            )?.toLocal() ??
             DateTime.now(),
         readAt: readAt,
         status: statusFromReadAt(readAt),

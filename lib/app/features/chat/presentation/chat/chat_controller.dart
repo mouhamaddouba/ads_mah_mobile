@@ -18,6 +18,7 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
   StreamSubscription<bool>? _connectionSubscription;
   final Map<int, Timer> _typingTimers = {};
   bool _isDisposed = false;
+  bool _hasConnectedOnce = false;
 
   @override
   ChatUiState build() {
@@ -325,13 +326,18 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
           state = state.copyWith(
             isConnectedToRealtime: isConnected,
           );
-          if (isConnected && state.chats.isNotEmpty) {
-            debugPrint('🔄 ChatController($hashCode): Reconnected! Fetching missed chats...');
-            fetchChats(
-              onFailure: (msg, type) async {
-                debugPrint('❌ ChatController($hashCode): Failed to refetch after reconnect: $msg');
-              },
-            );
+          if (isConnected) {
+            if (!_hasConnectedOnce) {
+              // Skip the first connection — chats were already fetched in afterViewReady
+              _hasConnectedOnce = true;
+            } else if (state.chats.isNotEmpty) {
+              debugPrint('🔄 ChatController($hashCode): Reconnected! Fetching missed chats...');
+              fetchChats(
+                onFailure: (msg, type) async {
+                  debugPrint('❌ ChatController($hashCode): Failed to refetch after reconnect: $msg');
+                },
+              );
+            }
           }
         }
       },
