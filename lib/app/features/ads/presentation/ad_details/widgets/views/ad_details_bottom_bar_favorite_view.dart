@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ad_details/providers/ad_details_controller_provider.dart';
@@ -91,10 +92,12 @@ class AdDetailsBottomBarFavoriteView extends HookConsumerWidget {
                     DialogTypeEnum dialogTypeEnum,
                   ) async {
                     await context.showAlertDialog(
-                      message: message,
-                      dialogTypeEnum: dialogTypeEnum,
-                      onOk: () => context.pop(),
-                    );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
                   },
                 );
               },

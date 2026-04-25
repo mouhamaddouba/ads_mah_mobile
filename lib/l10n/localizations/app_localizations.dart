@@ -804,7 +804,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseEnterYourAddressForBetterContent.
   ///
   /// In en, this message translates to:
-  /// **'Please enter your address for better content (Optional)'**
+  /// **'Please enter your address for better content.'**
   String get pleaseEnterYourAddressForBetterContent;
 
   /// No description provided for @firstName.
@@ -6266,6 +6266,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A request to activate the selected effective boosts for your classified ad has been successfully sent; the boosts will be activated upon approval by the platform administration.'**
   String get adBoostSuccess;
+
+  /// No description provided for @reviewRequestedAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already requested a review for this user'**
+  String get reviewRequestedAlready;
+
+  /// No description provided for @accountDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been disabled'**
+  String get accountDisabled;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

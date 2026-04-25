@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/extensions/int_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
@@ -85,12 +86,12 @@ class ConfirmAccountResendEmailTimerView extends ConsumerWidget {
                   DialogTypeEnum dialogTypeEnum,
                 ) async {
                   await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: dialogTypeEnum,
-                    onOk: () {
-                      context.pop();
-                    },
-                  );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
                 },
               );
             }

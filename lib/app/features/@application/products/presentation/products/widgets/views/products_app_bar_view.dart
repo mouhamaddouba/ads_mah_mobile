@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/themes/providers/is_dark_mode_provider.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category.dart';
@@ -146,6 +147,9 @@ class ProductsAppBarView extends ConsumerWidget {
             await context.showAlertDialog(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
             );
           },
         );

@@ -286,7 +286,7 @@ class LocationSelectorWidget extends HookConsumerWidget {
 
     return AppLabelValueWidget(
       label: '${context.localization.area}/${context.localization.neighborhood}',
-      isRequired: false, // Usually area might be optional or dependent
+      isRequired: isRequired,
       valueWidget: AppCustomDropDownWidget<LocationArea>(
         isEditingMode: selectedCity.value != null,
         values: items,

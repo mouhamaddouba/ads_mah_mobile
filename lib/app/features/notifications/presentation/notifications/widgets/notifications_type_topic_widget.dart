@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/notifications/presentation/notifications/providers/notifications_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/notifications/presentation/notifications/providers/notifications_type_topic_index_provider.dart';
@@ -69,9 +70,12 @@ class NotificationsTypeTopicWidget extends ConsumerWidget {
                   DialogTypeEnum dialogTypeEnum,
                 ) async {
                   await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: dialogTypeEnum,
-                  );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
                 },
               );
             },

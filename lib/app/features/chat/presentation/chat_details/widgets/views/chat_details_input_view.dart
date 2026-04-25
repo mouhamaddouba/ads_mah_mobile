@@ -253,8 +253,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
       ) async {
         await context.showAlertDialog(
           message: message,
-          dialogTypeEnum: dialogType,
-          onOk: () => context.pop(),
+          dialogTypeEnum: dialogType
         );
       },
       onSuccess: () {
@@ -285,8 +284,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
       ) async {
         await context.showAlertDialog(
           message: message,
-          dialogTypeEnum: dialogType,
-          onOk: () => context.pop(),
+          dialogTypeEnum: dialogType
         );
       },
     );
@@ -330,8 +328,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
             ) async {
               await context.showAlertDialog(
                 message: message,
-                dialogTypeEnum: dialogType,
-                onOk: () => context.pop(),
+                dialogTypeEnum: dialogType
               );
             },
           );
@@ -362,8 +359,7 @@ class ChatDetailsInputView extends HookConsumerWidget {
         ) async {
           await context.showAlertDialog(
             message: message,
-            dialogTypeEnum: dialogType,
-            onOk: () => context.pop(),
+            dialogTypeEnum: dialogType
           );
         },
       );

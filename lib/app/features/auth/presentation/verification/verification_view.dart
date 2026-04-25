@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_one_time_password_purpose_enum.dart';
@@ -79,7 +80,7 @@ class _VerificationViewState extends ConsumerState<VerificationView> {
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
-                context.pop();
+                ref.router.pop();
               },
             );
           },

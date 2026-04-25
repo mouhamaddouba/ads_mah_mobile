@@ -60,8 +60,8 @@ class GraphQLChatMutations {
   ''';
 
   static const String requestUserReview = r'''
-    mutation requestUserReview($userId: Int!, $targetId: Int!) {
-        reviewRequest(userId: $userId, targetId: $targetId) {
+    mutation requestUserReview($chatId: Int!, $userId: Int!, $targetId: Int!) {
+        reviewRequest(chatId: $chatId, userId: $userId, targetId: $targetId) {
             status
             message
         }
@@ -86,8 +86,8 @@ class GraphQLChatMutations {
     }
   ''';
   static const String submitUserReview = r'''
-    mutation submitUserReview($userId: Int!, $targetId: Int!, $rating: Int!, $text: String!) {
-        review(userId: $userId, targetId: $targetId, rating: $rating, text: $text) {
+    mutation submitUserReview($chatId: Int!, $userId: Int!, $targetId: Int!, $rating: Int!, $text: String!) {
+        review(chatId: $chatId, userId: $userId, targetId: $targetId, rating: $rating, text: $text) {
             status
             message
         }

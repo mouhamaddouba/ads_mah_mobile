@@ -137,10 +137,7 @@ class AdContactMessageView extends ConsumerWidget {
                   context.showAlertDialog(
                     message: message,
                     dialogTypeEnum: DialogTypeEnum.error,
-                    onOk: () {
-                      context.pop();
-                    },
-                  );
+            );
                 },
               );
             },

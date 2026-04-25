@@ -1,4 +1,5 @@
 import 'dart:convert';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
@@ -580,10 +581,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
       await context.showAlertDialog<void>(
           message: localizations.someErrorHappened,
-          dialogTypeEnum: DialogTypeEnum.error,
-          onOk: () {
-            context.pop();
-          });
+          dialogTypeEnum: DialogTypeEnum.error);
 
       return;
     }
@@ -599,10 +597,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
         await context.showAlertDialog<void>(
             message:
                 '${localizations.youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs} ${AdsConstants.maxImageSizeMegaBytes} ${localizations.megaBytes}',
-            dialogTypeEnum: DialogTypeEnum.error,
-            onOk: () {
-              context.pop();
-            });
+            dialogTypeEnum: DialogTypeEnum.error);
 
         return;
       }
@@ -679,10 +674,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
           await context.showAlertDialog<void>(
               message: message ?? 'Data error',
-              dialogTypeEnum: DialogTypeEnum.error,
-              onOk: () {
-                context.pop();
-              });
+              dialogTypeEnum: DialogTypeEnum.error);
         }
       },
       onError: (
@@ -695,10 +687,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
         await context.showAlertDialog<void>(
             message: message,
-            dialogTypeEnum: DialogTypeEnum.error,
-            onOk: () {
-              context.pop();
-            });
+            dialogTypeEnum: DialogTypeEnum.error);
       },
     );
   }
@@ -759,10 +748,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
           await context.showAlertDialog<void>(
               message: message ?? 'Data error',
-              dialogTypeEnum: DialogTypeEnum.error,
-              onOk: () {
-                context.pop();
-              });
+              dialogTypeEnum: DialogTypeEnum.error);
         }
       },
       onFailure: (
@@ -774,10 +760,7 @@ class ProfileController extends AutoDisposeNotifier<ProfileUiState> {
 
         await context.showAlertDialog<void>(
             message: message,
-            dialogTypeEnum: DialogTypeEnum.error,
-            onOk: () {
-              context.pop();
-            });
+            dialogTypeEnum: DialogTypeEnum.error);
       },
     );
   }

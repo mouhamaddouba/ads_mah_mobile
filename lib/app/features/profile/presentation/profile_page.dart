@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/features/profile/presentation/profile_content.dart';
 import 'package:ads_mah_mobile/app/features/profile/presentation/providers/profile_controller_provider.dart';
@@ -37,7 +38,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
-                context.pop();
+                ref.router.pop();
               },
             );
           },

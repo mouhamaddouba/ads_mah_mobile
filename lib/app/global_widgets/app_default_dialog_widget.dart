@@ -1,9 +1,11 @@
 import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../core/values/app_colors.dart';
 import '../core/values/app_dimensions.dart';
@@ -12,7 +14,7 @@ import 'app_button_widget.dart';
 import 'app_icon_widget.dart';
 import 'app_text_widget.dart';
 
-class AppDefaultDialogWidget extends StatelessWidget {
+class AppDefaultDialogWidget extends ConsumerWidget {
   final String? title;
   final String message;
   final Widget? icon;
@@ -43,6 +45,7 @@ class AppDefaultDialogWidget extends StatelessWidget {
   @override
   Widget build(
     BuildContext context,
+    WidgetRef ref,
   ) {
     final textCancelTemp = textCancel ?? context.localization.cancel;
     final textConfirmTemp = textOk ?? context.localization.ok;
@@ -73,12 +76,12 @@ class AppDefaultDialogWidget extends StatelessWidget {
           ),
 
         // Ok
-        if (onOk != null) // Added this possibly missing condition
+        if (onOk != null)
           AppButtonWidget(
             text: textConfirmTemp,
             onPressed: onOk ??
                 () {
-                  context.pop();
+                  ref.router.pop();
                 },
             isGradient: false,
             textColor: _getPrimaryColor(

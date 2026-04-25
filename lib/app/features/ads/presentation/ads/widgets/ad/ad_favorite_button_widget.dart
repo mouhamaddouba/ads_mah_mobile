@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_animation_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
@@ -100,7 +101,9 @@ class AdFavoriteButtonWidget extends HookConsumerWidget {
                       await context.showAlertDialog(
                         message: message,
                         dialogTypeEnum: dialogTypeEnum,
-                        onOk: () => context.pop(),
+                        onOk: () {
+                          ref.router.pop();
+                        },
                       );
                     },
                   );

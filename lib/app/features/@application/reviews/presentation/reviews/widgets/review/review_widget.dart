@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/enums/date_time_type_enum.dart';
@@ -144,9 +145,12 @@ class ReviewWidget extends ConsumerWidget {
                   DialogTypeEnum dialogTypeEnum,
                 ) async {
                   await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: dialogTypeEnum,
-                  );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
                 },
                 onSuccess: (
                   String message,
@@ -157,9 +161,12 @@ class ReviewWidget extends ConsumerWidget {
                       dialogTypeEnum,
                     ) async {
                       await context.showAlertDialog(
-                        message: message,
-                        dialogTypeEnum: dialogTypeEnum,
-                      );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
                     },
                   );
                 },

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
@@ -63,7 +64,7 @@ class _ReviewsPageState extends ConsumerState<ReviewsPage> {
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
-                context.pop();
+                ref.router.pop();
               },
             );
           },

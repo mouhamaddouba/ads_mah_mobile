@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/publish_ad/publish_ad_mode_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/publish_ad/providers/publish_ad_controller_provider.dart';
@@ -108,12 +109,12 @@ class PublishAdStep06NavigationView extends ConsumerWidget {
                   DialogTypeEnum dialogTypeEnum,
                 ) async {
                   await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: dialogTypeEnum,
-                    onOk: () {
-                      context.pop();
-                    },
-                  );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
                 },
               );
             },

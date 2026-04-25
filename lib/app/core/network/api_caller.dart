@@ -7,6 +7,10 @@ import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import 'package:ads_mah_mobile/app/core/log/app_log_utils.dart';
 import 'package:ads_mah_mobile/app/core/network/error_data.dart';
 import 'package:ads_mah_mobile/app/providers/app_global_words_translation_provider.dart';
+import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
+import 'package:ads_mah_mobile/app/routing/app_router_provider.dart';
+import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -22,6 +26,20 @@ const authorizationHeader = 'Authorization';
 
 class ApiCaller {
   static const _tag = '';
+  static bool isHandlingUnauthorized = false;
+  static DateTime? _lastLoginTime;
+
+  /// Call this after a successful login to prevent stale 401 responses
+  /// from old sessions from triggering forced logout.
+  static void onLoginSuccess() {
+    isHandlingUnauthorized = false;
+    _lastLoginTime = DateTime.now();
+  }
+
+  /// Returns true if a login happened recently (within 2 seconds).
+  static bool get isInLoginCooldown =>
+      _lastLoginTime != null &&
+      DateTime.now().difference(_lastLoginTime!).inSeconds < 2;
 
   static ApiCaller? _instance;
 
@@ -62,7 +80,9 @@ class ApiCaller {
         //   dio: _dio,
         //   ref: ref,
         // ),
-        AppDioErrorInterceptor(),
+        AppDioErrorInterceptor(
+          ref: ref,
+        ),
       ],
     );
   }
@@ -506,6 +526,58 @@ class ApiCaller {
 
         return;
         // END ADDED BY AZEZY
+      } else if (exception.response?.statusCode == AppStatusCodeEnum.unAuthorized.code ||
+          exception.toString().toLowerCase().contains('unauthenticated')) {
+        // Ignore stale 401 responses from old sessions
+        if (_lastLoginTime != null &&
+            DateTime.now().difference(_lastLoginTime!).inSeconds < 10) {
+          return;
+        }
+
+        if (!isHandlingUnauthorized) {
+          isHandlingUnauthorized = true;
+          try {
+            // Navigate to login FIRST
+            try {
+              final router = ref.read(
+                goRouterProvider,
+              );
+
+              while (router.canPop()) {
+                router.pop();
+              }
+
+              if (router.state.fullPath != AppRouterEnum.login.path) {
+                router.replace(
+                  AppRouterEnum.login.path,
+                );
+              }
+            } catch (_) {}
+
+            // Then attempt local cleanup
+            try {
+              final authService = ref.read(authServiceProvider);
+              await authService.logout(
+                isDeleteLogout: true,
+                onSuccess: () {},
+                onFailure: (_) {},
+              );
+            } catch (_) {}
+          } finally {
+            isHandlingUnauthorized = false;
+          }
+        }
+
+        onError(
+          null,
+          ref
+              .read(
+                appLocalizationsProvider,
+              )
+              .yourAccessHasExpired,
+        );
+
+        return;
       } else if (exception.response?.statusCode == AppStatusCodeEnum.badRequest.code ||
           exception.response?.statusCode == AppStatusCodeEnum.unprocessableEntity.code) {
         final message = _processApiErrors(
@@ -596,6 +668,54 @@ class ApiCaller {
         message = response.data['message'] ?? '';
       }
 
+      if (appStatusCodeEnum == AppStatusCodeEnum.unAuthorized) {
+        // Ignore stale 401 responses from old sessions
+        if (_lastLoginTime != null &&
+            DateTime.now().difference(_lastLoginTime!).inSeconds < 10) {
+          return;
+        }
+
+        if (!isHandlingUnauthorized) {
+          isHandlingUnauthorized = true;
+          try {
+            // Navigate to login FIRST
+            try {
+              final router = ref.read(
+                goRouterProvider,
+              );
+
+              while (router.canPop()) {
+                router.pop();
+              }
+
+              if (router.state.fullPath != AppRouterEnum.login.path) {
+                router.replace(
+                  AppRouterEnum.login.path,
+                );
+              }
+            } catch (_) {}
+
+            // Then attempt local cleanup
+            try {
+              final authService = ref.read(authServiceProvider);
+              authService.logout(
+                isDeleteLogout: true,
+                onSuccess: () {},
+                onFailure: (_) {},
+              );
+            } catch (_) {}
+          } finally {
+            isHandlingUnauthorized = false;
+          }
+        }
+
+        onError(
+          key,
+          ref.read(appLocalizationsProvider).yourAccessHasExpired,
+        );
+        return;
+      }
+
       if (appStatusCodeEnum == AppStatusCodeEnum.badRequest) {
         message = _processApiErrors(
           response: response.data,
@@ -636,13 +756,19 @@ class ApiCaller {
       String errorMessage,
     ) onError,
   }) {
-    final exceptionMessage = exception
-        .toString()
-        .replaceAll(
-          RegExp(r'(DioException|Exception)\s*\[.*\]:\s*'),
-          '',
-        )
-        .trim();
+    String exceptionMessage;
+
+    if (exception is DioException && exception.message != null && exception.message!.isNotEmpty) {
+      exceptionMessage = exception.message!;
+    } else {
+      exceptionMessage = exception
+          .toString()
+          .replaceAll(
+            RegExp(r'(DioException|Exception)\s*\[.*\]:\s*'),
+            '',
+          )
+          .trim();
+    }
 
     String? key;
 
@@ -689,8 +815,25 @@ class ApiCaller {
       return response['message'] ?? '';
     }
 
+    final errorsData = response['errors'];
+
+    if (errorsData is Map) {
+      final messages = <String>[];
+      for (final entry in errorsData.entries) {
+        final key = entry.key;
+        final value = entry.value;
+        if (value is List) {
+          messages.add('$key:\n- ${value.join('\n- ')}\n');
+        } else {
+          messages.add('$key:\n- $value\n');
+        }
+      }
+
+      return messages.join('\n').trim();
+    }
+
     final errorsJson = jsonEncode(
-      response['errors'] ?? [],
+      errorsData ?? [],
     );
     final parsedJson = jsonDecode(
       errorsJson,

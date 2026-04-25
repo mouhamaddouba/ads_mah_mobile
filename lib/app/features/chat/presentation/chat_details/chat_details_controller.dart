@@ -19,6 +19,7 @@ import 'package:intl/intl.dart';
 
 import '../../constants/chat_constants.dart';
 import 'ui/chat_details_ui_state.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 
 /// Controller for the chat details screen.
 class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
@@ -216,11 +217,17 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       status: MessageStatus.loading,
     );
 
+    final updatedList = [
+      optimisticMessage,
+      ...state.messages,
+    ]..sort(
+        (a, b) => b.createdAt.compareTo(
+          a.createdAt,
+        ),
+      );
+
     state = state.copyWith(
-      messages: [
-        optimisticMessage,
-        ...state.messages,
-      ],
+      messages: updatedList,
     );
 
     try {
@@ -316,11 +323,13 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       status: MessageStatus.loading,
     );
 
+    final updatedList = [
+      optimisticMessage,
+      ...state.messages,
+    ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
     state = state.copyWith(
-      messages: [
-        optimisticMessage,
-        ...state.messages,
-      ],
+      messages: updatedList,
     );
 
     try {
@@ -435,6 +444,7 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         showReviewSection: false,
         isReviewIgnored: true,
         canRequestReview: false,
+        hasReviewPending: false,
       );
 
       onSuccess();
@@ -484,8 +494,14 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       state = state.copyWith(
         isRequestingReview: false,
       );
+
+      final errorString = e.toString();
+      final displayMessage = errorString.contains('reviewRequestedAlready')
+          ? ref.read(appLocalizationsProvider).reviewRequestedAlready
+          : errorString.replaceAll('Exception: ', '');
+
       await onFailure(
-        e.toString(),
+        displayMessage,
         DialogTypeEnum.error,
       );
     }
@@ -778,11 +794,13 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
 
       debugPrint('📥 ChatDetailsController($hashCode): Fetched ${moreMessages.length} more messages');
 
+      final updatedList = [
+        ...state.messages,
+        ...moreMessages,
+      ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
       state = state.copyWith(
-        messages: [
-          ...state.messages,
-          ...moreMessages,
-        ],
+        messages: updatedList,
         isLoadMoreLoading: false,
         hasMoreMessages: moreMessages.isNotEmpty,
       );
@@ -1003,11 +1021,13 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
       debugPrint('📥 ChatDetailsController($hashCode): Adding new message ${newMessage.id} to list. Prev count: ${state.messages.length}');
 
       // Add to list and update last message
+      final updatedList = [
+        newMessage,
+        ...state.messages,
+      ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
       state = state.copyWith(
-        messages: [
-          newMessage,
-          ...state.messages,
-        ],
+        messages: updatedList,
         chat: state.chat?.copyWith(
           lastMessage: newMessage,
           updatedAt: DateTime.now(),
@@ -1313,6 +1333,9 @@ class ChatDetailsController extends AutoDisposeNotifier<ChatDetailsUiState> {
         merged.add(msg);
       }
     }
+
+    // Sort messages newest first
+    merged.sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
     return merged;
   }

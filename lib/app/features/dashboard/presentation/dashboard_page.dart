@@ -1,4 +1,5 @@
 import 'dart:io';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
@@ -45,7 +46,7 @@ class DashboardPageState extends ConsumerState<DashboardPage> {
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
-                context.pop();
+                ref.router.pop();
               },
             );
           },

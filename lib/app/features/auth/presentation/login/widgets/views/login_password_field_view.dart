@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/hooks/login_password_hook.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/providers/login_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/routing/login_routing.dart';
@@ -111,12 +112,12 @@ class LoginPasswordFieldView extends HookConsumerWidget {
               DialogTypeEnum dialogTypeEnum,
             ) async {
               await context.showAlertDialog(
-                message: message,
-                dialogTypeEnum: dialogTypeEnum,
-                onOk: () {
-                  context.pop();
-                },
-              );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
             },
           );
         },

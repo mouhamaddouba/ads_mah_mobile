@@ -134,8 +134,7 @@ class AdBoostsPage extends ConsumerWidget {
                           allSuccess = false;
                           context.showAlertDialog<void>(
                             message: failure.message,
-                            dialogTypeEnum: DialogTypeEnum.error,
-                            onOk: () => context.pop(),
+                            dialogTypeEnum: DialogTypeEnum.error
                           );
                         },
                         (success) {

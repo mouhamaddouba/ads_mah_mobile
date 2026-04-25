@@ -1,10 +1,16 @@
+import 'package:ads_mah_mobile/app/core/error/enums/app_failures_enum.dart';
 import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+import 'package:ads_mah_mobile/app/core/log/app_log_utils.dart';
+import 'package:ads_mah_mobile/app/core/network/api_caller.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
-import 'package:ads_mah_mobile/app/core/error/enums/app_failures_enum.dart';
 import 'package:ads_mah_mobile/app/providers/app_global_words_translation_provider.dart';
+import 'package:ads_mah_mobile/app/routing/app_router_provider.dart';
+import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:graphql/client.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -141,19 +147,30 @@ class GraphQLService {
       );
 
       if (result.hasException) {
-        result.exception.toString().log();
+        final statusCode = result.context.entry<HttpLinkResponseContext>()?.statusCode;
 
         await onFailure(
-          _getErrorMessage(result.exception),
+          await _getErrorMessage(
+            result.exception,
+            statusCode: statusCode,
+          ),
         );
 
         return;
       }
 
       if (result.data == null) {
-        await onFailure(
-          ref.read(appGlobalWordsTranslationProvider(AppFailuresEnum.serverFailure.messageKey)),
-        );
+        final responseContext = result.context.entry<HttpLinkResponseContext>();
+        if (responseContext?.statusCode == 401) {
+          await _handleUnauthorized();
+          await onFailure(
+            ref.read(appLocalizationsProvider).yourAccessHasExpired,
+          );
+        } else {
+          await onFailure(
+            ref.read(appGlobalWordsTranslationProvider(AppFailuresEnum.serverFailure.messageKey)),
+          );
+        }
 
         return;
       }
@@ -163,7 +180,7 @@ class GraphQLService {
       );
     } catch (exception) {
       await onFailure(
-        _getErrorMessage(exception),
+        await _getErrorMessage(exception),
       );
     }
   }
@@ -223,19 +240,30 @@ class GraphQLService {
       AppPrintUtils.appPrint(result);
 
       if (result.hasException) {
-        result.exception.toString().log();
+        final statusCode = result.context.entry<HttpLinkResponseContext>()?.statusCode;
 
         await onFailure(
-          _getErrorMessage(result.exception),
+          await _getErrorMessage(
+            result.exception,
+            statusCode: statusCode,
+          ),
         );
 
         return;
       }
 
       if (result.data == null) {
-        await onFailure(
-          ref.read(appGlobalWordsTranslationProvider(AppFailuresEnum.serverFailure.messageKey)),
-        );
+        final responseContext = result.context.entry<HttpLinkResponseContext>();
+        if (responseContext?.statusCode == 401) {
+          await _handleUnauthorized();
+          await onFailure(
+            ref.read(appLocalizationsProvider).yourAccessHasExpired,
+          );
+        } else {
+          await onFailure(
+            ref.read(appGlobalWordsTranslationProvider(AppFailuresEnum.serverFailure.messageKey)),
+          );
+        }
 
         return;
       }
@@ -245,19 +273,79 @@ class GraphQLService {
       );
     } catch (exception) {
       await onFailure(
-        _getErrorMessage(exception),
+        await _getErrorMessage(exception),
       );
     }
   }
 
-  String _getErrorMessage(dynamic exception) {
+  Future<String> _getErrorMessage(
+    dynamic exception, {
+    int? statusCode,
+  }) async {
     final exceptionStr = exception.toString().toLowerCase();
 
-    // Check for common connection errors first
+    bool isUnauthorized = statusCode == 401;
+
+    // Check for session invalidation (401, FormatException, etc.)
+    if (!isUnauthorized) {
+      if (exceptionStr.contains('401') ||
+          exceptionStr.contains('unauthorized') ||
+          exceptionStr.contains('unauthenticated') ||
+          exceptionStr.contains('responseformatexception') ||
+          exceptionStr.contains('unexpected character') ||
+          exceptionStr.contains('formatexception') ||
+          exceptionStr.contains('doctype html') ||
+          exceptionStr.contains('unexpected character at offset 0') ||
+          exceptionStr.contains('unexpected character (at offset 0)')) {
+        isUnauthorized = true;
+      }
+
+      // Type-based checks for GraphQL specific exceptions
+      if (!isUnauthorized && exception is OperationException) {
+        final linkEx = exception.linkException;
+        if (linkEx != null) {
+          final linkExStr = linkEx.toString().toLowerCase();
+          if (linkExStr.contains('401') ||
+              linkExStr.contains('unauthorized') ||
+              linkExStr.contains('unauthenticated') ||
+              linkExStr.contains('format') ||
+              linkExStr.contains('unexpected')) {
+            isUnauthorized = true;
+          }
+        }
+
+        // Check for specific categories in graphqlErrors
+        for (final error in exception.graphqlErrors) {
+          final msg = error.message.toLowerCase();
+          if (msg.contains('unauthenticated') || msg.contains('unauthorized')) {
+            isUnauthorized = true;
+            break;
+          }
+          if (error.extensions != null) {
+            final category = error.extensions!['category']?.toString().toLowerCase();
+            if (category == 'authentication' || category == 'authorization') {
+              isUnauthorized = true;
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    if (isUnauthorized) {
+      await _handleUnauthorized();
+      return ref.read(appLocalizationsProvider).yourAccessHasExpired;
+    }
+
+    // Check for common connection errors
     if (exceptionStr.contains('socketexception') ||
         exceptionStr.contains('failed host lookup') ||
         exceptionStr.contains('connection refused') ||
-        exceptionStr.contains('network is unreachable')) {
+        exceptionStr.contains('network is unreachable') ||
+        exceptionStr.contains('os error') ||
+        exceptionStr.contains('no address associated with hostname') ||
+        exceptionStr.contains('errno = 7') ||
+        exceptionStr.contains('handshakeexception')) {
       return ref.read(
         appGlobalWordsTranslationProvider(
           AppFailuresEnum.noInternetConnection.messageKey,
@@ -273,22 +361,84 @@ class GraphQLService {
       );
     }
 
+    // Parse validation errors from GraphQL
     if (exception is OperationException && exception.graphqlErrors.isNotEmpty) {
-      return exception.graphqlErrors
-          .map(
-            (e) => e.message,
-          )
-          .join(
-            '\n',
-          );
+      final List<String> errorMessages = [];
+
+      for (final e in exception.graphqlErrors) {
+        var hasNestedErrors = false;
+
+        if (e.extensions != null) {
+          final ext = e.extensions!;
+          final nestedErrors = ext['errors'] ?? ext['validation'];
+
+          if (nestedErrors is Map) {
+            hasNestedErrors = true;
+            for (final entry in nestedErrors.entries) {
+              final key = entry.key;
+              final value = entry.value;
+              if (value is List) {
+                errorMessages.add('$key:\n- ${value.join('\n- ')}\n');
+              } else {
+                errorMessages.add('$key:\n- $value\n');
+              }
+            }
+          }
+        }
+
+        if (!hasNestedErrors) {
+          errorMessages.add(e.message);
+        }
+      }
+
+      if (errorMessages.isNotEmpty) {
+        return errorMessages.join('\n').trim();
+      }
     }
 
-    // Default generic server error if we couldn't parse a friendly one
+    // Default generic server error
     return ref.read(
       appGlobalWordsTranslationProvider(
         AppFailuresEnum.serverFailure.messageKey,
       ),
     );
+  }
+
+  Future<void> _handleUnauthorized() async {
+    if (ApiCaller.isHandlingUnauthorized) return;
+    ApiCaller.isHandlingUnauthorized = true;
+
+    AppLogUtils.errorLog(message: 'DEBUG: Triggering forced logout due to session invalidation');
+
+    try {
+      // Navigate to login FIRST to ensure user sees the login screen
+      // even if logout cleanup fails
+      try {
+        final router = ref.read(goRouterProvider);
+        AppFunctionUtils.delay(
+          callback: () {
+            // Go to login and clear stack
+            router.go(AppRouterEnum.login.path);
+          },
+        );
+      } catch (e) {
+        AppLogUtils.errorLog(message: 'DEBUG: Navigation failed: $e');
+      }
+
+      // Then attempt local cleanup (no API call since isDeleteLogout: true)
+      try {
+        final authService = ref.read(authServiceProvider);
+        await authService.logout(
+          isDeleteLogout: true,
+          onSuccess: () {},
+          onFailure: (_) {},
+        );
+      } catch (e) {
+        AppLogUtils.errorLog(message: 'DEBUG: Logout cleanup failed: $e');
+      }
+    } finally {
+      ApiCaller.isHandlingUnauthorized = false;
+    }
   }
 
 // Stream<FetchResult> subscribe(String document, { Map<String, dynamic>? variables }) {

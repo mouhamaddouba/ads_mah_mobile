@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
@@ -43,8 +44,7 @@ class PublishAdSaveAsDraftPopView extends ConsumerWidget {
 
         // Tip
         AppTextWidget(
-          context.localization
-              .youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo,
+          context.localization.youCanSaveYourClassifiedAdAsADraftAndFinishItLaterThroughMyAdsPageWheneverYouWantDoYouWishToDoSo,
         ),
 
         // Space
@@ -84,7 +84,6 @@ class PublishAdSaveAsDraftPopView extends ConsumerWidget {
                     padding: const EdgeInsetsDirectional.symmetric(
                       horizontal: AppDimensions.marginOrPadding10,
                     ),
-                    isGradient: false,
                     onPressed: () async {
                       final controller = ref.read(
                         publishAdControllerProvider.notifier,
@@ -104,7 +103,7 @@ class PublishAdSaveAsDraftPopView extends ConsumerWidget {
                             message: message,
                             dialogTypeEnum: dialogTypeEnum,
                             onOk: () {
-                              context.pop();
+                              ref.router.pop();
                             },
                           );
                         },

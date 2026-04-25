@@ -118,7 +118,7 @@
   "locationOfResidence": "العنوان السكني",
   "youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs": "لقد قمت برفع صورة أكبر من الحجم الأقصى المحدد وهو",
   "improvingContentRelativityOptional": "تحسين صلة المحتوى (اختياري)",
-  "pleaseEnterYourAddressForBetterContent": "يرجى تحديد عنوانك السكني لعرض إعلانات مبوبة ذات صلة (اختياري).",
+  "pleaseEnterYourAddressForBetterContent": "يرجى تحديد عنوانك السكني لعرض إعلانات مبوبة ذات صلة.",
   "firstName": "الاسم",
   "lastName": "الكنية",
   "subscriptions": "اشترك بمادة جديدة",
@@ -1041,5 +1041,7 @@
       }
     }
   },
-  "adBoostSuccess": "تم إرسال طلب بتفعيل معززات الفعالية المنتقاة لإعلانك المبوب بنجاح؛ سيتم تفعيل المعززات عند الموافقة عليها من قبل إدارة المنصة"
+  "adBoostSuccess": "تم إرسال طلب بتفعيل معززات الفعالية المنتقاة لإعلانك المبوب بنجاح؛ سيتم تفعيل المعززات عند الموافقة عليها من قبل إدارة المنصة",
+  "reviewRequestedAlready": "لقد قمت بطلب تقييم من هذا المستخدم مسبقاً",
+  "accountDisabled": "لقد تم تعطيل حسابك"
 }

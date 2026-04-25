@@ -2,6 +2,7 @@ import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/app_hive_adapter_enum.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/utils/app_hive_utils.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/values/constants/app_hive_constants.dart';
+import 'package:ads_mah_mobile/app/core/network/api_caller.dart';
 import 'package:ads_mah_mobile/app/core/network/api_caller_provider.dart';
 import 'package:ads_mah_mobile/app/core/notifications/fcm/fcm_topics_utils.dart';
 import 'package:ads_mah_mobile/app/core/storage/app_storage.dart';
@@ -13,6 +14,9 @@ import 'package:ads_mah_mobile/app/features/dashboard/core/enum/dashboard_page_e
 import 'package:ads_mah_mobile/app/features/dashboard/presentation/providers/dashboard_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:ads_mah_mobile/app/routing/app_router_provider.dart';
+import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
+import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -211,6 +215,64 @@ class AuthService {
     return null;
   }
 
+  Future<void> _handleAccountDisabled({
+    required String message,
+  }) async {
+    // If it is already a guest, no need to logout again
+    if (isGuest) {
+      return;
+    }
+
+    // Local logout: remove data, clear Hive, etc.
+    final subscribedTopics = await FcmTopicsUtils.getAll();
+    await FcmTopicsUtils.unSubscribeTopics(
+      topics: subscribedTopics,
+    );
+
+    await appStorage.removeAll();
+    await appStorage.removeAllSecure();
+
+    final path = AppFileUtils.getLearningDirectoryPath();
+    await AppFileUtils.deleteDirectory(
+      path,
+    );
+
+    await AppHiveUtils.clearBoxes(
+      appHiveAdapters: AppHiveAdapterEnum.all,
+      encryptionCipher: AppHiveConstants.encryptionCipher,
+      path: AppHiveConstants.path,
+      prefix: AppHiveConstants.prefix,
+      suffix: AppHiveConstants.suffix,
+    );
+
+    final dashboardController = ref.read(
+      dashboardControllerProvider.notifier,
+    );
+    dashboardController.updateSelectedPageKey(
+      value: DashboardPageEnum.home.key,
+    );
+
+    // Navigate to login
+    final router = ref.read(
+      goRouterProvider,
+    );
+
+    // Clear navigation stack and go to login
+    while (router.canPop()) {
+      router.pop();
+    }
+
+    if (router.state.fullPath != AppRouterEnum.login.path) {
+      await router.replace(
+        AppRouterEnum.login.path,
+      );
+    }
+
+    // Since we can't easily show a dialog from here without a context,
+    // we rely on the caller to show it or use a global notification service if available.
+    // However, in this app, we usually pass onFailure callbacks.
+  }
+
   Future<void> login({
     required String email,
     required String password,
@@ -256,6 +318,7 @@ class AuthService {
 
         final authUserDataFromApi = await _getUserFromApi(
           initialToken: token,
+          onFailure: onFailure,
         );
 
         if (authUserDataFromApi != null) {
@@ -267,6 +330,9 @@ class AuthService {
               ),
             ),
           );
+
+          // Reset 401 handling state after successful login
+          ApiCaller.onLoginSuccess();
 
           // final authNextStepService = ref.read(
           //   authNextStepServiceProvider,
@@ -487,9 +553,12 @@ class AuthService {
 
   Future<AuthUserData?> _getUserFromApi({
     String? initialToken,
+    Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    )? onFailure,
   }) async {
-    // final localUserData = await authService.getAuthUserData();
-    late final AuthUserData? result;
+    AuthUserData? result;
 
     final apiCaller = ref.read(
       apiCallerProvider,
@@ -537,7 +606,29 @@ class AuthService {
       onError: (
         String? key,
         String errorMessage,
-      ) async {},
+      ) async {
+        final isAccountDisabled =
+            errorMessage.contains('لقد تم تعطيل حسابك') || errorMessage.contains('Account is disabled') || errorMessage.contains('Suspended');
+
+        final displayMessage = isAccountDisabled
+            ? ref
+                .read(
+                  appLocalizationsProvider,
+                )
+                .accountDisabled
+            : errorMessage;
+
+        if (onFailure != null) {
+          await onFailure(
+            displayMessage,
+            DialogTypeEnum.error,
+          );
+        } else if (isAccountDisabled) {
+          await _handleAccountDisabled(
+            message: errorMessage,
+          );
+        }
+      },
     );
 
     return result;

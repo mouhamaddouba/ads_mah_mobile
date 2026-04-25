@@ -91,10 +91,7 @@ class SettingsResidenceLocationSaveView extends ConsumerWidget {
           ) async {
             await context.showAlertDialog(
                 message: message,
-                dialogTypeEnum: dialogTypeEnum,
-                onOk: () {
-                  context.pop();
-                });
+                dialogTypeEnum: dialogTypeEnum);
           },
         );
       },

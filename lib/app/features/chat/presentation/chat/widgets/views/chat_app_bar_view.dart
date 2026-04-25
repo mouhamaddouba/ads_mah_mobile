@@ -129,8 +129,7 @@ class ChatAppBarView extends ConsumerWidget {
                             onFailure: (message, type) async {
                               await context.showAlertDialog(
                                 message: message,
-                                dialogTypeEnum: type,
-                                onOk: () => context.pop(),
+                                dialogTypeEnum: type
                               );
                             },
                             onSuccess: () {},

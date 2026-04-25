@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/features/@application/categories/presentation/categories/categories_view.dart';
 import 'package:ads_mah_mobile/app/features/@application/categories/presentation/categories/providers/categories_controller_provider.dart';
@@ -55,12 +56,12 @@ class CategoriesSheetGridView extends ConsumerWidget {
               DialogTypeEnum dialogTypeEnum,
             ) async {
               await context.showAlertDialog(
-                message: message,
-                dialogTypeEnum: dialogTypeEnum,
-                onOk: () {
-                  context.pop();
-                },
-              );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
             },
           );
         },

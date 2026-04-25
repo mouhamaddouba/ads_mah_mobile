@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -35,12 +36,12 @@ class KnowledgeBasesListView extends HookConsumerWidget {
         DialogTypeEnum dialogTypeEnum,
       ) async {
         await context.showAlertDialog(
-          message: message,
-          dialogTypeEnum: dialogTypeEnum,
-          onOk: () {
-            context.pop();
-          },
-        );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
       },
     );
 
@@ -59,7 +60,7 @@ class KnowledgeBasesListView extends HookConsumerWidget {
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
-                context.pop();
+                ref.router.pop();
               },
             );
           },

@@ -35,10 +35,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
           ) {
             context.showAlertDialog(
                 message: message,
-                dialogTypeEnum: dialogTypeEnum,
-                onOk: () {
-                  context.pop();
-                });
+                dialogTypeEnum: dialogTypeEnum);
           },
         );
       },

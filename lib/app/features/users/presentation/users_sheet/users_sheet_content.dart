@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/users/presentation/users_sheet/providers/users_sheet_controller_provider.dart';
@@ -82,12 +83,12 @@ class UsersSheetContent extends StatelessWidget {
                             DialogTypeEnum dialogTypeEnum,
                           ) async {
                             await context.showAlertDialog(
-                              message: message,
-                              dialogTypeEnum: dialogTypeEnum,
-                              onOk: () {
-                                context.pop();
-                              },
-                            );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
                           },
                         );
                       },

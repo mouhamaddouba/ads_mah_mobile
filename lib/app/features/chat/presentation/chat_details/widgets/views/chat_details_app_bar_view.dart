@@ -269,8 +269,7 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                     onFailure: (message, dialogType) async {
                       await context.showAlertDialog<void>(
                         message: message,
-                        dialogTypeEnum: dialogType,
-                        onOk: () => context.pop(),
+                        dialogTypeEnum: dialogType
                       );
                     },
                     onSuccess: () {
@@ -286,8 +285,7 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                 onFailure: (message, dialogType) async {
                   await context.showAlertDialog(
                     message: message,
-                    dialogTypeEnum: dialogType,
-                    onOk: () => context.pop(),
+                    dialogTypeEnum: dialogType
                   );
                 },
                 onSuccess: () {
@@ -299,8 +297,7 @@ class ChatDetailsAppBarView extends ConsumerWidget implements PreferredSizeWidge
                 onFailure: (message, dialogType) async {
                   await context.showAlertDialog(
                     message: message,
-                    dialogTypeEnum: dialogType,
-                    onOk: () => context.pop(),
+                    dialogTypeEnum: dialogType
                   );
                 },
                 onSuccess: () {

@@ -74,12 +74,12 @@ class ProfileSubmitView extends ConsumerWidget {
               DialogTypeEnum dialogTypeEnum,
             ) async {
               await context.showAlertDialog(
-                message: message,
-                dialogTypeEnum: dialogTypeEnum,
-                onOk: () {
-                  context.pop();
-                },
-              );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
             },
             onSuccess: (String message) {
               ref.showToast(

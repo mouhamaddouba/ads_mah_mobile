@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/addresses/presentation/addresses_upsert_sheet/providers/addresses_upsert_sheet_controller_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
@@ -44,6 +45,9 @@ class AddressesUpsertSheetSubmitView extends ConsumerWidget {
               await context.showAlertDialog(
                 message: message,
                 dialogTypeEnum: dialogTypeEnum,
+                onOk: () {
+                  ref.router.pop();
+                },
               );
             },
             onSuccess: (String message) {

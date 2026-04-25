@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/global_widgets/app_bottom_sheet_template_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -68,7 +69,7 @@ class _ReviewSheetViewState extends ConsumerState<ReviewSheetView> {
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
-                context.pop();
+                ref.router.pop();
               },
             );
           },

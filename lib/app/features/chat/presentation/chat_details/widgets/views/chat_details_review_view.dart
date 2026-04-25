@@ -55,7 +55,8 @@ class ChatDetailsReviewView extends HookConsumerWidget {
         ],
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        textDirection: TextDirection.ltr,
         children: [
           // Left: Buttons Column
           Column(
@@ -78,8 +79,7 @@ class ChatDetailsReviewView extends HookConsumerWidget {
                                 ) async {
                                   await context.showAlertDialog(
                                     message: message,
-                                    dialogTypeEnum: dialogType,
-                                    onOk: () => context.pop(),
+                                    dialogTypeEnum: dialogType
                                   );
                                 },
                                 onSuccess: () {
@@ -152,8 +152,7 @@ class ChatDetailsReviewView extends HookConsumerWidget {
                                     onFailure: (message, dialogType) async {
                                       await context.showAlertDialog(
                                         message: message,
-                                        dialogTypeEnum: dialogType,
-                                        onOk: () => context.pop(),
+                                        dialogTypeEnum: dialogType
                                       );
                                     },
                                     onSuccess: () {
@@ -175,7 +174,7 @@ class ChatDetailsReviewView extends HookConsumerWidget {
           // Right: Content Column
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Title Text
                 Text(

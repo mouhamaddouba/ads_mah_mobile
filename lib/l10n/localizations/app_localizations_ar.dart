@@ -368,7 +368,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get improvingContentRelativityOptional => 'تحسين صلة المحتوى (اختياري)';
 
   @override
-  String get pleaseEnterYourAddressForBetterContent => 'يرجى تحديد عنوانك السكني لعرض إعلانات مبوبة ذات صلة (اختياري).';
+  String get pleaseEnterYourAddressForBetterContent => 'يرجى تحديد عنوانك السكني لعرض إعلانات مبوبة ذات صلة.';
 
   @override
   String get firstName => 'الاسم';
@@ -3116,4 +3116,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get adBoostSuccess =>
       'تم إرسال طلب بتفعيل معززات الفعالية المنتقاة لإعلانك المبوب بنجاح؛ سيتم تفعيل المعززات عند الموافقة عليها من قبل إدارة المنصة';
+
+  @override
+  String get reviewRequestedAlready => 'لقد قمت بطلب تقييم من هذا المستخدم مسبقاً';
+
+  @override
+  String get accountDisabled => 'لقد تم تعطيل حسابك';
 }

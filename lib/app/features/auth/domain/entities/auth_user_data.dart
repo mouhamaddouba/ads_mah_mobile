@@ -112,9 +112,8 @@ class AuthUserData {
         bio: bio,
       );
 
-  bool get isResidenceLocationValid => AppValidationUtils.isResidenceLocationValid(
-        residenceLocation: residenceLocation,
-      );
+  bool get isResidenceLocationValid =>
+      governorate != null && city != null && area != null;
 
   String get formattedDateOfBirth => dateOfBirth!.toUtc().toString().toDate(
         formatType: DateTimeTypeEnum.dateFormat06,

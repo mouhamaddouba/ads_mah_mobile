@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_pages/app_base_page.dart';
@@ -42,8 +43,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
-                if (!context.mounted) return;
-                context.pop();
+                ref.router.pop();
               },
             );
           },

@@ -251,8 +251,7 @@ class ChatWidget extends ConsumerWidget {
                 // Dismissible removes the item from UI immediately, so failure handling is tricky without refresh.
                 await context.showAlertDialog(
                   message: message,
-                  dialogTypeEnum: type,
-                  onOk: () => context.pop(),
+                  dialogTypeEnum: type
                 );
               },
               onSuccess: () {},

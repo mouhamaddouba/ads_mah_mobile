@@ -94,8 +94,8 @@ android {
         tarboosh {
             dimension "app"
             applicationId "com.novers.tarboosh"
-            versionCode 3
-            versionName "1.0.0.3"
+            versionCode 5
+            versionName "1.0.0.5"
             resValue "string", "app_name", "طلبك هون"
             signingConfig signingConfigs.tarboosh
         }
@@ -109,12 +109,12 @@ flutter {
 
 /*
 
-Talabak Hooon v1.0.0.3+3.apk
+Talabak Hooon v1.0.0.5+5.apk
 
  fvm flutter build apk \
   --release \
   --obfuscate \
-  --split-debug-info=symbols/android/tarboosh/1.0.0.3+3/ \
+  --split-debug-info=symbols/android/tarboosh/1.0.0.5+5/ \
   --flavor tarboosh \
   --dart-define=FLAVOR=tarboosh \
   --dart-define=ENV=production

@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/verification/verification_view.dart';
@@ -89,12 +90,12 @@ class SecurityTwoFactorAuthenticationStep02View extends StatelessWidget {
                     DialogTypeEnum dialogTypeEnum,
                   ) async {
                     await context.showAlertDialog(
-                      message: message,
-                      dialogTypeEnum: dialogTypeEnum,
-                      onOk: () {
-                        context.pop();
-                      },
-                    );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
                   },
                 );
               },

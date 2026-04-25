@@ -24,10 +24,10 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
   final bool withRemove;
 
   final List<XFile>? initialImages;
-  final Function(
+  final void Function(
     List<XFile> images,
   )? onChanged;
-  final int maxImagesCount;
+  final int? maxImagesCount;
 
   const AppCustomAttachmentsWidget({
     super.key,
@@ -235,7 +235,7 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
         ),
 
         // Add
-        if (imagesState.value.length < maxImagesCount)
+        if (maxImagesCount == null || imagesState.value.length < maxImagesCount!)
           Center(
             child: DottedBorder(
               options: const RoundedRectDottedBorderOptions(
@@ -267,7 +267,7 @@ class AppCustomAttachmentsWidget extends HookConsumerWidget {
                       maxWidth: AppDimensions.adImageMaxWidth,
                       maxHeight: AppDimensions.adImageMaxHeight,
                       quality: AppDimensions.adImageQuality,
-                      maxFiles: maxImagesCount - imagesState.value.length,
+                      maxFiles: maxImagesCount != null ? maxImagesCount! - imagesState.value.length : null,
                       onFilesSelected: (
                         List<XFile> files,
                       ) async {

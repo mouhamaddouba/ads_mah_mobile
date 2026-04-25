@@ -1,10 +1,20 @@
-import 'package:dio/dio.dart';
+import 'dart:io';
 
+import 'package:dio/dio.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../../providers/app_global_words_translation_provider.dart';
+import '../../error/enums/app_failures_enum.dart';
 import '../../log/app_log_utils.dart';
 import '../../network_response/network_response.dart';
 import '../enums/app_status_code_enums.dart';
 
 class AppDioErrorInterceptor extends Interceptor {
+  final Ref ref;
+
+  AppDioErrorInterceptor({
+    required this.ref,
+  });
   @override
   void onResponse(
     Response response,
@@ -83,32 +93,25 @@ class AppDioErrorInterceptor extends Interceptor {
 
     final requestOptions = err.requestOptions;
 
-    AppLogUtils.errorLog(
-      message: 'StatusCode => ${err.response?.statusCode}: (${requestOptions.method} request => ${requestOptions.path})',
-    );
-    AppLogUtils.errorLog(
-      message: '================================================',
-    );
-    AppLogUtils.errorLog(
-      exception: networkResponse == null
-          ? err
-          : Exception(
-              networkResponse.message,
-            ),
-      message: '${options.method} request => $requestPath',
-    );
-    AppLogUtils.errorLog(
-      message: '================================================',
-    );
+    final isNetworkError = err.type == DioExceptionType.connectionError ||
+        err.error is SocketException ||
+        err.toString().toLowerCase().contains('socketexception') ||
+        err.toString().toLowerCase().contains('failed host lookup') ||
+        err.toString().toLowerCase().contains('network is unreachable');
+
+    final message = networkResponse?.message ??
+        data?['exception'] ??
+        (isNetworkError
+            ? ref.read(appGlobalWordsTranslationProvider(AppFailuresEnum.noInternetConnection.messageKey))
+            : 'An unexpected error occurred');
 
     final error = err.copyWith(
-      message: networkResponse?.message ?? data?['exception'] ?? 'An unexpected error occurred',
+      message: message,
     );
+
+    // Only log the localized message for clean console
     AppLogUtils.errorLog(
-      message: error.message ?? '',
-    );
-    AppLogUtils.errorLog(
-      message: '================================================',
+      message: '${requestOptions.method} => ${requestOptions.path}: ${error.message}',
     );
 
     return handler.next(

@@ -34,7 +34,6 @@ class RegisterStep04NavigationView extends ConsumerWidget {
             text: context.localization.back,
             textColor: context.theme.colorScheme.onSurface,
             color: context.theme.colorScheme.secondary,
-            isGradient: false,
             onPressed: () {
               final controller = ref.read(
                 registerControllerProvider.notifier,
@@ -55,7 +54,6 @@ class RegisterStep04NavigationView extends ConsumerWidget {
           child: AppButtonWidget(
             text: context.localization.next,
             disabled: !isInputValid,
-            isGradient: false,
             onPressed: () {
               final controller = ref.read(
                 registerControllerProvider.notifier,

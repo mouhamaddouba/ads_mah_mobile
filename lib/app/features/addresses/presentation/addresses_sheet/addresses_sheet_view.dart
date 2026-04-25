@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/features/addresses/presentation/addresses_sheet/providers/addresses_sheet_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/addresses/presentation/addresses_sheet/widgets/view/addresses_sheet_header_view.dart';
@@ -41,6 +42,9 @@ class _FiltersSheetViewState extends ConsumerState<AddressesSheetView> {
             await context.showAlertDialog(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
             );
           },
         );

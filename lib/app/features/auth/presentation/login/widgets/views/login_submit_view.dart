@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/providers/login_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/routing/login_routing.dart';
@@ -84,7 +85,7 @@ class LoginSubmitView extends ConsumerWidget {
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
-                context.pop();
+                ref.router.pop();
               },
             );
           },

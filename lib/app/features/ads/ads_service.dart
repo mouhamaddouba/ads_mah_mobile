@@ -371,9 +371,9 @@ class AdsService {
               'title': ad.title!,
               'status': status.key,
               'description': ad.description!,
-              'governorateId': ad.governorateId ?? -1,
-              'cityId': ad.cityId ?? -1,
-              'areaId': ad.areaId ?? -1,
+              'governorateId': ad.governorateId == -1 ? null : ad.governorateId,
+              'cityId': ad.cityId == -1 ? null : ad.cityId,
+              'areaId': ad.areaId == -1 ? null : ad.areaId,
               'files': multipartFiles.isNullOrEmpty
                   ? []
                   : List.generate(
@@ -649,9 +649,9 @@ class AdsService {
               'title': ad.title!,
               'status': status.key,
               'description': ad.description!,
-              'governorateId': ad.governorateId ?? -1,
-              'cityId': ad.cityId ?? -1,
-              'areaId': ad.areaId ?? -1,
+              'governorateId': ad.governorateId == -1 ? null : ad.governorateId,
+              'cityId': ad.cityId == -1 ? null : ad.cityId,
+              'areaId': ad.areaId == -1 ? null : ad.areaId,
               'previews': jsonEncode(
                 [
                   ...?base64Images,

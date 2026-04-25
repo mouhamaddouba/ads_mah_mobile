@@ -92,10 +92,7 @@ class SettingsOnlineStatusVisibilityInputView extends ConsumerWidget {
 
                 await context.showAlertDialog(
                     message: message,
-                    dialogTypeEnum: dialogTypeEnum,
-                    onOk: () {
-                      context.pop();
-                    });
+                    dialogTypeEnum: dialogTypeEnum);
               },
             );
           },

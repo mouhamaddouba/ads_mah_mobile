@@ -67,10 +67,6 @@ class ProfileLocationSettingsView extends ConsumerWidget {
                       onFailure: (message, dialogTypeEnum) async {
                         await context.showAlertDialog<void>(
                           message: message,
-                          dialogTypeEnum: dialogTypeEnum,
-                          onOk: () {
-                            context.pop();
-                          },
                         );
                       },
                       onSuccess: (message) {

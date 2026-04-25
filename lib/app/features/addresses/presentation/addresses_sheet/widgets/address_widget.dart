@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/utils/app_launcher_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/addresses/providers/addresses_translation_provider.dart';
@@ -222,9 +223,12 @@ class AddressWidget extends ConsumerWidget {
                       dialogTypeEnum,
                     ) async {
                       await context.showAlertDialog(
-                        message: message,
-                        dialogTypeEnum: dialogTypeEnum,
-                      );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
                     },
                   );
                 },
@@ -251,9 +255,12 @@ class AddressWidget extends ConsumerWidget {
               dialogTypeEnum,
             ) async {
               await context.showAlertDialog(
-                message: message,
-                dialogTypeEnum: dialogTypeEnum,
-              );
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+              onOk: () {
+                ref.router.pop();
+              },
+            );
             },
           );
         },

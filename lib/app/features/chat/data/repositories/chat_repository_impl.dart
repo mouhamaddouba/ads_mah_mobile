@@ -412,14 +412,25 @@ class ChatRepositoryImpl implements IChatRepository {
     final user = await _authService.user;
     if (user == null) throw Exception('User not authenticated');
 
+    bool isSuccess = false;
+    String? errorMessage;
+
     await _graphQLService.mutation(
       path: AppUrls.authorized,
       document: GraphQLChatMutations.requestUserReview,
       variables: {
+        'chatId': chatId,
         'userId': user.id,
         'targetId': receiverId,
       },
-      onSuccess: (_) async {},
+      onSuccess: (result) async {
+        final data = result['reviewRequest'] as Map<String, dynamic>?;
+        if (data != null && (data['status'] == 'success' || data['status'] == 'true' || data['status'] == true)) {
+          isSuccess = true;
+        } else {
+          errorMessage = data?['message']?.toString();
+        }
+      },
       onFailure: (
         message,
       ) async {
@@ -428,6 +439,12 @@ class ChatRepositoryImpl implements IChatRepository {
         );
       },
     );
+
+    if (!isSuccess) {
+      throw Exception(
+        errorMessage ?? 'Failed to request review',
+      );
+    }
   }
 
   @override
@@ -438,15 +455,34 @@ class ChatRepositoryImpl implements IChatRepository {
     final user = await _authService.user;
     if (user == null) throw Exception('User not authenticated');
 
+    bool isSuccess = false;
+    String? errorMessage;
+
     await _graphQLService.mutation(
+      path: AppUrls.authorized,
       document: GraphQLChatMutations.deleteReviewRequest,
       variables: {
         'userId': receiverId, // user who requested is the target of deletion
         'targetId': user.id, // we are the ones who were requested
       },
-      onSuccess: (_) async {},
-      onFailure: (_) async {},
+      onSuccess: (result) async {
+        final data = result['deleteReviewRequest'] as Map<String, dynamic>?;
+        if (data != null && (data['status'] == 'success' || data['status'] == 'true' || data['status'] == true)) {
+          isSuccess = true;
+        } else {
+          errorMessage = data?['message']?.toString();
+        }
+      },
+      onFailure: (message) async {
+        throw Exception(message);
+      },
     );
+
+    if (!isSuccess) {
+      throw Exception(
+        errorMessage ?? 'Failed to ignore review',
+      );
+    }
   }
 
   @override
@@ -459,17 +495,37 @@ class ChatRepositoryImpl implements IChatRepository {
     final user = await _authService.user;
     if (user == null) throw Exception('User not authenticated');
 
+    bool isSuccess = false;
+    String? errorMessage;
+
     await _graphQLService.mutation(
+      path: AppUrls.authorized,
       document: GraphQLChatMutations.submitUserReview,
       variables: {
+        'chatId': chatId,
         'userId': user.id,
         'targetId': receiverId,
         'rating': rating,
         'text': comment,
       },
-      onSuccess: (_) async {},
-      onFailure: (_) async {},
+      onSuccess: (result) async {
+        final data = result['review'] as Map<String, dynamic>?;
+        if (data != null && (data['status'] == 'success' || data['status'] == 'true' || data['status'] == true)) {
+          isSuccess = true;
+        } else {
+          errorMessage = data?['message']?.toString();
+        }
+      },
+      onFailure: (message) async {
+        throw Exception(message);
+      },
     );
+
+    if (!isSuccess) {
+      throw Exception(
+        errorMessage ?? 'Failed to submit review',
+      );
+    }
   }
 
   @override

@@ -118,7 +118,7 @@
   "locationOfResidence": "Location",
   "youUploadedAnImageThatIsAboveTheMaxSizeConstraintWhichIs": "You uploaded an image that is above the max size constraint which is",
   "improvingContentRelativityOptional": "Improving content relativity (Optional)",
-  "pleaseEnterYourAddressForBetterContent": "Please enter your address for better content (Optional)",
+  "pleaseEnterYourAddressForBetterContent": "Please enter your address for better content.",
   "firstName": "First name",
   "lastName": "Last name",
   "subscriptions": "Subscriptions",
@@ -1042,5 +1042,7 @@
       }
     }
   },
-  "adBoostSuccess": "A request to activate the selected effective boosts for your classified ad has been successfully sent; the boosts will be activated upon approval by the platform administration."
+  "adBoostSuccess": "A request to activate the selected effective boosts for your classified ad has been successfully sent; the boosts will be activated upon approval by the platform administration.",
+  "reviewRequestedAlready": "You have already requested a review for this user",
+  "accountDisabled": "Your account has been disabled"
 }

@@ -164,10 +164,7 @@ class SettingsAccountInformationSaveView extends HookConsumerWidget {
           ) async {
             await context.showAlertDialog(
                 message: message,
-                dialogTypeEnum: dialogTypeEnum,
-                onOk: () {
-                  context.pop();
-                });
+                dialogTypeEnum: dialogTypeEnum);
           },
         );
       },

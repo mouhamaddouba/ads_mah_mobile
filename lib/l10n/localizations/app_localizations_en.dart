@@ -369,7 +369,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get improvingContentRelativityOptional => 'Improving content relativity (Optional)';
 
   @override
-  String get pleaseEnterYourAddressForBetterContent => 'Please enter your address for better content (Optional)';
+  String get pleaseEnterYourAddressForBetterContent => 'Please enter your address for better content.';
 
   @override
   String get firstName => 'First name';
@@ -3122,4 +3122,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adBoostSuccess =>
       'A request to activate the selected effective boosts for your classified ad has been successfully sent; the boosts will be activated upon approval by the platform administration.';
+
+  @override
+  String get reviewRequestedAlready => 'You have already requested a review for this user';
+
+  @override
+  String get accountDisabled => 'Your account has been disabled';
 }
