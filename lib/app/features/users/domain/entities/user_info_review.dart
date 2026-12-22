@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
 import 'package:intl/intl.dart';
 
 import 'user_info.dart';
@@ -54,8 +55,8 @@ class UserInfoReview {
           );
 
     return UserInfoReview(
-      rating: (json['rating'] as String?) == null ? null : int.tryParse(json['rating'] as String),
-      text: json['text'] as String?,
+      rating: AppJsonUtils.asInt(json['rating']),
+      text: AppJsonUtils.asString(json['text']),
       createdAt: json['createdAt'] as String?,
       user: user,
     );

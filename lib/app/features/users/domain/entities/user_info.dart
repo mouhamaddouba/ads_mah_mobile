@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/ads/domain/entities/ad.dart';
@@ -225,16 +226,20 @@ class UserInfo {
     }
 
     return UserInfo(
-      id: json['id'] as int?,
-      username: json['username'] as String?,
-      profilePictureUri: (json['profilePic'] as String?) == null ? null : '${AppUrls.serverUrl}/storage/${json['profilePic'] as String}',
-      memberSince: json['memberSince'] as String?,
-      lastSeenAt: json['lastSeenAt'] as String?,
-      postedAdCount: json['postedAdCount'] as int?,
-      aggregateRating: json['aggregateRating'] as int?,
-      isOnlineVisibilityActivated: (json['isOnline'] as String?) == null ? null : (json['isOnline'] as String) == '1',
-      bio: json['bio'] as String?,
-      address: json['address'] as String?,
+      id: AppJsonUtils.asInt(json['id']),
+      username: AppJsonUtils.asString(json['username']),
+      profilePictureUri: AppJsonUtils.mediaUrl(
+        json['profilePic'],
+        prefix: '${AppUrls.serverUrl}/storage/',
+      ),
+      memberSince: AppJsonUtils.asString(json['memberSince']),
+      lastSeenAt: AppJsonUtils.asString(json['lastSeenAt']),
+      postedAdCount: AppJsonUtils.asInt(json['postedAdCount']),
+      // The average rating can be fractional (4.5): a strict int cast failed the whole list
+      aggregateRating: AppJsonUtils.asInt(json['aggregateRating']),
+      isOnlineVisibilityActivated: AppJsonUtils.asBool(json['isOnline']),
+      bio: AppJsonUtils.asString(json['bio']),
+      address: AppJsonUtils.asString(json['address']),
       postedAds: postedAds.isNullOrEmpty ? null : postedAds,
       followers: followers.isNullOrEmpty ? null : followers,
       reviews: reviews.isNullOrEmpty ? null : reviews,

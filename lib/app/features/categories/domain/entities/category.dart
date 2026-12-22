@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
 import 'package:ads_mah_mobile/app/features/categories/core/values/enums/category_spec_type_enum.dart';
 
 import 'category_spec.dart';
@@ -85,10 +86,12 @@ class Category {
         );
       }
 
-      if ((json['parentCategoryId'] as int?) != null) {
+      final parentCategoryId = AppJsonUtils.asInt(json['parentCategoryId']);
+      if (parentCategoryId != null) {
+        final hierarchyRank = AppJsonUtils.asInt(json['hierarchyRank']);
         return Category(
-          id: json['parentCategoryId'] as int,
-          hierarchyRank: json['hierarchyRank'] == null ? null : (json['hierarchyRank'] as int) - 1,
+          id: parentCategoryId,
+          hierarchyRank: hierarchyRank == null ? null : hierarchyRank - 1,
         );
       }
     }();
@@ -124,12 +127,13 @@ class Category {
     }
 
     return Category(
-      id: json['id'] as int?,
-      title: json['title'] as String?,
-      imageUrl: (json['imageUrl'] as String?) == null
-          ? null
-          : '${AppUrls.serverUrl}/storage/${json['imageUrl'] as String}',
-      hierarchyRank: json['hierarchyRank'] as int?,
+      id: AppJsonUtils.asInt(json['id']),
+      title: AppJsonUtils.asString(json['title']),
+      imageUrl: AppJsonUtils.mediaUrl(
+        json['imageUrl'],
+        prefix: '${AppUrls.serverUrl}/storage/',
+      ),
+      hierarchyRank: AppJsonUtils.asInt(json['hierarchyRank']),
       parent: parent,
       children: children,
       specs: specs,

@@ -21,6 +21,8 @@ import 'app_dio_utils.dart';
 import 'enums/app_status_code_enums.dart';
 import 'interceptors/app_dio_error_interceptor.dart';
 import 'interceptors/app_dio_logger_interceptor.dart';
+import 'mock/app_dio_mock_interceptor.dart';
+import 'mock/app_mock_config.dart';
 
 const authorizationHeader = 'Authorization';
 
@@ -75,6 +77,8 @@ class ApiCaller {
 
     _dio.interceptors.addAll(
       [
+        // Answers every request locally while the mock backend is on (see AppMockConfig).
+        if (AppMockConfig.useMockApi) AppDioMockInterceptor(),
         AppDioLoggerInterceptor(),
         // AppDioAuthInterceptor(
         //   dio: _dio,
@@ -609,6 +613,19 @@ class ApiCaller {
       );
 
       rethrow;
+    } catch (error, stackTrace) {
+      // Errors thrown while parsing a response (TypeError, StateError from firstWhere...)
+      // used to escape here and leave the screen loading or empty with no message.
+      AppLogUtils.errorLog(
+        message: 'Unexpected error while handling the response',
+        exception: error,
+        stackTrace: stackTrace,
+      );
+
+      await onError(
+        null,
+        error.toString(),
+      );
     }
   }
 

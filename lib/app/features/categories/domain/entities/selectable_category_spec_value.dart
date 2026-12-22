@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
 class SelectableCategorySpecValue {
   final int? id;
   final String? value;
@@ -30,8 +31,8 @@ class SelectableCategorySpecValue {
     Map<String, dynamic> json,
   ) =>
       SelectableCategorySpecValue(
-        id: json['id'] as int?,
-        value: json['value'] as String?,
+        id: AppJsonUtils.asInt(json['id']),
+        value: AppJsonUtils.asString(json['value']),
         parentDependencySelectableCategorySpecValue: json['dependentSpecValue'] as String?,
       );
 

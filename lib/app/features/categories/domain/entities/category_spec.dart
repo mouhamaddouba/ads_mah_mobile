@@ -1,4 +1,5 @@
 import '../../core/values/enums/category_spec_type_enum.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
 import 'quantitative_category_spec.dart';
 import 'selectable_category_spec.dart';
 
@@ -22,14 +23,11 @@ abstract class CategorySpec {
   factory CategorySpec.fromJson(
     Map<String, dynamic> json,
   ) {
-    final type = (json['valueType'] as String?) == null
-        ? null
-        : CategorySpecTypeEnum.values.firstWhere(
-            (
-              element,
-            ) =>
-                element.key == json['valueType'] as String,
-          );
+    final type = AppJsonUtils.enumByKey(
+      CategorySpecTypeEnum.values,
+      (CategorySpecTypeEnum element) => element.key,
+      json['valueType'],
+    );
 
     return switch (type) {
       null => SelectableCategorySpec.defaultObj(),

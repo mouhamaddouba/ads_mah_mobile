@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_boost_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_type_enum.dart';
 
@@ -144,7 +145,7 @@ class Ad {
             categoryMap,
           );
 
-    final priceOrZero = (json['price'] as int?)?.toInt();
+    final priceOrZero = AppJsonUtils.asInt(json['price']);
     final price = priceOrZero == null
         ? null
         : priceOrZero <= 0
@@ -156,13 +157,16 @@ class Ad {
     if (boostsMaps.isNotNullOrEmpty) {
       for (final boostMap in boostsMaps!) {
         if (boostMap != null) {
-          final boost = AdBoost.fromJson(
+          final boost = AdBoost.tryFromJson(
             boostMap,
           );
 
-          boosts.add(
-            boost,
-          );
+          // Unknown boost types are skipped instead of failing the whole list
+          if (boost != null) {
+            boosts.add(
+              boost,
+            );
+          }
         }
       }
 
@@ -240,32 +244,26 @@ class Ad {
     }
 
     return Ad(
-      type: (json['type'] as String?) == null
-          ? null
-          : AdTypeEnum.values.firstWhere(
-              (
-                AdTypeEnum type,
-              ) =>
-                  type.key == json['type'] as String,
-            ),
-      id: json['id'] as int?,
+      type: AppJsonUtils.enumByKey(
+        AdTypeEnum.values,
+        (AdTypeEnum type) => type.key,
+        json['type'],
+      ),
+      id: AppJsonUtils.asInt(json['id']),
       user: user,
       category: category,
-      title: json['title'] as String?,
-      description: json['description'] as String?,
+      title: AppJsonUtils.asString(json['title']),
+      description: AppJsonUtils.asString(json['description']),
       priceText: price?.toString(),
       boosts: boosts,
       images: images,
-      address: json['address'] as String?,
-      status: (json['status'] as String?) == null
-          ? null
-          : AdStatusEnum.values.firstWhere(
-              (
-                AdStatusEnum status,
-              ) =>
-                  status.key == json['status'] as String,
-            ),
-      isFavorited: json['isFavorited'] as bool?,
+      address: AppJsonUtils.asString(json['address']),
+      status: AppJsonUtils.enumByKey(
+        AdStatusEnum.values,
+        (AdStatusEnum status) => status.key,
+        json['status'],
+      ),
+      isFavorited: AppJsonUtils.asBool(json['isFavorited']),
       createdAt: _parseStupidDate(
         json['createdAt'] as String?,
       ),
@@ -274,14 +272,14 @@ class Ad {
         json['publishedAt'] as String?,
       ),
       formattedPublishedAt: json['formattedPublishedAt'] as String?,
-      existingChatId: json['existingChatId'] as int?,
-      favoritesCount: json['favoritesCount'] as int?,
-      views: json['views'] as int?,
+      existingChatId: AppJsonUtils.asInt(json['existingChatId']),
+      favoritesCount: AppJsonUtils.asInt(json['favoritesCount']),
+      views: AppJsonUtils.asInt(json['views']),
       specs: specs,
       relevantAds: relevantAds,
-      governorateId: json['governorateId'] as int?,
-      cityId: json['cityId'] as int?,
-      areaId: json['areaId'] as int?,
+      governorateId: AppJsonUtils.asInt(json['governorateId']),
+      cityId: AppJsonUtils.asInt(json['cityId']),
+      areaId: AppJsonUtils.asInt(json['areaId']),
       governorate: json['governorate'] == null
           ? null
           : AdAddressItem.fromJson(
@@ -362,11 +360,11 @@ class Ad {
   static DateTime? _parseStupidDate(
     String? date,
   ) {
-    if (date == null) {
+    if (date == null || date.isEmpty) {
       return null;
     }
 
-    final parsed = DateTime.parse(
+    final parsed = DateTime.tryParse(
       date.replaceFirst(
         " ",
         "T",

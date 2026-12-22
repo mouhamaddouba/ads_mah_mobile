@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
 
 import '../../core/values/enums/category_spec_type_enum.dart';
 import 'category_spec.dart';
@@ -54,21 +55,21 @@ class QuantitativeCategorySpec extends CategorySpec {
 
     final minValueConstraint = quantativeValueConstraintsMap == null
         ? null
-        : (quantativeValueConstraintsMap['min'] as int?)?.toInt();
+        : AppJsonUtils.asInt(quantativeValueConstraintsMap['min']);
 
     final maxValueConstraint = quantativeValueConstraintsMap == null
         ? null
-        : (quantativeValueConstraintsMap['max'] as int?)?.toInt();
+        : AppJsonUtils.asInt(quantativeValueConstraintsMap['max']);
 
     return QuantitativeCategorySpec(
-      id: json['id'] as int?,
-      title: json['title'] as String?,
-      featuredAsChildCategory: json['featuredAsChildCategory'] as bool?,
+      id: AppJsonUtils.asInt(json['id']),
+      title: AppJsonUtils.asString(json['title']),
+      featuredAsChildCategory: AppJsonUtils.asBool(json['featuredAsChildCategory']),
       isAbleToSpecifyWhenAdIsDemand: isAbleToSpecifyWhenAdIsDemand,
       minValueConstraint: minValueConstraint,
       maxValueConstraint: maxValueConstraint,
       measurementUnit: json['measurementUnit'] as String?,
-      isRequired: json['isRequired'] as bool?,
+      isRequired: AppJsonUtils.asBool(json['isRequired']),
     );
   }
 

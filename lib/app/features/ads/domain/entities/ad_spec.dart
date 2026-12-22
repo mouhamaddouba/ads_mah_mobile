@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/category_spec.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec.dart';
 
 class AdSpec {
@@ -28,7 +29,7 @@ class AdSpec {
       }
 
       // Fallback (Must exist) (dangerous)
-      final categorySpecId = json['categorySpecId'] as int;
+      final categorySpecId = AppJsonUtils.asInt(json['categorySpecId']) ?? -1;
 
       return SelectableCategorySpec.defaultObj().copyWith(
         id: categorySpecId,
@@ -37,7 +38,7 @@ class AdSpec {
 
     return AdSpec(
       categorySpec: categorySpec,
-      value: json['value'] as String,
+      value: AppJsonUtils.asString(json['value']) ?? '',
     );
   }
 

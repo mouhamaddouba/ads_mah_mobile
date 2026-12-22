@@ -1,3 +1,5 @@
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
+
 class AdAddressItem {
   final int id;
   final String name;
@@ -8,8 +10,8 @@ class AdAddressItem {
   });
 
   factory AdAddressItem.fromJson(Map<String, dynamic> json) => AdAddressItem(
-        id: json['id'] as int,
-        name: json['name'] as String,
+        id: AppJsonUtils.asInt(json['id']) ?? -1,
+        name: AppJsonUtils.asString(json['name']) ?? '',
       );
 
   Map<String, dynamic> toJson() => {

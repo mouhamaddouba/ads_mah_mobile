@@ -3,6 +3,9 @@ import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/log/app_log_utils.dart';
 import 'package:ads_mah_mobile/app/core/network/api_caller.dart';
+import 'package:ads_mah_mobile/app/core/network/mock/app_mock_config.dart';
+import 'package:ads_mah_mobile/app/core/network/mock/mock_database.dart';
+import 'package:ads_mah_mobile/app/core/network/mock/mock_graphql_link.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
@@ -22,6 +25,8 @@ class GraphQLService {
   GraphQLService._({
     required this.ref,
   });
+
+  static final MockGraphQLLink _mockLink = MockGraphQLLink();
 
   static GraphQLService? _instance;
 
@@ -46,6 +51,21 @@ class GraphQLService {
     final authToken = await authService.token;
     if (authToken.isNotNullOrEmpty) {
       headers['Authorization'] = 'Bearer $authToken';
+    }
+
+    if (AppMockConfig.useMockApi) {
+      // Viewer of the mock backend = the user of the stored token (null for guests).
+      final match = RegExp(r'mock-token-(\d+)').firstMatch(authToken);
+      MockDatabase.instance.loggedInUserId = match == null ? null : int.tryParse(match.group(1)!);
+
+      return GraphQLClient(
+        link: _mockLink,
+        cache: GraphQLCache(),
+        defaultPolicies: DefaultPolicies(
+          query: Policies(fetch: FetchPolicy.networkOnly),
+          mutate: Policies(fetch: FetchPolicy.networkOnly),
+        ),
+      );
     }
 
     final finalPath = customPath ?? '${AppUrls.apiUrl}${path ?? ''}';

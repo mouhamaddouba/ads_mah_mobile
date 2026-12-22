@@ -1,4 +1,5 @@
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
 import 'package:image_picker/image_picker.dart';
 
 class AdImage {
@@ -14,9 +15,10 @@ class AdImage {
     Map<String, dynamic> json,
   ) {
     return AdImage(
-      uri: (json['uri'] as String?) == null
-          ? null
-          : '${AppUrls.serverUrl}/images/640x320/${json['uri'] as String?}',
+      uri: AppJsonUtils.mediaUrl(
+        json['uri'],
+        prefix: '${AppUrls.serverUrl}/images/640x320/',
+      ),
     );
   }
 

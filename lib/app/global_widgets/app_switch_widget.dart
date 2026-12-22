@@ -93,9 +93,11 @@ class AppSwitchWidget extends HookConsumerWidget {
             //     shape: BoxShape.circle,
             //   ),
             // ),
-            borderRadius: const BorderRadius.all(
-              Radius.circular(
-                AppDimensions.radius15,
+            decoration: const BoxDecoration(
+              borderRadius: BorderRadius.all(
+                Radius.circular(
+                  AppDimensions.radius15,
+                ),
               ),
             ),
           );

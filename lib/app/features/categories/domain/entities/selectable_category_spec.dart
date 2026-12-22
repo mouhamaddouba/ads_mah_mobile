@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
 
 import '../../core/values/enums/category_spec_type_enum.dart';
 import 'category_spec.dart';
@@ -130,7 +131,7 @@ class SelectableCategorySpec extends CategorySpec {
             valuesMap,
           );
 
-          parentDependencyCategorySpecId ??= valuesMap['dependentSpecId'] as int?;
+          parentDependencyCategorySpecId ??= AppJsonUtils.asInt(valuesMap['dependentSpecId']);
 
           return selectableValue;
         },
@@ -138,14 +139,14 @@ class SelectableCategorySpec extends CategorySpec {
     }();
 
     return SelectableCategorySpec(
-      id: json['id'] as int?,
-      title: json['title'] as String?,
-      featuredAsChildCategory: json['featuredAsChildCategory'] as bool?,
+      id: AppJsonUtils.asInt(json['id']),
+      title: AppJsonUtils.asString(json['title']),
+      featuredAsChildCategory: AppJsonUtils.asBool(json['featuredAsChildCategory']),
       isAbleToSpecifyWhenAdIsDemand: isAbleToSpecifyWhenAdIsDemand,
       values: values,
       isMultiple: isMultiple,
       parentDependencyCategorySpecId: parentDependencyCategorySpecId,
-      isRequired: json['isRequired'] as bool?,
+      isRequired: AppJsonUtils.asBool(json['isRequired']),
     );
   }
 
