@@ -1,7 +1,7 @@
+import 'package:ads_mah_mobile/app/features/auth/presentation/widgets/auth_primary_button_widget.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/register/routing/register_routing.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:gap/gap.dart';
@@ -31,16 +31,12 @@ class RegisterLoginView extends StatelessWidget {
         ),
 
         // To login
-        AppButtonWidget(
-          text: context.localization.login,
-          textColor: context.theme.colorScheme.onSurface,
-          // borderColor: context.theme.colorScheme.primary,
-          color: context.theme.colorScheme.secondary,
-          // isBordered: true,
-          isGradient: false,
+        AuthPrimaryButtonWidget(
+          label: context.localization.login,
           onPressed: () {
             context.registerToLogin();
           },
+          tonal: true,
         ),
       ],
     );

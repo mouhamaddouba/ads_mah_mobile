@@ -1,5 +1,4 @@
 import 'dart:async';
-import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
@@ -7,8 +6,6 @@ import 'package:ads_mah_mobile/app/features/auth/core/values/enums/auth_register
 import 'package:ads_mah_mobile/app/features/auth/presentation/register/routing/register_routing.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_service_provider.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/l10n/providers/app_localization_provider.dart';
-import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

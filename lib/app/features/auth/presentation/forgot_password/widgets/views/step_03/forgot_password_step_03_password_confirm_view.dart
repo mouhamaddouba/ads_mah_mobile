@@ -1,7 +1,5 @@
+import 'package:ads_mah_mobile/app/features/auth/presentation/widgets/auth_field_widget.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_gender_picker_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_label_value_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -55,26 +53,8 @@ class ForgotPasswordStep05PasswordConfirmView extends HookConsumerWidget {
       ),
     );
 
-    return AppLabelValueWidget(
+    return AuthFieldWidget(
       label: context.localization.confirmPassword,
-      valueWidget: AppTextFieldWidget(
-        text: passwordConfirm,
-        textController: passwordConfirmTextEditingController,
-        isEnabled: !isResettingPassword,
-        textAlign: TextAlign.start,
-        hintText: ' ',
-        obscureText: !isPasswordConfirmShown,
-        maxLines: 1,
-        prefixIconData: Icons.lock,
-        suffixIconData: isPasswordConfirmShown ? Icons.visibility : Icons.visibility_off,
-        onSuffixIconTap: () {
-          final controller = ref.read(
-            forgotPasswordControllerProvider.notifier,
-          );
-          controller.isFullScreenEnabledPasswordConfirmVisibility();
-        },
-        textInputAction: TextInputAction.done,
-      ),
       isRequired: true,
       description: isPasswordConfirmEmpty
           ? null
@@ -82,6 +62,22 @@ class ForgotPasswordStep05PasswordConfirmView extends HookConsumerWidget {
               ? null
               : context.localization.passwordDoesntMatch,
       descriptionColor: context.theme.colorScheme.error,
+      text: passwordConfirm,
+      textController: passwordConfirmTextEditingController,
+      isEnabled: !isResettingPassword,
+      textAlign: TextAlign.start,
+      hintText: ' ',
+      obscureText: !isPasswordConfirmShown,
+      maxLines: 1,
+      prefixIconData: Icons.lock_outline_rounded,
+      suffixIconData: isPasswordConfirmShown ? Icons.visibility : Icons.visibility_off,
+      onSuffixIconTap: () {
+        final controller = ref.read(
+          forgotPasswordControllerProvider.notifier,
+        );
+        controller.isFullScreenEnabledPasswordConfirmVisibility();
+      },
+      textInputAction: TextInputAction.done,
     );
   }
 }

@@ -1,22 +1,23 @@
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_animation_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'dart:ui';
+
+import 'package:ads_mah_mobile/app/core/motion/app_motion.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_pop_burst.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_pressable.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../providers/ads_favorite_changes_tracking_provider.dart';
 import '../../providers/ad_details_controller_provider.dart';
+import 'ad_details_bottom_bar_favorite_view.dart';
 
-class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
+/// Frosted favorites chip on the cover: heart + how many people saved the ad.
+/// The number rolls when it changes.
+class AdDetailsAdImagesFavoriteView extends ConsumerWidget {
+  /// 0 on the photo (dark glass), 1 on the collapsed bar (plain).
+  final double glassT;
+
   const AdDetailsAdImagesFavoriteView({
     super.key,
+    this.glassT = 0,
   });
 
   @override
@@ -24,92 +25,68 @@ class AdDetailsAdImagesFavoriteView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isLoadingAdDetailsViewModel = ref.watch(
-      adDetailsControllerProvider.select(
-        (value) => value.isLoadingAdDetailsViewModel,
-      ),
-    );
+    final scheme = Theme.of(context).colorScheme;
+    final isFavorited = AdDetailsFavorite.watchIsFavorited(ref);
+    final favoritesCount = ref.watch(
+          adDetailsControllerProvider.select(
+            (value) => value.viewModel.data.favoritesCount,
+          ),
+        ) ??
+        0;
+    final foreground = Color.lerp(Colors.white, scheme.onSurface, glassT)!;
+    const heart = Color(0xFFFF5A6E);
 
-    final viewModel = ref.watch(
-      adDetailsControllerProvider.select(
-        (value) => value.viewModel,
-      ),
-    );
-
-    final adId = viewModel.data.id!;
-
-    // TODO: Same optimization as favorite button
-    final adFavoriteChangeValueFromAnotherUi = ref.watch(
-      adsFavoriteChangesTrackingProvider.select(
-        (value) => value,
-      ),
-    );
-
-    final isAdFavorited = ref.watch(
-      adDetailsControllerProvider.select(
-        (value) => adFavoriteChangeValueFromAnotherUi[adId] ?? value.viewModel.data.isFavorited!,
-      ),
-    );
-
-    final isAdBeingFavoriteToggled = ref.watch(
-      adDetailsControllerProvider.select(
-        (value) => value.isAdBeingFavoriteToggled,
-      ),
-    );
-
-    final favoritesCount = viewModel.data.favoritesCount!;
-
-    return AppContainerWidget(
-      height: AppDimensions.height50,
-      width: AppDimensions.height70,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // Favorites count
-          if (favoritesCount > 0)
-            AppTextWidget(
-              '$favoritesCount',
+    return AppPressable(
+      onTap: () => AdDetailsFavorite.toggle(context, ref),
+      pressedScale: 0.9,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+          child: Container(
+            height: 40,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: Color.lerp(Colors.black.withValues(alpha: 0.22), scheme.onSurface.withValues(alpha: 0.06), glassT),
+              border: Border.all(color: Color.lerp(Colors.white.withValues(alpha: 0.25), Colors.transparent, glassT)!),
             ),
-
-          // Space
-          if (favoritesCount > 0)
-            const Gap(
-              AppDimensions.marginOrPadding10,
-            ),
-
-          // Heart
-          AppAnimationWidget(
-            isAnimating: isAdBeingFavoriteToggled,
-            child: AppIconWidget(
-              iconData: isAdFavorited ? Icons.favorite : Icons.favorite_outline,
-              color: context.theme.colorScheme.onSurface,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppPopBurst(
+                  active: isFavorited,
+                  color: heart,
+                  size: 54,
+                  haptic: false,
+                  child: Icon(
+                    isFavorited ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                    size: 19,
+                    color: isFavorited ? heart : foreground,
+                  ),
+                ),
+                if (favoritesCount > 0) ...[
+                  const SizedBox(width: 6),
+                  AnimatedSwitcher(
+                    duration: AppMotion.medium,
+                    transitionBuilder: (child, animation) => SlideTransition(
+                      position: Tween(begin: const Offset(0, 0.6), end: Offset.zero).animate(
+                        CurvedAnimation(parent: animation, curve: AppMotion.emphasizedDecelerate),
+                      ),
+                      child: FadeTransition(opacity: animation, child: child),
+                    ),
+                    child: Text(
+                      '$favoritesCount',
+                      key: ValueKey(favoritesCount),
+                      style: TextStyle(color: foreground, fontWeight: FontWeight.w800, fontSize: 14, height: 1.2),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
-        ],
+        ),
       ),
-      onTap: () async {
-        final controller = ref.read(
-          adDetailsControllerProvider.notifier,
-        );
-        await controller.toggleFavorite(
-          adId: adId,
-          onSuccess: (
-            String message,
-          ) async {},
-          onFailure: (
-            String message,
-            DialogTypeEnum dialogTypeEnum,
-          ) async {
-            await context.showAlertDialog(
-              message: message,
-              dialogTypeEnum: dialogTypeEnum,
-              onOk: () {
-                ref.router.pop();
-              },
-            );
-          },
-        );
-      },
     );
   }
 }

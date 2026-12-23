@@ -1,22 +1,17 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_motion.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_pressable.dart';
 import 'package:ads_mah_mobile/app/features/generic/file_picker_sheet/file_picker_sheet_view.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_field_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../providers/chat_details_controller_provider.dart';
 
-/// Input field and send button for composing messages.
+/// The composer: one soft pill holding the attach button, the text and a send button that
+/// morphs in as soon as there is something to send.
 class ChatDetailsInputView extends HookConsumerWidget {
   const ChatDetailsInputView({
     super.key,
@@ -29,213 +24,186 @@ class ChatDetailsInputView extends HookConsumerWidget {
   ) {
     final textController = useTextEditingController();
     final focusNode = useFocusNode();
+    useListenable(textController);
+    useListenable(focusNode);
 
-    final chatState = ref.watch(chatDetailsControllerProvider);
-    final canRequestReview = chatState.canRequestReview;
-    final hasReviewPending = chatState.hasReviewPending;
-    final isSendingMessage = chatState.isSendingMessage;
-    final isBlockedByMe = chatState.isBlockedByMe;
-    final isBlockedByOther = chatState.isBlockedByOther;
+    final scheme = context.theme.colorScheme;
+    final canRequestReview = ref.watch(chatDetailsControllerProvider.select((v) => v.canRequestReview));
+    final hasReviewPending = ref.watch(chatDetailsControllerProvider.select((v) => v.hasReviewPending));
+    final isRequestingReview = ref.watch(chatDetailsControllerProvider.select((v) => v.isRequestingReview));
+    final showReviewSection = ref.watch(chatDetailsControllerProvider.select((v) => v.showReviewSection));
+    final isBlockedByMe = ref.watch(chatDetailsControllerProvider.select((v) => v.isBlockedByMe));
+    final isBlockedByOther = ref.watch(chatDetailsControllerProvider.select((v) => v.isBlockedByOther));
     final isBlocked = isBlockedByMe || isBlockedByOther;
-    final showReviewSection = chatState.showReviewSection;
 
-    return Column(
-      children: [
-        // Divider
-        AppDividerWidget(),
+    final hasText = textController.text.trim().isNotEmpty;
+    final focused = focusNode.hasFocus;
 
-        // Content
-        if (isBlocked)
-          // Block notification
-          AppContainerWidget(
-            margin: const EdgeInsets.all(
-              AppDimensions.marginOrPadding16,
-            ),
-            padding: const EdgeInsets.all(
-              AppDimensions.marginOrPadding16,
-            ),
-            width: double.infinity,
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: context.theme.colorScheme.outlineVariant,
-              ),
-              borderRadius: BorderRadius.circular(
-                AppDimensions.radius12,
-              ),
-            ),
-            child: Row(
-              children: [
-                // Block icon
-                Icon(
-                  Icons.block,
-                  color: context.theme.colorScheme.outline,
-                  size: 40,
-                ),
-
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding16,
-                ),
-
-                // Block text
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Status title
-                      AppTextWidget(
-                        (isBlockedByMe && isBlockedByOther)
-                            ? context.localization.mutualBlock
-                            : isBlockedByMe
-                                ? context.localization.youBlockedUser
-                                : context.localization.userBlockedYou,
-                        fontWeight: FontWeight.bold,
-                        fontSize: AppDimensions.fontSize16,
-                      ),
-
-                      // Space
-                      const Gap(
-                        4,
-                      ),
-
-                      // Reason description
-                      AppTextWidget(
-                        context.localization.cannotSendMessages,
-                        textColor: context.theme.colorScheme.onSurfaceVariant,
-                        fontSize: AppDimensions.fontSize14,
-                      ),
-                    ],
+    if (isBlocked) {
+      return Container(
+        margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: scheme.onSurface.withValues(alpha: 0.04),
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.block_rounded, color: scheme.onSurface.withValues(alpha: 0.45), size: 28),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    (isBlockedByMe && isBlockedByOther)
+                        ? context.localization.mutualBlock
+                        : isBlockedByMe
+                            ? context.localization.youBlockedUser
+                            : context.localization.userBlockedYou,
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: scheme.onSurface),
                   ),
-                ),
-              ],
-            ),
-          )
-        else
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimensions.marginOrPadding16,
-              vertical: AppDimensions.marginOrPadding12,
-            ),
-            child: Row(
-              children: [
-                // 1. Plus button (Attachments) - Visual Right in RTL
-                AppIconWidget(
-                  onTap: () => _showAttachmentOptions(
-                    context,
-                    ref,
+                  const SizedBox(height: 2),
+                  Text(
+                    context.localization.cannotSendMessages,
+                    style: TextStyle(fontSize: 13, color: scheme.onSurface.withValues(alpha: 0.55)),
                   ),
-                  iconData: Icons.add,
-                  color: const Color(0xFF1F2937),
-                  size: AppDimensions.iconSize24,
-                  withBorder: true,
-                  borderColor: const Color(0xFF1F2937),
-                  borderWidth: AppDimensions.thickness01,
-                  withBackground: true,
-                  backgroundColor: Colors.white,
-                  backgroundSize: AppDimensions.iconSize40,
-                  backgroundRadius: AppDimensions.radius12,
-                ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
 
-                // Space between plus button and text field
-                const Gap(
-                  AppDimensions.marginOrPadding08,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          // The pill
+          Expanded(
+            child: AnimatedContainer(
+              duration: AppMotion.medium,
+              curve: AppMotion.emphasized,
+              padding: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                color: scheme.surface,
+                borderRadius: BorderRadius.circular(26),
+                border: Border.all(
+                  color: focused ? scheme.primary.withValues(alpha: 0.45) : scheme.onSurface.withValues(alpha: 0.09),
+                  width: focused ? 1.4 : 1,
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: (focused ? scheme.primary : Colors.black).withValues(alpha: focused ? 0.10 : 0.05),
+                    blurRadius: focused ? 18 : 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  // Attach
+                  _RoundButton(
+                    icon: Icons.add_rounded,
+                    background: scheme.onSurface.withValues(alpha: 0.06),
+                    color: scheme.onSurface.withValues(alpha: 0.75),
+                    onTap: () => _showAttachmentOptions(context, ref),
+                  ),
 
-                // 2. Text field - Middle
-                Expanded(
-                  child: AppTextFieldWidget(
-                    textController: textController,
-                    focusNode: focusNode,
-                    minLines: 1,
-                    maxLines: 4,
-                    textInputAction: TextInputAction.send,
-                    onChanged: (text) => ref
-                        .read(
-                          chatDetailsControllerProvider.notifier,
-                        )
-                        .onTextChanged(
-                          text,
+                  // Text
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: TextField(
+                        controller: textController,
+                        focusNode: focusNode,
+                        minLines: 1,
+                        maxLines: 5,
+                        textInputAction: TextInputAction.send,
+                        textCapitalization: TextCapitalization.sentences,
+                        cursorColor: scheme.primary,
+                        style: TextStyle(fontSize: 15, height: 1.4, color: scheme.onSurface),
+                        onChanged: (text) => ref.read(chatDetailsControllerProvider.notifier).onTextChanged(text),
+                        onSubmitted: (_) => _send(context, ref, textController, focusNode),
+                        decoration: InputDecoration(
+                          isDense: true,
+                          filled: false,
+                          border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                          hintText: context.localization.writeYourMessage,
+                          hintStyle: TextStyle(fontSize: 15, color: scheme.onSurface.withValues(alpha: 0.38)),
                         ),
-                    onFieldSubmitted: (_) => _sendMessageWidget(
-                      context,
-                      ref,
-                      textController,
-                      focusNode,
-                    ),
-                    hintText: context.localization.writeYourMessage,
-                    verticalPadding: AppDimensions.marginOrPadding08,
-                    radius: AppDimensions.radius40,
-                  ),
-                ),
-
-                // Space between text field and send button
-                const Gap(
-                  AppDimensions.marginOrPadding08,
-                ),
-
-                // 3. Send Button / Progress - Visual Left-Middle
-                if (isSendingMessage)
-                  AppProgressWidget(
-                    size: AppDimensions.spinSize24,
-                  )
-                else
-                  AppIconWidget(
-                    iconData: Icons.send,
-                    color: Colors.white,
-                    size: AppDimensions.iconSize20,
-                    withBackground: true,
-                    backgroundColor: context.theme.colorScheme.primary,
-                    backgroundSize: AppDimensions.iconSize40,
-                    backgroundRadius: AppDimensions.radius12,
-                    onTap: () => _sendMessageWidget(
-                      context,
-                      ref,
-                      textController,
-                      focusNode,
+                      ),
                     ),
                   ),
 
-                if (canRequestReview || hasReviewPending)
-                  // Space between send button and star button
-                  const Gap(
-                    AppDimensions.marginOrPadding08,
-                  ),
-
-                // 4. Star Button (Review) - Visual Far Left in RTL
-                if (canRequestReview || hasReviewPending)
-                  if (chatState.isRequestingReview)
-                    AppProgressWidget(
-                      size: AppDimensions.spinSize24,
-                    )
-                  else
-                    AppIconWidget(
-                      onTap: () {
-                        if (hasReviewPending) {
-                          ref
-                              .read(
-                                chatDetailsControllerProvider.notifier,
-                              )
-                              .toggleReviewSection();
-                        } else {
-                          _requestReview(
-                            context,
-                            ref,
-                          );
-                        }
-                      },
-                      iconData: hasReviewPending ? (showReviewSection ? Icons.star_rounded : Icons.star_outline_rounded) : Icons.star_border,
-                      color: context.theme.colorScheme.primary,
-                      withBorder: true,
-                      borderColor: context.theme.colorScheme.primary,
-                      withBackground: true,
-                      backgroundColor: Colors.white,
-                      backgroundSize: AppDimensions.iconSize40,
-                      backgroundRadius: AppDimensions.radius12,
+                  // Send, morphing in
+                  AnimatedSize(
+                    duration: AppMotion.medium,
+                    curve: AppMotion.emphasized,
+                    child: AnimatedSwitcher(
+                      duration: AppMotion.medium,
+                      switchInCurve: AppMotion.softBack,
+                      switchOutCurve: AppMotion.emphasizedAccelerate,
+                      transitionBuilder: (child, animation) => ScaleTransition(
+                        scale: animation,
+                        child: RotationTransition(
+                          turns: Tween(begin: -0.18, end: 0.0).animate(animation),
+                          child: FadeTransition(opacity: animation, child: child),
+                        ),
+                      ),
+                      child: hasText
+                          ? _RoundButton(
+                              key: const ValueKey('send'),
+                              icon: Icons.arrow_upward_rounded,
+                              background: scheme.primary,
+                              color: scheme.onPrimary,
+                              onTap: () => _send(context, ref, textController, focusNode),
+                            )
+                          : const SizedBox(key: ValueKey('idle'), width: 0, height: 40),
                     ),
-              ],
+                  ),
+                ],
+              ),
             ),
           ),
-      ],
+
+          // Review star
+          if (canRequestReview || hasReviewPending) ...[
+            const SizedBox(width: 8),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 3),
+              child: isRequestingReview
+                  ? SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: CircularProgressIndicator(strokeWidth: 2, color: scheme.tertiary),
+                      ),
+                    )
+                  : _RoundButton(
+                      size: 44,
+                      icon: hasReviewPending ? (showReviewSection ? Icons.star_rounded : Icons.star_outline_rounded) : Icons.star_border_rounded,
+                      background: scheme.tertiary.withValues(alpha: 0.14),
+                      color: scheme.tertiary,
+                      onTap: () {
+                        if (hasReviewPending) {
+                          ref.read(chatDetailsControllerProvider.notifier).toggleReviewSection();
+                        } else {
+                          _requestReview(context, ref);
+                        }
+                      },
+                    ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 
@@ -243,28 +211,22 @@ class ChatDetailsInputView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final chatController = ref.read(
-      chatDetailsControllerProvider.notifier,
-    );
-    chatController.requestReview(
-      onFailure: (
-        message,
-        dialogType,
-      ) async {
-        await context.showAlertDialog(
-          message: message,
-          dialogTypeEnum: dialogType
+    ref.read(chatDetailsControllerProvider.notifier).requestReview(
+          onFailure: (message, dialogType) async {
+            await context.showAlertDialog<void>(
+              message: message,
+              dialogTypeEnum: dialogType,
+            );
+          },
+          onSuccess: () {
+            context.showToast(
+              context.localization.reviewRequestSent,
+            );
+          },
         );
-      },
-      onSuccess: () {
-        context.showToast(
-          context.localization.reviewRequestSent,
-        );
-      },
-    );
   }
 
-  void _sendMessageWidget(
+  void _send(
     BuildContext context,
     WidgetRef ref,
     TextEditingController textController,
@@ -273,21 +235,16 @@ class ChatDetailsInputView extends HookConsumerWidget {
     final text = textController.text.trim();
     if (text.isEmpty) return;
 
-    final chatController = ref.read(
-      chatDetailsControllerProvider.notifier,
-    );
-    chatController.sendTextMessage(
-      content: text,
-      onFailure: (
-        message,
-        dialogType,
-      ) async {
-        await context.showAlertDialog(
-          message: message,
-          dialogTypeEnum: dialogType
+    HapticFeedback.lightImpact();
+    ref.read(chatDetailsControllerProvider.notifier).sendTextMessage(
+          content: text,
+          onFailure: (message, dialogType) async {
+            await context.showAlertDialog<void>(
+              message: message,
+              dialogTypeEnum: dialogType,
+            );
+          },
         );
-      },
-    );
 
     textController.clear();
     focusNode.requestFocus();
@@ -297,72 +254,55 @@ class ChatDetailsInputView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) async {
-    await context.showAppModalBottomSheet(
+    await context.showAppModalBottomSheet<void>(
       isScrollControlled: false,
       widget: FilePickerSheetView(
         withCropping: false,
-        onFilesSelected: (
-          List<XFile> files,
-        ) async {
-          if (files.isEmpty) {
-            return;
-          }
-
-          if (files.length > 1) {
-            // Handle multiple files if needed, or restrict to one.
-            // For now, we only process the first file if multiple are selected.
-            // You might want to show a toast or alert here.
-          }
-
-          final file = files.first;
-
-          final controller = ref.read(
-            chatDetailsControllerProvider.notifier,
-          );
-
-          await controller.sendImageMessage(
-            imagePath: file.path,
-            onFailure: (
-              message,
-              dialogType,
-            ) async {
-              await context.showAlertDialog(
-                message: message,
-                dialogTypeEnum: dialogType
+        onFilesSelected: (List<XFile> files) async {
+          if (files.isEmpty) return;
+          // Only the first file is sent
+          await ref.read(chatDetailsControllerProvider.notifier).sendImageMessage(
+                imagePath: files.first.path,
+                onFailure: (message, dialogType) async {
+                  await context.showAlertDialog<void>(
+                    message: message,
+                    dialogTypeEnum: dialogType,
+                  );
+                },
               );
-            },
-          );
         },
       ),
     );
   }
+}
 
-  void _pickImage(
-    BuildContext context,
-    WidgetRef ref,
-    ImageSource source,
-  ) async {
-    final picker = ImagePicker();
-    final image = await picker.pickImage(
-      source: source,
+class _RoundButton extends StatelessWidget {
+  final IconData icon;
+  final Color background;
+  final Color color;
+  final VoidCallback onTap;
+  final double size;
+
+  const _RoundButton({
+    super.key,
+    required this.icon,
+    required this.background,
+    required this.color,
+    required this.onTap,
+    this.size = 40,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return AppPressable(
+      pressedScale: 0.88,
+      onTap: onTap,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(color: background, shape: BoxShape.circle),
+        child: Icon(icon, color: color, size: size * 0.55),
+      ),
     );
-
-    if (image != null) {
-      final controller = ref.read(
-        chatDetailsControllerProvider.notifier,
-      );
-      await controller.sendImageMessage(
-        imagePath: image.path,
-        onFailure: (
-          message,
-          dialogType,
-        ) async {
-          await context.showAlertDialog(
-            message: message,
-            dialogTypeEnum: dialogType
-          );
-        },
-      );
-    }
   }
 }

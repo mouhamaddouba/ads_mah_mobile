@@ -41,16 +41,16 @@ void main() {
 
   test('ad details include owner, specs and relevant ads', () {
     final data = run(GraphQLAdsQueries.ad(allFields: true), {'id': 1});
-    final ad = Ad.fromJson(data['ad'] as Map<String, dynamic>);
+    final ad = Ad.fromJson((data['ad'] as List).first as Map<String, dynamic>);
     expect(ad.user?.username, isNotEmpty);
     expect(ad.specs, isNotEmpty);
     expect(ad.relevantAds, isNotEmpty);
-    expect(ad.images!.first.uri, startsWith('mock-cover:'));
+    expect(ad.images!.first.uri, startsWith('cover:'));
   });
 
   test('filteredAds pages, filters by category and searches by title', () {
     final all = run(GraphQLAdsQueries.filteredAds(allFields: true), {'offset': 0})['filteredAds'] as Map;
-    expect(all['totalCount'], greaterThan(8));
+    expect(int.parse(all['totalCount'] as String), greaterThan(8));
     expect((all['ads'] as List).length, 8);
 
     final cars = run(GraphQLAdsQueries.filteredAds(allFields: true), {'offset': 0, 'categoryId': 1})['filteredAds'] as Map;
@@ -104,7 +104,7 @@ void main() {
 
   test('toggling a favorite flips isFavorited', () {
     run(r'mutation t($userId: Int!, $adId: Int!) { toggleAdAsFavorite(userId: $userId, adId: $adId) { status message } }', {'userId': 1, 'adId': 2});
-    final ad = Ad.fromJson(run(GraphQLAdsQueries.ad(allFields: true), {'id': 2})['ad'] as Map<String, dynamic>);
+    final ad = Ad.fromJson((run(GraphQLAdsQueries.ad(allFields: true), {'id': 2})['ad'] as List).first as Map<String, dynamic>);
     expect(ad.isFavorited, isTrue);
   });
 

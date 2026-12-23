@@ -1,256 +1,220 @@
-import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
+import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_motion.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
+import 'package:ads_mah_mobile/app/features/chat/presentation/widgets/chat_read_ticks_widget.dart';
+import 'package:ads_mah_mobile/app/features/chat/presentation/widgets/chat_texts.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/l10n/providers/locale_name_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../../auth/providers/auth_service_provider.dart';
 import '../providers/chat_details_controller_provider.dart';
 
-/// Widget for a single message bubble.
-class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
+/// How a bubble arrives on screen.
+enum ChatBubbleEntrance {
+  /// Already there when the conversation opened.
+  none,
+
+  /// Just sent: it rises out of the composer and the conversation makes room for it.
+  fromComposer,
+
+  /// Just received: it swells in from the other party's side.
+  fromPeer,
+}
+
+/// One message bubble. Bubbles of the same sender stack into a group: joined corners are
+/// tighter and only the newest bubble of a group has a tail and the time/ticks under it.
+class ChatDetailsMessageBubbleWidget extends ConsumerStatefulWidget {
   final ChatMessage message;
   final bool isMe;
+  final bool isFirstInGroup;
+  final bool isLastInGroup;
+  final ChatBubbleEntrance entrance;
 
   const ChatDetailsMessageBubbleWidget({
     super.key,
     required this.message,
     required this.isMe,
+    this.isFirstInGroup = true,
+    this.isLastInGroup = true,
+    this.entrance = ChatBubbleEntrance.none,
   });
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
-    final localeKey = ref.watch(
-      localeNameProvider,
+  ConsumerState<ChatDetailsMessageBubbleWidget> createState() => _ChatDetailsMessageBubbleWidgetState();
+}
+
+class _ChatDetailsMessageBubbleWidgetState extends ConsumerState<ChatDetailsMessageBubbleWidget> with SingleTickerProviderStateMixin {
+  late final AnimationController _entrance = AnimationController(
+    vsync: this,
+    duration: widget.entrance == ChatBubbleEntrance.fromComposer ? const Duration(milliseconds: 620) : AppMotion.slow,
+    value: widget.entrance == ChatBubbleEntrance.none ? 1 : 0,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.entrance != ChatBubbleEntrance.none) _entrance.forward();
+  }
+
+  @override
+  void dispose() {
+    _entrance.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bubble = _buildBubbleColumn(context);
+    if (widget.entrance == ChatBubbleEntrance.none) return bubble;
+
+    final fromComposer = widget.entrance == ChatBubbleEntrance.fromComposer;
+    // Mine sit on the left, theirs on the right (kept from the original layout)
+    final anchor = widget.isMe ? Alignment.bottomLeft : Alignment.bottomRight;
+
+    return AnimatedBuilder(
+      animation: _entrance,
+      child: bubble,
+      builder: (context, child) {
+        final v = _entrance.value;
+        // The slot grows first so the conversation glides up to make room
+        final grow = AppMotion.emphasized.transform((v / 0.75).clamp(0.0, 1.0));
+        // The bubble itself travels with a soft landing
+        final travel = (fromComposer ? AppMotion.softBack : AppMotion.emphasizedDecelerate).transform(v);
+        final fade = Curves.easeOut.transform((v / 0.35).clamp(0.0, 1.0));
+        final rise = fromComposer ? 56.0 : 14.0;
+        final scale = fromComposer ? 0.62 + 0.38 * travel : 0.86 + 0.14 * travel;
+        return Align(
+          alignment: Alignment.topCenter,
+          heightFactor: grow,
+          child: Opacity(
+            opacity: fade,
+            child: Transform.translate(
+              offset: Offset(fromComposer ? (widget.isMe ? 18 : -18) * (1 - travel) : 0, rise * (1 - travel)),
+              child: Transform.scale(
+                scale: scale,
+                alignment: anchor,
+                child: child,
+              ),
+            ),
+          ),
+        );
+      },
     );
-    final authService = ref.watch(authServiceProvider);
+  }
+
+  Widget _buildBubbleColumn(BuildContext context) {
+    final message = widget.message;
+    final isError = message.status == MessageStatus.error;
+    final showMeta = widget.isLastInGroup || isError;
+    // Meta hugs the tail side: physical left for mine, right for theirs, whatever the text direction
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final towardsLeft = rtl ? CrossAxisAlignment.end : CrossAxisAlignment.start;
+    final towardsRight = rtl ? CrossAxisAlignment.start : CrossAxisAlignment.end;
 
     return Align(
-      alignment: _getAlignment(),
-      child: FutureBuilder<String?>(
-        future: authService.token,
-        builder: (
-          context,
-          snapshot,
-        ) {
-          final token = snapshot.data;
-
-          // Main column with bubble and meta
-          return _buildMainColumnWidget(
-            context,
-            ref,
-            localeKey,
-            token,
-          );
-        },
-      ),
-    );
-  }
-
-  // Bubble with tail and metadata
-  Widget _buildMainColumnWidget(
-    BuildContext context,
-    WidgetRef ref,
-    String? localeKey,
-    String? token,
-  ) {
-    return Container(
-      margin: _getBubbleMargin(),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: _getCrossAxisAlignment(),
-        children: [
-          // Bubble content
-          _buildBubbleWithTailWidget(
-            context,
-            token,
-          ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding04,
-          ),
-
-          // Message metadata
-          _buildMetadataWidget(
-            context,
-            ref,
-            localeKey,
-          ),
-        ],
-      ),
-    );
-  }
-
-  // Stack for bubble and tail
-  Widget _buildBubbleWithTailWidget(
-    BuildContext context,
-    String? token,
-  ) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        // Bubble body
-        _buildBubbleContentWidget(
-          context,
-          token,
+      alignment: widget.isMe ? Alignment.centerLeft : Alignment.centerRight,
+      child: Padding(
+        padding: EdgeInsets.only(
+          top: widget.isFirstInGroup ? 10 : 2,
+          left: widget.isMe ? 0 : 56,
+          right: widget.isMe ? 56 : 0,
         ),
-
-        // Tail nip
-        _buildTailNipWidget(
-          context,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: widget.isMe ? towardsLeft : towardsRight,
+          children: [
+            _buildBubble(context),
+            AnimatedSize(
+              duration: AppMotion.medium,
+              curve: AppMotion.emphasized,
+              alignment: Alignment.topCenter,
+              child: showMeta ? _buildMeta(context) : const SizedBox(width: 40),
+            ),
+          ],
         ),
-      ],
-    );
-  }
-
-  // Decorative bubble container
-  Widget _buildBubbleContentWidget(
-    BuildContext context,
-    String? token,
-  ) {
-    return Container(
-      padding: _getPadding(),
-      decoration: _getBubbleDecoration(
-        context,
-      ),
-      child: _buildMessageContentWidget(
-        context,
-        token,
       ),
     );
   }
 
-  // Content dispatcher
-  Widget _buildMessageContentWidget(
-    BuildContext context,
-    String? token,
-  ) {
+  Widget _buildBubble(BuildContext context) {
+    final scheme = context.theme.colorScheme;
+    final isMe = widget.isMe;
+    final message = widget.message;
+    final fill = isMe ? scheme.primary : scheme.surface;
+    final ink = isMe ? scheme.onPrimary : scheme.onSurface;
+
     if (message.type == ChatMessageType.image) {
-      return _buildImageMessageWidget(
-        context,
-        token,
+      return Padding(
+        padding: EdgeInsets.only(left: isMe ? _tail : 0, right: isMe ? 0 : _tail),
+        child: _buildImage(context),
       );
     }
 
-    return _buildTextMessageWidget(
-      context,
+    return CustomPaint(
+      painter: _BubblePainter(
+        color: fill,
+        border: isMe ? null : scheme.onSurface.withValues(alpha: 0.08),
+        tailOnLeft: isMe,
+        withTail: widget.isLastInGroup,
+        topJoined: !widget.isFirstInGroup,
+        bottomJoined: !widget.isLastInGroup,
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(
+          left: (isMe ? _tail : 0) + 14,
+          right: (isMe ? 0 : _tail) + 14,
+          top: 9,
+          bottom: 10,
+        ),
+        child: Text(
+          message.content,
+          style: TextStyle(fontSize: 15, height: 1.45, fontWeight: FontWeight.w500, color: ink),
+        ),
+      ),
     );
   }
 
-  // Text content widget
-  Widget _buildTextMessageWidget(
-    BuildContext context,
-  ) {
-    return AppTextWidget(
-      message.content,
-      textColor: isMe ? AppColors.white01 : AppColors.black02,
-      fontSize: AppDimensions.fontSize14,
-      fontWeight: FontWeight.w700,
-    );
-  }
-
-  // Image content widget
-  Widget _buildImageMessageWidget(
-    BuildContext context,
-    String? token,
-  ) {
-    final String path;
-
+  Widget _buildImage(BuildContext context) {
+    final message = widget.message;
     final imageUrl = message.imageUrl;
+    final path = message.id < 0 ? imageUrl ?? '' : imageUrl?.toChatImageUrl(messageId: message.id) ?? '';
 
-    if (message.id < 0) {
-      // Optimistic message (local path)
-      path = imageUrl ?? '';
-    } else {
-      path = imageUrl?.toChatImageUrl(
-            messageId: message.id,
-          ) ??
-          '';
-    }
-
-    print('path $path');
-
-    return AppImageWidget(
-      path: path,
-      pathsToPreview: [
-        path,
-      ],
-      width: AppDimensions.width200,
-      height: AppDimensions.height150,
-      fit: BoxFit.cover,
-      isRounded: true,
-      radius: AppDimensions.radius12,
-      borderRadius: _getBorderRadius(
-        context,
-      ), // Pass custom radius here
-      headers: {
-        'Authorization': 'Bearer $token',
+    return FutureBuilder<String?>(
+      future: ref.read(authServiceProvider).token,
+      builder: (context, snapshot) {
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: AppImageWidget(
+            path: path,
+            pathsToPreview: [path],
+            width: 220,
+            height: 165,
+            fit: BoxFit.cover,
+            radius: 0,
+            isPadding: false,
+            headers: {
+              'Authorization': 'Bearer ${snapshot.data}',
+            },
+            disablePreview: false,
+          ),
+        );
       },
-      disablePreview: false,
     );
   }
 
-  // Row with seen status and time
-  Widget _buildMetadataWidget(
-    BuildContext context,
-    WidgetRef ref,
-    String? localeKey,
-  ) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (isMe) ...[
-          // Read/Seen status icon
-          _buildReadStatusWidget(
-            context,
-            ref,
-          ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding04,
-          ),
-        ],
-
-        // Message time
-        _buildTimestampWidget(
-          context,
-          localeKey,
-        ),
-      ],
-    );
-  }
-
-  // Status indicator widget
-  Widget _buildReadStatusWidget(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
-    if (message.status == MessageStatus.loading) {
-      return SizedBox(
-        width: AppDimensions.iconSize12,
-        height: AppDimensions.iconSize12,
-        child: CircularProgressIndicator(
-          strokeWidth: 1.5,
-          color: context.theme.colorScheme.outline,
-        ),
-      );
-    }
+  Widget _buildMeta(BuildContext context) {
+    final scheme = context.theme.colorScheme;
+    final message = widget.message;
+    final localeKey = ref.watch(localeNameProvider);
+    final muted = scheme.onSurface.withValues(alpha: 0.42);
 
     if (message.status == MessageStatus.error) {
       return GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: () {
           ref.read(chatDetailsControllerProvider.notifier).retryMessage(
                 message: message,
@@ -259,195 +223,122 @@ class ChatDetailsMessageBubbleWidget extends ConsumerWidget {
                 },
               );
         },
-        child: Icon(
-          Icons.error_outline,
-          size: AppDimensions.iconSize14,
-          color: AppColors.red02,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 5, left: _tail + 4, right: _tail + 4),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.refresh_rounded, size: 14, color: scheme.error),
+              const SizedBox(width: 4),
+              Text(ChatTexts.of(context).tapToRetry, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: scheme.error)),
+            ],
+          ),
         ),
       );
     }
 
-    final isSeen = message.status == MessageStatus.seen;
-
-    return Icon(
-      isSeen ? Icons.done_all : Icons.done,
-      size: AppDimensions.iconSize14,
-      color: isSeen ? AppColors.blue01 : context.theme.colorScheme.outline,
-    );
-  }
-
-  // Formatted time widget
-  Widget _buildTimestampWidget(
-    BuildContext context,
-    String? localeKey,
-  ) {
-    return AppTextWidget(
-      DateFormat(
-        'hh:mm a',
-        localeKey,
-      ).format(
-        message.createdAt,
-      ),
-      textColor: context.theme.colorScheme.outline,
-      fontSize: AppDimensions.fontSize10,
-    );
-  }
-
-  // Tail triangle widget
-  Widget _buildTailNipWidget(
-    BuildContext context,
-  ) {
-    return Positioned(
-      top: 0,
-      left: isMe ? -6 : null, // Tail on the left for ME
-      right: !isMe ? -6 : null, // Tail on the right for HIM
-      child: CustomPaint(
-        painter: _BubbleTailPainter(
-          color: _getBubbleColor(
-            context,
+    return Padding(
+      padding: const EdgeInsets.only(top: 4, left: _tail + 6, right: _tail + 6),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            DateFormat('h:mm a', localeKey).format(message.createdAt),
+            style: TextStyle(fontSize: 11, color: muted),
           ),
-          isMe: isMe,
-          borderColor: !isMe ? context.theme.colorScheme.outlineVariant : null,
-        ),
-        size: const Size(
-          8,
-          6,
-        ), // Slightly larger for better slope
+          if (widget.isMe) ...[
+            const SizedBox(width: 5),
+            ChatReadTicksWidget(
+              status: message.status,
+              color: muted,
+              readColor: scheme.primary,
+              size: 14,
+            ),
+          ],
+        ],
       ),
-    );
-  }
-
-  // --- Helper Methods for Styling ---
-
-  Alignment _getAlignment() {
-    // AS PER USER REQUEST: Mine is on the LEFT, His is on the RIGHT
-    return isMe ? Alignment.centerLeft : Alignment.centerRight;
-  }
-
-  CrossAxisAlignment _getCrossAxisAlignment() {
-    return isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start;
-  }
-
-  EdgeInsetsDirectional _getBubbleMargin() {
-    return EdgeInsetsDirectional.only(
-      bottom: AppDimensions.marginOrPadding12,
-      start: !isMe ? AppDimensions.marginOrPadding20 : AppDimensions.zero,
-      end: isMe ? AppDimensions.marginOrPadding20 : AppDimensions.zero,
-    );
-  }
-
-  EdgeInsets _getPadding() {
-    if (message.type == ChatMessageType.image) {
-      return EdgeInsets.zero;
-    }
-    return const EdgeInsets.symmetric(
-      horizontal: AppDimensions.marginOrPadding12,
-      vertical: AppDimensions.marginOrPadding08,
-    );
-  }
-
-  BoxDecoration _getBubbleDecoration(
-    BuildContext context,
-  ) {
-    return BoxDecoration(
-      color: _getBubbleColor(context),
-      borderRadius: _getBorderRadius(context),
-      border: !isMe
-          ? Border.all(
-              color: context.theme.colorScheme.outlineVariant,
-              width: 0.5,
-            )
-          : null,
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withOpacity(0.03),
-          blurRadius: 2,
-          offset: const Offset(0, 1),
-        ),
-      ],
-    );
-  }
-
-  Color _getBubbleColor(
-    BuildContext context,
-  ) {
-    // Mine is filled (dark grey), His is white
-    // return isMe ? AppColors.black02 : AppColors.white01;
-    return isMe ? context.theme.colorScheme.primary : AppColors.white01;
-  }
-
-  BorderRadius _getBorderRadius(
-    BuildContext context,
-  ) {
-    return BorderRadius.only(
-      topLeft: isMe ? Radius.zero : const Radius.circular(AppDimensions.radius12),
-      topRight: !isMe ? Radius.zero : const Radius.circular(AppDimensions.radius12),
-      bottomLeft: const Radius.circular(AppDimensions.radius12),
-      bottomRight: const Radius.circular(AppDimensions.radius12),
     );
   }
 }
 
-class _BubbleTailPainter extends CustomPainter {
-  final Color color;
-  final bool isMe;
-  final Color? borderColor;
+const double _tail = 6;
 
-  _BubbleTailPainter({
+/// Paints a bubble body with soft corners, tighter corners where it joins its neighbours,
+/// and an optional curled tail at the bottom on the sender's side.
+class _BubblePainter extends CustomPainter {
+  final Color color;
+  final Color? border;
+  final bool tailOnLeft;
+  final bool withTail;
+  final bool topJoined;
+  final bool bottomJoined;
+
+  _BubblePainter({
     required this.color,
-    required this.isMe,
-    this.borderColor,
+    required this.border,
+    required this.tailOnLeft,
+    required this.withTail,
+    required this.topJoined,
+    required this.bottomJoined,
   });
+
+  Path _path(Size size) {
+    const big = 20.0;
+    const small = 6.0;
+    final h = size.height;
+    final w = size.width;
+    const l = _tail;
+    final r = (h / 2).clamp(0.0, big);
+    final tl = topJoined ? small : r;
+    final bl = bottomJoined ? small : r;
+
+    final path = Path()..moveTo(l + tl, 0);
+    path.lineTo(w - r, 0);
+    path.arcToPoint(Offset(w, r), radius: Radius.circular(r));
+    path.lineTo(w, h - r);
+    path.arcToPoint(Offset(w - r, h), radius: Radius.circular(r));
+    if (withTail) {
+      // A small curl: the bottom edge sweeps out to a soft tip, then tucks back into the side
+      path.lineTo(l + 14, h);
+      path.cubicTo(l + 6, h, l - 2, h + 0.5, 0.5, h - 0.5);
+      path.cubicTo(l - 1.5, h - 2.5, l, h - 6, l, (h - 13).clamp(tl, h));
+    } else {
+      path.lineTo(l + bl, h);
+      path.arcToPoint(Offset(l, h - bl), radius: Radius.circular(bl));
+    }
+    path.lineTo(l, tl);
+    path.arcToPoint(Offset(l + tl, 0), radius: Radius.circular(tl));
+    path.close();
+    return path;
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill;
-
-    final path = Path();
-    if (isMe) {
-      // Shape for ME (Left side) - Triangular nip
-      path.moveTo(size.width, 0);
-      path.lineTo(0, 0);
-      path.lineTo(size.width, size.height);
-      path.close();
-    } else {
-      // Shape for HIM (Right side) - Triangular nip
-      path.moveTo(0, 0);
-      path.lineTo(size.width, 0);
-      path.lineTo(0, size.height);
-      path.close();
+    canvas.save();
+    if (!tailOnLeft) {
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
     }
-
-    canvas.drawPath(path, paint);
-
-    if (borderColor != null) {
-      final borderPaint = Paint()
-        ..color = borderColor!
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.5
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round;
-
-      final borderPath = Path();
-      if (isMe) {
-        // Draw only the upper and outer sloped edge (Left side)
-        borderPath.moveTo(size.width, size.height);
-        borderPath.lineTo(0, 0);
-        borderPath.lineTo(size.width, 0);
-      } else {
-        // Draw only the upper and outer sloped edge (Right side)
-        borderPath.moveTo(0, size.height);
-        borderPath.lineTo(size.width, 0);
-        borderPath.lineTo(0, 0);
-      }
-      canvas.drawPath(borderPath, borderPaint);
+    final path = _path(size);
+    canvas.drawPath(path, Paint()..color = color);
+    if (border != null) {
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = border!
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.8,
+      );
     }
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(covariant _BubbleTailPainter oldDelegate) {
-    return oldDelegate.color != color || oldDelegate.isMe != isMe || oldDelegate.borderColor != borderColor;
-  }
+  bool shouldRepaint(covariant _BubblePainter old) =>
+      old.color != color ||
+      old.border != border ||
+      old.tailOnLeft != tailOnLeft ||
+      old.withTail != withTail ||
+      old.topJoined != topJoined ||
+      old.bottomJoined != bottomJoined;
 }

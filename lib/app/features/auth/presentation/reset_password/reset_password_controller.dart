@@ -5,7 +5,6 @@ import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_package_utils.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/confirm_account/routing/confirm_account_routing.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_device_id_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/providers/auth_reset_password_use_case_provider.dart';

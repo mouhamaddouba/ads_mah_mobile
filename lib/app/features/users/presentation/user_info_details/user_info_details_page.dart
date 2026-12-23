@@ -1,15 +1,13 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
+import 'package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/global_pages/app_base_page.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'providers/user_info_details_controller_provider.dart';
 import 'user_info_details_content.dart';
-import 'widgets/views/user_info_details_app_bar_view.dart';
 
 class UserInfoDetailsPage extends ConsumerStatefulWidget {
   final int id;
@@ -39,7 +37,7 @@ class _UserInfoDetailsViewState extends ConsumerState<UserInfoDetailsPage> {
             String message,
             DialogTypeEnum dialogTypeEnum,
           ) async {
-            await context.showAlertDialog(
+            await context.showAlertDialog<void>(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
@@ -59,12 +57,14 @@ class _UserInfoDetailsViewState extends ConsumerState<UserInfoDetailsPage> {
   Widget build(
     BuildContext context,
   ) {
+    // The header runs under the status bar; its frosted top bar lives inside the content
     return AppBasePage(
-      appBar: UserInfoDetailsAppBarView(),
       content: const UserInfoDetailsContent(),
       withHorizontalPadding: false,
-      backgroundColor: context.backgroundForSplashAndAuthPages,
-      statusBarColor: context.backgroundForSplashAndAuthPages,
+      overlapSystemBars: true,
+      bottomSafeArea: false,
+      backgroundColor: context.theme.scaffoldBackgroundColor,
+      statusBarColor: Colors.transparent,
     );
   }
 }

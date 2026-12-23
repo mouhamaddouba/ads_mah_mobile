@@ -69,7 +69,7 @@ class NotificationsTypeTopicWidget extends ConsumerWidget {
                   String message,
                   DialogTypeEnum dialogTypeEnum,
                 ) async {
-                  await context.showAlertDialog(
+                  await context.showAlertDialog<void>(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {

@@ -1,32 +1,36 @@
+import 'dart:math' as math;
+
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/users/presentation/users_info/widgets/user_info_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_divider_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_settle_in.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../ad_price_pulse/ad_price_pulse_view.dart';
+import '../ad_price_pulse/models/ad_price_pulse.dart';
+import '../ad_specs/ad_specs_controller.dart';
 import '../ad_specs/ad_specs_view.dart';
-import '../ads/ads_controller.dart';
-import '../ads/ads_view.dart';
-import '../ads/providers/ads_ads_provider.dart';
-import '../ads/providers/ads_controller_provider.dart';
+import '../ad_specs/providers/ad_specs_controller_provider.dart';
 import 'providers/ad_details_controller_provider.dart';
+import 'widgets/views/ad_details_ad_address_chip_view.dart';
+import 'widgets/views/ad_details_ad_boosts_view.dart';
 import 'widgets/views/ad_details_ad_complaint_view.dart';
 import 'widgets/views/ad_details_ad_description_view.dart';
 import 'widgets/views/ad_details_ad_images_view.dart';
-import 'widgets/views/ad_details_ad_address_chip_view.dart';
 import 'widgets/views/ad_details_ad_price_view.dart';
 import 'widgets/views/ad_details_ad_title_view.dart';
+import 'widgets/views/ad_details_bottom_bar_view.dart';
 import 'widgets/views/ad_details_manage_my_ad_view.dart';
-// import 'widgets/views/ad_details_ad_address_view.dart'; // Future use?
+import 'widgets/views/ad_details_relevant_ads_view.dart';
+import 'widgets/views/ad_details_section_title_view.dart';
+import 'widgets/views/ad_details_seller_view.dart';
 
-class AdDetailsContent extends ConsumerWidget {
+/// Ad details: a stretchy cover header, then the ad on a sheet of paper that slides over it,
+/// with a floating frosted action bar.
+class AdDetailsContent extends HookConsumerWidget {
+  static const _gutter = 20.0;
+
   const AdDetailsContent({
     super.key,
   });
@@ -36,8 +40,7 @@ class AdDetailsContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    // ... existing imports ...
-    final isLoadingAdDetailsViewModel = ref.watch(
+    final isLoading = ref.watch(
       adDetailsControllerProvider.select(
         (value) => value.isLoadingAdDetailsViewModel,
       ),
@@ -61,214 +64,192 @@ class AdDetailsContent extends ConsumerWidget {
       ),
     );
 
-    final isCurrentUserAd = viewModel.data.user?.id == currentUser?.id;
+    final scrollController = useScrollController();
 
     // No data
     if (isFailedLoading) {
       return const SizedBox.shrink();
     }
 
-    return ListView(
-      children: [
-        AdDetailsAdImagesView(
-          isCurrentUser: isCurrentUserAd,
+    final ad = viewModel.data;
+    final isCurrentUserAd = ad.user?.id != null && ad.user?.id == currentUser?.id;
+    final pulse = isLoading ? null : AdPricePulse.fromAd(ad);
+
+    final media = MediaQuery.of(context);
+    final topPadding = media.padding.top;
+    final expandedHeight = topPadding + math.min(media.size.width * 0.92, 420.0);
+    final collapseDistance = expandedHeight - (topPadding + AdDetailsHeaderDelegate.barHeight);
+
+    // Sections of the sheet, staggered in once the ad has loaded
+    var order = 0;
+    Widget section(Widget child, {double top = 28}) {
+      final index = order++;
+      return Padding(
+        padding: EdgeInsets.only(top: top),
+        child: AppSettleIn(
+          index: index,
+          delay: const Duration(milliseconds: 60),
+          child: child,
         ),
+      );
+    }
 
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding10,
-        ),
+    Widget padded(Widget child) => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: _gutter),
+          child: child,
+        );
 
-        // Rest of components with margin
-        AppContainerWidget(
-          padding: EdgeInsetsDirectional.only(
-            start: AppDimensions.marginOrPadding16,
-            end: AppDimensions.marginOrPadding16,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Ad title
-              AppSkeletonizerWidget(
-                isLoading: isLoadingAdDetailsViewModel,
-                child: const AdDetailsAdTitleView(),
-              ),
-
-              // Space
-              const Gap(
-                AppDimensions.marginOrPadding10,
-              ),
-
-              // Ad price
-              AppSkeletonizerWidget(
-                isLoading: isLoadingAdDetailsViewModel,
-                child: const AdDetailsAdPriceView(),
-              ),
-
-              // Space
-              const Gap(
-                AppDimensions.marginOrPadding10,
-              ),
-
-              // Ad address chip
-              AppSkeletonizerWidget(
-                isLoading: isLoadingAdDetailsViewModel,
-                isShade: true,
-                child: const AdDetailsAdAddressChipView(),
-              ),
-
-              // Manage my ad space
-              if (isCurrentUserAd)
-                const Gap(
-                  AppDimensions.marginOrPadding24,
-                ),
-
-              // Manage my ad
-              if (isCurrentUserAd) const AdDetailsManageMyAdView(),
-
-              // Divider
-              const AppDividerWidget(
-                color: AppColors.gray03,
-                height: AppDimensions.marginOrPadding60,
-              ),
-
-              // Ad publisher user
-              if (viewModel.data.user != null)
-                UserInfoWidget(
-                  isCurrentUser: isCurrentUserAd,
-                  userInfo: viewModel.data.user!,
-                  currentUserId: currentUser?.id ?? -1,
-                  isLoading: isLoadingAdDetailsViewModel,
-                ),
-
-              // Space
-              const Gap(
-                AppDimensions.marginOrPadding24,
-              ),
-
-              // Ad description title
-              AppSkeletonizerWidget(
-                isLoading: isLoadingAdDetailsViewModel,
-                child: AppTextWidget(
-                  context.localization.description,
-                  fontSize: AppDimensions.fontSize24,
-                ),
-              ),
-
-              // Space
-              const Gap(
-                AppDimensions.marginOrPadding24,
-              ),
-
-              // Ad description
-              AppSkeletonizerWidget(
-                isLoading: isLoadingAdDetailsViewModel,
-                child: const AdDetailsAdDescriptionView(),
-              ),
-
-              // Divider
-              if (!isLoadingAdDetailsViewModel)
-                const AppDividerWidget(
-                  color: AppColors.gray03,
-                  height: AppDimensions.marginOrPadding60,
-                ),
-
-              // Ad specs title
-              if (!isLoadingAdDetailsViewModel)
-                if (viewModel.data.specs.isNotNullOrEmpty)
-                  AppTextWidget(
-                    context.localization.specs,
-                    fontSize: AppDimensions.fontSize24,
+    final List<Widget> sheet;
+    if (isLoading) {
+      sheet = [padded(const _SheetSkeleton())];
+    } else {
+      sheet = [
+        padded(section(const AdDetailsAdTitleView(), top: 4)),
+        padded(section(const AdDetailsAdPriceView(), top: 14)),
+        if (ad.boosts.isNotNullOrEmpty) padded(section(const AdDetailsAdBoostsView(), top: 14)),
+        padded(section(const AdDetailsAdAddressChipView(), top: 18)),
+        if (isCurrentUserAd) padded(section(const AdDetailsManageMyAdView())),
+        if (pulse != null) padded(section(AdPricePulseView(pulse: pulse))),
+        if (ad.specs.isNotNullOrEmpty)
+          padded(
+            section(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AdDetailsSectionTitleView(
+                    title: context.localization.specs,
+                    icon: Icons.grid_view_rounded,
                   ),
-
-              // Space
-              if (!isLoadingAdDetailsViewModel)
-                if (viewModel.data.specs.isNotNullOrEmpty)
-                  const Gap(
-                    AppDimensions.marginOrPadding24,
-                  ),
-
-              // Ad Specs
-              if (!isLoadingAdDetailsViewModel)
-                if (viewModel.data.specs.isNotNullOrEmpty)
-                  AdSpecsView(
-                    specs: viewModel.data.specs!,
-                  ),
-
-              // Divider
-              if (!isLoadingAdDetailsViewModel)
-                if (viewModel.data.specs.isNotNullOrEmpty)
-                  const AppDividerWidget(
-                    color: AppColors.gray03,
-                    height: AppDimensions.marginOrPadding60,
-                  ),
-
-              // Ad address
-              // AdDetailsAdAddressView(),
-
-              // Divider
-              // const AppDividerWidget(
-              //   color: AppColors.gray03,
-              //   height: AppDimensions.marginOrPadding60,
-              // ),
-
-              // Ad publisher user follow
-              if (viewModel.data.user != null)
-                UserInfoWidget(
-                  isCurrentUser: isCurrentUserAd,
-                  userInfo: viewModel.data.user!,
-                  isWithBorder: false,
-                  isWithGoToUserProfile: false,
-                  isWithPostedAdCount: false,
-                  isWithFollow: true,
-                  isWithMemberSince: true,
-                  isWithLastSeenAt: true,
-                  currentUserId: currentUser?.id ?? -1,
-                  isLoading: isLoadingAdDetailsViewModel,
-                ),
-
-              // Divider
-              if (!isLoadingAdDetailsViewModel)
-                const AppDividerWidget(
-                  color: AppColors.gray03,
-                  height: AppDimensions.marginOrPadding60,
-                ),
-
-              // Ad complaint
-              if (!isLoadingAdDetailsViewModel) const AdDetailsAdComplaintView(),
-
-              // Divider
-              if (!isLoadingAdDetailsViewModel && viewModel.data.relevantAds.isNotNullOrEmpty)
-                const AppDividerWidget(
-                  color: AppColors.gray03,
-                  height: AppDimensions.marginOrPadding60,
-                ),
-
-              // Might catch your interest you ads
-              if (!isLoadingAdDetailsViewModel && viewModel.data.relevantAds.isNotNullOrEmpty)
-                ProviderScope(
-                  overrides: [
-                    adsControllerProvider.overrideWith(
-                      () => AdsController(),
+                  const SizedBox(height: 12),
+                  ProviderScope(
+                    // Each ad details page gets its own specs state
+                    overrides: [
+                      adSpecsControllerProvider.overrideWith(
+                        () => AdSpecsController(),
+                      ),
+                    ],
+                    child: AdSpecsView(
+                      key: ValueKey(ad.id),
+                      specs: ad.specs!,
                     ),
-                    // adsAdsProvider.overrideWithValue(
-                    //   viewModel.data.relevantAds,
-                    // ),
-                  ],
-                  child: AdsView(
-                    title: context.localization.adsThatMightCatchYourInterest,
-                    ads: viewModel.data.relevantAds,
                   ),
-                ),
-
-              // Space
-              const Gap(
-                AppDimensions.marginOrPadding24,
+                ],
               ),
-            ],
+            ),
           ),
+        padded(section(const AdDetailsAdDescriptionView())),
+        if (ad.user != null)
+          padded(
+            section(
+              AdDetailsSellerView(
+                user: ad.user!,
+                isCurrentUser: isCurrentUserAd,
+                currentUserId: currentUser?.id,
+              ),
+            ),
+          ),
+        if (ad.relevantAds.isNotNullOrEmpty) section(AdDetailsRelevantAdsView(ads: ad.relevantAds!), top: 32),
+        if (!isCurrentUserAd) padded(section(const AdDetailsAdComplaintView(), top: 18)),
+      ];
+    }
+
+    return Stack(
+      children: [
+        CustomScrollView(
+          controller: scrollController,
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
+          slivers: [
+            SliverPersistentHeader(
+              pinned: true,
+              delegate: AdDetailsHeaderDelegate(
+                topPadding: topPadding,
+                expandedHeight: expandedHeight,
+              ),
+            ),
+            // One box, not a lazy list: sections keep their state (and don't replay their
+            // entrance) when they scroll out of sight and back
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ...sheet,
+                  SizedBox(height: 120 + media.padding.bottom),
+                ],
+              ),
+            ),
+          ],
         ),
+
+        // Floating action bar rises in after the content
+        if (!isLoading)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: AppSettleIn(
+              delay: const Duration(milliseconds: 260),
+              offsetY: 36,
+              blur: 0,
+              child: AdDetailsBottomBarView(
+                scrollController: scrollController,
+                priceRevealOffset: collapseDistance + 70,
+              ),
+            ),
+          ),
       ],
+    );
+  }
+}
+
+/// Soft placeholder blocks while the ad loads, breathing gently.
+class _SheetSkeleton extends HookWidget {
+  const _SheetSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final controller = useAnimationController(duration: const Duration(milliseconds: 1200));
+    useEffect(
+      () {
+        controller.repeat(reverse: true);
+        return null;
+      },
+      const [],
+    );
+
+    Widget bar(double widthFactor, double height, {double radius = 10}) => FractionallySizedBox(
+          alignment: AlignmentDirectional.centerStart,
+          widthFactor: widthFactor,
+          child: Container(
+            height: height,
+            decoration: BoxDecoration(
+              color: scheme.onSurface.withValues(alpha: 0.07),
+              borderRadius: BorderRadius.circular(radius),
+            ),
+          ),
+        );
+
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, child) => Opacity(opacity: 0.55 + 0.45 * controller.value, child: child),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          bar(0.32, 26, radius: 13),
+          const SizedBox(height: 14),
+          bar(0.86, 24),
+          const SizedBox(height: 8),
+          bar(0.6, 24),
+          const SizedBox(height: 18),
+          bar(0.5, 34),
+          const SizedBox(height: 22),
+          bar(1, 120, radius: 24),
+          const SizedBox(height: 14),
+          bar(1, 90, radius: 24),
+        ],
+      ),
     );
   }
 }

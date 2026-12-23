@@ -2,15 +2,9 @@ import 'dart:async';
 
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/confirm_account/routing/confirm_account_routing.dart';
-import 'package:ads_mah_mobile/app/features/auth/presentation/login/routing/login_routing.dart';
-import 'package:dartz/dartz.dart';
-import 'package:ads_mah_mobile/app/core/data/data_state.dart';
-import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/storage/app_storage.dart';
 import 'package:ads_mah_mobile/app/core/storage/app_storage_provider.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
-import 'package:ads_mah_mobile/app/features/auth/providers/auth_confirm_use_case_provider.dart';
-import 'package:ads_mah_mobile/app/features/auth/providers/auth_resend_confirm_code_use_case_provider.dart';
 import 'package:ads_mah_mobile/app/features/settings/domain/entities/setting_general.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
@@ -21,8 +15,6 @@ import 'package:ads_mah_mobile/app/core/extensions/object_extensions.dart';
 import '../../../../core/network/api_caller_provider.dart';
 import '../../core/values/constants/auth_constants.dart';
 import '../../core/values/enums/auth_one_time_password_purpose_enum.dart';
-import '../../domain/use_cases/auth_confirm_use_case.dart' as confirm_account;
-import '../../domain/use_cases/auth_resend_confirm_code_use_case.dart' as resend;
 import 'ui/confirm_account_ui_state.dart';
 
 class ConfirmAccountController extends AutoDisposeNotifier<ConfirmAccountUiState> {

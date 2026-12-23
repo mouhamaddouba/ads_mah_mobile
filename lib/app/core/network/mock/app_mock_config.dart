@@ -16,5 +16,5 @@ abstract class AppMockConfig {
 
   /// Demo account (also shown on the login screen while the mock is on).
   static const demoEmail = 'demo@adsmah.app';
-  static const demoPassword = '123456';
+  static const demoPassword = '12345678';
 }

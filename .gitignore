@@ -80,3 +80,5 @@ android/key.properties
 android/.gradle/
 linux/flutter/ephemeral/
 windows/flutter/ephemeral/
+test/visual/shots/
+shots/

@@ -55,7 +55,7 @@ class _ChatDetailsPageState extends ConsumerState<ChatDetailsPage> {
             DialogTypeEnum dialogTypeEnum,
           ) async {
             if (!context.mounted) return;
-            await context.showAlertDialog(
+            await context.showAlertDialog<void>(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {

@@ -1,10 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/routing/login_routing.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:gap/gap.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/widgets/auth_primary_button_widget.dart';
+import 'package:flutter/material.dart';
 
 class LoginRegisterView extends StatelessWidget {
   const LoginRegisterView({
@@ -15,40 +12,27 @@ class LoginRegisterView extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    // return AppTextWidget(
-    //   context.localization.dontHaveAnAccountRegister,
-    //   textColor: context.theme.colorScheme.primary,
-    //   fontWeight: FontWeight.w500,
-    //   fontSize: AppDimensions.fontSize12,
-    //   isFlexible: true,
-    //   onTap: () {
-    //     context.loginToRegister();
-    //   },
-    // );
-
+    final scheme = context.theme.colorScheme;
+    final line = Expanded(child: Divider(color: scheme.onSurface.withValues(alpha: 0.08), thickness: 1));
     return Column(
       children: [
-        // Don't have an account
-        AppTextWidget(
-          context.localization.dontHaveAnAccountRegister,
-          textAlign: TextAlign.center,
-          textColor: context.theme.textTheme.labelSmall!.color,
-          fontWeight: FontWeight.w500,
+        Row(
+          children: [
+            line,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Text(
+                context.localization.dontHaveAnAccountRegister,
+                style: TextStyle(fontSize: 13, color: scheme.onSurface.withValues(alpha: 0.5)),
+              ),
+            ),
+            line,
+          ],
         ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding10,
-        ),
-
-        // To register
-        AppButtonWidget(
-          text: context.localization.createANewAccount,
-          textColor: context.theme.colorScheme.onSurface,
-          // borderColor: context.theme.colorScheme.primary,
-          color: context.theme.colorScheme.secondary,
-          isGradient: false,
-          // isBordered: true,
+        const SizedBox(height: 16),
+        AuthPrimaryButtonWidget(
+          label: context.localization.createANewAccount,
+          tonal: true,
           onPressed: () {
             context.loginToRegister();
           },

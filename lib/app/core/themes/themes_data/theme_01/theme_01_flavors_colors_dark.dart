@@ -6,10 +6,11 @@ import '../../../utils/app_colors_utils.dart';
 abstract class Theme01FlavorsColorsDark {
   ///region Tarboosh
 
-  static const scaffoldBackgroundColor = Color(0x191919);
+  // Warm charcoal (the old value had a zero alpha channel)
+  static const scaffoldBackgroundColor = Color(0xFF14130F);
 
-  static const primaryTarboosh = Color(0xFF4CAF50);
-  static const onPrimaryTarboosh = Color(0xFFFFFFFF);
+  static const primaryTarboosh = Color(0xFF73CFA6);
+  static const onPrimaryTarboosh = Color(0xFF0B2A1F);
   static final primaryContainerTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.2);
   static final onPrimaryContainerTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.8);
   static final primaryFixedTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.4);
@@ -19,7 +20,7 @@ abstract class Theme01FlavorsColorsDark {
 
   // static final secondaryTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.4);
   // static final secondaryTarboosh = Color(0xFFFFEEEE);
-  static final secondaryTarboosh = AppColors.gray11;
+  static const secondaryTarboosh = Color(0xFF26241E);
   static final onSecondaryTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.9);
   static final secondaryContainerTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.6);
   static final onSecondaryContainerTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.8);
@@ -28,8 +29,8 @@ abstract class Theme01FlavorsColorsDark {
   static final onSecondaryFixedTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.7);
   static final onSecondaryFixedVariantTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.4);
 
-  static final tertiaryTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.5);
-  static final onTertiaryTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.9);
+  static const tertiaryTarboosh = Color(0xFFF2A65A);
+  static const onTertiaryTarboosh = Color(0xFF3A2005);
   static final tertiaryContainerTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.7);
   static final onTertiaryContainerTarboosh = AppColorsUtils.tint(primaryTarboosh, 0.8);
   static final tertiaryFixedTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.7);
@@ -42,8 +43,8 @@ abstract class Theme01FlavorsColorsDark {
   static const errorContainerTarboosh = Color(0xFF8C1D18);
   static const onErrorContainerTarboosh = Color(0xFFF9DEDC);
 
-  static const surfaceTarboosh = Color(0xff181713);
-  static const onSurfaceTarboosh = Color(0xFFE6E1E5);
+  static const surfaceTarboosh = Color(0xFF1E1C17);
+  static const onSurfaceTarboosh = Color(0xFFF2EEE5);
   static final surfaceDimTarboosh = AppColorsUtils.shade(surfaceTarboosh, 0.2);
   static final surfaceBrightTarboosh = AppColorsUtils.tint(surfaceTarboosh, 0.2);
   static final surfaceContainerLowestTarboosh = AppColorsUtils.shade(surfaceTarboosh, 0.5);
@@ -63,7 +64,7 @@ abstract class Theme01FlavorsColorsDark {
   static final inversePrimaryTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.7);
   static final surfaceTintTarboosh = AppColorsUtils.shade(primaryTarboosh, 0.3);
 
-  static final textPrimary = Color(0xFFFFFFFF);
+  static const textPrimary = Color(0xFFF2EEE5);
   static final fillingSecondary = AppColors.fillingSecondary;
 
   ///endregion Tarboosh

@@ -1,13 +1,10 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/providers/login_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/login/routing/login_routing.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/widgets/auth_primary_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'login_two_factor_authentication_view.dart';
@@ -46,16 +43,9 @@ class LoginSubmitView extends ConsumerWidget {
     //   return const AppProgressWidget();
     // }
 
-    return AppButtonWidget(
-      text: isLoggingIn ? '' : context.localization.login,
-      icon: !isLoggingIn
-          ? null
-          : AppProgressWidget(
-              size: AppDimensions.circleSize20,
-              lineWidth: AppDimensions.thickness03,
-              color: context.theme.colorScheme.surface,
-            ),
-      isGradient: false,
+    return AuthPrimaryButtonWidget(
+      label: context.localization.login,
+      loading: isLoggingIn,
       disabled: !isInputValid,
       onPressed: () {
         final controller = ref.read(
@@ -67,7 +57,7 @@ class LoginSubmitView extends ConsumerWidget {
             String message,
           ) async {
             if (isTwoFactorAuthenticationRequired) {
-              await context.showAlertDialog(
+              await context.showAlertDialog<void>(
                 dialogTypeEnum: DialogTypeEnum.neutral,
                 content: LoginTwoFactorAuthenticationView(),
                 onClose: () async {},
@@ -81,7 +71,7 @@ class LoginSubmitView extends ConsumerWidget {
             String message,
             DialogTypeEnum dialogTypeEnum,
           ) async {
-            await context.showAlertDialog(
+            await context.showAlertDialog<void>(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {

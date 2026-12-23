@@ -12,8 +12,16 @@ final authPeriodicUpdateProvider = NotifierProvider<_AuthPeriodicUpdate, bool>(
 );
 
 class _AuthPeriodicUpdate extends Notifier<bool> {
+  Timer? _timer;
+
   @override
   bool build() {
+    // The timer used to outlive the provider (and the widget tests)
+    ref.onDispose(() {
+      _timer?.cancel();
+      _timer = null;
+    });
+
     return false;
   }
 
@@ -22,7 +30,7 @@ class _AuthPeriodicUpdate extends Notifier<bool> {
       return;
     }
 
-    Timer.periodic(
+    _timer = Timer.periodic(
       const Duration(
         seconds: AuthConstants.userPeriodicUpdateIntervalSeconds,
       ),

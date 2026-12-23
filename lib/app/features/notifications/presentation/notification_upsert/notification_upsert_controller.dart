@@ -1,16 +1,6 @@
-import 'package:dio/dio.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:ads_mah_mobile/app/core/data/data_state.dart';
-import 'package:ads_mah_mobile/app/core/error/failures.dart';
-import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
 import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
-import 'package:ads_mah_mobile/app/features/medias/providers/medias_service_provider.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:ads_mah_mobile/l10n/providers/app_localizations_provider.dart';
 
-import '../../domain/entities/notification.dart';
 import 'ui/notification_upsert_ui_state.dart';
 
 class NotificationUpsertController extends AutoDisposeNotifier<NotificationUpsertUiState> {

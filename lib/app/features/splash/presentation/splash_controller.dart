@@ -2,10 +2,8 @@ import 'package:dartz/dartz.dart';
 import 'package:ads_mah_mobile/app/core/data/data_state.dart';
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/local_db/hive/app_hive_adapter_enum.dart';
-import 'package:ads_mah_mobile/app/features/addresses/providers/addresses_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/generic/platform_initialization/domain/use_cases/platform_initialization_use_case.dart' as initialization;
 import 'package:ads_mah_mobile/app/features/generic/platform_initialization/providers/platform_initialization_use_case_provider.dart';
-import 'package:ads_mah_mobile/app/features/settings/providers/settings_service_provider.dart';
 import 'package:ads_mah_mobile/app/features/splash/presentation/routing/splash_routing.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -67,6 +65,13 @@ class SplashController extends AutoDisposeNotifier<SplashUiState> {
       isLoading: true,
     );
 
+    // Let the ink intro of the splash finish before handing off (runs in parallel with the work)
+    final intro = Future<void>.delayed(
+      const Duration(
+        milliseconds: 1250,
+      ),
+    );
+
     final useCase = ref.read(
       platformInitializationUseCaseProvider,
     );
@@ -116,6 +121,7 @@ class SplashController extends AutoDisposeNotifier<SplashUiState> {
         );
         await authNextStepService.process(
           onSuccess: () async {
+            await intro;
             ref.splashToDashboard();
           },
           onFailure: (Failure failure) async {

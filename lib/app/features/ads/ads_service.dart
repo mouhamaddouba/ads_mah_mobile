@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:ads_mah_mobile/app/core/error/failures.dart';
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
+import 'package:ads_mah_mobile/app/core/utils/app_json_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_print_utils.dart';
 import 'package:ads_mah_mobile/app/core/utils/media/app_image_video_utils.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_urls.dart';
@@ -220,7 +221,7 @@ class AdsService {
         final filteredAdsResponse = result['filteredAds'] as Map<String, dynamic>;
         final adsResponse = (filteredAdsResponse['ads'] as List).cast<Map<String, dynamic>>();
 
-        int? adsCount = int.tryParse(
+        final int? adsCount = AppJsonUtils.asInt(
           filteredAdsResponse['totalCount'],
         );
 

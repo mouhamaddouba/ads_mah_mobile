@@ -1,9 +1,8 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
+import 'package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../domain/entities/ad_spec.dart';
@@ -38,7 +37,7 @@ class _AdSpecsViewState extends ConsumerState<AdSpecsView> {
             String message,
             DialogTypeEnum dialogTypeEnum,
           ) async {
-            await context.showAlertDialog(
+            await context.showAlertDialog<void>(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {

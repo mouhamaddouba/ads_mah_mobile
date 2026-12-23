@@ -1,22 +1,24 @@
-import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_motion.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_pressable.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
 import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat_message.dart';
 import 'package:ads_mah_mobile/app/features/chat/presentation/chat/providers/chat_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/chat/presentation/chat/routing/chat_routing.dart';
+import 'package:ads_mah_mobile/app/features/chat/presentation/widgets/chat_image_path.dart';
+import 'package:ads_mah_mobile/app/features/chat/presentation/widgets/chat_read_ticks_widget.dart';
+import 'package:ads_mah_mobile/app/features/chat/presentation/widgets/chat_texts.dart';
+import 'package:ads_mah_mobile/app/features/chat/presentation/widgets/chat_typing_dots_widget.dart';
+import 'package:ads_mah_mobile/app/features/users/presentation/users_info/widgets/user_initials_avatar_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:ads_mah_mobile/l10n/providers/locale_name_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:intl/intl.dart';
 
-/// Widget displaying a single chat item in the list.
+/// One conversation in the list: who, what was last said, and which ad it is about.
 class ChatWidget extends ConsumerWidget {
   final Chat chat;
 
@@ -30,40 +32,13 @@ class ChatWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final state = ref.watch(
-      chatControllerProvider,
+    final scheme = context.theme.colorScheme;
+    final texts = ChatTexts.of(context);
+    final localeKey = ref.watch(localeNameProvider);
+
+    final currentUserId = ref.watch(
+      chatControllerProvider.select((value) => value.currentUserId),
     );
-    final currentUserId = state.currentUserId;
-    final otherParty = chat.getOtherParty(
-      currentUserId,
-    );
-
-    // Improve last message text to handle empty content and message types
-    String lastMessageText = '';
-    if (chat.isOtherPartyTyping) {
-      lastMessageText = context.localization.typing;
-    } else if (chat.lastMessage != null) {
-      if (chat.lastMessage!.type == ChatMessageType.image) {
-        lastMessageText = '🖼️ ${context.localization.image}';
-      } else {
-        lastMessageText = chat.lastMessage!.content;
-      }
-    } else {
-      lastMessageText = '';
-    }
-
-    final lastMessageTime = chat.lastMessage?.createdAt;
-
-    // Format date as YYYY-MM-DD
-    final dateText = lastMessageTime != null
-        ? '${lastMessageTime.year}-${lastMessageTime.month.toString().padLeft(2, '0')}-${lastMessageTime.day.toString().padLeft(2, '0')}'
-        : '';
-
-    // Username for bottom line
-    final usernameText = otherParty.username.isNotEmpty ? otherParty.username : '';
-
-    final adImageUrl = chat.adImageUrl?.toServerUrl;
-
     final isSelectionMode = ref.watch(
       chatControllerProvider.select((value) => value.isSelectionMode),
     );
@@ -71,170 +46,200 @@ class ChatWidget extends ConsumerWidget {
       chatControllerProvider.select((value) => value.selectedChatIds.contains(chat.id)),
     );
 
-    Widget content = Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppDimensions.marginOrPadding16,
-        vertical: AppDimensions.marginOrPadding12,
+    final otherParty = chat.getOtherParty(currentUserId);
+    final name = otherParty.fullName.isNotEmpty ? otherParty.fullName : otherParty.username;
+    final hasUnread = chat.unreadCount > 0;
+    final lastMessage = chat.lastMessage;
+    final isMine = lastMessage != null && lastMessage.senderId == currentUserId;
+
+    var lastMessageText = '';
+    if (lastMessage != null) {
+      lastMessageText = lastMessage.type == ChatMessageType.image ? context.localization.image : lastMessage.content;
+    }
+
+    final content = AnimatedContainer(
+      duration: AppMotion.medium,
+      curve: AppMotion.emphasized,
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 12, 12),
+      decoration: BoxDecoration(
+        color: isSelected ? scheme.primary.withValues(alpha: 0.08) : Colors.transparent,
+        borderRadius: BorderRadius.circular(22),
       ),
       child: Row(
         children: [
-          // Ad image thumbnail on the left/start
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              // Image
-              if (adImageUrl != null)
-                _buildAdThumbnail(
-                  context,
-                  adImageUrl,
-                )
-
-              // Placeholder
-              else
-                _buildPlaceholderAdImage(
-                  context,
-                ),
-
-              // Overlay
-              _buildGradientOverlay(),
-
-              // Unread count
-              if (chat.unreadCount > 0)
-                PositionedDirectional(
-                  top: -AppDimensions.marginOrPadding04,
-                  end: -AppDimensions.marginOrPadding04,
-                  child: _buildUnreadBadge(
-                    context,
-                  ),
-                ),
-            ],
+          // Selection check
+          AnimatedSize(
+            duration: AppMotion.medium,
+            curve: AppMotion.emphasized,
+            child: isSelectionMode
+                ? Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 12),
+                    child: _SelectionCheck(selected: isSelected),
+                  )
+                : const SizedBox(height: 24),
           ),
 
-          // Sapce
-          const Gap(
-            AppDimensions.marginOrPadding12,
+          // Avatar
+          UserInitialsAvatarWidget(
+            name: name,
+            pictureUri: chatImagePath(otherParty.profilePictureUri),
+            size: 52,
+            isOnline: otherParty.isOnline && !otherParty.blockedCurrentUser,
           ),
 
-          // Chat info
+          const SizedBox(width: 14),
+
+          // Texts
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                // Ad title
-                AppTextWidget(
-                  chat.adTitle.isNotEmpty ? chat.adTitle : (otherParty.fullName.isNotEmpty ? otherParty.fullName : otherParty.username),
-                  fontWeight: FontWeight.bold,
-                  fontSize: AppDimensions.fontSize16,
-                  maxLines: 1,
-                ),
-
-                const Gap(
-                  AppDimensions.marginOrPadding04,
-                ),
-
-                // Last message or typing indicator
-                AppTextWidget(
-                  lastMessageText,
-                  fontSize: AppDimensions.fontSize14,
-                  textColor: chat.isOtherPartyTyping
-                      ? context.theme.colorScheme.primary // Vibrant red for typing
-                      : (chat.unreadCount > 0 ? context.theme.colorScheme.onSurface : context.theme.colorScheme.onSurfaceVariant),
-                  fontWeight: (chat.isOtherPartyTyping || chat.unreadCount > 0) ? FontWeight.w700 : FontWeight.normal,
-                  maxLines: 1,
-                ),
-
-                const Gap(
-                  AppDimensions.marginOrPadding04,
-                ),
-
-                // Username and Date (Username first, then Dot, then Date)
+                // Name and time
                 Row(
                   children: [
-                    if (usernameText.isNotEmpty) ...[
-                      AppTextWidget(
-                        usernameText,
-                        textColor: context.theme.colorScheme.outline,
-                        fontSize: AppDimensions.fontSize12,
-                      ),
-                      if (dateText.isNotEmpty) ...[
-                        AppTextWidget(
-                          ' · ',
-                          textColor: context.theme.colorScheme.outline,
-                          fontSize: AppDimensions.fontSize12,
+                    Expanded(
+                      child: Text(
+                        name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 16,
+                          height: 1.3,
+                          fontWeight: hasUnread ? FontWeight.w800 : FontWeight.w700,
+                          color: scheme.onSurface,
                         ),
-                        AppTextWidget(
-                          dateText,
-                          textColor: context.theme.colorScheme.outline,
-                          fontSize: AppDimensions.fontSize12,
-                        ),
-                      ],
-                    ] else if (dateText.isNotEmpty)
-                      AppTextWidget(
-                        dateText,
-                        textColor: context.theme.colorScheme.outline,
-                        fontSize: AppDimensions.fontSize12,
                       ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      _timeLabel(context, lastMessage?.createdAt ?? chat.updatedAt, localeKey),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: hasUnread ? FontWeight.w700 : FontWeight.w500,
+                        color: hasUnread ? scheme.primary : scheme.onSurface.withValues(alpha: 0.45),
+                      ),
+                    ),
                   ],
                 ),
+
+                const SizedBox(height: 2),
+
+                // Last message or typing
+                Row(
+                  children: [
+                    Expanded(
+                      child: AnimatedSwitcher(
+                        duration: AppMotion.medium,
+                        switchInCurve: AppMotion.emphasized,
+                        switchOutCurve: AppMotion.emphasizedAccelerate,
+                        layoutBuilder: (current, previous) => Stack(
+                          alignment: AlignmentDirectional.centerStart,
+                          children: [...previous, if (current != null) current],
+                        ),
+                        transitionBuilder: (child, animation) => FadeTransition(
+                          opacity: animation,
+                          child: SlideTransition(
+                            position: Tween(begin: const Offset(0, 0.35), end: Offset.zero).animate(animation),
+                            child: child,
+                          ),
+                        ),
+                        child: chat.isOtherPartyTyping
+                            ? Row(
+                                key: const ValueKey('typing'),
+                                children: [
+                                  ChatTypingDotsWidget(color: scheme.primary, dotSize: 5, spacing: 3),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    context.localization.typing,
+                                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: scheme.primary),
+                                  ),
+                                ],
+                              )
+                            : Row(
+                                key: const ValueKey('message'),
+                                children: [
+                                  if (isMine) ...[
+                                    ChatReadTicksWidget(
+                                      status: lastMessage.isRead ? MessageStatus.seen : MessageStatus.sent,
+                                      color: scheme.onSurface.withValues(alpha: 0.5),
+                                      readColor: scheme.primary,
+                                      size: 14,
+                                    ),
+                                    const SizedBox(width: 6),
+                                  ],
+                                  if (lastMessage?.type == ChatMessageType.image) ...[
+                                    Icon(Icons.photo_outlined, size: 16, color: scheme.onSurface.withValues(alpha: 0.5)),
+                                    const SizedBox(width: 4),
+                                  ],
+                                  Expanded(
+                                    child: Text(
+                                      lastMessageText,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        height: 1.4,
+                                        fontWeight: hasUnread ? FontWeight.w700 : FontWeight.w400,
+                                        color: hasUnread ? scheme.onSurface.withValues(alpha: 0.9) : scheme.onSurface.withValues(alpha: 0.58),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                      ),
+                    ),
+                    _UnreadPill(count: chat.unreadCount),
+                  ],
+                ),
+
+                const SizedBox(height: 6),
+
+                // Ad title
+                if (chat.adTitle.isNotEmpty)
+                  Row(
+                    children: [
+                      Icon(Icons.sell_outlined, size: 13, color: scheme.onSurface.withValues(alpha: 0.4)),
+                      const SizedBox(width: 5),
+                      Flexible(
+                        child: Text(
+                          chat.adTitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 12, color: scheme.onSurface.withValues(alpha: 0.45)),
+                        ),
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),
 
-          // Selection Checkbox
-          if (isSelectionMode) ...[
-            const Gap(AppDimensions.marginOrPadding08),
-            Transform.scale(
-              scale: 1.2,
-              child: Checkbox(
-                value: isSelected,
-                activeColor: Colors.red, // Matching theme from screenshots
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                onChanged: (value) {
-                  ref.read(chatControllerProvider.notifier).toggleChatSelection(chat.id);
-                },
-              ),
-            ),
-          ],
+          const SizedBox(width: 14),
+
+          // Ad cover
+          _AdCover(path: chatImagePath(chat.adImageUrl)),
         ],
       ),
     );
 
     if (isSelectionMode) {
-      return AppRippleWidget(
-        onTap: () {
-          ref.read(chatControllerProvider.notifier).toggleChatSelection(chat.id);
-        },
-        onLongPress: () {
-          ref.read(chatControllerProvider.notifier).toggleChatSelection(chat.id);
-        },
-        child: Container(
-          color: isSelected ? Colors.red.withOpacity(0.05) : null,
-          child: content,
-        ),
+      return AppPressable(
+        pressedScale: 0.985,
+        onTap: () => ref.read(chatControllerProvider.notifier).toggleChatSelection(chat.id),
+        onLongPress: () => ref.read(chatControllerProvider.notifier).toggleChatSelection(chat.id),
+        child: content,
       );
     }
 
-    // Swipe to delete when NOT in selection mode
+    // Swipe to delete when not selecting
     return Dismissible(
       key: ValueKey(chat.id),
       direction: DismissDirection.endToStart,
-      background: Container(
-        color: Colors.red,
-        alignment: AlignmentDirectional.centerEnd,
-        padding: const EdgeInsetsDirectional.only(
-          end: AppDimensions.marginOrPadding16,
-        ),
-        child: const Icon(
-          Icons.delete_outline,
-          color: Colors.white,
-          size: AppDimensions.iconSize24,
-        ),
-      ),
+      background: _SwipeBackground(label: texts.delete),
       confirmDismiss: (direction) async {
         return await context.showAlertDialog(
-              message: context.localization.areYouSureToDelete, // Verify key
+              message: context.localization.areYouSureToDelete,
               dialogTypeEnum: DialogTypeEnum.warning,
               onCancel: () => context.pop(false),
               onOk: () {
@@ -247,25 +252,21 @@ class ChatWidget extends ConsumerWidget {
         ref.read(chatControllerProvider.notifier).deleteSingleChat(
               chatId: chat.id,
               onFailure: (message, type) async {
-                // If failure, we might need to refresh list or show toast.
-                // Dismissible removes the item from UI immediately, so failure handling is tricky without refresh.
-                await context.showAlertDialog(
+                await context.showAlertDialog<void>(
                   message: message,
-                  dialogTypeEnum: type
+                  dialogTypeEnum: type,
                 );
               },
               onSuccess: () {},
             );
       },
-      child: AppRippleWidget(
+      child: AppPressable(
+        pressedScale: 0.975,
         onTap: () async {
-          await ref
-              .read(
-                chatControllerProvider.notifier,
-              )
-              .markChatAsReadLocally(
+          await ref.read(chatControllerProvider.notifier).markChatAsReadLocally(
                 chatId: chat.id,
               );
+          if (!context.mounted) return;
           await context.chatToChatDetails(
             chat: chat,
           );
@@ -284,129 +285,140 @@ class ChatWidget extends ConsumerWidget {
     );
   }
 
-  Widget _buildPlaceholderAdImage(
-    BuildContext context,
-  ) {
-    const size = AppDimensions.height56;
+  static String _timeLabel(BuildContext context, DateTime time, String localeKey) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final day = DateTime(time.year, time.month, time.day);
+    if (now.difference(time).inSeconds.abs() < 60) return ChatTexts.of(context).now;
+    if (day == today) return DateFormat('h:mm a', localeKey).format(time);
+    if (today.difference(day).inDays == 1) return context.localization.yesterday;
+    if (today.difference(day).inDays < 7) return DateFormat('EEEE', localeKey).format(time);
+    return DateFormat('d/M', localeKey).format(time);
+  }
+}
 
+class _AdCover extends StatelessWidget {
+  final String? path;
+
+  const _AdCover({required this.path});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    const size = 54.0;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.surface,
-        borderRadius: const BorderRadiusDirectional.only(
-          topStart: Radius.circular(
-            AppDimensions.radius16,
-          ),
-          topEnd: Radius.circular(
-            AppDimensions.radius16,
-          ),
-          bottomEnd: Radius.circular(
-            AppDimensions.radius16,
-          ),
-          bottomStart: Radius.zero,
-        ),
+        color: scheme.onSurface.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: scheme.onSurface.withValues(alpha: 0.07)),
       ),
-      child: Icon(
-        Icons.image_outlined,
-        color: context.theme.colorScheme.onSurface,
-        size: size * 0.4,
-      ),
+      clipBehavior: Clip.antiAlias,
+      child: path == null
+          ? Icon(Icons.sell_outlined, color: scheme.onSurface.withValues(alpha: 0.35), size: 22)
+          : AppImageWidget(
+              path: path,
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              radius: 0,
+              isPadding: false,
+              disablePreview: true,
+            ),
     );
   }
+}
 
-  Widget _buildAdThumbnail(
-    BuildContext context,
-    String imageUrl,
-  ) {
-    const size = AppDimensions.height56;
+/// Unread count as a soft pill that pops in and out.
+class _UnreadPill extends StatelessWidget {
+  final int count;
 
-    return ClipRRect(
-      borderRadius: const BorderRadiusDirectional.only(
-        topStart: Radius.circular(
-          AppDimensions.radius16,
-        ),
-        topEnd: Radius.circular(
-          AppDimensions.radius16,
-        ),
-        bottomEnd: Radius.circular(
-          AppDimensions.radius16,
-        ),
-        bottomStart: Radius.zero,
+  const _UnreadPill({required this.count});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return AnimatedSwitcher(
+      duration: AppMotion.medium,
+      switchInCurve: AppMotion.softBack,
+      switchOutCurve: AppMotion.emphasizedAccelerate,
+      transitionBuilder: (child, animation) => ScaleTransition(
+        scale: animation,
+        child: FadeTransition(opacity: animation, child: child),
       ),
-      child: AppImageWidget(
-        path: imageUrl,
-        width: size,
-        height: size,
-        fit: BoxFit.cover,
-        radius: AppDimensions.zero,
-        isRounded: false,
-        disablePreview: true,
-        isPadding: false,
-      ),
-    );
-  }
-
-  Widget _buildGradientOverlay() {
-    const size = AppDimensions.height56;
-
-    return ClipRRect(
-      borderRadius: const BorderRadiusDirectional.only(
-        topStart: Radius.circular(
-          AppDimensions.radius16,
-        ),
-        topEnd: Radius.circular(
-          AppDimensions.radius16,
-        ),
-        bottomEnd: Radius.circular(
-          AppDimensions.radius16,
-        ),
-        bottomStart: Radius.zero,
-      ),
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.bottomCenter,
-            end: Alignment.topCenter,
-            colors: [
-              Colors.black.applyOpacity(
-                value: AppConstants.opacity_06,
+      child: count <= 0
+          ? const SizedBox.shrink(key: ValueKey(0))
+          : Container(
+              key: ValueKey(count),
+              margin: const EdgeInsetsDirectional.only(start: 8),
+              constraints: const BoxConstraints(minWidth: 22),
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              decoration: BoxDecoration(
+                color: scheme.primary.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(20),
               ),
-              Colors.transparent,
-              Colors.transparent,
-            ],
-          ),
-        ),
+              alignment: Alignment.center,
+              child: Text(
+                count > 99 ? '99+' : '$count',
+                style: TextStyle(fontSize: 12, height: 1.35, fontWeight: FontWeight.w800, color: scheme.primary),
+              ),
+            ),
+    );
+  }
+}
+
+class _SelectionCheck extends StatelessWidget {
+  final bool selected;
+
+  const _SelectionCheck({required this.selected});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return AnimatedContainer(
+      duration: AppMotion.medium,
+      curve: AppMotion.emphasized,
+      width: 24,
+      height: 24,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: selected ? scheme.primary : Colors.transparent,
+        border: Border.all(color: selected ? scheme.primary : scheme.onSurface.withValues(alpha: 0.25), width: 1.6),
+      ),
+      child: AnimatedScale(
+        duration: AppMotion.medium,
+        curve: AppMotion.softBack,
+        scale: selected ? 1 : 0,
+        child: Icon(Icons.check_rounded, size: 16, color: scheme.onPrimary),
       ),
     );
   }
+}
 
-  Widget _buildUnreadBadge(
-    BuildContext context, {
-    bool isLarge = false,
-  }) {
+class _SwipeBackground extends StatelessWidget {
+  final String label;
+
+  const _SwipeBackground({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: isLarge ? AppDimensions.marginOrPadding06 : AppDimensions.marginOrPadding04,
-        vertical: AppDimensions.marginOrPadding02,
-      ),
-      constraints: const BoxConstraints(
-        minWidth: AppDimensions.width20,
-        minHeight: AppDimensions.height20,
-      ),
+      margin: const EdgeInsets.symmetric(vertical: 4),
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.primary, // Vibrant red
-        shape: isLarge && chat.unreadCount > 9 ? BoxShape.rectangle : BoxShape.circle,
-        borderRadius: isLarge && chat.unreadCount > 9 ? BorderRadius.circular(AppDimensions.radius10) : null,
+        color: scheme.error.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(22),
       ),
-      alignment: Alignment.center,
-      child: AppTextWidget(
-        chat.unreadCount > 99 ? '99+' : chat.unreadCount.toString(),
-        textColor: Colors.white,
-        fontSize: 11,
-        fontWeight: FontWeight.bold,
+      alignment: AlignmentDirectional.centerEnd,
+      padding: const EdgeInsetsDirectional.only(end: 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.delete_outline_rounded, color: scheme.error, size: 24),
+          const SizedBox(height: 2),
+          Text(label, style: TextStyle(color: scheme.error, fontSize: 12, fontWeight: FontWeight.w700)),
+        ],
       ),
     );
   }

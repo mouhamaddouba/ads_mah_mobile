@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/motion/app_settle_in.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
@@ -7,7 +8,6 @@ import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart
 import 'package:ads_mah_mobile/app/global_widgets/app_no_data_found_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/notification_widget_view_model_provider.dart';
@@ -40,7 +40,7 @@ class NotificationsListView extends HookConsumerWidget {
               String message,
               DialogTypeEnum dialogTypeEnum,
             ) async {
-              await context.showAlertDialog(
+              await context.showAlertDialog<void>(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
@@ -61,7 +61,7 @@ class NotificationsListView extends HookConsumerWidget {
     //     String message,
     //     DialogTypeEnum dialogTypeEnum,
     //   ) async {
-    //     await context.showAlertDialog(
+    //     await context.showAlertDialog<void>(
     //       message: message,
     //       dialogTypeEnum: dialogTypeEnum,
     //       onOk: () {
@@ -94,7 +94,7 @@ class NotificationsListView extends HookConsumerWidget {
         //       String message,
         //       DialogTypeEnum dialogTypeEnum,
         //     ) async {
-        //       await context.showAlertDialog(
+        //       await context.showAlertDialog<void>(
         //         message: message,
         //         dialogTypeEnum: dialogTypeEnum,
         //         onOk: () {
@@ -116,7 +116,9 @@ class NotificationsListView extends HookConsumerWidget {
       // controller: scrollController,
       // itemCount: viewModels.length + (isPaging || paging.nextPage == -1 ? 1 : 0),
       itemCount: viewModels.length,
-      physics: const AlwaysScrollableScrollPhysics(),
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: BouncingScrollPhysics(),
+      ),
       itemBuilder: (
         BuildContext context,
         int index,
@@ -152,7 +154,11 @@ class NotificationsListView extends HookConsumerWidget {
               viewModel,
             ),
           ],
-          child: const NotificationWidget(),
+          child: AppSettleIn(
+            index: index,
+            offsetY: 26,
+            child: const NotificationWidget(),
+          ),
         );
       },
       separatorBuilder: (
@@ -160,7 +166,7 @@ class NotificationsListView extends HookConsumerWidget {
         int index,
       ) {
         return const Gap(
-          AppDimensions.marginOrPadding10,
+          AppDimensions.marginOrPadding12,
         );
       },
       // ),

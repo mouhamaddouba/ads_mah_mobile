@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/motion/app_depth_page_transitions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:ads_mah_mobile/app/core/themes/themes_data/theme_01/theme_01_colors_light.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
@@ -11,6 +12,17 @@ import 'theme_01_scheme_light.dart';
 
 final themeData01Light = ThemeData(
   useMaterial3: true,
+  // Same paper-stack transition (with edge swipe back) on every platform
+  pageTransitionsTheme: const PageTransitionsTheme(
+    builders: {
+      TargetPlatform.android: AppDepthPageTransitionsBuilder(),
+      TargetPlatform.iOS: AppDepthPageTransitionsBuilder(),
+      TargetPlatform.macOS: AppDepthPageTransitionsBuilder(),
+      TargetPlatform.windows: AppDepthPageTransitionsBuilder(),
+      TargetPlatform.linux: AppDepthPageTransitionsBuilder(),
+      TargetPlatform.fuchsia: AppDepthPageTransitionsBuilder(),
+    },
+  ),
   fontFamily: AppFonts.family,
   colorScheme: theme01SchemeLight,
   scaffoldBackgroundColor: Theme01FlavorsColorsLight.scaffoldBackgroundColor,

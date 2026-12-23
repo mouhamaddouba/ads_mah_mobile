@@ -52,7 +52,14 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
   void _onDispose() {
     _isDisposed = true;
 
-    final realtimeService = ref.read(realtimeServiceProvider);
+    // The container may already be going away (app shutdown): don't let cleanup throw
+    final IRealtimeService realtimeService;
+    try {
+      realtimeService = ref.read(realtimeServiceProvider);
+    } catch (_) {
+      _cancelLocalResources();
+      return;
+    }
     if (state.currentUserId != 0) {
       realtimeService.unsubscribeFromMessaging(userId: state.currentUserId);
     }
@@ -60,6 +67,10 @@ class ChatController extends AutoDisposeNotifier<ChatUiState> {
       realtimeService.unsubscribeFromChat(chatId: chat.id);
     }
 
+    _cancelLocalResources();
+  }
+
+  void _cancelLocalResources() {
     _realtimeSubscription?.cancel();
     _connectionSubscription?.cancel();
     for (final timer in _typingTimers.values) {

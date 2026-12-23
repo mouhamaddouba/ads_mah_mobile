@@ -1,14 +1,16 @@
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_settle_in.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../users_info/widgets/user_info_widget.dart';
 import 'providers/user_info_details_controller_provider.dart';
+import 'widgets/views/user_info_details_app_bar_view.dart';
+import 'widgets/views/user_info_details_header_view.dart';
 import 'widgets/views/user_info_details_tab_view.dart';
 
-class UserInfoDetailsContent extends ConsumerWidget {
+/// Seller profile: a soft header tinted with the seller's own colors, stats that count up,
+/// a follow button, then their ads and reviews behind a sliding segmented control.
+class UserInfoDetailsContent extends HookConsumerWidget {
   const UserInfoDetailsContent({
     super.key,
   });
@@ -18,68 +20,57 @@ class UserInfoDetailsContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isLoading = ref.watch(
-      userInfoDetailsControllerProvider.select(
-        (value) => value.isLoading,
-      ),
-    );
-
-    final currentUser = ref.watch(
-      userInfoDetailsControllerProvider.select(
-        (value) => value.currentUser,
-      ),
-    );
-
     final isFailedLoading = ref.watch(
       userInfoDetailsControllerProvider.select(
         (value) => value.isFailedLoading,
       ),
     );
 
-    final user = ref.watch(
+    final isLoading = ref.watch(
       userInfoDetailsControllerProvider.select(
-        (value) => value.user,
+        (value) => value.isLoading,
       ),
     );
 
-    final isCurrentUserDetails = user.id == currentUser?.id;
+    final scrollController = useScrollController();
 
-    // No data
     if (isFailedLoading) {
-      return SizedBox.shrink();
+      return const SafeArea(child: UserInfoDetailsAppBarView.fallback());
     }
 
-    return AppContainerWidget(
-      padding: const EdgeInsetsDirectional.all(
-        AppDimensions.marginOrPadding16,
-      ),
-      child: ListView(
-        children: [
-          // User
-          UserInfoWidget(
-            isCurrentUser: isCurrentUserDetails,
-            userInfo: user,
-            currentUserId: currentUser?.id,
-            isWithComplaint: true,
-            isWithFollow: true,
-            isWithGoToUserProfile: false,
-            isWithPostedAdCount: false,
-            isWithBio: true,
-            isWithLastSeenAtForced: true,
-            isWithMemberSince: true,
-            isWithAddress: true,
-            isLoading: isLoading,
-          ),
+    final bottom = MediaQuery.paddingOf(context).bottom;
 
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding24,
+    return Stack(
+      children: [
+        CustomScrollView(
+          controller: scrollController,
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
           ),
-
-          // Tab view
-          const UserInfoDetailsTabView(),
-        ],
-      ),
+          slivers: [
+            const SliverToBoxAdapter(
+              child: UserInfoDetailsHeaderView(),
+            ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(20, 8, 20, 40 + bottom),
+                child: isLoading
+                    ? const SizedBox(height: 240)
+                    : const AppSettleIn(
+                        index: 6,
+                        child: UserInfoDetailsTabView(),
+                      ),
+              ),
+            ),
+          ],
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: UserInfoDetailsAppBarView(scrollController: scrollController),
+        ),
+      ],
     );
   }
 }

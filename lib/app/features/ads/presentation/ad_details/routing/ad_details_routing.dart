@@ -1,19 +1,25 @@
 import 'package:ads_mah_mobile/app/core/extensions/ref_extensions.dart';
+import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_routes.dart';
-import 'package:ads_mah_mobile/app/features/chat/domain/entities/chat.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/values/enums/publish_ad/publish_ad_mode_enum.dart';
 import '../../../domain/entities/ad.dart';
 
 extension AdDetailsRouting on BuildContext {
-  // void settingsToProfile() {
-  //   goNamed(
-  //     AppRouterEnum.profile.name,
-  //   );
-  // }
+  void adDetailsToAdDetails({
+    required int adId,
+  }) {
+    pushNamed(
+      AppRouterEnum.adDetails.name,
+      pathParameters: {
+        AppRouterKeys.adId: adId.toString(),
+      },
+    );
+  }
 }
 
 extension AdDetailsRoutingRef on Ref {

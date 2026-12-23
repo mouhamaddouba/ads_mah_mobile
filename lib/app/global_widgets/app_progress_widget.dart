@@ -1,6 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import '../core/motion/app_orbit_loader.dart';
 
 import '../core/values/app_dimensions.dart';
 
@@ -26,10 +26,9 @@ class AppProgressWidget extends StatelessWidget {
   ) {
     return Padding(
       padding: padding,
-      child: SpinKitRing(
+      child: AppOrbitLoader(
         color: color ?? context.theme.colorScheme.primary,
         size: size,
-        lineWidth: lineWidth,
       ),
     );
   }

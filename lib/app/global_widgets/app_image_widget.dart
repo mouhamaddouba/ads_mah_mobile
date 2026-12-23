@@ -8,6 +8,8 @@ import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/routing/app_router_keys.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+
+import 'app_generative_cover_widget.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -100,7 +102,14 @@ class AppImageWidget extends ConsumerWidget {
 
     Widget? child;
 
-    if (path?.isEmpty == true) {
+    if (path?.startsWith('cover:') == true) {
+      // Illustrated cover drawn in code (ads without photos, mock backend)
+      child = AppGenerativeCoverWidget.fromPath(
+        path!,
+        width: width,
+        height: height,
+      );
+    } else if (path?.isEmpty == true) {
       if (secondPath != null) {
         child = Image.asset(
           secondPath!,

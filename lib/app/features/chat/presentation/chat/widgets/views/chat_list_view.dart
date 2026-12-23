@@ -4,8 +4,7 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_refresh_indicator_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_settle_in.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/chat_controller_provider.dart';
@@ -73,7 +72,7 @@ class _ChatListViewState extends ConsumerState<ChatListView> {
             DialogTypeEnum dialogTypeEnum,
           ) async {
             if (!mounted) return;
-            await context.showAlertDialog(
+            await context.showAlertDialog<void>(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
@@ -86,8 +85,12 @@ class _ChatListViewState extends ConsumerState<ChatListView> {
       child: ListView.separated(
         controller: _scrollController,
         itemCount: chats.length,
-        padding: const EdgeInsets.symmetric(
-          vertical: AppDimensions.zero,
+        physics: const AlwaysScrollableScrollPhysics(
+          parent: BouncingScrollPhysics(),
+        ),
+        padding: const EdgeInsets.only(
+          top: AppDimensions.marginOrPadding04,
+          bottom: AppDimensions.marginOrPadding32,
         ),
         itemBuilder: (
           BuildContext context,
@@ -96,16 +99,29 @@ class _ChatListViewState extends ConsumerState<ChatListView> {
           // Chat item
           final chat = chats[index];
 
-          return ChatWidget(
-            chat: chat,
+          return AppSettleIn(
+            key: ValueKey('settle-${chat.id}'),
+            index: index,
+            offsetY: 22,
+            child: ChatWidget(
+              chat: chat,
+            ),
           );
         },
         separatorBuilder: (
           BuildContext context,
           int index,
         ) =>
-            const Gap(
-          AppDimensions.marginOrPadding12,
+            Padding(
+          padding: const EdgeInsetsDirectional.only(
+            start: 78,
+            end: 12,
+          ),
+          child: Divider(
+            height: 1,
+            thickness: 0.6,
+            color: context.theme.colorScheme.onSurface.withValues(alpha: 0.07),
+          ),
         ),
       ),
     );

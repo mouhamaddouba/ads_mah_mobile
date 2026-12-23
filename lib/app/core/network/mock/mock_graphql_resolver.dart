@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'app_mock_config.dart';
 import 'mock_database.dart';
 import 'mock_realtime_bus.dart';
 
@@ -61,7 +62,8 @@ class MockGraphQLResolver {
         if (id == null || !db.ads.containsKey(id)) {
           throw const MockGraphQLError('الإعلان غير موجود');
         }
-        return db.adView(id);
+        // The real API returns `ad` as a one-item list
+        return [db.adView(id)];
       case 'favoritedAds':
         final userId = _int(args['userId']) ?? _viewer;
         final ids = db.favorites[userId] ?? <int>{};
@@ -148,7 +150,7 @@ class MockGraphQLResolver {
             if (db.users.containsKey(id)) db.userView(id),
         ];
       case 'checkUserPassword':
-        final ok = args['password']?.toString() == '123456';
+        final ok = args['password']?.toString() == AppMockConfig.demoPassword;
         return {'status': 'resultsPositive', 'message': ok ? 'passwordMatches' : 'passwordDoesNotMatch'};
       case 'toggleFollowUser':
         final followee = _int(args['followeeId']);
@@ -362,7 +364,7 @@ class MockGraphQLResolver {
     final total = list.length;
     list = list.skip(offset).take(8).toList();
     return {
-      'totalCount': total,
+      'totalCount': total.toString(), // String on the real API
       'ads': [for (final a in list) db.adView(a['id'] as int, deep: false)],
     };
   }

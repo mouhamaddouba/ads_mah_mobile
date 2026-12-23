@@ -4,14 +4,12 @@ import 'package:ads_mah_mobile/app/core/extensions/int_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_fonts.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/reset_password/providers/reset_password_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/auth/presentation/reset_password/routing/reset_password_routing.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/values/constants/auth_constants.dart';
@@ -124,7 +122,7 @@ class ResetPasswordTimerView extends ConsumerWidget {
                           String message,
                           DialogTypeEnum dialogTypeEnum,
                         ) async {
-                          await context.showAlertDialog(
+                          await context.showAlertDialog<void>(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {

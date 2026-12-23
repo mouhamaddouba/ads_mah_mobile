@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/motion/app_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -31,12 +32,31 @@ class ForgotPasswordStepsContainerView extends StatelessWidget {
               ),
             );
 
-            return switch (step) {
+            return AnimatedSwitcher(
+              duration: AppMotion.slow,
+              switchInCurve: AppMotion.emphasized,
+              switchOutCurve: AppMotion.emphasizedAccelerate,
+              layoutBuilder: (current, previous) => Stack(
+                alignment: Alignment.topCenter,
+                children: [...previous, if (current != null) current],
+              ),
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween(begin: const Offset(0.12, 0), end: Offset.zero).animate(animation),
+                  child: child,
+                ),
+              ),
+              child: KeyedSubtree(
+                key: ValueKey(step),
+                child: switch (step) {
               AuthForgotPasswordStepEnum.step01 => const ForgotPasswordStep01View(),
               AuthForgotPasswordStepEnum.step02 => const ForgotPasswordStep02View(),
               AuthForgotPasswordStepEnum.step03 => const ForgotPasswordStep03View(),
               // AuthForgotPasswordStepEnum.step04 => const ForgotPasswordStep04View(),
-            };
+                },
+              ),
+            );
           },
         ),
       ],

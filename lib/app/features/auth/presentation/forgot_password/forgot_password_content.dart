@@ -1,11 +1,13 @@
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_settle_in.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/widgets/auth_logo_widget.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/widgets/auth_texts.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 
-import 'widgets/views/forgot_password_logo_view.dart';
 import 'widgets/views/forgot_password_step_description_view.dart';
 import 'widgets/views/forgot_password_steps_container_view.dart';
 
+/// Password recovery, in the same calm editorial layout as login.
 class ForgotPasswordContent extends StatelessWidget {
   const ForgotPasswordContent({
     super.key,
@@ -15,50 +17,27 @@ class ForgotPasswordContent extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: AppDimensions.marginOrPadding24,
-      ),
-      child: ListView(
-        children: [
-          // Space
-          const Gap(
-            AppDimensions.spaceAboveLogoInAuthPages,
+    final scheme = context.theme.colorScheme;
+    return ListView(
+      physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
+      children: [
+        const Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: AuthLogoWidget(size: 64),
+        ),
+        const SizedBox(height: 4),
+        AppSettleIn(
+          child: Text(
+            AuthTexts.of(context).forgotTitle,
+            style: TextStyle(fontSize: 28, height: 1.25, fontWeight: FontWeight.w800, color: scheme.onSurface),
           ),
-
-          // Logo
-          const ForgotPasswordLogoView(),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding50,
-          ),
-
-          // Step description
-          const ForgotPasswordStepDescriptionView(),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding30,
-          ),
-
-          // Steps container
-          const ForgotPasswordStepsContainerView(),
-
-          // Space
-          // Gap(
-          //   AppDimensions.marginOrPadding50,
-          // ),
-
-          // Contact us
-          // ForgotPasswordContactUsView(),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding16,
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 20),
+        const AppSettleIn(index: 1, child: ForgotPasswordStepDescriptionView()),
+        const SizedBox(height: 28),
+        const AppSettleIn(index: 2, child: ForgotPasswordStepsContainerView()),
+      ],
     );
   }
 }

@@ -54,7 +54,7 @@ abstract class AppJsonUtils {
   }) {
     final text = asString(path);
     if (text == null || text.isEmpty) return null;
-    if (text.startsWith('http') || text.startsWith('mock-cover:') || text.startsWith('asset')) return text;
+    if (text.startsWith('http') || text.startsWith('cover:') || text.startsWith('asset')) return text;
     return '$prefix$text';
   }
 }

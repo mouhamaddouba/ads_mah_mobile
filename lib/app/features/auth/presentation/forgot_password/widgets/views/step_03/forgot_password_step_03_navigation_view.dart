@@ -1,6 +1,6 @@
+import 'package:ads_mah_mobile/app/features/auth/presentation/widgets/auth_primary_button_widget.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
@@ -53,17 +53,15 @@ class ForgotPasswordStep05NavigationView extends ConsumerWidget {
         // Back
         Expanded(
           flex: 1,
-          child: AppButtonWidget(
-            text: context.localization.back,
-            textColor: context.theme.colorScheme.onSurface,
-            color: context.theme.colorScheme.secondary,
-            isGradient: false,
+          child: AuthPrimaryButtonWidget(
+            label: context.localization.back,
             onPressed: () {
               final controller = ref.read(
                 forgotPasswordControllerProvider.notifier,
               );
               controller.step03Back();
             },
+            tonal: true,
           ),
         ),
 
@@ -75,10 +73,8 @@ class ForgotPasswordStep05NavigationView extends ConsumerWidget {
         // Reset
         Expanded(
           flex: 2,
-          child: AppButtonWidget(
-            text: context.localization.reset,
-            disabled: !isInputValid,
-            isGradient: false,
+          child: AuthPrimaryButtonWidget(
+            label: context.localization.reset,
             onPressed: () {
               final controller = ref.read(
                 forgotPasswordControllerProvider.notifier,
@@ -89,7 +85,7 @@ class ForgotPasswordStep05NavigationView extends ConsumerWidget {
                   String message,
                 ) async {
                   if (isTwoFactorAuthenticationRequired) {
-                    await context.showAlertDialog(
+                    await context.showAlertDialog<void>(
                       dialogTypeEnum: DialogTypeEnum.neutral,
                       content: ForgotPasswordTwoFactorAuthenticationLoginView(),
                       onClose: () async {
@@ -102,7 +98,7 @@ class ForgotPasswordStep05NavigationView extends ConsumerWidget {
                   String message,
                   DialogTypeEnum dialogTypeEnum,
                 ) async {
-                  context.showAlertDialog(
+                  context.showAlertDialog<void>(
                     dialogTypeEnum: dialogTypeEnum,
                     message: message,
                     onClose: () {},
@@ -110,6 +106,7 @@ class ForgotPasswordStep05NavigationView extends ConsumerWidget {
                 },
               );
             },
+            disabled: !isInputValid,
           ),
         ),
       ],

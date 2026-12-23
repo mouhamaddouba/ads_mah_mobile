@@ -1,4 +1,4 @@
-import 'package:ads_mah_mobile/app/global_widgets/app_pin_code_widget.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/widgets/auth_otp_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -45,9 +45,8 @@ class VerificationPinCodeView extends HookConsumerWidget {
     final isCanInputInPinCode =
         !isEmailVerified && !isVerifyingEmail && isCodeResendTimerActive && !isSendingPinCode;
 
-    return AppPinCodeWidget(
+    return AuthOtpFieldWidget(
       controller: pinCodeTextEditingController,
-      textDirection: TextDirection.ltr,
       enabled: isCanInputInPinCode,
       length: AuthConstants.pinCodeLength,
       onCompleted: (

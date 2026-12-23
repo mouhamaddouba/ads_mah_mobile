@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/motion/app_motion.dart';
 import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -35,13 +36,32 @@ class RegisterStepsContainerView extends StatelessWidget {
               ),
             );
 
-            return switch (step) {
-              AuthRegisterStepEnum.step01 => const RegisterStep01View(),
-              AuthRegisterStepEnum.step02 => const RegisterStep02View(),
-              AuthRegisterStepEnum.step03 => const RegisterStep03View(),
-              AuthRegisterStepEnum.step04 => const RegisterStep04View(),
-              AuthRegisterStepEnum.step05 => const RegisterStep05View(),
-            };
+            return AnimatedSwitcher(
+              duration: AppMotion.slow,
+              switchInCurve: AppMotion.emphasized,
+              switchOutCurve: AppMotion.emphasizedAccelerate,
+              layoutBuilder: (current, previous) => Stack(
+                alignment: Alignment.topCenter,
+                children: [...previous, if (current != null) current],
+              ),
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween(begin: const Offset(0.12, 0), end: Offset.zero).animate(animation),
+                  child: child,
+                ),
+              ),
+              child: KeyedSubtree(
+                key: ValueKey(step),
+                child: switch (step) {
+                  AuthRegisterStepEnum.step01 => const RegisterStep01View(),
+                  AuthRegisterStepEnum.step02 => const RegisterStep02View(),
+                  AuthRegisterStepEnum.step03 => const RegisterStep03View(),
+                  AuthRegisterStepEnum.step04 => const RegisterStep04View(),
+                  AuthRegisterStepEnum.step05 => const RegisterStep05View(),
+                },
+              ),
+            );
           },
         ),
 

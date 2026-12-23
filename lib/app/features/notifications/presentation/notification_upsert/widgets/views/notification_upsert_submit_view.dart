@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/features/medias/domain/entities/media.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import '../../providers/notification_upsert_controller_provider.dart';
 
 class NotificationUpsertSubmitView extends HookConsumerWidget {

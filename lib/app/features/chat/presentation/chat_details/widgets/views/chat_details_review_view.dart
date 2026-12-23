@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/chat_details_controller_provider.dart';
@@ -41,14 +40,14 @@ class ChatDetailsReviewView extends HookConsumerWidget {
         vertical: AppDimensions.marginOrPadding12,
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.theme.colorScheme.surface,
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(AppDimensions.radius20),
           topRight: Radius.circular(AppDimensions.radius20),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),
@@ -77,7 +76,7 @@ class ChatDetailsReviewView extends HookConsumerWidget {
                                   message,
                                   dialogType,
                                 ) async {
-                                  await context.showAlertDialog(
+                                  await context.showAlertDialog<void>(
                                     message: message,
                                     dialogTypeEnum: dialogType
                                   );
@@ -150,7 +149,7 @@ class ChatDetailsReviewView extends HookConsumerWidget {
                                     rating: rating.value.toInt(),
                                     comment: commentController.text,
                                     onFailure: (message, dialogType) async {
-                                      await context.showAlertDialog(
+                                      await context.showAlertDialog<void>(
                                         message: message,
                                         dialogTypeEnum: dialogType
                                       );

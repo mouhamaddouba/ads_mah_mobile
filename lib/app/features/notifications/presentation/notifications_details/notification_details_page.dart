@@ -41,7 +41,7 @@ class _NotificationDetailsPageState extends ConsumerState<NotificationDetailsPag
             String message,
             DialogTypeEnum dialogTypeEnum,
           ) async {
-            await context.showAlertDialog(
+            await context.showAlertDialog<void>(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {

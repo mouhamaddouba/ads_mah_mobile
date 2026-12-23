@@ -542,7 +542,7 @@ class MockDatabase {
         'createdAtDate': publishedAt.subtract(const Duration(minutes: 20)),
         'boostTypes': boosts,
         'images': [
-          for (var i = 0; i < imageCount; i++) {'uri': 'mock-cover:$categoryId:${id * 10 + i}'},
+          for (var i = 0; i < imageCount; i++) {'uri': 'cover:$categoryId:${id * 10 + i}'},
         ],
         'specs': specs,
         ...location,
@@ -955,7 +955,7 @@ class MockDatabase {
       'createdAtDate': now,
       'boostTypes': <String>[],
       'images': [
-        {'uri': 'mock-cover:$categoryId:${id * 10}'},
+        {'uri': 'cover:$categoryId:${id * 10}'},
       ],
       'specs': <Map<String, dynamic>>[],
       ...location,

@@ -1,5 +1,5 @@
+import 'package:ads_mah_mobile/app/features/auth/presentation/widgets/auth_primary_button_widget.dart';
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -48,16 +48,15 @@ class ForgotPasswordStep01NavigationView extends ConsumerWidget {
         // Next
         Expanded(
           flex: 2,
-          child: AppButtonWidget(
-            text: context.localization.next,
-            isGradient: false,
-            disabled: !isEmailValid,
+          child: AuthPrimaryButtonWidget(
+            label: context.localization.next,
             onPressed: () {
               final controller = ref.read(
                 forgotPasswordControllerProvider.notifier,
               );
               controller.step01Next();
             },
+            disabled: !isEmailValid,
           ),
         ),
       ],

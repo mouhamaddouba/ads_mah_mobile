@@ -3,7 +3,6 @@ import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/global_pages/app_base_page.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'providers/splash_controller_provider.dart';
@@ -33,7 +32,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
             String message,
             DialogTypeEnum dialogTypeEnum,
           ) {
-            context.showAlertDialog(
+            context.showAlertDialog<void>(
                 message: message,
                 dialogTypeEnum: dialogTypeEnum);
           },
@@ -48,8 +47,8 @@ class _SplashPageState extends ConsumerState<SplashPage> {
   ) {
     return AppBasePage(
       content: const SplashContent(),
-      backgroundColor: context.theme.colorScheme.onPrimary,
-      statusBarColor: context.theme.colorScheme.onPrimary,
+      backgroundColor: context.theme.colorScheme.surface,
+      statusBarColor: context.theme.colorScheme.surface,
       overlapSystemBars: true,
       // backgroundColor: context.backgroundForSplashAndAuthPages,
       // statusBarColor: context.backgroundForSplashAndAuthPages,
