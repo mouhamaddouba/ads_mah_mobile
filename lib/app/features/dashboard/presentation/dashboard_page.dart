@@ -3,7 +3,6 @@ import "package:ads_mah_mobile/app/core/extensions/widget_ref_extensions.dart";
 
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
 import 'package:ads_mah_mobile/app/global_pages/app_base_page.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/material.dart';
@@ -93,10 +92,10 @@ class DashboardPageState extends ConsumerState<DashboardPage> {
         drawer: DashboardDrawerView(),
         bottomNavigationBar: const DashboardBottomNavBarView(),
         withHorizontalPadding: false,
-        backgroundColor: AppColors.transparent,
+        backgroundColor: context.theme.scaffoldBackgroundColor,
         withForcedSafeArea: false,
         overlapSystemBars: true,
-        statusBarColor: context.theme.colorScheme.primary,
+        statusBarColor: Colors.transparent,
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:ads_mah_mobile/app/core/themes/providers/theme_mode_provider.dart';
 import 'package:ads_mah_mobile/app.dart';
 import 'package:ads_mah_mobile/app/core/network/mock/app_mock_config.dart';
 import 'package:ads_mah_mobile/app/core/network/mock/mock_database.dart';
@@ -54,7 +55,14 @@ void main() {
     };
     addTearDown(() => FlutterError.onError = oldOnError);
 
-    await tester.pumpWidget(const ProviderScope(child: App()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          themeModeProvider.overrideWith((ref) => dark ? ThemeMode.dark : ThemeMode.light),
+        ],
+        child: const App(),
+      ),
+    );
     await settle(tester, ms: 500);
     await shot(tester, '00_splash');
     await settle(tester, ms: 4000);

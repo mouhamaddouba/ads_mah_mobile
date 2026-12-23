@@ -1,5 +1,3 @@
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -15,16 +13,12 @@ class FavoriteAdsContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    return AppContainerWidget(
-      padding: const EdgeInsetsDirectional.all(
-        AppDimensions.marginOrPadding16,
-      ),
-      child: ListView(
-        children: [
-          // Tab view
-          const FavoriteAdsTabView(),
-        ],
-      ),
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 120),
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+      children: const [
+        FavoriteAdsTabView(),
+      ],
     );
   }
 }

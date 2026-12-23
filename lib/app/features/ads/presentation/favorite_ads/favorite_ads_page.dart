@@ -4,7 +4,6 @@ import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/global_pages/app_base_page.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'favorite_ads_content.dart';
@@ -35,7 +34,7 @@ class _FavoriteAdsViewState extends ConsumerState<FavoriteAdsPage> {
             String message,
             DialogTypeEnum dialogTypeEnum,
           ) async {
-            await context.showAlertDialog(
+            await context.showAlertDialog<void>(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
               onOk: () {
@@ -55,30 +54,19 @@ class _FavoriteAdsViewState extends ConsumerState<FavoriteAdsPage> {
   Widget build(
     BuildContext context,
   ) {
-    return
-        // PopScope(
-        // canPop: false,
-        // onPopInvokedWithResult: (
-        //   bool didPop,
-        //   Object? result,
-        // ) {
-        //   if (!didPop) {
-        //     final adsFavoriteChangesTracking = ref.read(
-        //       adsFavoriteChangesTrackingProvider,
-        //     );
-        //     context.pop(
-        //       adsFavoriteChangesTracking,
-        //     );
-        //   }
-        // },
-        // child:
-        AppBasePage(
-      appBar: const FavoriteAdsAppBarView(),
-      content: const FavoriteAdsContent(),
+    return AppBasePage(
+      content: const Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(20, 8, 20, 6),
+            child: FavoriteAdsAppBarView(),
+          ),
+          Expanded(child: FavoriteAdsContent()),
+        ],
+      ),
       withHorizontalPadding: false,
-      backgroundColor: context.backgroundForSplashAndAuthPages,
-      statusBarColor: context.backgroundForSplashAndAuthPages,
+      backgroundColor: context.theme.scaffoldBackgroundColor,
+      statusBarColor: context.theme.scaffoldBackgroundColor,
     );
-    // );
   }
 }

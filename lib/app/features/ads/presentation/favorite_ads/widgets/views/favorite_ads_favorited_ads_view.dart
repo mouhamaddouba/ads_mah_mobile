@@ -1,9 +1,7 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 
+import '../favorite_ads_hint_widget.dart';
 import 'favorite_ads_favorited_ads_ads_list_view.dart';
 
 class FavoriteAdsFavoritedAdsView extends StatelessWidget {
@@ -16,30 +14,12 @@ class FavoriteAdsFavoritedAdsView extends StatelessWidget {
     BuildContext context,
   ) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // You can see all your favorited tip
-        AppTextWidget(
-          context.localization.youCanSeeAllYourFavoritedClassifiedAdsAcrossAllConnectedDevices,
-          fontSize: AppDimensions.fontSize22,
+        FavoriteAdsHintWidget(
+          text: context.localization.ifAnAdIsNoLongerActiveItWillAutomaticallyDisappearFromYourFavorites,
         ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
-        ),
-
-        // If an ad is no longer active tip
-        AppTextWidget(
-          context.localization.ifAnAdIsNoLongerActiveItWillAutomaticallyDisappearFromYourFavorites,
-        ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding24,
-        ),
-
-        // Ads list
+        const SizedBox(height: 16),
         const FavoriteAdsFavoritedAdsAdsListView(),
       ],
     );

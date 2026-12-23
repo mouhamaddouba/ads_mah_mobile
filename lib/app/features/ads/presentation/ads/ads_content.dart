@@ -5,6 +5,7 @@ import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_widget_variation_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/providers/ads_controller_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_settle_in.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'providers/ad_widget_is_with_boosts_tags_provider.dart';
@@ -177,21 +178,14 @@ class AdsContent extends ConsumerWidget {
               isWithBoostsTags,
             ),
           ],
-          child: const AdWidget().addMargin(
-            start: widgetVariation.isVertical
-                ? AppDimensions.zero
-                :
-                // index == 0
-                //         ? AppDimensions.zero
-                //         :
-                AppDimensions.marginOrPadding10,
-            top: !widgetVariation.isVertical
-                ? AppDimensions.zero
-                :
-                // index == 0
-                //         ? AppDimensions.zero
-                //         :
-                AppDimensions.marginOrPadding10,
+          child: AppSettleIn(
+            index: index,
+            offsetX: widgetVariation.isVertical ? 0 : 28,
+            offsetY: widgetVariation.isVertical ? 18 : 0,
+            child: const AdWidget(),
+          ).addMargin(
+            start: widgetVariation.isVertical ? AppDimensions.zero : (index == 0 ? AppDimensions.zero : 14),
+            top: !widgetVariation.isVertical ? AppDimensions.zero : 12,
           ),
         );
       },
@@ -235,6 +229,8 @@ class AdsContent extends ConsumerWidget {
               )
             : SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                clipBehavior: Clip.none,
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: adsList,

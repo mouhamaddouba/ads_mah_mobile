@@ -1,4 +1,3 @@
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 
 class AdTitleWidget extends StatelessWidget {
@@ -13,10 +12,16 @@ class AdTitleWidget extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return AppTextWidget(
+    return Text(
       title ?? '',
       maxLines: 2,
-      fontWeight: FontWeight.w800,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontSize: 14.5,
+        fontWeight: FontWeight.w700,
+        height: 1.35,
+        color: Theme.of(context).colorScheme.onSurface,
+      ),
     );
   }
 }

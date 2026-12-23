@@ -1,6 +1,7 @@
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitative_category_spec.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/selectable_category_spec.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_motion.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_orbit_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -20,6 +21,47 @@ class AdsFilterContent extends ConsumerWidget {
 
   @override
   Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final currentFilterOptions = ref.watch(
+      adsFilterControllerProvider.select(
+        (value) => value.data.currentFilterOptions,
+      ),
+    );
+    final selectedCategoryId = ref.watch(
+      adsFilterControllerProvider.select(
+        (value) => value.data.selectedCategoryFilter.id,
+      ),
+    );
+    final isRoot = currentFilterOptions == AdsFilterOptionsTypeEnum.root;
+
+    // Going deeper slides the new page in from the reading end; coming back slides it home
+    return AnimatedSwitcher(
+      duration: AppMotion.page,
+      reverseDuration: AppMotion.medium,
+      switchInCurve: AppMotion.emphasizedDecelerate,
+      switchOutCurve: AppMotion.emphasizedAccelerate,
+      transitionBuilder: (child, animation) {
+        final incomingIsRoot = child.key == const ValueKey('root');
+        final dir = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
+        final from = (incomingIsRoot ? -0.25 : 0.25) * dir;
+        return FadeTransition(
+          opacity: animation,
+          child: SlideTransition(
+            position: Tween(begin: Offset(from, 0), end: Offset.zero).animate(animation),
+            child: child,
+          ),
+        );
+      },
+      child: KeyedSubtree(
+        key: isRoot ? const ValueKey('root') : ValueKey('$currentFilterOptions-$selectedCategoryId'),
+        child: _page(context, ref),
+      ),
+    );
+  }
+
+  Widget _page(
     BuildContext context,
     WidgetRef ref,
   ) {
@@ -57,7 +99,7 @@ class AdsFilterContent extends ConsumerWidget {
 
     // Loading
     if (isLoadingCategories) {
-      return const AppProgressWidget();
+      return const Center(child: AppOrbitLoader(size: 32));
     }
 
     // All options
@@ -94,6 +136,6 @@ class AdsFilterContent extends ConsumerWidget {
     }
 
     // Fallback
-    return Placeholder();
+    return const SizedBox.shrink();
   }
 }

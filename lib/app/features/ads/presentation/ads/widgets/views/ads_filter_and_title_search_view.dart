@@ -1,20 +1,19 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ads_filter_options_type_enum.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_icon_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../ads_filter/providers/ads_filter_controller_provider.dart';
+import '../../../ads_search/extensions/ads_filter_data_chips_extension.dart';
 import '../../../ads_search/providers/ads_search_controller_provider.dart';
+import '../../../ads_search/values/search_texts.dart';
+import '../../../ads_search/widgets/ads_search_filter_sheet.dart';
+import '../../../ads_search/widgets/ads_search_sort_sheet.dart';
 import '../../providers/ads_controller_provider.dart';
+import '../ads_toolbar_pill_widget.dart';
 import 'ads_search_input_view.dart';
 
+/// Toolbar above a list of ads: the title search field when the list has one, and on the
+/// search tab a filter pill (with the number of active filters) and a sort pill.
 class AdsFilterAndTitleSearchView extends ConsumerWidget {
   const AdsFilterAndTitleSearchView({
     super.key,
@@ -37,90 +36,52 @@ class AdsFilterAndTitleSearchView extends ConsumerWidget {
       ),
     );
 
-    final isLoadingCategories = ref.watch(
-      adsSearchControllerProvider.select(
-        (value) => value.adsFilterData.isLoadingCategories,
-      ),
-    );
+    if (!isWithFilter) {
+      return isWithAdTitleSearch ? const AdsSearchInputView() : const SizedBox.shrink();
+    }
 
-    final categories = ref.watch(
-      adsSearchControllerProvider.select(
-        (value) => value.adsFilterData.categories,
-      ),
-    );
+    final texts = SearchTexts.of(context);
+    final data = ref.watch(adsSearchControllerProvider.select((value) => value.adsFilterData));
+    final activeCount = data.isLoadingCategories ? 0 : data.activeFiltersCount(context.localization);
 
-    final isLoadingFilteredAds = ref.watch(
-      adsSearchControllerProvider.select(
-        (value) => value.isLoadingFilteredAds,
-      ),
-    );
-
-    final isLoading = isLoadingCategories || isLoadingFilteredAds;
-
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Ad title Search input
-        if (isWithAdTitleSearch)
-          const Expanded(
-            flex: 3,
-            child: AdsSearchInputView(),
-          ),
-
-        // Space
-        if (isWithFilter && isWithAdTitleSearch)
-          const Gap(
-            AppDimensions.marginOrPadding10,
-          ),
-
-        // Filter button
-        if (isWithFilter)
-          Expanded(
-            flex: 1,
-            child: isLoading
-                ? AppContainerWidget(
-                    height: AppDimensions.height48,
-                    padding: EdgeInsetsDirectional.zero,
-                    border: Border.all(
-                      color: context.theme.colorScheme.onSurface,
-                    ),
-                    child: const AppProgressWidget(
-                      size: AppDimensions.circleSize20,
-                    ),
-                  )
-                : categories.isNullOrEmpty
-                    ? const SizedBox.shrink()
-                    : AppButtonWidget(
-                        text: context.localization.filter,
-                        isGradient: false,
-                        color: context.theme.colorScheme.surface,
-                        isBordered: true,
-                        textColor: context.theme.colorScheme.onSurface,
-                        borderColor: context.theme.colorScheme.onSurface,
-                        fontWeight: FontWeight.w400,
-                        icon: AppIconWidget(
-                          iconData: Icons.tune_outlined,
-                          size: AppDimensions.iconSize20,
-                        ),
-                        onPressed: () {
-                          final isLoadingCategories = ref.read(
-                            adsSearchControllerProvider.select(
-                              (value) => value.adsFilterData.isLoadingCategories,
-                            ),
-                          );
-
-                          if (!isLoadingCategories) {
-                            final adsFilterController = ref.read(
-                              adsFilterControllerProvider.notifier,
-                            );
-                            adsFilterController.updateCurrentFilterOptions(
-                              currentFilterOptions: AdsFilterOptionsTypeEnum.root,
-                            );
-
-                            context.openEndDrawer();
-                          }
-                        },
-                      ),
-          ),
+        if (isWithAdTitleSearch) ...[
+          const AdsSearchInputView(),
+          const SizedBox(height: 12),
+        ],
+        Row(
+          children: [
+            AdsToolbarPillWidget(
+              key: const ValueKey('search-filter-button'),
+              icon: Icons.tune_rounded,
+              label: texts.filter,
+              badge: activeCount,
+              onTap: () => showAdsSearchFilterSheet(context: context, ref: ref),
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: AdsToolbarPillWidget(
+                icon: Icons.swap_vert_rounded,
+                label: adsSortTypeTitle(context.localization, data.selectedAdSortTypeFilter),
+                showChevron: true,
+                onTap: () async {
+                  final picked = await showAdsSortSheet(context: context, selected: data.selectedAdSortTypeFilter);
+                  if (picked == null || picked == data.selectedAdSortTypeFilter) return;
+                  final controller = ref.read(adsSearchControllerProvider.notifier);
+                  controller.updateAdsFilterData(
+                    data: ref.read(adsSearchControllerProvider).adsFilterData.copyWith(selectedAdSortTypeFilter: picked),
+                  );
+                  await controller.getAllFilteredAds(
+                    onSuccess: (String message) async {},
+                    onFailure: (String message, DialogTypeEnum dialogTypeEnum) async {},
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
       ],
     );
   }

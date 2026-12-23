@@ -1,13 +1,12 @@
-import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_tab_bar_widget.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_segmented_control.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../core/values/enums/favorite_ads/favorite_ads_tab_view_tab_bar_item_enum.dart';
+import '../../../ads_search/values/search_texts.dart';
 import '../../providers/favorite_ads_controller_provider.dart';
-import '../../providers/favorite_ads_tab_view_tab_bar_items_provider.dart';
 
+/// Saved ads / following, as a segmented control with live counts.
 class FavoriteAdsTabViewTabBarView extends ConsumerWidget {
   const FavoriteAdsTabViewTabBarView({
     super.key,
@@ -18,44 +17,27 @@ class FavoriteAdsTabViewTabBarView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final itemsAsyncValue = ref.watch(
-      favoriteAdsTabViewTabBarItemsProvider(
-        context,
-      ),
-    );
-
+    final texts = SearchTexts.of(context);
     final tabViewSelectedTab = ref.watch(
       favoriteAdsControllerProvider.select(
         (value) => value.tabViewSelectedTab,
       ),
     );
+    final savedCount = ref.watch(favoriteAdsControllerProvider.select((value) => value.favoritedAds.length));
+    final followingCount = ref.watch(favoriteAdsControllerProvider.select((value) => value.followedUsers.length));
 
-    // return AppAsyncValueWidget<Map<String, AppTabBarItem>>(
-    //   value: itemsAsyncValue,
-    //   data: (
-    //     Map<String, AppTabBarItem> data,
-    //   ) {
-    return AppTabBarWidget(
-      selectedKey: tabViewSelectedTab.key,
-      onTap: (
-        String key,
-      ) {
-        final controller = ref.read(
-          favoriteAdsControllerProvider.notifier,
-        );
-        controller.updateTabViewSelectedTab(
-          selectedTabKey: key,
-        );
+    return AppSegmentedControl(
+      selectedIndex: FavoriteAdsTabViewTabBarItemEnum.values.indexOf(tabViewSelectedTab),
+      segmentKey: (index) => ValueKey('favorites-tab-$index'),
+      segments: [
+        AppSegment(label: texts.savedAds, icon: Icons.favorite_rounded, count: savedCount),
+        AppSegment(label: texts.following, icon: Icons.people_alt_outlined, count: followingCount),
+      ],
+      onChanged: (index) {
+        ref.read(favoriteAdsControllerProvider.notifier).updateTabViewSelectedTab(
+              selectedTabKey: FavoriteAdsTabViewTabBarItemEnum.values[index].key,
+            );
       },
-      items: itemsAsyncValue,
-      isBottomIndicator: true,
-      bottomIndicatorThickness: AppDimensions.thickness02,
-      selectedItemColor: context.theme.primaryColor,
-      unselectedItemColor: context.theme.colorScheme.onSurface.applyOpacity(
-        value: 0.5,
-      ),
     );
-    // },
-    // );
   }
 }

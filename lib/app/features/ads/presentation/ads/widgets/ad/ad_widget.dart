@@ -1,10 +1,7 @@
-import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_widget_variation_enum.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_pressable.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/values/enums/ad_status_enum.dart';
@@ -44,10 +41,7 @@ class AdWidget extends ConsumerWidget {
 
     return AppSkeletonizerWidget(
       isLoading: isLoadingAdViewModels,
-      child: AppRippleWidget(
-        highlightColor: AppColors.gray03.applyOpacity(
-          value: AppConstants.opacity_02,
-        ),
+      child: AppPressable(
         onTap: () {
           if (status == AdStatusEnum.draft) {
             return;

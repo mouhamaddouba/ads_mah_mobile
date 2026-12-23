@@ -1,8 +1,6 @@
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ads_filter_options_type_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads_filter/providers/ads_filter_controller_provider.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_icon_button_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_pressable.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -19,15 +17,11 @@ class AdsFilterCategorySpecOptionsHeaderWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final scheme = Theme.of(context).colorScheme;
     return Row(
       children: [
-        // Back
-        AppIconButtonWidget(
-          width: AppDimensions.width20,
-          height: AppDimensions.height20,
-          iconSize: AppDimensions.iconSize20,
-          iconData: Icons.arrow_back_ios,
-          isCircular: true,
+        AppPressable(
+          pressedScale: 0.9,
           onTap: () {
             final controller = ref.read(
               adsFilterControllerProvider.notifier,
@@ -36,21 +30,24 @@ class AdsFilterCategorySpecOptionsHeaderWidget extends ConsumerWidget {
               currentFilterOptions: AdsFilterOptionsTypeEnum.root,
             );
           },
-        ),
-
-        // Title
-        Expanded(
-          child: AppTextWidget(
-            title,
-            fontWeight: FontWeight.w800,
-            textAlign: TextAlign.center,
+          child: Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: scheme.onSurface.withValues(alpha: 0.06),
+            ),
+            child: Icon(Icons.arrow_back_rounded, size: 20, color: scheme.onSurface),
           ),
         ),
-
-        // Space
-        const SizedBox(
-          width: AppDimensions.width20,
-          height: AppDimensions.height20,
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 18, height: 1.3, fontWeight: FontWeight.w800, color: scheme.onSurface),
+          ),
         ),
       ],
     );

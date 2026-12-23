@@ -630,8 +630,8 @@ class MockDatabase {
       },
       {
         'id': 3,
-        'title': 'ميزة جديدة: الرادار',
-        'description': 'احفظ بحثك وخلّي التطبيق ينبهك أول ما ينزل إعلان يناسبك.',
+        'title': 'ميزة جديدة: مؤشر السعر',
+        'description': 'بصفحة كل إعلان صار فيك تشوف إذا سعره أقل أو أعلى من الإعلانات المشابهة.',
         'actionUrl': null,
         'imageUrl': null,
         'createdAt': formatDate(DateTime.now().subtract(const Duration(days: 2))),

@@ -1,11 +1,12 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_segmented_control.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_type_enum.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_custom_selectable_options_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/ads_filter_controller_provider.dart';
 
+/// Supply or demand, as a segmented control with a liquid thumb.
 class AdsFilterAdTypeInputView extends ConsumerWidget {
   const AdsFilterAdTypeInputView({
     super.key,
@@ -22,24 +23,25 @@ class AdsFilterAdTypeInputView extends ConsumerWidget {
       ),
     );
 
-    return AppCustomSelectableOptionsWidget<AdTypeEnum>(
-      values: AdTypeEnum.values.toSet(),
-      selectedValues: {
-        selectedAdTypeFilter,
-      },
-      valueTitles: [
-        context.localization.supply,
-        context.localization.demand,
+    return AppSegmentedControl(
+      selectedIndex: AdTypeEnum.values.indexOf(selectedAdTypeFilter),
+      segments: [
+        for (final type in AdTypeEnum.values)
+          AppSegment(
+            label: switch (type) {
+              AdTypeEnum.supply => context.localization.supply,
+              AdTypeEnum.demand => context.localization.demand,
+            },
+            icon: switch (type) {
+              AdTypeEnum.supply => Icons.storefront_outlined,
+              AdTypeEnum.demand => Icons.search_rounded,
+            },
+          ),
       ],
-      onChanged: (
-        AdTypeEnum value,
-      ) {
-        final controller = ref.read(
-          adsFilterControllerProvider.notifier,
-        );
-        controller.updateSelectedAdTypesFilter(
-          adType: value,
-        );
+      onChanged: (index) {
+        ref.read(adsFilterControllerProvider.notifier).updateSelectedAdTypesFilter(
+              adType: AdTypeEnum.values[index],
+            );
       },
     );
   }

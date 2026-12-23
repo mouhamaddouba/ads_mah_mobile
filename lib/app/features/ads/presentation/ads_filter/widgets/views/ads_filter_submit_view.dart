@@ -1,11 +1,11 @@
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads_search/providers/ads_search_controller_provider.dart';
 import 'package:ads_mah_mobile/app/features/categories/domain/entities/quantitative_category_spec.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_button_widget.dart';
+import 'package:ads_mah_mobile/app/features/auth/presentation/widgets/auth_primary_button_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../ads_search/values/search_texts.dart';
 import '../../providers/ads_filter_controller_provider.dart';
 
 class AdsFilterSubmitView extends ConsumerWidget {
@@ -69,10 +69,10 @@ class AdsFilterSubmitView extends ConsumerWidget {
     final isInputValid =
         isSelectedAdMinPriceFilterValid && isSelectedAdMaxPriceFilterValid && areSpecsValid;
 
-    return AppButtonWidget(
-      text: context.localization.search,
+    return AuthPrimaryButtonWidget(
+      label: SearchTexts.of(context).showResults,
+      icon: Icons.search_rounded,
       disabled: !isInputValid,
-      isGradient: false,
       onPressed: () {
         final data = ref.read(
           adsFilterControllerProvider.select(
@@ -96,7 +96,7 @@ class AdsFilterSubmitView extends ConsumerWidget {
           ) async {},
         );
 
-        context.closeEndDrawer();
+        Navigator.of(context).maybePop();
       },
     );
   }

@@ -1,7 +1,5 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 
 import '../ads_filter_header_widget.dart';
 import 'ads_filter_sort_type_input_view.dart';
@@ -16,18 +14,13 @@ class AdsFilterSortTypeView extends StatelessWidget {
     BuildContext context,
   ) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AdsFilterHeaderWidget(
           title: context.localization.sortBy,
+          icon: Icons.swap_vert_rounded,
         ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding10,
-        ),
-
-        // Input
+        const SizedBox(height: 12),
         const AdsFilterSortTypeInputView(),
       ],
     );

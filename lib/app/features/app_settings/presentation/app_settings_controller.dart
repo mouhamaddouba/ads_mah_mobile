@@ -7,6 +7,7 @@ import 'package:ads_mah_mobile/app/core/storage/app_storage_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../ads/providers/ads_service_provider.dart';
 import '../../auth/providers/auth_service_provider.dart';
 import 'ui/app_settings_ui_state.dart';
 import 'view_models/tag_color_app_setting_view_model.dart';
@@ -43,7 +44,9 @@ class AppSettingsController extends Notifier<AppSettingsUiState> {
 
   ///region Lifecycle
 
-  AppSettingsUiState _onInit() => const AppSettingsUiState.defaultObj();
+  AppSettingsUiState _onInit() => const AppSettingsUiState.defaultObj().copyWith(
+        isGuest: ref.read(authServiceProvider).isGuest,
+      );
 
   void _onDispose() {}
 
@@ -63,13 +66,58 @@ class AppSettingsController extends Notifier<AppSettingsUiState> {
     final authService = ref.read(
       authServiceProvider,
     );
-    final isGuest = false;
+    final isGuest = authService.isGuest;
 
     state = state.copyWith(
       tagColorSettingViewModels: [],
       isCorrectAnswersShown: isCorrectAnswersShown,
       isQuestionAndAnswersToolsShown: isQuestionAndAnswersToolsShown,
       isGuest: isGuest,
+    );
+
+    if (!isGuest) {
+      await _loadStats();
+    }
+  }
+
+  /// Ads, views and saved counts of the signed in user, for the profile card.
+  Future<void> _loadStats() async {
+    final authService = ref.read(
+      authServiceProvider,
+    );
+    final user = await authService.user;
+    final userId = user?.id;
+    if (userId == null) {
+      return;
+    }
+
+    state = state.copyWith(
+      isLoadingStats: true,
+    );
+
+    final adsService = ref.read(
+      adsServiceProvider,
+    );
+
+    final results = await Future.wait(
+      [
+        adsService.getAll(
+          userIdParameterValue: userId,
+        ),
+        adsService.getAllFavorited(
+          userId: userId,
+        ),
+      ],
+    );
+
+    final myAds = results[0].fold((_) => null, (ads) => ads);
+    final favorited = results[1].fold((_) => null, (ads) => ads);
+
+    state = state.copyWith(
+      isLoadingStats: false,
+      adsCount: myAds?.length,
+      viewsCount: myAds?.fold<int>(0, (sum, ad) => sum + (ad.views ?? 0)),
+      favoritesCount: favorited?.length,
     );
   }
 

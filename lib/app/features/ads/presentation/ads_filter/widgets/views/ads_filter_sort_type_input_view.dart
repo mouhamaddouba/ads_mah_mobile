@@ -1,11 +1,13 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_custom_selectable_options_widget.dart';
+import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ads_sort_type_enum.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../core/values/enums/ads_sort_type_enum.dart';
+import '../../../ads_search/extensions/ads_filter_data_chips_extension.dart';
 import '../../providers/ads_filter_controller_provider.dart';
+import '../ads_filter_choice_chip_widget.dart';
 
+/// Sort order as a wrap of choice chips.
 class AdsFilterSortTypeInputView extends ConsumerWidget {
   const AdsFilterSortTypeInputView({
     super.key,
@@ -22,34 +24,21 @@ class AdsFilterSortTypeInputView extends ConsumerWidget {
       ),
     );
 
-    return AppCustomSelectableOptionsWidget<AdsSortTypeEnum>(
-      values: AdsSortTypeEnum.values.toSet()
-        ..remove(
-          AdsSortTypeEnum.saveLatest,
-        )
-        ..remove(
-          AdsSortTypeEnum.saveOldest,
-        ),
-      selectedValues: {
-        selectedAdSortTypeFilter,
-      },
-      valueTitles: [
-        context.localization.popular,
-        context.localization.latest,
-        context.localization.oldest,
-        context.localization.priceAscending,
-        context.localization.priceDescending,
+    final values = AdsSortTypeEnum.values.toList()
+      ..remove(AdsSortTypeEnum.saveLatest)
+      ..remove(AdsSortTypeEnum.saveOldest);
+
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final value in values)
+          AdsFilterChoiceChipWidget(
+            label: adsSortTypeTitle(context.localization, value),
+            selected: value == selectedAdSortTypeFilter,
+            onTap: () => ref.read(adsFilterControllerProvider.notifier).updateSelectedAdSortTypeFilter(adSortType: value),
+          ),
       ],
-      onChanged: (
-        AdsSortTypeEnum value,
-      ) {
-        final controller = ref.read(
-          adsFilterControllerProvider.notifier,
-        );
-        controller.updateSelectedAdSortTypeFilter(
-          adSortType: value,
-        );
-      },
     );
   }
 }

@@ -1,21 +1,18 @@
-import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/ad_widget_view_model_provider.dart';
 import 'ad_address_widget.dart';
 import 'ad_image_widget.dart';
 import 'ad_price_widget.dart';
-import 'ad_publisher_user_widget.dart';
 import 'ad_timestamp_widget.dart';
 import 'ad_title_widget.dart';
 
+/// Shelf card (home sections, relevant ads): a tall illustrated cover with the text set
+/// directly under it, no box around, like a magazine thumbnail.
 class HorizontalAdWidget extends ConsumerWidget {
+  static const width = 196.0;
+
   const HorizontalAdWidget({
     super.key,
   });
@@ -25,67 +22,45 @@ class HorizontalAdWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final appAssets = ref.watch(
-      appAssetsProvider,
-    );
-
     final viewModel = ref.watch(
       adWidgetViewModelProvider,
     );
 
-    final user = viewModel.data.user;
     final title = viewModel.data.title;
     final price = viewModel.data.price;
     final address = viewModel.data.address;
-    final formattedPublishedAt = viewModel.data.formattedPublishedAt!;
 
-    return AppContainerWidget(
-      width: AppDimensions.width225,
-      padding: EdgeInsetsDirectional.zero,
-      color: AppColors.transparent,
-      borderRadius: AppDimensions.zero,
+    return SizedBox(
+      width: width,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Publisher user
-          if (user != null) const AdPublisherUserWidget(),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding10,
-          ),
-
-          // Ad image
           const AdImageWidget(),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding10,
-          ),
-
-          // Title
-          AdTitleWidget(
-            title: title,
-          ),
-
-          // Price
-          AdPriceWidget(
-            price: price,
-          ).addMargin(
-            top: AppDimensions.marginOrPadding04,
-          ),
-
-          // Address
-          if (address != null)
-            AdAddressWidget(
-              address: address,
-            ).addMargin(
-              bottom: AppDimensions.marginOrPadding04,
+          const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AdPriceWidget(
+                  price: price,
+                ),
+                const SizedBox(height: 2),
+                SizedBox(
+                  height: 40,
+                  child: AdTitleWidget(
+                    title: title,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                if (address != null)
+                  AdAddressWidget(
+                    address: address,
+                  ),
+                const SizedBox(height: 2),
+                const AdTimestampWidget(),
+              ],
             ),
-
-          // Publish time
-          const AdTimestampWidget().addMargin(
-            bottom: AppDimensions.marginOrPadding04,
           ),
         ],
       ),

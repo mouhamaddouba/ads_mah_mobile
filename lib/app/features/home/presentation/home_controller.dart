@@ -99,7 +99,7 @@ class HomeController extends AutoDisposeNotifier<HomeUiState> {
       homeAds: [],
     );
 
-    _getHomeAds(
+    await _getHomeAds(
       onSuccess: (
         String message,
       ) async {},

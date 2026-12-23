@@ -1,9 +1,4 @@
-import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../providers/ad_widget_view_model_provider.dart';
@@ -13,6 +8,7 @@ import 'ad_price_widget.dart';
 import 'ad_timestamp_widget.dart';
 import 'ad_title_widget.dart';
 
+/// List card (search, favorites, profiles): a paper card with the cover inset on the start side.
 class VerticalAdWidget extends ConsumerWidget {
   const VerticalAdWidget({
     super.key,
@@ -23,6 +19,7 @@ class VerticalAdWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final scheme = Theme.of(context).colorScheme;
     final viewModel = ref.watch(
       adWidgetViewModelProvider,
     );
@@ -30,68 +27,49 @@ class VerticalAdWidget extends ConsumerWidget {
     final title = viewModel.data.title;
     final price = viewModel.data.price;
     final address = viewModel.data.address;
-    final formattedPublishedAt = viewModel.data.formattedPublishedAt!;
 
-    return AppContainerWidget(
-      padding: EdgeInsetsDirectional.zero,
-      color: AppColors.transparent,
-      height: AppDimensions.height200,
-      border: Border.all(
-        color: AppColors.gray03,
+    return Container(
+      height: 148,
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: scheme.onSurface.withValues(alpha: 0.07)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.035),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Ad image
-          AdImageWidget(),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding10,
-          ),
-
+          const AdImageWidget(),
+          const SizedBox(width: 12),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding10,
-                ),
-
-                // Title
-                AdTitleWidget(
-                  title: title,
-                ),
-
-                // Price
-                AdPriceWidget(
-                  price: price,
-                ).addMargin(
-                  top: AppDimensions.marginOrPadding04,
-                ),
-
-                // Spacer
-                const Spacer(),
-
-                // Address
-                if (address != null)
-                  AdAddressWidget(
-                    address: address,
-                  ).addMargin(
-                    bottom: AppDimensions.marginOrPadding04,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(top: 6, bottom: 4, end: 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AdTitleWidget(
+                    title: title,
                   ),
-
-                // Publish time
-                const AdTimestampWidget().addMargin(
-                  bottom: AppDimensions.marginOrPadding04,
-                ),
-
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding10,
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  AdPriceWidget(
+                    price: price,
+                  ),
+                  const Spacer(),
+                  if (address != null)
+                    AdAddressWidget(
+                      address: address,
+                    ),
+                  const SizedBox(height: 3),
+                  const AdTimestampWidget(),
+                ],
+              ),
             ),
           ),
         ],

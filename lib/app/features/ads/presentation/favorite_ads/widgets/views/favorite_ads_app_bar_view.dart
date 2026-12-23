@@ -1,10 +1,10 @@
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_back_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 
+import '../../../ads_search/values/search_texts.dart';
+import 'favorite_ads_tab_view_tab_bar_view.dart';
+
+/// Header of the favorites tab: a large title and the saved / following switch under it.
 class FavoriteAdsAppBarView extends StatelessWidget {
   const FavoriteAdsAppBarView({
     super.key,
@@ -14,53 +14,29 @@ class FavoriteAdsAppBarView extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return Row(
+    final scheme = Theme.of(context).colorScheme;
+    final canPop = ModalRoute.of(context)?.canPop ?? false;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        // Back
-        const AppBackWidget(),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding10,
+        Row(
+          children: [
+            if (canPop) ...[
+              const AppBackWidget(),
+              const SizedBox(width: 4),
+            ],
+            Expanded(
+              child: Text(
+                SearchTexts.of(context).favorites,
+                style: TextStyle(fontSize: 28, height: 1.25, fontWeight: FontWeight.w800, color: scheme.onSurface),
+              ),
+            ),
+          ],
         ),
-
-        AppTextWidget(
-          context.localization.favorites,
-          textAlign: TextAlign.start,
-          fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-          // textColor: context.theme.textTheme.headlineSmall!.color,
-          fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-          maxLines: 1,
-        ),
-
-        // Breadcrumb nav
-        // Expanded(
-        //   // Profile
-        //   child: AppTextWidget(
-        //     '${context.localization.profile} / ',
-        //     textAlign: TextAlign.start,
-        //     fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-        //     textColor: context.theme.textTheme.headlineSmall!.color,
-        //     fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-        //     maxLines: 1,
-        //     onTap: () {
-        //       // context.settingsToProfile();
-        //     },
-        //     children: [
-        //       // Settings
-        //       AppTextWidget(
-        //         context.localization.settings,
-        //         textAlign: TextAlign.start,
-        //         fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-        //         // textColor: context.theme.textTheme.headlineSmall!.color,
-        //         textColor: context.theme.colorScheme.primary,
-        //         fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-        //         maxLines: 1,
-        //         onTap: () {},
-        //       ),
-        //     ],
-        //   ),
-        // ),
+        const SizedBox(height: 12),
+        const FavoriteAdsTabViewTabBarView(),
       ],
     );
   }

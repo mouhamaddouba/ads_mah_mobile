@@ -43,17 +43,18 @@ class ManageAdWidget extends ConsumerWidget {
 
     final title = viewModel.data.title;
     final price = viewModel.data.price;
-    final formattedPublishedAt = viewModel.data.formattedPublishedAt!;
     final status = viewModel.data.status!;
 
+    final scheme = Theme.of(context).colorScheme;
     return AppContainerWidget(
-      color: AppColors.transparent,
+      color: scheme.surface,
+      borderRadius: 24,
       padding: const EdgeInsetsDirectional.symmetric(
-        vertical: AppDimensions.marginOrPadding24,
+        vertical: AppDimensions.marginOrPadding16,
         horizontal: AppDimensions.marginOrPadding10,
       ),
       border: Border.all(
-        color: AppColors.gray03,
+        color: scheme.onSurface.withValues(alpha: 0.07),
       ),
       child: Column(
         children: [

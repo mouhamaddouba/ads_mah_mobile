@@ -1,10 +1,6 @@
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/string_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_icon_button_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_motion.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_pressable.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -44,16 +40,28 @@ class AdsHeaderView extends ConsumerWidget {
       ),
     );
 
+    final scheme = Theme.of(context).colorScheme;
+
     return Row(
       children: [
         // Title
         if (title.isNotNullOrEmpty)
           Expanded(
-            child: AppSkeletonizerWidget(
-              isLoading: isLoadingAdViewModels,
-              child: AppTextWidget(
+            child: AnimatedSwitcher(
+              duration: AppMotion.medium,
+              switchInCurve: AppMotion.emphasizedDecelerate,
+              transitionBuilder: (child, animation) => FadeTransition(opacity: animation, child: child),
+              child: Text(
                 title,
-                fontSize: AppDimensions.fontSize24,
+                key: ValueKey('$title-$isLoadingAdViewModels'),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 19,
+                  height: 1.35,
+                  fontWeight: FontWeight.w800,
+                  color: scheme.onSurface.withValues(alpha: isLoadingAdViewModels ? 0.35 : 1),
+                ),
               ),
             ),
           ),
@@ -62,14 +70,10 @@ class AdsHeaderView extends ConsumerWidget {
         if (!title.isNotNullOrEmpty && isWithGoToSearch) const Spacer(),
 
         // Go to search button
-        if (isWithGoToSearch)
-          AppIconButtonWidget(
-            iconData: Icons.arrow_forward,
-            iconSize: AppDimensions.iconSize30,
-            width: AppDimensions.width30,
-            height: AppDimensions.height30,
-            color: context.theme.colorScheme.onSurface,
-            isCircular: true,
+        if (isWithGoToSearch) ...[
+          const SizedBox(width: 16),
+          AppPressable(
+            pressedScale: 0.9,
             onTap: () {
               if (isLoadingAdViewModels) {
                 return;
@@ -82,9 +86,17 @@ class AdsHeaderView extends ConsumerWidget {
                 categoryId: viewModels.firstOrNull?.data.category?.id ?? -1,
               );
             },
-          ).addMargin(
-            start: AppDimensions.marginOrPadding24,
+            child: Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: scheme.primary.withValues(alpha: 0.08),
+              ),
+              child: Icon(Icons.arrow_forward_rounded, size: 19, color: scheme.primary),
+            ),
           ),
+        ],
       ],
     );
   }

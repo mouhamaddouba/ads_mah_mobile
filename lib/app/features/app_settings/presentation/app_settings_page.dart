@@ -1,13 +1,11 @@
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
 import 'package:ads_mah_mobile/app/core/utils/app_function_utils.dart';
 import 'package:ads_mah_mobile/app/features/app_settings/presentation/providers/app_settings_controller_provider.dart';
-import 'package:ads_mah_mobile/app/features/app_settings/presentation/widgets/views/app_settings_app_bar_view.dart';
-import 'package:ads_mah_mobile/app/global_pages/app_base_page.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'app_settings_content.dart';
 
+/// Account tab of the dashboard (also reachable as its own route).
 class AppSettingsPage extends ConsumerStatefulWidget {
   final void Function() openDrawer;
 
@@ -27,6 +25,7 @@ class _SettingsPageState extends ConsumerState<AppSettingsPage> {
 
     AppFunctionUtils.delay(
       callback: () {
+        if (!mounted) return;
         final controller = ref.read(
           appSettingsControllerProvider.notifier,
         );
@@ -40,31 +39,9 @@ class _SettingsPageState extends ConsumerState<AppSettingsPage> {
   Widget build(
     BuildContext context,
   ) {
-    return
-        // PopScope(
-        // canPop: false,
-        // onPopInvokedWithResult: (
-        //   bool canPop,
-        //   dynamic result,
-        // ) {
-        // final dashboardController = ref.read(
-        //   dashboardControllerProvider.notifier,
-        // );
-        // dashboardController.toFirsPage();
-        // },
-        // child:
-        AppBasePage(
-      appBar: AppSettingsAppBarView(
-        openDrawer: widget.openDrawer,
-      ),
-      backgroundColor: context.theme.colorScheme.surface,
-      content: const AppSettingsContent(),
+    return Material(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: const AppSettingsContent(),
     );
-    // );
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
   }
 }

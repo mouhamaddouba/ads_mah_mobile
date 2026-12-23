@@ -1,14 +1,10 @@
-import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
+import 'dart:ui';
+
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/extensions/nullable_iterable_extensions.dart';
 import 'package:ads_mah_mobile/app/core/extensions/widget_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_status_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_widget_variation_enum.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -32,10 +28,6 @@ class AdImageWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final appAssets = ref.watch(
-      appAssetsProvider,
-    );
-
     final isLoadingAdViewModels = ref.watch(
       adsControllerProvider.select(
         (value) => value.isLoadingAdViewModels,
@@ -59,113 +51,167 @@ class AdImageWidget extends ConsumerWidget {
     );
 
     final adImages = viewModel.data.images;
-    final adFirstImageUri = adImages?.firstOrNull?.uri;
+    final ad = viewModel.data;
+    // Ads without photos get an illustrated cover instead of the generic placeholder
+    final adFirstImageUri = adImages?.firstOrNull?.uri ?? 'cover:${ad.category?.parent?.id ?? ad.category?.id ?? 0}:${ad.id ?? 0}';
     final boosts = viewModel.data.boosts;
     final status = viewModel.data.status;
 
+    final (double width, double height, double radius) = switch (widgetVariation) {
+      AdWidgetVariationEnum.horizontal => (196.0, 232.0, 26.0),
+      AdWidgetVariationEnum.vertical => (118.0, 132.0, 18.0),
+      AdWidgetVariationEnum.manage => (125.0, 200.0, 18.0),
+    };
+
     final imageWidget = AppImageWidget(
-      path: adFirstImageUri ?? appAssets.ad,
+      path: adFirstImageUri,
       pathsToPreview: adImages?.map((e) => e.uri).nonNulls.toList() ?? [],
-      width: widgetVariation.isVertical ? AppDimensions.width125 : AppDimensions.width225,
-      height: widgetVariation.isVertical ? AppDimensions.height200 : AppDimensions.height300,
+      width: width,
+      height: height,
       fit: BoxFit.cover,
       disablePreview: true,
       isRounded: true,
-      radius: switch (widgetVariation) {
-        AdWidgetVariationEnum.horizontal => AppDimensions.radius08,
-        AdWidgetVariationEnum.vertical => AppDimensions.zero,
-        AdWidgetVariationEnum.manage => AppDimensions.radius08,
-      },
+      radius: radius,
     );
 
-    return Stack(
-      children: [
-        // Image
-        if (status == AdStatusEnum.draft)
-          ColorFiltered(
-            colorFilter: ColorFilter.mode(
-              AppColors.black00.applyOpacity(
-                value: 0.2,
-              ),
-              BlendMode.dstIn,
-            ),
-            child: imageWidget,
-          ),
+    final visibleBoosts = (boosts ?? const <AdBoost>[]).where((b) => b.type != AdBoostTypeEnum.special).toList();
+    final isSpecial = (boosts ?? const <AdBoost>[]).any((b) => b.type == AdBoostTypeEnum.special);
 
-        if (status != AdStatusEnum.draft) imageWidget,
-
-        // Draft text
-        if (status == AdStatusEnum.draft)
+    return SizedBox(
+      width: width,
+      height: height,
+      child: Stack(
+        children: [
+          // Image (drafts are washed out)
           Positioned.fill(
-            child: Center(
-              child: AppTextWidget(
-                context.localization.draft,
-              ),
-            ),
+            child: status == AdStatusEnum.draft
+                ? Opacity(
+                    opacity: 0.35,
+                    child: imageWidget,
+                  )
+                : imageWidget,
           ),
 
-        // Boosts
-        PositionedDirectional(
-          top: AppDimensions.offset10,
-          start: AppDimensions.offset10,
-          end: AppDimensions.offset10,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Boosts
-              if (isWithBoostsTags && boosts.isNotNullOrEmpty)
-                Expanded(
-                  child: Wrap(
-                    spacing: AppDimensions.marginOrPadding10,
-                    runSpacing: AppDimensions.marginOrPadding10,
-                    children: boosts!.map(
-                      (
-                        AdBoost boost,
-                      ) {
-                        if (boost.type == AdBoostTypeEnum.special) {
-                          return const SizedBox.shrink();
-                        }
-
-                        return AppSkeletonizerWidget(
-                          isLoading: isLoadingAdViewModels,
-                          isIgnore: true,
-                          child: AppTextWidget(
-                            switch (boost.type) {
-                              AdBoostTypeEnum.special => context.localization.special,
-                              AdBoostTypeEnum.prioritized => context.localization.prioritized,
-                              AdBoostTypeEnum.urgent => context.localization.urgent,
-                            },
-                            backgroundRadius: AppDimensions.radius05,
-                            fontWeight: FontWeight.w800,
-                            fontSize: AppDimensions.fontSize14,
-                            textAlign: TextAlign.center,
-                            isChip: true,
-                            withBackground: true,
-                            textColor: context.theme.colorScheme.onPrimary,
-                            backgroundColor: switch (boost.type) {
-                              AdBoostTypeEnum.special => AppColors.green05,
-                              AdBoostTypeEnum.prioritized => AppColors.blue01,
-                              AdBoostTypeEnum.urgent => AppColors.orange03,
-                            },
-                          ),
-                        );
-                      },
-                    ).toList(),
+          // A thin saffron frame marks special ads
+          if (isSpecial && isWithBoostsTags)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(radius),
+                    border: Border.all(
+                      color: context.theme.colorScheme.tertiary,
+                      width: 2.2,
+                    ),
                   ),
                 ),
+              ),
+            ),
 
-              // Spacer
-              if (!(isWithBoostsTags && boosts.isNotNullOrEmpty)) const Spacer(),
+          PositionedDirectional(
+            top: 8,
+            start: 8,
+            end: 8,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Boosts
+                if (isWithBoostsTags && (visibleBoosts.isNotEmpty || isSpecial))
+                  Expanded(
+                    child: AppSkeletonizerWidget(
+                      isLoading: isLoadingAdViewModels,
+                      isIgnore: true,
+                      child: Wrap(
+                        spacing: 4,
+                        runSpacing: 4,
+                        children: [
+                          if (isSpecial)
+                            _BoostChip(
+                              label: context.localization.special,
+                              color: context.theme.colorScheme.tertiary,
+                              icon: Icons.auto_awesome_rounded,
+                            ),
+                          for (final boost in visibleBoosts)
+                            _BoostChip(
+                              label: switch (boost.type) {
+                                AdBoostTypeEnum.special => context.localization.special,
+                                AdBoostTypeEnum.prioritized => context.localization.prioritized,
+                                AdBoostTypeEnum.urgent => context.localization.urgent,
+                              },
+                              color: switch (boost.type) {
+                                AdBoostTypeEnum.special => context.theme.colorScheme.tertiary,
+                                AdBoostTypeEnum.prioritized => context.theme.colorScheme.primary,
+                                AdBoostTypeEnum.urgent => const Color(0xFFE2553F),
+                              },
+                              icon: switch (boost.type) {
+                                AdBoostTypeEnum.special => Icons.auto_awesome_rounded,
+                                AdBoostTypeEnum.prioritized => Icons.north_rounded,
+                                AdBoostTypeEnum.urgent => Icons.bolt_rounded,
+                              },
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
 
-              // Favorite button
-              if (isWithFavorite && widgetVariation != AdWidgetVariationEnum.manage)
-                const AdFavoriteButtonWidget().addMargin(
-                  start: AppDimensions.marginOrPadding10,
-                ),
+                if (!(isWithBoostsTags && (visibleBoosts.isNotEmpty || isSpecial))) const Spacer(),
+
+                // Favorite button
+                if (isWithFavorite && widgetVariation != AdWidgetVariationEnum.manage)
+                  const AdFavoriteButtonWidget().addMargin(
+                    start: 6,
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Small frosted pill with a colored dot and icon.
+class _BoostChip extends StatelessWidget {
+  final String label;
+  final Color color;
+  final IconData icon;
+
+  const _BoostChip({
+    required this.label,
+    required this.color,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        child: Container(
+          padding: const EdgeInsetsDirectional.fromSTEB(6, 3, 8, 3),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.78),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 16,
+                height: 16,
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                child: Icon(icon, size: 11, color: Colors.white),
+              ),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color.lerp(color, Colors.black, 0.35), height: 1.2),
+              ),
             ],
           ),
         ),
-      ],
+      ),
     );
   }
 }

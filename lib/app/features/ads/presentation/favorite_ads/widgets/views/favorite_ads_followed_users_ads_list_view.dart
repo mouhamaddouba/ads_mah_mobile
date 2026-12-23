@@ -1,16 +1,15 @@
-import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
 import 'package:ads_mah_mobile/app/features/ads/core/values/enums/ad_widget_variation_enum.dart';
 import 'package:ads_mah_mobile/app/features/ads/presentation/ads/ads_view.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_progress_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_drifting_empty_state.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_orbit_loader.dart';
+import 'package:ads_mah_mobile/app/features/dashboard/core/enum/dashboard_page_enum.dart';
+import 'package:ads_mah_mobile/app/features/dashboard/presentation/providers/dashboard_controller_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../ads_search/values/search_texts.dart';
 import '../../providers/favorite_ads_controller_provider.dart';
+import '../favorite_ads_empty_action_widget.dart';
 
 class FavoriteAdsFollowedUsersAdsListView extends ConsumerWidget {
   const FavoriteAdsFollowedUsersAdsListView({
@@ -22,9 +21,7 @@ class FavoriteAdsFollowedUsersAdsListView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final appAssets = ref.read(
-      appAssetsProvider,
-    );
+    final texts = SearchTexts.of(context);
 
     final isLoadingFollowedUsers = ref.watch(
       favoriteAdsControllerProvider.select(
@@ -40,41 +37,27 @@ class FavoriteAdsFollowedUsersAdsListView extends ConsumerWidget {
 
     // Loading
     if (isLoadingFollowedUsers) {
-      return const AppProgressWidget();
+      return const Padding(
+        padding: EdgeInsets.only(top: 60),
+        child: Center(child: AppOrbitLoader(size: 36)),
+      );
     }
 
-    // Its a desert here
+    // Nobody followed yet
     if (followedUsersAds.isEmpty) {
-      return Column(
-        children: [
-          // Image
-          AppImageWidget(
-            path: appAssets.noDataDesert,
-            width: double.infinity,
-            height: AppDimensions.height200,
+      return Padding(
+        padding: const EdgeInsets.only(top: 30),
+        child: AppDriftingEmptyState(
+          icon: Icons.people_alt_rounded,
+          tint: const Color(0xFF3F7FB5),
+          title: texts.noFollowingTitle,
+          message: texts.noFollowingMessage,
+          action: FavoriteAdsEmptyActionWidget(
+            label: texts.browseAds,
+            icon: Icons.explore_outlined,
+            onTap: () => ref.read(dashboardControllerProvider.notifier).updateSelectedPageKey(value: DashboardPageEnum.home.key),
           ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding10,
-          ),
-
-          // Its a desert here tip
-          AppTextWidget(
-            context.localization.itsADesertHere,
-            fontSize: AppDimensions.fontSize20,
-          ),
-
-          // Space
-          const Gap(
-            AppDimensions.marginOrPadding10,
-          ),
-
-          // Description tip
-          AppTextWidget(
-            context.localization.youDontHaveAnyFollowedUsersYet,
-          ),
-        ],
+        ),
       );
     }
 

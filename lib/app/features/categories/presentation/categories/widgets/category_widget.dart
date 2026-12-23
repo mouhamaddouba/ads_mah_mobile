@@ -1,13 +1,9 @@
-import 'package:ads_mah_mobile/app/core/extensions/colors_extensions.dart';
-import 'package:ads_mah_mobile/app/core/values/app_colors.dart';
-import 'package:ads_mah_mobile/app/core/values/app_dimensions.dart';
+import 'dart:math' as math;
+
+import 'package:ads_mah_mobile/app/core/motion/app_pressable.dart';
+import 'package:ads_mah_mobile/app/global_widgets/app_generative_cover_widget.dart';
 import 'package:ads_mah_mobile/app/core/values/constants/app_assets_provider.dart';
-import 'package:ads_mah_mobile/app/core/values/constants/app_constants.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/app_image_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_overlay_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_ripple_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -42,72 +38,118 @@ class CategoryWidget extends ConsumerWidget {
     final imageUrl = viewModel.data.imageUrl;
     final title = viewModel.data.title;
 
+    final look = AppCategoryLook.forTitle(title, fallbackId: viewModel.data.id);
+    final scheme = Theme.of(context).colorScheme;
+
     return AppSkeletonizerWidget(
       isLoading: isLoadingCategoryViewModels,
-      child: Stack(
-        children: [
-          // Image
-          AppSkeletonizerWidget(
-            isLoading: isLoadingCategoryViewModels,
-            isIgnore: true,
-            child: AppImageWidget(
-              path: imageUrl ?? appAssets.category,
-              width: AppDimensions.width200,
-              height: AppDimensions.height120,
-              fit: BoxFit.cover,
-              isRounded: true,
-            ),
-          ),
-
-          // Bottom overlay
-          AppSkeletonizerWidget(
-            isLoading: isLoadingCategoryViewModels,
-            isShade: true,
-            child: const AppOverlayWidget(
-              width: AppDimensions.width200,
-              height: AppDimensions.height120,
-              gradient: AppColors.linearGradientBlackBottomToCenter,
-            ),
-          ),
-
-          // Title
-          PositionedDirectional(
-            bottom: AppDimensions.offset13,
-            start: AppDimensions.offset10,
-            end: AppDimensions.offset10,
-            child: AppTextWidget(
-              title ?? '',
-              textAlign: TextAlign.center,
-              textColor: AppColors.white01,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-
-          // Container (Image overlay prevents pressing)
-          AppSkeletonizerWidget(
-            isLoading: isLoadingCategoryViewModels,
-            isIgnore: true,
-            child: AppRippleWidget(
-              highlightColor: AppColors.gray03.applyOpacity(
-                value: AppConstants.opacity_02,
-              ),
-              onTap: () async {
-                final controller = ref.read(
-                  categoriesControllerProvider.notifier,
-                );
-                controller.toAdsSearch(
-                  categoryId: viewModel.data.id!,
-                );
+      child: AppPressable(
+        onTap: viewModel.data.id == null
+            ? null
+            : () {
+                ref.read(categoriesControllerProvider.notifier).toAdsSearch(
+                      categoryId: viewModel.data.id!,
+                    );
               },
-              child: AppContainerWidget(
-                width: AppDimensions.width200,
-                height: AppDimensions.height120,
-                color: AppColors.transparent,
+        child: SizedBox(
+          width: 92,
+          child: Column(
+            children: [
+              // Tile with the category's colors and a floating emblem
+              Container(
+                width: 84,
+                height: 84,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(28),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [look.from, look.to],
+                  ),
+                  boxShadow: [
+                    BoxShadow(color: look.to.withValues(alpha: 0.28), blurRadius: 16, offset: const Offset(0, 8)),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(28),
+                  child: imageUrl != null && imageUrl.startsWith('http')
+                      ? AppImageWidget(
+                          path: imageUrl,
+                          width: 84,
+                          height: 84,
+                          fit: BoxFit.cover,
+                          disablePreview: true,
+                        )
+                      : _FloatingEmblem(
+                          icon: look.icon,
+                          phase: (viewModel.data.id ?? 0) * 0.37,
+                        ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                title ?? '',
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, height: 1.3, color: scheme.onSurface),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Emblem that bobs gently, each tile slightly out of phase with its neighbours.
+class _FloatingEmblem extends StatefulWidget {
+  final IconData icon;
+  final double phase;
+
+  const _FloatingEmblem({
+    required this.icon,
+    required this.phase,
+  });
+
+  @override
+  State<_FloatingEmblem> createState() => _FloatingEmblemState();
+}
+
+class _FloatingEmblemState extends State<_FloatingEmblem> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 3200))..repeat();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, _) {
+        final a = (_c.value + widget.phase) * math.pi * 2;
+        return Stack(
+          children: [
+            Positioned(
+              right: -14,
+              bottom: -16,
+              child: Icon(widget.icon, size: 64, color: Colors.black.withValues(alpha: 0.10)),
+            ),
+            Center(
+              child: Transform.translate(
+                offset: Offset(0, math.sin(a) * 3),
+                child: Transform.rotate(
+                  angle: math.sin(a + 1) * 0.06,
+                  child: Icon(widget.icon, size: 38, color: Colors.white),
+                ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
 }

@@ -1,6 +1,6 @@
 import 'package:ads_mah_mobile/app/core/extensions/context_extensions.dart';
-import 'package:ads_mah_mobile/app/global_widgets/app_text_widget.dart';
-import 'package:ads_mah_mobile/app/global_widgets/skeletonizer/app_skeletonizer_widget.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_motion.dart';
+import 'package:ads_mah_mobile/app/core/motion/app_rolling_number.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -40,10 +40,21 @@ class AdsCountView extends ConsumerWidget {
       ),
     );
 
-    return AppSkeletonizerWidget(
-      isLoading: isLoadingAdViewModels,
-      child: AppTextWidget(
-        '${isWithAutomaticAdsCount ? viewModelsLength : adsCount ?? -1} ${context.localization.classifiedAdsCount}',
+    final scheme = Theme.of(context).colorScheme;
+    final count = isWithAutomaticAdsCount ? viewModelsLength : adsCount ?? 0;
+    final style = TextStyle(fontSize: 13, height: 1.4, fontWeight: FontWeight.w600, color: scheme.onSurface.withValues(alpha: 0.5));
+
+    return AnimatedOpacity(
+      duration: AppMotion.medium,
+      opacity: isLoadingAdViewModels ? 0.35 : 1,
+      child: Row(
+        children: [
+          AppRollingNumber(
+            value: count,
+            style: style.copyWith(fontWeight: FontWeight.w800, color: scheme.onSurface.withValues(alpha: 0.75)),
+          ),
+          Text(' ${context.localization.classifiedAdsCount}', style: style),
+        ],
       ),
     );
   }
